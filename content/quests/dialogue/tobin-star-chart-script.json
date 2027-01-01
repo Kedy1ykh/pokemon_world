@@ -1,0 +1,20 @@
+{
+  "id": "tobin-star-chart-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.star-roof-chart" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "Three shards and not a crack along a single edge. You found all of them!"
+        },
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "Hold the frame steady. I will seat them in the Star-Roof Observatory's star-chart."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sun-tombs-star-socket-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.star-socket" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A star-shaped socket sits empty in the inner shrine's old stone."
+        },
+        {
+          "kind": "line",
+          "text": "Its carvings point north-west, toward the Starfall Sinkhole. The star-iron it once held was set on the rim's loose plinth."
+        }
+      ]
+    }
+  ]
+}

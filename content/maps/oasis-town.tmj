@@ -7370,11 +7370,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "tobin-talk"
             }
           ],
           "rotation": 0,
@@ -7980,6 +7975,247 @@
           "width": 0,
           "x": 584,
           "y": 328
+        },
+        {
+          "height": 16,
+          "id": 127,
+          "name": "oasis-town-star-chart-frame",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-Roof star-chart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.star-roof-chart.chart-refitted"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 128,
+          "name": "oasis-town-star-chart-set",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Re-seated star-chart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.star-roof-chart.chart-refitted"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 129,
+          "name": "oasis-town-star-glass-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-glass shard"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "oasis-town-star-glass-1"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.sunscar.star-glass.1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 304
+        },
+        {
+          "height": 64,
+          "id": 130,
+          "name": "oasis-town-gym-building",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Bram's Gym"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "archive"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 80,
+          "x": 640,
+          "y": 64
+        },
+        {
+          "height": 16,
+          "id": 131,
+          "name": "oasis-town-gym",
+          "properties": [
+            {
+              "name": "siteKind",
+              "type": "string",
+              "value": "gym"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Bram's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "site",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 132,
+          "name": "oasis-town-gym-door",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "bram-gym"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "gym-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Bram's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 133,
+          "name": "oasis-town-gym-door-entry",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "oasis-town-gym-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 176
         },
         {
           "height": 16,
@@ -10234,7 +10470,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 127,
+  "nextobjectid": 134,
   "orientation": "orthogonal",
   "properties": [
     {
@@ -10265,7 +10501,7 @@
     {
       "name": "requiredSites",
       "type": "string",
-      "value": "waypoint,shop,healing-service,fossil-lab,poi"
+      "value": "waypoint,shop,healing-service,fossil-lab,poi,gym"
     }
   ],
   "renderorder": "right-down",

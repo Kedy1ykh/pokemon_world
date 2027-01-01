@@ -1,0 +1,11 @@
+{
+  "id": "oasis-town-star-glass-1",
+  "target": {
+    "kind": "object",
+    "objectId": "oasis-town-star-glass-1",
+    "site": { "zoneId": "sunscar", "subAreaId": "oasis-town" }
+  },
+  "event": "interact",
+  "scriptId": "sunscar-star-glass-shard-script",
+  "effects": [{ "setFlag": "world.sunscar.star-glass.1" }]
+}

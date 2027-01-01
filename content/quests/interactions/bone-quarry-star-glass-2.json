@@ -1,0 +1,11 @@
+{
+  "id": "bone-quarry-star-glass-2",
+  "target": {
+    "kind": "object",
+    "objectId": "bone-quarry-star-glass-2",
+    "site": { "zoneId": "sunscar", "subAreaId": "bone-quarry" }
+  },
+  "event": "interact",
+  "scriptId": "sunscar-star-glass-shard-script",
+  "effects": [{ "setFlag": "world.sunscar.star-glass.2" }]
+}

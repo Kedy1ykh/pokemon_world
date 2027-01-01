@@ -2,81 +2,73 @@
   "id": "vesper-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.sunscar.starfall-rim-seen"
-          },
-          {
-            "flag": "world.sunscar.sun-tombs-route-read"
-          }
-        ]
+        "questStatus": "side.star-roof-chart",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.star-roof-chart" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "vesper",
-          "text": "You have read the Starfall rim and walked the Sun-Tombs waystone."
+          "text": "The sandstorm took the star-chart from the Star-Roof Observatory. Its glass broke and blew clear across the badlands."
         },
         {
           "kind": "line",
           "speakerId": "vesper",
-          "text": "The desert keeps both promises. Bring me a question worth the asking and the night will answer it."
+          "text": "Three shards: one by the oasis pool, one into the Bone Quarry dig, one out to the Starfall Sinkhole. Tobin at the Fossil Lab can seat what you bring back."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.sunscar.starfall-rim-seen"
-          },
-          {
-            "not": {
-              "flag": "world.sunscar.sun-tombs-route-read"
-            }
-          }
-        ]
+        "questStatus": "side.star-socket",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.star-socket" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "vesper",
-          "text": "So you found the Starfall rim under the observatory."
+          "text": "You have been to the Sun-Tombs' inner shrine? Its star-socket has been waiting for its iron a long time."
         },
         {
           "kind": "line",
           "speakerId": "vesper",
-          "text": "The sinkhole charts its own sky. The Sun-Tombs will still be waiting when you come back down."
+          "text": "The loose iron was set on the Starfall Sinkhole's rim. Seat it to face the shrine and the socket will answer."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.sunscar.sun-tombs-route-read"
+            "questStatus": "side.star-roof-chart",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.sunscar.starfall-rim-seen"
-            }
+            "questStatus": "side.star-socket",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.star-roof-chart" },
+        { "questId": "side.star-socket" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "vesper",
-          "text": "You walked the Sun-Tombs waystone."
+          "text": "You have given the desert's old signs a little of their light back."
         },
         {
           "kind": "line",
           "speakerId": "vesper",
-          "text": "Its marks point back toward the rim. Climb to the sinkhole and look down before you trust the reading."
+          "text": "Ask a good question and I will read the right omen for it."
         }
       ]
     },
