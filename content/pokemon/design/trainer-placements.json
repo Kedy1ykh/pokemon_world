@@ -129,6 +129,70 @@
       "objectId": "cinder-caldera-road-carrier-1",
       "trainerClassId": "road-carrier",
       "tier": "T2"
+    },
+    {
+      "id": "skyreach-archive-student-1",
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory",
+      "objectId": "skyreach-archive-student-1",
+      "trainerClassId": "archive-student",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-concord-surveyor-1",
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory",
+      "objectId": "skyreach-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-ridgewalker-1",
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire",
+      "objectId": "skyreach-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-field-naturalist-1",
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire",
+      "objectId": "skyreach-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-relic-collector-1",
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field",
+      "objectId": "skyreach-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-campsite-keeper-1",
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field",
+      "objectId": "skyreach-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-shrine-pilgrim-1",
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins",
+      "objectId": "skyreach-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T4"
+    },
+    {
+      "id": "skyreach-storyteller-1",
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins",
+      "objectId": "skyreach-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T4"
     }
   ]
 }

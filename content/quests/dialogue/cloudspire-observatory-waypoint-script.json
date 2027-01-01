@@ -1,0 +1,13 @@
+{
+  "id": "cloudspire-observatory-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Cloudspire Observatory's waypoint settles onto your map.\nThe telescope hums in the cold."
+        }
+      ]
+    }
+  ]
+}

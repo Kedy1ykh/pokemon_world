@@ -1,0 +1,17 @@
+{
+  "id": "sky-ruins-glide-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The far sky ruins float beyond a broad, open drop."
+        },
+        {
+          "kind": "line",
+          "text": "Glide would carry you to the ruins' edge."
+        }
+      ]
+    }
+  ]
+}
