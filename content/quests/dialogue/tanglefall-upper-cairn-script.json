@@ -1,0 +1,18 @@
+{
+  "id": "tanglefall-upper-cairn-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.mist-trail" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The upper cairn is a tumble of stream-stones beside the falls, its marker-staff gone pale."
+        },
+        {
+          "kind": "line",
+          "text": "You stack the stones true and tie Thistle's ribbon where the mist can catch it."
+        }
+      ]
+    }
+  ]
+}

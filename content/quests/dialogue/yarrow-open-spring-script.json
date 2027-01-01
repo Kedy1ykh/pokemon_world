@@ -1,0 +1,21 @@
+{
+  "id": "yarrow-open-spring-script",
+  "variants": [
+    {
+      "id": "open-spring",
+      "budgetFor": [{ "questId": "side.bathhouse-spring" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "All three are seated. I can feel the channel warming from here."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "There — listen. The old spring is singing up through the bathhouse again."
+        }
+      ]
+    }
+  ]
+}

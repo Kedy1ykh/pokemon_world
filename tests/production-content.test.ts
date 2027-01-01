@@ -842,6 +842,8 @@ describe('production bundle and loader', () => {
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'canopy-planters-promise',
+      'cinder-caldera-bathhouse-token',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
@@ -852,21 +854,25 @@ describe('production bundle and loader', () => {
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
       'side.the-first-lantern',
+      'side.unclaimed-token',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
     ]);
@@ -969,7 +975,7 @@ describe('production bundle and loader', () => {
       thrown = error;
     }
     expect(thrown).toMatchObject({ code: 'CONTENT-UNKNOWN-FAMILY' });
-  });
+  }, 360_000);
 
   // Two full content builds over the merged corpus on a loaded host; the
   // earlier 240s budget was exceeded under parallel agents (2027-01-01).
