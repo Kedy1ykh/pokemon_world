@@ -1,0 +1,9 @@
+{
+  "id": "isla-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "isla"
+  },
+  "event": "interact",
+  "scriptId": "isla-talk-script"
+}

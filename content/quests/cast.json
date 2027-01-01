@@ -353,6 +353,36 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "dig-camp-healer-script"
+    },
+    {
+      "id": "isla",
+      "name": "Isla",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "isla-talk-script"
+    },
+    {
+      "id": "heron",
+      "name": "Heron",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "heron-talk-script"
+    },
+    {
+      "id": "fishing-hamlet-shopkeeper",
+      "name": "Tideglass shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "fishing-hamlet-shopkeeper-script"
+    },
+    {
+      "id": "fishing-hamlet-healer",
+      "name": "Tideglass healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "fishing-hamlet-healer-script"
     }
   ]
 }

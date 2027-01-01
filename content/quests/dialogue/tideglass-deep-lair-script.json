@@ -1,0 +1,17 @@
+{
+  "id": "tideglass-deep-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The blue hole rim drops away into cold, dark water."
+        },
+        {
+          "kind": "line",
+          "text": "You can reach the Tideglass Deep now that you can dive."
+        }
+      ]
+    }
+  ]
+}

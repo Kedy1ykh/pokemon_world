@@ -1,0 +1,17 @@
+{
+  "id": "storm-island-overlook-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "From the storm-island overlook, the whole archipelago shows in the lightning."
+        },
+        {
+          "kind": "line",
+          "text": "You trace the wreck, the shrines, and the deep before the squall closes in."
+        }
+      ]
+    }
+  ]
+}

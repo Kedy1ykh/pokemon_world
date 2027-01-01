@@ -1,0 +1,38 @@
+{
+  "id": "heron-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.tideglass.storm-wreck-charted"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "You reached the storm-island overlook."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "Then you know which clouds mean trouble. I will save you a dry seat by the boats."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "I row out before the gulls do."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "Storm-Wreck is a good teacher, if you can reach the overlook."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "storm-island-overlook",
+  "target": {
+    "kind": "object",
+    "objectId": "storm-island-overlook",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "enter",
+  "scriptId": "storm-island-overlook-script",
+  "effects": [
+    {
+      "setFlag": "world.tideglass.storm-wreck-charted"
+    }
+  ]
+}

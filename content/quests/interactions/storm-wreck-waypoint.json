@@ -1,0 +1,18 @@
+{
+  "id": "storm-wreck-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "storm-wreck-waypoint",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "enter",
+  "scriptId": "storm-wreck-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "storm-wreck-waypoint"
+    }
+  ]
+}

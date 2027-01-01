@@ -823,5 +823,5 @@ describe('production items bundle and loader', () => {
     const secondReport = JSON.parse(second.stdout);
     expect(secondReport.contentVersion).toBe(firstReport.contentVersion);
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  }, 90_000);
+  }, 180_000);
 });

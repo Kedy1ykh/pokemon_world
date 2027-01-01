@@ -1,0 +1,18 @@
+{
+  "id": "island-shrines-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "island-shrines-route-stone",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "enter",
+  "scriptId": "island-shrines-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.tideglass.route-read"
+    }
+  ]
+}

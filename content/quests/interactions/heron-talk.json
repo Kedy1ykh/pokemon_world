@@ -1,0 +1,9 @@
+{
+  "id": "heron-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "heron"
+  },
+  "event": "interact",
+  "scriptId": "heron-talk-script"
+}
