@@ -1053,6 +1053,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.tornadus.turning-gale',
+      'legendary.tornadus.reveal-glass',
+      'legendary.thundurus.enriching-bolt',
+      'legendary.thundurus.reveal-glass',
+      'legendary.reshiram.three-testimonies',
+      'legendary.reshiram.ringing-testimony',
+      'legendary.zekrom.three-substations',
+      'legendary.zekrom.unlit-district',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1110,6 +1118,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.cobalion',
         'legendary.terrakion',
         'legendary.virizion',
+        'legendary.tornadus',
+        'legendary.thundurus',
+        'legendary.reshiram',
+        'legendary.zekrom',
       ]).toContain(declaration.scope);
     }
 
