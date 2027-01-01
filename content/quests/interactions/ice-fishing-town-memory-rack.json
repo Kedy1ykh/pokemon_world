@@ -1,0 +1,22 @@
+{
+  "id": "ice-fishing-town-memory-rack",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-fishing-town-memory-rack",
+    "site": { "zoneId": "frostveil", "subAreaId": "ice-fishing-town" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.naming-the-winter",
+        "status": "active",
+        "beatId": "name-the-winter"
+      },
+      { "flag": "side.naming-the-winter.signs-read" },
+      { "not": { "flag": "world.frostveil.winter-named" } }
+    ]
+  },
+  "scriptId": "ice-fishing-town-memory-rack-script",
+  "effects": [{ "setFlag": "world.frostveil.winter-named" }]
+}

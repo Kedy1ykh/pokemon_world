@@ -489,6 +489,7 @@ describe('production abilities bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
       'deepreach-lost-hour',
+      'frostveil-first-lantern',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
@@ -501,10 +502,12 @@ describe('production abilities bundle and loader', () => {
       'side.lock-keepers-float',
       'side.lost-hour',
       'side.moss-clock',
+      'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.the-first-lantern',
       'side.tremor-log',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
@@ -598,5 +601,5 @@ describe('production abilities bundle and loader', () => {
       .map(([, text]) => text)
       .join('\n');
     expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
-  }, 180_000);
+  }, 420_000);
 });

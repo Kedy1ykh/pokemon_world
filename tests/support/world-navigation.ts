@@ -184,6 +184,68 @@ export async function faceAndInteract(
   await wait(() => controller.store.getState().dialogue !== null);
 }
 
+/**
+ * Like faceAndInteract, but advances any dialogue opened by an `enter`
+ * interaction the walk passes over (for example a town's waypoint site) so the
+ * player can reach the target. The target interaction dialog is left open for
+ * the caller to inspect.
+ */
+export async function faceAndInteractDismissingTriggers(
+  controller: AppController,
+  objectId: string,
+  wait: (predicate: () => boolean) => Promise<void> = waitUntil,
+): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const target = map.objects.find((object) => object.id === objectId);
+  if (target === undefined) throw new Error(`Unknown map object ${objectId}.`);
+  if (target.kind === 'light') {
+    throw new Error(`Map object ${objectId} has no interactable footprint.`);
+  }
+  const bounds = tileBounds(map, target);
+  const spawnTiles = new Set(
+    state.world.spawns.spawns.map((spawn) => `${spawn.tileX},${spawn.tileY}`),
+  );
+  for (const spawn of state.world.spawns.uniqueSpawns ?? []) {
+    spawnTiles.add(`${spawn.tileX},${spawn.tileY}`);
+  }
+  const path = pathToAdjacent(map, state.world.player, bounds, spawnTiles);
+  const advanceDialogues = async (): Promise<void> => {
+    for (let guard = 0; guard < 20; guard += 1) {
+      const next = controller.store.getState();
+      if (next.dialogue === null) return;
+      if (next.battle !== null) {
+        throw new Error('A battle opened while walking to the target.');
+      }
+      controller.dispatch({ type: 'dialogue.advance' });
+      await wait(() => !controller.store.getState().busy);
+    }
+    throw new Error('An enter-triggered dialogue did not finish.');
+  };
+  for (const direction of path) {
+    let moved = false;
+    for (let attempt = 0; attempt < 20 && !moved; attempt += 1) {
+      // A dialogue opened by an enter trigger must be cleared before the
+      // next step can be accepted.
+      await advanceDialogues();
+      const before = controller.store.getState().world!.player;
+      controller.dispatch({ type: 'world.step', direction });
+      await wait(() => !controller.store.getState().busy);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const after = controller.store.getState().world!.player;
+      moved = after.tileX !== before.tileX || after.tileY !== before.tileY;
+      await advanceDialogues();
+    }
+    if (!moved) {
+      throw new Error(`The player could not step ${direction} toward ${objectId}.`);
+    }
+  }
+  await advanceDialogues();
+  controller.dispatch({ type: 'world.interact' });
+  await wait(() => controller.store.getState().dialogue !== null);
+}
+
 export async function startAtMap(
   controller: AppController,
   mapId: string,

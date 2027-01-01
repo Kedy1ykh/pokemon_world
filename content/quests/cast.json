@@ -97,6 +97,13 @@
       "scriptId": "tansy-talk-script"
     },
     {
+      "id": "niv",
+      "name": "Niv",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "niv-talk-script"
+    },
+    {
       "id": "hollowheart-shopkeeper",
       "name": "Hollowheart shopkeeper",
       "kind": "one-off",

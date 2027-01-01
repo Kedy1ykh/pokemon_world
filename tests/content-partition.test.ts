@@ -148,6 +148,7 @@ describe('accepted boot and lazy partition', () => {
     }
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'deepreach-lost-hour',
+      'frostveil-first-lantern',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
@@ -160,10 +161,12 @@ describe('accepted boot and lazy partition', () => {
       'side.lock-keepers-float',
       'side.lost-hour',
       'side.moss-clock',
+      'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.the-first-lantern',
       'side.tremor-log',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
