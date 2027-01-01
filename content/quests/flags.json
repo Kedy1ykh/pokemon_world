@@ -1784,6 +1784,66 @@
       "id": "side.wayfarer-crooked-star.niche-opened",
       "owner": "side.wayfarer-crooked-star",
       "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-glass.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-chart-refitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-socket-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.star-plinth-set",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.star-roof-chart.shards-recovered",
+      "owner": "side.star-roof-chart",
+      "initial": false
+    },
+    {
+      "id": "side.star-roof-chart.chart-refitted",
+      "owner": "side.star-roof-chart",
+      "initial": false
+    },
+    {
+      "id": "side.star-socket.clue-found",
+      "owner": "side.star-socket",
+      "initial": false
+    },
+    {
+      "id": "side.star-socket.star-iron-set",
+      "owner": "side.star-socket",
+      "initial": false
+    },
+    {
+      "id": "world.arc.maskwright.claim-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.arc.crown-wards.claim-heard",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

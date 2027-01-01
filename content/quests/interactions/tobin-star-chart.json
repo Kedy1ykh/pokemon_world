@@ -1,0 +1,13 @@
+{
+  "id": "tobin-star-chart",
+  "target": { "kind": "npc", "castId": "tobin" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.star-roof-chart.shards-recovered" },
+      { "not": { "flag": "world.sunscar.star-chart-refitted" } }
+    ]
+  },
+  "scriptId": "tobin-star-chart-script",
+  "effects": [{ "setFlag": "world.sunscar.star-chart-refitted" }]
+}

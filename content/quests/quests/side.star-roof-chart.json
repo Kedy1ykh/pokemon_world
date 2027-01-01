@@ -1,0 +1,72 @@
+{
+  "id": "side.star-roof-chart",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "sunscar",
+  "title": "The Star-Roof's Broken Chart",
+  "journal": {
+    "lead": "Vesper says the sandstorm cracked the Star-Roof Observatory's star-chart and blew its glass across the badlands — one shard by the oasis pool, one into the Bone Quarry dig, one out to the Starfall Sinkhole. Tobin at the Fossil Lab can re-seat the pieces."
+  },
+  "leads": [
+    {
+      "id": "vesper-star-roof-chart",
+      "kind": "social",
+      "source": { "interactionId": "vesper-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "recover-star-glass",
+      "title": "Recover the star-glass shards",
+      "goal": "Find the three star-glass shards scattered around the oasis pool, the Bone Quarry dig, and the Starfall Sinkhole rim.",
+      "objectives": [
+        {
+          "id": "recover-star-glass",
+          "text": "Recover the star-glass shards",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.sunscar.star-glass.1",
+                "world.sunscar.star-glass.2",
+                "world.sunscar.star-glass.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.sunscar.star-glass.1",
+              "world.sunscar.star-glass.2",
+              "world.sunscar.star-glass.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "Look by the oasis pool, at the Bone Quarry dig, and near the Starfall Sinkhole rim."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.star-roof-chart.shards-recovered" }
+      ]
+    },
+    {
+      "id": "refit-star-chart",
+      "title": "Refit the star-chart",
+      "goal": "Bring the three shards to Tobin at the Sunscar Fossil Lab so he can re-seat them in the star-chart.",
+      "objectives": [
+        {
+          "id": "refit-star-chart",
+          "text": "Bring the shards to Tobin",
+          "doneWhen": { "flag": "world.sunscar.star-chart-refitted" },
+          "assistHint": "Tobin works in the Sunscar Fossil Lab beside the oasis square."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.star-roof-chart.chart-refitted" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 2000 },
+    { "grantItem": { "itemId": "soft-sand", "quantity": 1 } }
+  ]
+}
