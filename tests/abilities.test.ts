@@ -490,6 +490,7 @@ describe('production abilities bundle and loader', () => {
     expect(Object.keys(family('discoveries'))).toEqual([
       'canopy-planters-promise',
       'frostveil-first-lantern',
+      'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
@@ -497,6 +498,8 @@ describe('production abilities bundle and loader', () => {
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.counting-posts',
+      'side.harborline-low-water-ledger',
+      'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',

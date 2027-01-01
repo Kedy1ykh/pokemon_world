@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-cryogonal-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Cryogonal exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Cryogonal spins a quiet flurry and hangs motionless again."
+        }
+      ]
+    }
+  ]
+}

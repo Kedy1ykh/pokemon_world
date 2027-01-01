@@ -4,18 +4,19 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.harborline.glasshouse-entrance-seen"
+        "flag": "world.harborline.tide-table-restored"
       },
+      "budgetFor": [{ "questId": "side.harborline-low-water-ledger" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "cora",
-          "text": "You found the Glasshouse door."
+          "text": "The tide-ledger reads true again, low-water page and all."
         },
         {
           "kind": "line",
           "speakerId": "cora",
-          "text": "The keys hang here on their brass ring. Bring me the city’s questions and I will find the shelf that answers them."
+          "text": "The Academy's shelves keep their own weather, but you have learned to read it."
         }
       ]
     },

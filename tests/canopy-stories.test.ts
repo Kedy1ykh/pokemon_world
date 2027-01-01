@@ -936,7 +936,12 @@ describe('Canopy Reach story boundaries', () => {
     ).toEqual([]);
     expect(
       (await content.session.listGyms()).map((gym) => gym.id).sort(),
-    ).toEqual(['gym-frostveil', 'gym-glimmerwood', 'gym-hearthplain']);
+    ).toEqual([
+      'gym-frostveil',
+      'gym-glimmerwood',
+      'gym-harborline',
+      'gym-hearthplain',
+    ]);
     expect(await content.session.listRivalBattles()).toHaveLength(1);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(
       12,

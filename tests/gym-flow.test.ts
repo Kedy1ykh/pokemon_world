@@ -66,6 +66,11 @@ const NIV_GYM_LOCATION: LocationState = {
   subAreaId: 'niv-gym',
   anchorId: 'gym-entry',
 };
+const MAREN_GYM_LOCATION: LocationState = {
+  zoneId: 'harborline',
+  subAreaId: 'maren-gym',
+  anchorId: 'gym-entry',
+};
 
 let content: ProductionSaveContent;
 let world: WorldCatalog;
@@ -298,6 +303,42 @@ function nivVictorySnapshot(): SaveSnapshot {
   });
 }
 
+function marenVictorySnapshot(): SaveSnapshot {
+  const base = victorySnapshot();
+  // Maren's four bulky Water Pokémon with Minimize, Aqua Ring, Wide Guard,
+  // Leftovers and Black Sludge outlast the shared Eevee's level-up move PP and
+  // accuracy. Give this lane's fighter a level-100 Eevee with always-hit
+  // single-target moves so the authored badge/prize flow settles
+  // deterministically; the save validator only requires admitted move ids.
+  const instances = base.party.instances.map((instance, index) => {
+    if (index !== 0) return instance;
+    const facts = content.catalog.factsById[instance.speciesId]!;
+    const level = 100;
+    return {
+      ...instance,
+      level,
+      experience: experienceForLevel(facts.growthRate, level),
+      currentHp: maxHpAtLevel(
+        facts.baseStats.hp,
+        level,
+        content.catalog.battleRules.ivs,
+        content.catalog.battleRules.evs,
+      ),
+      moves: ['shadow-punch', 'aerial-ace', 'magical-leaf', 'shock-wave'].map(
+        (moveId) => ({
+          moveId,
+          currentPp: battleContent.moves[moveId]!.pp,
+        }),
+      ),
+    };
+  });
+  return replaceSaveBody(base, {
+    party: { ...base.party, instances },
+    location: MAREN_GYM_LOCATION,
+    lastHealingPoint: MAREN_GYM_LOCATION,
+  });
+}
+
 function defeatSnapshot(): SaveSnapshot {
   const base = baseCommittedSnapshot();
   const facts = content.catalog.factsById['pidgey']!;
@@ -366,6 +407,22 @@ async function startInNivGym(
     return (
       state.phase === 'overworld' &&
       state.world?.mapId === 'niv-gym' &&
+      !state.busy
+    );
+  });
+}
+
+async function startInMarenGym(
+  controller: AppController,
+): Promise<void> {
+  await controller.ready;
+  controller.dispatch({ type: 'title.openSaveList' });
+  controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+  await until(() => {
+    const state = controller.store.getState();
+    return (
+      state.phase === 'overworld' &&
+      state.world?.mapId === 'maren-gym' &&
       !state.busy
     );
   });
@@ -533,6 +590,40 @@ async function standBeforeNiv(controller: AppController): Promise<void> {
   throw new Error('No walkable tile adjacent to Niv.');
 }
 
+async function standBeforeMaren(controller: AppController): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const maren = map.objects.find(
+    (object) => object.kind === 'npc' && object.id === 'maren',
+  );
+  if (maren === undefined) throw new Error('Maren is not in the gym.');
+  const tileX = maren.x / map.tileWidth;
+  const tileY = maren.y / map.tileHeight;
+  for (const direction of ['up', 'down', 'left', 'right'] as const) {
+    const offset = {
+      up: { dx: 0, dy: -1 },
+      down: { dx: 0, dy: 1 },
+      left: { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 },
+    }[direction];
+    const candidateX = tileX - offset.dx;
+    const candidateY = tileY - offset.dy;
+    const path = pathToTile(
+      map,
+      state.world.player,
+      candidateX,
+      candidateY,
+    );
+    if (path === null) continue;
+    await walk(controller, path);
+    controller.dispatch({ type: 'world.step', direction });
+    await until(() => !controller.store.getState().busy);
+    return;
+  }
+  throw new Error('No walkable tile adjacent to Maren.');
+}
+
 async function advanceDialogue(controller: AppController): Promise<void> {
   for (let guard = 0; guard < 20; guard += 1) {
     if (controller.store.getState().dialogue === null) return;
@@ -602,6 +693,19 @@ async function startNivBattle(
   await until(() => controller.store.getState().dialogue !== null);
   const pre = controller.store.getState();
   expect(pre.dialogue?.scriptId).toBe('niv-talk-script');
+  expect(pre.dialogue?.variantId).toBeNull();
+  await advanceDialogue(controller);
+  await until(() => controller.store.getState().battle !== null);
+}
+
+async function startMarenBattle(
+  controller: AppController,
+): Promise<void> {
+  await standBeforeMaren(controller);
+  controller.dispatch({ type: 'world.interact' });
+  await until(() => controller.store.getState().dialogue !== null);
+  const pre = controller.store.getState();
+  expect(pre.dialogue?.scriptId).toBe('maren-talk-script');
   expect(pre.dialogue?.variantId).toBeNull();
   await advanceDialogue(controller);
   await until(() => controller.store.getState().battle !== null);
@@ -1146,6 +1250,95 @@ describe('Niv gym battle flow', () => {
   });
 });
 
+describe('Maren gym battle flow', () => {
+  it('plays Maren, awards only the Harborline badge and prize once, and never rematches after the badge', async () => {
+    const memory = seedMemory(marenVictorySnapshot());
+    const controller = createController(memory, new RecordingAudio());
+    await startInMarenGym(controller);
+    let state = controller.store.getState();
+    expect(state.save?.location).toEqual(MAREN_GYM_LOCATION);
+    expect(state.save?.player.money).toBe(3000);
+    expect(state.save?.progress.badges).toEqual([]);
+
+    await startMarenBattle(controller);
+    state = controller.store.getState();
+    const battle = state.battle!;
+    expect(battle.kind).toBe('trainer');
+    expect(battle.state.opponent.trainerName).toBe('Maren');
+    expect(battle.state.opponent.trainerKind).toBe('gym');
+    expect(battle.state.ai.tier).toBe('boss');
+    expect(battle.state.ai.plan).toEqual({
+      lookahead: true,
+      openingMoveId: 'water-pulse',
+      preferredMoveIds: [
+        'water-pulse',
+        'aqua-ring',
+        'wide-guard',
+        'minimize',
+        'fell-stinger',
+        'aqua-jet',
+        'bind',
+        'bite',
+        'rapid-spin',
+        'tackle',
+        'water-gun',
+        'harden',
+        'growl',
+        'pound',
+        'play-nice',
+      ],
+    });
+    expect(
+      battle.state.opponent.party.map((member) => member.speciesId),
+    ).toEqual(['drizzile', 'qwilfish', 'alomomola', 'wartortle']);
+    expect(
+      battle.state.opponent.party.every((member) => member.level === 18),
+    ).toBe(true);
+
+    await fightToEnd(controller);
+    await until(
+      () => controller.store.getState().battle?.finished === true,
+    );
+    state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('victory');
+    // 50 x highest level 18 x 2 for the gym.
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(1800);
+    expect(state.save?.player.money).toBe(4800);
+    expect(state.save?.progress.badges).toEqual(['harborline-badge']);
+    expect(validateSaveSnapshot(state.save!, content.facts)).toEqual([]);
+    const stored = newestStored(memory);
+    expect(stored.progress.badges).toEqual(['harborline-badge']);
+    expect(stored.player.money).toBe(4800);
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
+    // The badge-conditioned post-battle lines never start a rematch.
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const post = controller.store.getState();
+    expect(post.dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(controller.store.getState().battle).toBeNull();
+    controller.dispose();
+
+    const reloaded = createController(memory, new RecordingAudio());
+    await startInMarenGym(reloaded);
+    state = reloaded.store.getState();
+    expect(state.save?.progress.badges).toEqual(['harborline-badge']);
+    expect(state.save?.player.money).toBe(4800);
+    await standBeforeMaren(reloaded);
+    reloaded.dispatch({ type: 'world.interact' });
+    await until(() => reloaded.store.getState().dialogue !== null);
+    expect(reloaded.store.getState().dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(reloaded);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(reloaded.store.getState().battle).toBeNull();
+    reloaded.dispose();
+  });
+});
+
 describe('gym dialogue badge gates', () => {
   function withBadges(
     snapshot: SaveSnapshot,
@@ -1252,6 +1445,39 @@ describe('gym dialogue badge gates', () => {
     );
     await startInNivGym(controller);
     await standBeforeNiv(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
+
+  it("shows Maren's pre-battle line when only an earlier badge is earned", async () => {
+    const controller = createController(
+      seedMemory(withBadges(marenVictorySnapshot(), ['glimmerwood-badge'])),
+      new RecordingAudio(),
+    );
+    await startInMarenGym(controller);
+    await standBeforeMaren(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Maren');
+    controller.dispose();
+  });
+
+  it("shows Maren's post-battle line only after the Harborline badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(marenVictorySnapshot(), ['harborline-badge'])),
+      new RecordingAudio(),
+    );
+    await startInMarenGym(controller);
+    await standBeforeMaren(controller);
     controller.dispatch({ type: 'world.interact' });
     await until(() => controller.store.getState().dialogue !== null);
     const state = controller.store.getState();

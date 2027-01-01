@@ -2,81 +2,57 @@
   "id": "tilda-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.harborline.old-cemetery-route-read"
-          },
-          {
-            "flag": "world.harborline.glasshouse-entrance-seen"
-          }
-        ]
+        "questStatus": "side.harborline-vow-post",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.harborline-vow-post" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "tilda",
-          "text": "You have read the Old Cemetery stone and stood at the Glasshouse door."
+          "text": "The Loyalty Festival's vow-post has lost its tide-ribbons. Three ribbon-tags blew loose across the market, the harbor and the Academy road."
         },
         {
           "kind": "line",
           "speakerId": "tilda",
-          "text": "The festival remembers both kinds of promise. Welcome to the vow-post."
+          "text": "Bring them back and the festival can keep its promises again."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.harborline.old-cemetery-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.harborline.glasshouse-entrance-seen"
-            }
-          }
-        ]
+        "questStatus": "side.harborline-low-water-ledger",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.harborline-low-water-ledger" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "tilda",
-          "text": "So you read the Old Cemetery waystone."
-        },
-        {
-          "kind": "line",
-          "speakerId": "tilda",
-          "text": "The old promises there outlast the tide. The stalls will still be here when you return."
+          "text": "You are reading the old tide-ledgers now? Cora keeps the Academy's shelves, and the Harborlight keeps its low-water marks."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
-          {
-            "flag": "world.harborline.glasshouse-entrance-seen"
-          },
-          {
-            "not": {
-              "flag": "world.harborline.old-cemetery-route-read"
-            }
-          }
+        "any": [
+          { "questStatus": "side.harborline-vow-post", "status": "complete" },
+          { "questStatus": "side.harborline-low-water-ledger", "status": "complete" }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.harborline-vow-post" },
+        { "questId": "side.harborline-low-water-ledger" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "tilda",
-          "text": "You found the Glasshouse door at the Academy."
-        },
-        {
-          "kind": "line",
-          "speakerId": "tilda",
-          "text": "Cora keeps its keys on a long brass ring. Ask her before the tide turns."
+          "text": "The vow-post hangs bright again, and the tide-table reads true. The festival remembers both kinds of promise."
         }
       ]
     },

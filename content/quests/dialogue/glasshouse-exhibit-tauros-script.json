@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-tauros-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The savanna bed opens onto a trampled meeting ground."
+        },
+        {
+          "kind": "line",
+          "text": "A Tauros, Lv. 22, tosses its horns and paws at the dirt."
+        }
+      ]
+    }
+  ]
+}

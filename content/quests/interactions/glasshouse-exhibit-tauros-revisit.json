@@ -1,0 +1,16 @@
+{
+  "id": "glasshouse-exhibit-tauros-revisit",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-tauros",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "flag": "world.harborline.glasshouse-exhibit-tauros-viewed"
+  },
+  "scriptId": "glasshouse-exhibit-tauros-revisit-script"
+}
