@@ -1,0 +1,14 @@
+{
+  "id": "bathhouse-token-board",
+  "target": {
+    "kind": "object",
+    "objectId": "bathhouse-token-board",
+    "site": { "zoneId": "cinder-caldera", "subAreaId": "hot-springs-town" }
+  },
+  "event": "interact",
+  "scriptId": "bathhouse-token-board-script",
+  "effects": [
+    { "discoverQuest": "side.unclaimed-token" },
+    { "setFlag": "world.cinder-caldera.tale-token-read" }
+  ]
+}

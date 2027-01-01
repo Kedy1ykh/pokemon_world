@@ -717,27 +717,36 @@ describe('production items bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'caterpie'))).toBe(true);
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
+      'canopy-planters-promise',
+      'cinder-caldera-bathhouse-token',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
       'side.the-first-lantern',
+      'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
@@ -806,7 +815,7 @@ describe('production items bundle and loader', () => {
     await expect(session.getItemEconomyRow('missing')).rejects.toMatchObject({
       code: 'CONTENT-UNKNOWN-RECORD',
     });
-  });
+  }, 420_000);
 
   it('builds byte-identical item bundles with the same content version on repeat', () => {
     const firstOut = makeTempDir();

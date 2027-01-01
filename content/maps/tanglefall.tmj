@@ -16832,6 +16832,87 @@
           "width": 16,
           "x": 112,
           "y": 80
+        },
+        {
+          "height": 16,
+          "id": 293,
+          "name": "tanglefall-upper-cairn",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Upper trail cairn"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.canopy.tanglefall-upper-cairn-set"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tanglefall-upper-cairn"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 96
+        },
+        {
+          "height": 16,
+          "id": 294,
+          "name": "tanglefall-upper-cairn-marked",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Upper trail cairn, marked"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.canopy.tanglefall-upper-cairn-set"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 96
         }
       ],
       "opacity": 1,
@@ -16842,7 +16923,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 293,
+  "nextobjectid": 295,
   "orientation": "orthogonal",
   "properties": [
     {

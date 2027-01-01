@@ -273,7 +273,7 @@ describe('Sunscar maps, sites, and internal links', () => {
     });
   });
 
-  it('links the sub-areas internally, with the R15 Pass link and no ability-gated lairs', async () => {
+  it('links the sub-areas internally and links the authored Canopy Reach and Spireward Pass routes', async () => {
     const records = await Promise.all(SUNSCAR_MAPS.map((id) => map(id)));
     const byId = new Map(records.map((record) => [record.id, record]));
     for (const [from, to, targetAnchor] of [
@@ -307,22 +307,80 @@ describe('Sunscar maps, sites, and internal links', () => {
         `${to} ${targetAnchor}`,
       ).toBe(true);
     }
+    // R16 now links Oasis Town to Canopy Reach's Terraced Camp and R15 links
+    // Bone Quarry to Spireward's Pass. No other neighbour zone has an authored
+    // map, so Sunscar stays otherwise internally linked.
+    const camp = await map('terraced-camp');
+    expect(
+      byId.get('oasis-town')!.objects.find(
+        (object) => object.id === 'oasis-town-to-terraced-camp',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'canopy',
+        subAreaId: 'terraced-camp',
+        anchorId: 'terraced-camp-from-oasis-town',
+      },
+    });
+    expect(
+      camp.objects.find(
+        (object) => object.id === 'terraced-camp-to-oasis-town',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'sunscar',
+        subAreaId: 'oasis-town',
+        anchorId: 'oasis-town-from-terraced-camp',
+      },
+    });
+    expect(
+      byId.get('oasis-town')!.spawns.map((spawn) => spawn.anchorId),
+    ).toContain('oasis-town-from-terraced-camp');
+    expect(camp.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'terraced-camp-from-oasis-town',
+    );
+    const boneQuarry = byId.get('bone-quarry')!;
+    const passMap = await map('pass');
+    expect(
+      boneQuarry.objects.find((object) => object.id === 'bone-quarry-to-pass'),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'spireward',
+        subAreaId: 'pass',
+        anchorId: 'pass-from-bone-quarry',
+      },
+    });
+    expect(
+      passMap.objects.find((object) => object.id === 'pass-to-bone-quarry'),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'sunscar',
+        subAreaId: 'bone-quarry',
+        anchorId: 'bone-quarry-from-pass',
+      },
+    });
+    expect(boneQuarry.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'bone-quarry-from-pass',
+    );
+    expect(passMap.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'pass-from-bone-quarry',
+    );
+    const externalTransitions: unknown[] = [];
     for (const record of records) {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        // The Bone Quarry links up to the authored Spireward Pass as R15; every
-        // other transition stays internal to Sunscar.
-        if (record.id === 'bone-quarry' && object.id === 'bone-quarry-to-pass') {
-          expect(object.target).toEqual({
-            zoneId: 'spireward',
-            subAreaId: 'pass',
-            anchorId: 'pass-from-bone-quarry',
-          });
-          continue;
-        }
-        expect(object.target.zoneId, `${record.id}.${object.id}`).toBe('sunscar');
         expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
         expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
+        if (object.target.zoneId === 'sunscar') continue;
+        externalTransitions.push({
+          map: record.id,
+          id: object.id,
+          target: object.target,
+        });
       }
       for (const site of siteObjects(record)) {
         if (site.siteKind === 'lair') {
@@ -330,6 +388,26 @@ describe('Sunscar maps, sites, and internal links', () => {
         }
       }
     }
+    expect(externalTransitions).toEqual([
+      {
+        map: 'oasis-town',
+        id: 'oasis-town-to-terraced-camp',
+        target: {
+          zoneId: 'canopy',
+          subAreaId: 'terraced-camp',
+          anchorId: 'terraced-camp-from-oasis-town',
+        },
+      },
+      {
+        map: 'bone-quarry',
+        id: 'bone-quarry-to-pass',
+        target: {
+          zoneId: 'spireward',
+          subAreaId: 'pass',
+          anchorId: 'pass-from-bone-quarry',
+        },
+      },
+    ]);
   });
 
   it('keeps every site, transition, and spawn anchor reachable from the map start', async () => {

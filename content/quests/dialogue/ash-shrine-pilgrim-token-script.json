@@ -1,0 +1,19 @@
+{
+  "id": "ash-shrine-pilgrim-token-script",
+  "variants": [
+    {
+      "id": "find-match",
+      "budgetFor": [{ "questId": "side.unclaimed-token" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A pale stone token rests under the Ash Shrine's ash, its broken edge matching the one on the bathhouse board."
+        },
+        {
+          "kind": "line",
+          "text": "The pair makes one whole tale — the keeper's walk from spring to shrine and back."
+        }
+      ]
+    }
+  ]
+}

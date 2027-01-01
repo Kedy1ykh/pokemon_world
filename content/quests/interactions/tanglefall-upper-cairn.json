@@ -1,0 +1,35 @@
+{
+  "id": "tanglefall-upper-cairn",
+  "target": {
+    "kind": "object",
+    "objectId": "tanglefall-upper-cairn",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.mist-trail",
+        "status": "active",
+        "beatId": "set-upper-cairn"
+      },
+      {
+        "flag": "side.mist-trail.trail-walked"
+      },
+      {
+        "not": {
+          "flag": "world.canopy.tanglefall-upper-cairn-set"
+        }
+      }
+    ]
+  },
+  "scriptId": "tanglefall-upper-cairn-script",
+  "effects": [
+    {
+      "setFlag": "world.canopy.tanglefall-upper-cairn-set"
+    }
+  ]
+}

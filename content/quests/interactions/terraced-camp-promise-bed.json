@@ -1,0 +1,35 @@
+{
+  "id": "terraced-camp-promise-bed",
+  "target": {
+    "kind": "object",
+    "objectId": "terraced-camp-promise-bed",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.planters-promise",
+        "status": "active",
+        "beatId": "keep-the-promise"
+      },
+      {
+        "flag": "side.planters-promise.promise-read"
+      },
+      {
+        "not": {
+          "flag": "world.canopy.planters-promise-kept"
+        }
+      }
+    ]
+  },
+  "scriptId": "terraced-camp-promise-bed-script",
+  "effects": [
+    {
+      "setFlag": "world.canopy.planters-promise-kept"
+    }
+  ]
+}

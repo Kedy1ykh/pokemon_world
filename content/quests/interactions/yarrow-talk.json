@@ -5,5 +5,8 @@
     "castId": "yarrow"
   },
   "event": "interact",
-  "scriptId": "yarrow-talk-script"
+  "scriptId": "yarrow-talk-script",
+  "effects": [
+    { "discoverQuest": "side.bathhouse-spring" }
+  ]
 }
