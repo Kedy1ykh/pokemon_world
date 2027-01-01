@@ -5,5 +5,9 @@
     "castId": "hollis"
   },
   "event": "interact",
-  "scriptId": "hollis-talk-script"
+  "scriptId": "hollis-talk-script",
+  "effects": [
+    { "discoverQuest": "side.cold-joint" },
+    { "setFlag": "world.cinderworks.cold-joint-heard" }
+  ]
 }

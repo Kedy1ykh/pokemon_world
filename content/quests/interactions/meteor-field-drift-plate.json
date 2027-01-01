@@ -1,0 +1,32 @@
+{
+  "id": "meteor-field-drift-plate",
+  "target": {
+    "kind": "object",
+    "objectId": "meteor-field-drift-plate",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.the-standing-stars",
+        "status": "active",
+        "beatId": "read-the-drift"
+      },
+      {
+        "not": {
+          "flag": "world.skyreach.drift-plate.meteor-fall"
+        }
+      }
+    ]
+  },
+  "scriptId": "skyreach-drift-plate-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.drift-plate.meteor-fall"
+    }
+  ]
+}

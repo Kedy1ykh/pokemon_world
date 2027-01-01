@@ -1,0 +1,11 @@
+{
+  "id": "dead-line-rail-clip-1",
+  "target": {
+    "kind": "object",
+    "objectId": "dead-line-rail-clip-1",
+    "site": { "zoneId": "cinderworks", "subAreaId": "dead-line" }
+  },
+  "event": "interact",
+  "scriptId": "dead-line-rail-clip-script",
+  "effects": [{ "setFlag": "world.cinderworks.rail-clip.1" }]
+}

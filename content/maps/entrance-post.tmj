@@ -4812,11 +4812,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "emrys-talk"
             }
           ],
           "rotation": 0,
@@ -5826,6 +5821,186 @@
           "width": 16,
           "x": 576,
           "y": 144
+        },
+        {
+          "height": 16,
+          "id": 52,
+          "name": "entrance-post-tremor-sounder",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tremor sounder"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entrance-post-tremor-sounder"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 53,
+          "name": "entrance-post-tremor-log",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tremor log"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "side.tremor-log.log-filed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 54,
+          "name": "entrance-post-tremor-log-filed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Filed tremor log"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.tremor-log.log-filed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 55,
+          "name": "entrance-post-to-south-foot",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "south-foot"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "south-foot-from-entrance-post"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Spireward South Foot"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "entrance-post-from-south-foot",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "entrance-post-from-south-foot"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 32
         }
       ],
       "opacity": 1,
@@ -5836,7 +6011,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 52,
+  "nextobjectid": 57,
   "orientation": "orthogonal",
   "properties": [
     {

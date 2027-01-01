@@ -40,6 +40,9 @@ export function resolveActiveUniqueSpawns(
       (candidate) => candidate.uniqueEncounter.speciesId === speciesId,
     );
     if (quest === undefined) continue;
+    // Gift, choice, and evolution routes complete through their authored
+    // interaction; only a capture route puts a battle node on the map.
+    if (quest.uniqueEncounter.acquisition !== 'capture') continue;
     const entry = input.snapshot.quests[quest.id];
     const finalBeat = quest.beats[quest.beats.length - 1];
     if (
@@ -58,11 +61,14 @@ export function resolveActiveUniqueSpawns(
       (candidate) => candidate.id === speciesId,
     );
     if (species === undefined) continue;
+    const chosenForm = quest.uniqueEncounter.formChoice?.options.find(
+      (option) => input.snapshot.flags.includes(option.flagId),
+    );
     active.push({
       spawnId: node.id,
       questId: quest.id,
       speciesId,
-      formKey: species.defaultFormKey,
+      formKey: chosenForm?.formKey ?? species.defaultFormKey,
       level: quest.uniqueEncounter.level,
       tileX: node.tileX,
       tileY: node.tileY,

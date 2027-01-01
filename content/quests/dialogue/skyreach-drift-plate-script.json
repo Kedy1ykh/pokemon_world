@@ -1,0 +1,18 @@
+{
+  "id": "skyreach-drift-plate-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-standing-stars" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The drift plate is a star-marked dial set into the rock."
+        },
+        {
+          "kind": "line",
+          "text": "Its pointer leans away from the true mark. You note where the needle should sit."
+        }
+      ]
+    }
+  ]
+}

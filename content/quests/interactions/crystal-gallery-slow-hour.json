@@ -1,0 +1,17 @@
+{
+  "id": "crystal-gallery-slow-hour",
+  "target": {
+    "kind": "object",
+    "objectId": "crystal-gallery-slow-hour",
+    "site": { "zoneId": "deepreach", "subAreaId": "crystal-gallery" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.lost-hour.clue-found" },
+      { "not": { "flag": "world.deepreach.slow-hour-found" } }
+    ]
+  },
+  "scriptId": "crystal-gallery-slow-hour-script",
+  "effects": [{ "setFlag": "world.deepreach.slow-hour-found" }]
+}

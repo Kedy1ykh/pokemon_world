@@ -208,12 +208,10 @@ describe('Skyreach Spires maps and sites', () => {
       expect(siteKinds(record), id).toEqual(expect.arrayContaining(sites));
     }
     for (const id of SKYREACH_MAPS) {
-      expect(
-        (await map(id)).objects.some(
-          (object) => object.kind === 'site' && object.siteKind === 'gym',
-        ),
-        id,
-      ).toBe(false);
+      const hasGym = (await map(id)).objects.some(
+        (object) => object.kind === 'site' && object.siteKind === 'gym',
+      );
+      expect(hasGym, id).toBe(id === 'cloudspire-observatory');
     }
   });
 
@@ -826,7 +824,6 @@ describe('Skyreach Spires supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
       }
     }
@@ -836,19 +833,34 @@ describe('Skyreach Spires supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(nimConditions).toEqual({
-      world: {
-        all: [{ flag: ROUTE_READ_FLAG }, { flag: CLOUDSPIRE_LAIR_FLAG }],
+      request: {
+        questStatus: 'side.the-standing-stars',
+        status: 'active',
       },
       mystery: {
-        all: [{ flag: ROUTE_READ_FLAG }, { not: { flag: CLOUDSPIRE_LAIR_FLAG } }],
+        questStatus: 'side.the-answering-shell',
+        status: 'active',
       },
-      request: {
-        all: [{ flag: CLOUDSPIRE_LAIR_FLAG }, { not: { flag: ROUTE_READ_FLAG } }],
+      world: {
+        any: [
+          { questStatus: 'side.the-standing-stars', status: 'complete' },
+          { questStatus: 'side.the-answering-shell', status: 'complete' },
+        ],
       },
     });
     expect(
       micaScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: ROUTE_READ_FLAG });
+    ).toEqual({
+      any: [
+        {
+          all: [
+            { questStatus: 'side.the-answering-shell', status: 'active' },
+            { flag: ROUTE_READ_FLAG },
+          ],
+        },
+        { questStatus: 'side.the-answering-shell', status: 'complete' },
+      ],
+    });
 
     for (const id of ['nim', 'mica']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -1081,19 +1093,22 @@ describe('Skyreach Spires ordinary trainers', () => {
 });
 
 describe('Skyreach Spires ticket boundaries', () => {
-  it('authors no Skyreach quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Skyreach stories, gym, field task, rival battle, and trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) => session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema)),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'skyreach',
-      ),
-    ).toEqual([]);
-    expect((await session.listGyms()).every((gym) => gym.zoneId !== 'skyreach')).toBe(
-      true,
-    );
+      quests
+        .filter((quest) => 'zoneId' in quest && quest.zoneId === 'skyreach')
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.the-answering-shell', 'side.the-standing-stars']);
+    expect(
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'skyreach')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-cloudspire']);
     expect(
       Object.values(services.fieldTasks).every(
         (task) => task.zoneId !== 'skyreach',

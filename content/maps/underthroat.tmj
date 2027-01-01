@@ -8268,6 +8268,44 @@
           "width": 16,
           "x": 448,
           "y": 64
+        },
+        {
+          "height": 16,
+          "id": 89,
+          "name": "underthroat-tremor-sounder",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tremor sounder"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "underthroat-tremor-sounder"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 176
         }
       ],
       "opacity": 1,
@@ -8278,7 +8316,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 89,
+  "nextobjectid": 90,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,35 @@
+{
+  "id": "kett-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "cinderworks-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kett",
+          "text": "Right on schedule. Cinderworks badge, earned."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kett",
+          "text": "Every line you ride from here runs a little smoother for it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kett",
+          "text": "All aboard? Then let's see if your team can keep the line running."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kett",
+          "text": "Best my four Electric Pokémon, and the Cinderworks badge is yours."
+        }
+      ]
+    }
+  ]
+}

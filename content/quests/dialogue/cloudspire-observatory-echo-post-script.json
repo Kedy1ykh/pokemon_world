@@ -1,0 +1,18 @@
+{
+  "id": "cloudspire-observatory-echo-post-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-answering-shell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The echo-post is a bare frame beside the star court."
+        },
+        {
+          "kind": "line",
+          "text": "You hang the answering shell on its hook. The whole observatory seems to lean in and listen."
+        }
+      ]
+    }
+  ]
+}

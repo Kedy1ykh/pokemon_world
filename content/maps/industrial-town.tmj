@@ -5534,11 +5534,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "gorse-talk"
             }
           ],
           "rotation": 0,
@@ -8295,6 +8290,120 @@
           "y": 32
         },
         {
+          "id": 121,
+          "name": "industrial-town-gym-building",
+          "type": "prop",
+          "x": 480,
+          "y": 416,
+          "width": 80,
+          "height": 64,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Kett's Gym"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "archive"
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "name": "industrial-town-gym",
+          "type": "site",
+          "x": 496,
+          "y": 496,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "siteKind",
+              "type": "string",
+              "value": "gym"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Kett's Gym"
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "name": "industrial-town-gym-door",
+          "type": "transition",
+          "x": 512,
+          "y": 512,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "kett-gym"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "gym-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Kett's Gym"
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "name": "industrial-town-gym-door-entry",
+          "type": "spawn",
+          "x": 512,
+          "y": 528,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "industrial-town-gym-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
           "height": 16,
           "name": "cinderworks-engineer",
           "properties": [
@@ -8325,7 +8434,7 @@
           "width": 16,
           "x": 352,
           "y": 320,
-          "id": 121
+          "id": 125
         }
       ],
       "opacity": 1,
@@ -8336,7 +8445,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 122,
+  "nextobjectid": 126,
   "orientation": "orthogonal",
   "properties": [
     {
@@ -8367,7 +8476,7 @@
     {
       "name": "requiredSites",
       "type": "string",
-      "value": "waypoint,shop,healing-service,poi"
+      "value": "waypoint,shop,healing-service,gym,poi"
     }
   ],
   "renderorder": "right-down",

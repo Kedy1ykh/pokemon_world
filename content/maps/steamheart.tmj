@@ -9206,6 +9206,83 @@
           "y": 48
         },
         {
+          "id": 109,
+          "name": "steamheart-old-gauge",
+          "type": "prop",
+          "x": 640,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old second gauge"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "steamheart-old-gauge"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinderworks.steamheart-gauge-trued"
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "name": "steamheart-gauge-trued",
+          "type": "prop",
+          "x": 640,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second gauge reading true"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.steamheart-second-gauge.gauge-trued"
+            }
+          ]
+        },
+        {
           "height": 16,
           "name": "raikou-lightning-crown",
           "properties": [
@@ -9241,7 +9318,7 @@
           "width": 16,
           "x": 576,
           "y": 192,
-          "id": 109
+          "id": 111
         },
         {
           "height": 16,
@@ -9279,7 +9356,7 @@
           "width": 16,
           "x": 608,
           "y": 192,
-          "id": 110
+          "id": 112
         },
         {
           "height": 16,
@@ -9317,7 +9394,7 @@
           "width": 16,
           "x": 560,
           "y": 176,
-          "id": 111
+          "id": 113
         },
         {
           "height": 16,
@@ -9355,7 +9432,7 @@
           "width": 16,
           "x": 592,
           "y": 176,
-          "id": 112
+          "id": 114
         },
         {
           "height": 16,
@@ -9393,7 +9470,7 @@
           "width": 16,
           "x": 624,
           "y": 176,
-          "id": 113
+          "id": 115
         },
         {
           "height": 16,
@@ -9436,7 +9513,7 @@
           "width": 16,
           "x": 96,
           "y": 128,
-          "id": 114
+          "id": 116
         },
         {
           "height": 16,
@@ -9464,7 +9541,7 @@
           "width": 16,
           "x": 112,
           "y": 128,
-          "id": 115
+          "id": 117
         }
       ],
       "opacity": 1,
@@ -9475,7 +9552,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 116,
+  "nextobjectid": 118,
   "orientation": "orthogonal",
   "properties": [
     {

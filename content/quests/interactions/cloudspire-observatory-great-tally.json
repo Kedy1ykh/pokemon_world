@@ -1,0 +1,35 @@
+{
+  "id": "cloudspire-observatory-great-tally",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-observatory-great-tally",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.the-standing-stars",
+        "status": "active",
+        "beatId": "set-the-tally"
+      },
+      {
+        "flag": "side.the-standing-stars.drift-read"
+      },
+      {
+        "not": {
+          "flag": "world.skyreach.tally-reset"
+        }
+      }
+    ]
+  },
+  "scriptId": "cloudspire-observatory-great-tally-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.tally-reset"
+    }
+  ]
+}
