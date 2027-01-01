@@ -1,0 +1,30 @@
+{
+  "id": "mewtwo-annex-sample-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mewtwo.sample-sealed"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mewtwo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last sample settles into its case. You seal it, and the echo's voices fall silent one by one."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sample case resists. The echo is still reciting the vats; they must be closed first."
+        }
+      ]
+    }
+  ]
+}

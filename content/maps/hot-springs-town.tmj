@@ -6592,6 +6592,138 @@
           "width": 16,
           "x": 384,
           "y": 16
+        },
+        {
+          "height": 16,
+          "id": 69,
+          "name": "hot-springs-town-to-steamheart",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "steamheart"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "steamheart-from-hot-springs-town"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks Steamheart"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 528
+        },
+        {
+          "height": 16,
+          "id": 70,
+          "name": "hot-springs-town-from-steamheart",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "hot-springs-town-from-steamheart"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 512
+        },
+        {
+          "height": 16,
+          "id": 71,
+          "name": "hot-springs-town-to-oasis-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "oasis-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "oasis-town-from-hot-springs-town"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunscar Oasis Town"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 480
+        },
+        {
+          "height": 16,
+          "id": 72,
+          "name": "hot-springs-town-from-oasis-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "hot-springs-town-from-oasis-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 480
         }
       ],
       "opacity": 1,
@@ -6602,7 +6734,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 69,
+  "nextobjectid": 73,
   "orientation": "orthogonal",
   "properties": [
     {

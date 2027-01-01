@@ -951,9 +951,11 @@ describe('Canopy Reach story boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.cobalion',
+      'legendary.mewtwo',
       'legendary.terrakion',
       'legendary.virizion',
       'mythical.diancie',
+      'mythical.mew',
       'mythical.victini',
     ]);
     expect(

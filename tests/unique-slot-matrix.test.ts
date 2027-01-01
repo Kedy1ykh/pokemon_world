@@ -1912,6 +1912,7 @@ describe('U1–U21 content-derived uniqueness matrix', () => {
     const u3 = matrix.rows.find((row) => row.id === 'U3')!;
     expect(u3.pendingContentIds).toEqual([...uniqueSpecies].sort());
     const u17 = matrix.rows.find((row) => row.id === 'U17')!;
+    const scopeQuestIds = new Set(matrix.scope.questIds);
     expect(u17.pendingContentIds).toEqual(
       [...uniqueSpecies]
         .flatMap((speciesId) => {
@@ -1921,7 +1922,7 @@ describe('U1–U21 content-derived uniqueness matrix', () => {
               candidate.speciesId === speciesId,
           );
           if (quest === undefined) return [speciesId];
-          return matrix.scope.questIds.includes(quest.id) ? [] : [quest.id];
+          return scopeQuestIds.has(quest.id) ? [] : [quest.id];
         })
         .sort(),
     );

@@ -1,0 +1,19 @@
+{
+  "id": "mewtwo-echo-east",
+  "target": {
+    "kind": "object",
+    "objectId": "mewtwo-echo-east",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.mewtwo",
+    "status": "active",
+    "beatId": "quiet-descent"
+  },
+  "handlerId": "legendary.mewtwo.quiet-descent",
+  "scriptId": "mewtwo-echo-east-script"
+}

@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 36,
+        quests: 38,
         cast: 73,
-        flags: 532,
-        dialogue: 336,
+        flags: 560,
+        dialogue: 351,
         discoveries: 17,
-        interactions: 466,
+        interactions: 481,
       },
     });
   });
@@ -1041,6 +1041,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
       'mythical.victini.given-victory',
       'legendary.cobalion.still-command',
       'legendary.cobalion.vigil-read',
@@ -1075,7 +1078,24 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)) {
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10, 13)).toMatchObject([
+      {
+        id: 'legendary.mewtwo.creators-echo',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.mewtwo.quiet-descent',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.mew.mirage-census',
+        scope: 'mythical.mew',
+        milestone: 'M3',
+      },
+    ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(13)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
