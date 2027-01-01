@@ -1508,6 +1508,154 @@
       "refreshOnRest": true
     },
     {
+      "id": "world.skyreach.sky-ruins-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.cloudspire-lair-reached",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.meteor-field-lair-reached",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.skyreach.sky-ruins-lair-reached",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.skyreach-archive-student-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-archive-student-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.skyreach-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.skyreach-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-rhyhorn-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-tauros-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-lapras-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-dondozo-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-aerodactyl-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-klawf-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-eiscue-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.harborline.glasshouse-exhibit-cryogonal-viewed",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.arc.maskwright.claim-heard",
       "owner": "world",
       "initial": false

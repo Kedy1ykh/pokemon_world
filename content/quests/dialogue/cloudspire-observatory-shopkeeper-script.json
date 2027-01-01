@@ -1,0 +1,14 @@
+{
+  "id": "cloudspire-observatory-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cloudspire-observatory-shopkeeper",
+          "text": "The observatory shelves carry T4 stock: balls, medicine, TMs, and the research counter holds the mints and ability work."
+        }
+      ]
+    }
+  ]
+}

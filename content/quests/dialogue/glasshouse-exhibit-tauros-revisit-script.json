@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-tauros-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Tauros exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Tauros stamps twice and holds your gaze."
+        }
+      ]
+    }
+  ]
+}

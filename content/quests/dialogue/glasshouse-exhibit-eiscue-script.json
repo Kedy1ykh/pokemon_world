@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-eiscue-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The polar bed is cold enough to fog your breath."
+        },
+        {
+          "kind": "line",
+          "text": "An Eiscue, Lv. 32, stands on a block of ice like a small doorstop."
+        }
+      ]
+    }
+  ]
+}
