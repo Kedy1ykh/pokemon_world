@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 34,
+        quests: 36,
         cast: 75,
-        flags: 466,
-        dialogue: 308,
+        flags: 494,
+        dialogue: 323,
         discoveries: 14,
-        interactions: 439,
+        interactions: 454,
       },
     });
   });
@@ -1041,6 +1041,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
       'mythical.meloetta.three-verses',
       'mythical.meloetta.three-part-round',
       'mythical.genesect.survey-notes',
@@ -1071,17 +1074,42 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(
-      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10).map((declaration) => [
-        declaration.id,
-        declaration.scope,
-        declaration.milestone,
-      ]),
-    ).toEqual([
-      ['mythical.meloetta.three-verses', 'mythical.meloetta', 'M3'],
-      ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
-      ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
-      ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)).toMatchObject([
+      {
+        id: 'legendary.mewtwo.creators-echo',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.mewtwo.quiet-descent',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.mew.mirage-census',
+        scope: 'mythical.mew',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.meloetta.three-verses',
+        scope: 'mythical.meloetta',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.meloetta.three-part-round',
+        scope: 'mythical.meloetta',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.genesect.survey-notes',
+        scope: 'mythical.genesect',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.genesect.four-hunter-molts',
+        scope: 'mythical.genesect',
+        milestone: 'M3',
+      },
     ]);
 
     const dir = copyQuestCorpus();

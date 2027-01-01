@@ -1,0 +1,13 @@
+{
+  "id": "mewtwo-annex-ledger-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ledgers are water-stained but legible. Vat one, then two, then three — then seal the last sample, never take it. The final log names the Crystal Gallery and its inner vault: the west echo before the east."
+        }
+      ]
+    }
+  ]
+}

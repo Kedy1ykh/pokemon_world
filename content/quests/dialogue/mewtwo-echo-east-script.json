@@ -1,0 +1,30 @@
+{
+  "id": "mewtwo-echo-east-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mewtwo.echo-east-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mewtwo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The east echo crystal dims. The inner vault grinds open behind the two stones."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The east crystal flares and resets. The vault door stays shut; the west echo must be muted first."
+        }
+      ]
+    }
+  ]
+}

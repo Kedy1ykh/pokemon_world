@@ -6231,6 +6231,153 @@
           "width": 16,
           "x": 528,
           "y": 144
+        },
+        {
+          "height": 16,
+          "name": "mewtwo-annex-door",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sealed annex door"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mewtwo-annex-door"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 128,
+          "id": 58
+        },
+        {
+          "height": 16,
+          "name": "mewtwo-annex-manifest",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The annex manifest"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mewtwo-annex-manifest"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 128,
+          "id": 59
+        },
+        {
+          "height": 16,
+          "name": "academy-library-sealed-annex-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "academy-library-sealed-annex"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "sealed-annex-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sealed Annex"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.mewtwo.annex-access"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 128,
+          "id": 60
+        },
+        {
+          "height": 16,
+          "name": "academy-library-sealed-annex-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "academy-library-sealed-annex-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 144,
+          "id": 61
         }
       ],
       "opacity": 1,
@@ -6241,7 +6388,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 58,
+  "nextobjectid": 62,
   "orientation": "orthogonal",
   "properties": [
     {

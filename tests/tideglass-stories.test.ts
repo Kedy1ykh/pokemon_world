@@ -833,7 +833,13 @@ describe('Tideglass ticket boundaries', () => {
       Object.values(quests.quests)
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
-    ).toEqual(['mythical.diancie']);
+    ).toEqual([
+      'legendary.mewtwo',
+      'mythical.diancie',
+      'mythical.genesect',
+      'mythical.meloetta',
+      'mythical.mew',
+    ]);
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
     ).toEqual([]);

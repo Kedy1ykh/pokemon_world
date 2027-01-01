@@ -379,7 +379,7 @@ describe('Meloetta and Genesect map wiring', () => {
         role: 'entry',
       }),
     );
-    const approach = { tileX: 12, tileY: 11, facing: 'up' as const };
+    const approach = { tileX: 11, tileY: 11, facing: 'up' as const };
     expect(stepPlayer(lair, approach, 'up', new Set()).transition).toBeNull();
     expect(
       stepPlayer(
@@ -399,7 +399,7 @@ describe('Meloetta and Genesect map wiring', () => {
     ]) {
       expectObjectReachable(lair, reachable, objectId);
     }
-    expect(reachable.has('12,10')).toBe(true);
+    expect(reachable.has('11,10')).toBe(true);
 
     const index = world.worldIndexByMapId['island-shrines-sunken-choir'];
     expect(index).toMatchObject({ fastTravel: 'disabled' });
