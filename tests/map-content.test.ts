@@ -128,6 +128,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'pass',
       'quarry-stair',
       'quarry-stair-heart-cut',
+      'rhea-gym',
       'root-caves',
       'sealed-ruin',
       'sewers-works',

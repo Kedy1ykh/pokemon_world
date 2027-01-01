@@ -384,6 +384,78 @@
       ],
       "subAreaId": "maren-gym",
       "zoneId": "harborline"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "fire-punch",
+          "preferredMoveIds": [
+            "fire-punch",
+            "confuse-ray",
+            "scary-face",
+            "lava-plume",
+            "protect",
+            "clear-smog",
+            "fire-fang",
+            "bite",
+            "retaliate",
+            "incinerate",
+            "flame-charge",
+            "night-shade",
+            "will-o-wisp"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "cinder-caldera-badge",
+      "id": "gym-cinder-caldera",
+      "leader": {
+        "castId": "rhea",
+        "trainerName": "Rhea"
+      },
+      "name": "Rhea's Gym",
+      "objectId": "rhea",
+      "roster": [
+        {
+          "abilityId": "flame-body",
+          "formKey": "magby",
+          "heldItemId": "eviolite",
+          "level": 28,
+          "moves": ["fire-punch", "flame-wheel", "confuse-ray", "scary-face"],
+          "natureId": "adamant",
+          "speciesId": "magby"
+        },
+        {
+          "abilityId": "drought",
+          "formKey": "torkoal",
+          "heldItemId": "heat-rock",
+          "level": 28,
+          "moves": ["lava-plume", "flame-wheel", "protect", "clear-smog"],
+          "natureId": "bold",
+          "speciesId": "torkoal"
+        },
+        {
+          "abilityId": "intimidate",
+          "formKey": "growlithe-hisui",
+          "heldItemId": "eviolite",
+          "level": 28,
+          "moves": ["fire-fang", "flame-wheel", "bite", "retaliate"],
+          "natureId": "adamant",
+          "speciesId": "growlithe"
+        },
+        {
+          "abilityId": "flash-fire",
+          "formKey": "ceruledge",
+          "heldItemId": "charcoal",
+          "level": 28,
+          "moves": ["incinerate", "flame-charge", "night-shade", "will-o-wisp"],
+          "natureId": "adamant",
+          "speciesId": "ceruledge"
+        }
+      ],
+      "subAreaId": "rhea-gym",
+      "zoneId": "cinder-caldera"
     }
   ],
   "schemaVersion": 1

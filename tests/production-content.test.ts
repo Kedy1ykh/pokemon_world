@@ -842,6 +842,7 @@ describe('production bundle and loader', () => {
     expectBoot('glasshouse-exhibits', 'rhyhorn', false);
 
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
+      'cinder-caldera-bathhouse-token',
       'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
@@ -852,6 +853,7 @@ describe('production bundle and loader', () => {
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
@@ -869,6 +871,7 @@ describe('production bundle and loader', () => {
       'side.star-socket',
       'side.the-first-lantern',
       'side.tremor-log',
+      'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

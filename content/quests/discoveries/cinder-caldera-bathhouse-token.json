@@ -1,0 +1,9 @@
+{
+  "id": "cinder-caldera-bathhouse-token",
+  "title": "The Twin Bathhouse Tokens",
+  "prose": "Two bathhouse tokens, carved from the same pale spring-stone and split down the middle, once hung around a single traveller's neck. One waited a season on the Hot-Springs tale-board without a match; the other had been carried up the old shrine road and left beneath the Ash Shrine's ash. Set side by side, their marks make the whole tale: a keeper who walked the caldera from spring to shrine and back, trading a token for a bath every year the water held.",
+  "site": {
+    "zoneId": "cinder-caldera",
+    "subAreaId": "ash-shrine"
+  }
+}
