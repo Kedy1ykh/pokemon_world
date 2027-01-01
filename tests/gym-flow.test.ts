@@ -71,6 +71,12 @@ const MAREN_GYM_LOCATION: LocationState = {
   subAreaId: 'maren-gym',
   anchorId: 'gym-entry',
 };
+
+const RHEA_GYM_LOCATION: LocationState = {
+  zoneId: 'cinder-caldera',
+  subAreaId: 'rhea-gym',
+  anchorId: 'gym-entry',
+};
 const CIEL_GYM_LOCATION: LocationState = {
   zoneId: 'skyreach',
   subAreaId: 'ciel-gym',
@@ -124,6 +130,8 @@ class RecordingAudio implements AudioService {
   dispose(): void {}
 }
 
+// The merged gym suite loads the full production content and every gameplay
+// catalog; the hook can exceed the old three-minute limit on a loaded host.
 beforeAll(async () => {
   content = await loadProductionSaveContent();
   const session = content.session;
@@ -137,7 +145,7 @@ beforeAll(async () => {
       loadGameplayContent(session),
       loadBattleContent(session),
     ]);
-}, 180000);
+}, 480000);
 
 afterAll(cleanupTempDirs);
 
@@ -372,6 +380,43 @@ function marenVictorySnapshot(): SaveSnapshot {
   });
 }
 
+function rheaVictorySnapshot(): SaveSnapshot {
+  const base = replaceSaveBody(victorySnapshot(), {
+    location: RHEA_GYM_LOCATION,
+    lastHealingPoint: RHEA_GYM_LOCATION,
+  });
+  // The generic level-60 Eevee carries recoil moves and can lose a long
+  // four-Pokémon gym battle. Rhea's deterministic flow uses a legal level-100
+  // Eevee with non-recoil moves so the test exercises the badge and prize
+  // flow rather than move-pool luck.
+  const eevee = base.party.instances[0]!;
+  const facts = content.catalog.factsById['eevee']!;
+  const makeFighter = (id: string): PokemonInstance => ({
+    ...eevee,
+    id,
+    level: 100,
+    experience: experienceForLevel(facts.growthRate, 100),
+    currentHp: maxHpAtLevel(
+      facts.baseStats.hp,
+      100,
+      content.catalog.battleRules.ivs,
+      content.catalog.battleRules.evs,
+    ),
+    moves: ['swift', 'bite', 'quick-attack', 'tackle'].map((moveId) => ({
+      moveId,
+      currentPp: battleContent.moves[moveId]!.pp,
+    })),
+  });
+  return replaceSaveBody(base, {
+    party: {
+      instances: [
+        makeFighter('fighter-eevee'),
+        base.party.instances[1]!,
+      ],
+    },
+  });
+}
+
 function defeatSnapshot(): SaveSnapshot {
   const base = baseCommittedSnapshot();
   const facts = content.catalog.factsById['pidgey']!;
@@ -472,6 +517,22 @@ async function startInMarenGym(
     return (
       state.phase === 'overworld' &&
       state.world?.mapId === 'maren-gym' &&
+      !state.busy
+    );
+  });
+}
+
+async function startInRheaGym(
+  controller: AppController,
+): Promise<void> {
+  await controller.ready;
+  controller.dispatch({ type: 'title.openSaveList' });
+  controller.dispatch({ type: 'slot.continue', slotId: 'slot-1' });
+  await until(() => {
+    const state = controller.store.getState();
+    return (
+      state.phase === 'overworld' &&
+      state.world?.mapId === 'rhea-gym' &&
       !state.busy
     );
   });
@@ -707,6 +768,40 @@ async function standBeforeMaren(controller: AppController): Promise<void> {
   throw new Error('No walkable tile adjacent to Maren.');
 }
 
+async function standBeforeRhea(controller: AppController): Promise<void> {
+  const state = controller.store.getState();
+  if (state.world === null) throw new Error('The world is not active.');
+  const map = state.world.map;
+  const rhea = map.objects.find(
+    (object) => object.kind === 'npc' && object.id === 'rhea',
+  );
+  if (rhea === undefined) throw new Error('Rhea is not in the gym.');
+  const tileX = rhea.x / map.tileWidth;
+  const tileY = rhea.y / map.tileHeight;
+  for (const direction of ['up', 'down', 'left', 'right'] as const) {
+    const offset = {
+      up: { dx: 0, dy: -1 },
+      down: { dx: 0, dy: 1 },
+      left: { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 },
+    }[direction];
+    const candidateX = tileX - offset.dx;
+    const candidateY = tileY - offset.dy;
+    const path = pathToTile(
+      map,
+      state.world.player,
+      candidateX,
+      candidateY,
+    );
+    if (path === null) continue;
+    await walk(controller, path);
+    controller.dispatch({ type: 'world.step', direction });
+    await until(() => !controller.store.getState().busy);
+    return;
+  }
+  throw new Error('No walkable tile adjacent to Rhea.');
+}
+
 async function advanceDialogue(controller: AppController): Promise<void> {
   for (let guard = 0; guard < 20; guard += 1) {
     if (controller.store.getState().dialogue === null) return;
@@ -802,6 +897,19 @@ async function startMarenBattle(
   await until(() => controller.store.getState().dialogue !== null);
   const pre = controller.store.getState();
   expect(pre.dialogue?.scriptId).toBe('maren-talk-script');
+  expect(pre.dialogue?.variantId).toBeNull();
+  await advanceDialogue(controller);
+  await until(() => controller.store.getState().battle !== null);
+}
+
+async function startRheaBattle(
+  controller: AppController,
+): Promise<void> {
+  await standBeforeRhea(controller);
+  controller.dispatch({ type: 'world.interact' });
+  await until(() => controller.store.getState().dialogue !== null);
+  const pre = controller.store.getState();
+  expect(pre.dialogue?.scriptId).toBe('rhea-talk-script');
   expect(pre.dialogue?.variantId).toBeNull();
   await advanceDialogue(controller);
   await until(() => controller.store.getState().battle !== null);
@@ -1435,6 +1543,99 @@ describe('Maren gym battle flow', () => {
   });
 });
 
+describe('Rhea gym battle flow', () => {
+  it('plays Rhea, awards only the Cinder Caldera badge and prize once, and never rematches after the badge', async () => {
+    const memory = seedMemory(rheaVictorySnapshot());
+    const controller = createController(memory, new RecordingAudio());
+    await startInRheaGym(controller);
+    let state = controller.store.getState();
+    expect(state.save?.location).toEqual(RHEA_GYM_LOCATION);
+    expect(state.save?.player.money).toBe(3000);
+    expect(state.save?.progress.badges).toEqual([]);
+
+    await startRheaBattle(controller);
+    state = controller.store.getState();
+    const battle = state.battle!;
+    expect(battle.kind).toBe('trainer');
+    expect(battle.state.opponent.trainerName).toBe('Rhea');
+    expect(battle.state.opponent.trainerKind).toBe('gym');
+    expect(battle.state.ai.tier).toBe('boss');
+    expect(battle.state.ai.plan).toEqual({
+      lookahead: true,
+      openingMoveId: 'fire-punch',
+      preferredMoveIds: [
+        'fire-punch',
+        'confuse-ray',
+        'scary-face',
+        'lava-plume',
+        'protect',
+        'clear-smog',
+        'fire-fang',
+        'bite',
+        'retaliate',
+        'incinerate',
+        'flame-charge',
+        'night-shade',
+        'will-o-wisp',
+      ],
+    });
+    expect(
+      battle.state.opponent.party.map((member) => member.speciesId),
+    ).toEqual(['magby', 'torkoal', 'growlithe', 'ceruledge']);
+    expect(
+      battle.state.opponent.party.map((member) => member.formKey),
+    ).toEqual(['magby', 'torkoal', 'growlithe-hisui', 'ceruledge']);
+    expect(
+      battle.state.opponent.party.every((member) => member.level === 28),
+    ).toBe(true);
+    expect(
+      battle.state.opponent.party.map((member) => member.heldItemId),
+    ).toEqual(['eviolite', 'heat-rock', 'eviolite', 'charcoal']);
+
+    await fightToEnd(controller);
+    await until(
+      () => controller.store.getState().battle?.finished === true,
+    );
+    state = controller.store.getState();
+    expect(state.battle!.state.outcome?.kind).toBe('victory');
+    // 50 x highest level 28 x 2 for the gym.
+    expect(state.battle!.state.outcome?.prizeMoney).toBe(2800);
+    expect(state.save?.player.money).toBe(5800);
+    expect(state.save?.progress.badges).toEqual(['cinder-caldera-badge']);
+    expect(validateSaveSnapshot(state.save!, content.facts)).toEqual([]);
+    const stored = newestStored(memory);
+    expect(stored.progress.badges).toEqual(['cinder-caldera-badge']);
+    expect(stored.player.money).toBe(5800);
+
+    controller.dispatch({ type: 'battle.end' });
+    await until(() => controller.store.getState().battle === null);
+    await finishPostBattlePanels(controller);
+    // The badge-conditioned post-battle lines never start a rematch.
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const post = controller.store.getState();
+    expect(post.dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(controller);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(controller.store.getState().battle).toBeNull();
+    controller.dispose();
+
+    const reloaded = createController(memory, new RecordingAudio());
+    await startInRheaGym(reloaded);
+    state = reloaded.store.getState();
+    expect(state.save?.progress.badges).toEqual(['cinder-caldera-badge']);
+    expect(state.save?.player.money).toBe(5800);
+    await standBeforeRhea(reloaded);
+    reloaded.dispatch({ type: 'world.interact' });
+    await until(() => reloaded.store.getState().dialogue !== null);
+    expect(reloaded.store.getState().dialogue?.variantId).toBe('after-badge');
+    await advanceDialogue(reloaded);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(reloaded.store.getState().battle).toBeNull();
+    reloaded.dispose();
+  });
+});
+
 describe('Ciel gym battle flow', () => {
   it('plays Ciel, awards only the Skyreach badge and prize once, and never rematches after the badge', async () => {
     const memory = seedMemory(cielVictorySnapshot());
@@ -1706,6 +1907,38 @@ describe('gym dialogue badge gates', () => {
     );
     await startInBramGym(controller);
     await standBeforeBram(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
+  it("shows Rhea's pre-battle line when only another badge is earned", async () => {
+    const controller = createController(
+      seedMemory(withBadges(rheaVictorySnapshot(), ['glimmerwood-badge'])),
+      new RecordingAudio(),
+    );
+    await startInRheaGym(controller);
+    await standBeforeRhea(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Rhea');
+    controller.dispose();
+  });
+
+  it("shows Rhea's post-battle line only after the Cinder Caldera badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(rheaVictorySnapshot(), ['cinder-caldera-badge'])),
+      new RecordingAudio(),
+    );
+    await startInRheaGym(controller);
+    await standBeforeRhea(controller);
     controller.dispatch({ type: 'world.interact' });
     await until(() => controller.store.getState().dialogue !== null);
     const state = controller.store.getState();

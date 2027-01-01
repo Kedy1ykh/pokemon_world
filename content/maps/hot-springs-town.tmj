@@ -5562,11 +5562,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "yarrow-talk"
             }
           ],
           "rotation": 0,
@@ -6176,6 +6171,361 @@
           "width": 0,
           "x": 328,
           "y": 440
+        },
+        {
+          "height": 64,
+          "id": 57,
+          "name": "hot-springs-town-gym-building",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Rhea's Gym"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "archive"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 80,
+          "x": 592,
+          "y": 64
+        },
+        {
+          "height": 16,
+          "id": 58,
+          "name": "hot-springs-town-gym",
+          "properties": [
+            {
+              "name": "siteKind",
+              "type": "string",
+              "value": "gym"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Rhea's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "site",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 59,
+          "name": "hot-springs-town-gym-door",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "rhea-gym"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "gym-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Rhea's Gym"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 60,
+          "name": "hot-springs-town-gym-door-entry",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "hot-springs-town-gym-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 61,
+          "name": "bathhouse-spring-pool-cold",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cold bathhouse spring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.bathhouse-spring-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 62,
+          "name": "bathhouse-spring-pool-warm",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Warm bathhouse spring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.bathhouse-spring-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 63,
+          "name": "bathhouse-token-board",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Bathhouse tale-board"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bathhouse-token-board"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 64,
+          "name": "bathhouse-token-pair",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Paired bathhouse tokens"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.matching-token-found"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 65,
+          "name": "spring-stone-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose spring-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spring-stone-1"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.spring-stone.1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 66,
+          "name": "spring-stone-1-seated",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Seated spring-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.cinder-caldera.spring-stone.1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 144
         }
       ],
       "opacity": 1,
@@ -6186,7 +6536,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 57,
+  "nextobjectid": 67,
   "orientation": "orthogonal",
   "properties": [
     {
@@ -6217,7 +6567,7 @@
     {
       "name": "requiredSites",
       "type": "string",
-      "value": "waypoint,shop,healing-service,poi"
+      "value": "waypoint,shop,healing-service,poi,gym"
     }
   ],
   "renderorder": "right-down",

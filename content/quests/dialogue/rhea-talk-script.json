@@ -1,0 +1,35 @@
+{
+  "id": "rhea-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "cinder-caldera-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "rhea",
+          "text": "A slow burn, well tended. The Cinder Caldera badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "rhea",
+          "text": "The springs know your patience now. Come back and warm up whenever you like."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "rhea",
+          "text": "Come warm up. My team doesn't rush — it smolders."
+        },
+        {
+          "kind": "line",
+          "speakerId": "rhea",
+          "text": "Best my four Fire Pokémon, and the Cinder Caldera badge is yours."
+        }
+      ]
+    }
+  ]
+}

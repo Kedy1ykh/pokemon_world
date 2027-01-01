@@ -2,6 +2,7 @@
   "id": "overgrown-temple-route-stone-script",
   "variants": [
     {
+      "budgetFor": [{ "questId": "side.planters-promise" }],
       "statements": [
         {
           "kind": "line",

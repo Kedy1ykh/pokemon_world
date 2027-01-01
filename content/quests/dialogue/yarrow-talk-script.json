@@ -2,81 +2,68 @@
   "id": "yarrow-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.cinder-caldera.ash-shrine-route-read"
-          },
-          {
-            "flag": "world.cinder-caldera.boiling-crown-lair-reached"
-          }
-        ]
+        "questStatus": "side.bathhouse-spring",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.bathhouse-spring" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "yarrow",
-          "text": "You have read the Ash Shrine and stood at the rim of the Boiling Crown."
+          "text": "The bathhouse's warm pool has gone cold, and the old channel with it."
         },
         {
           "kind": "line",
           "speakerId": "yarrow",
-          "text": "Then you know why the pools run warm. Stay as long as the water holds you."
+          "text": "Three spring-stones feed it — by the bathhouse, at the Boiling Crown's foot, and on the Lava Tubes' ash shelf. They have been knocked loose."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.cinder-caldera.ash-shrine-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.cinder-caldera.boiling-crown-lair-reached"
-            }
-          }
-        ]
+        "questStatus": "side.unclaimed-token",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.unclaimed-token" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "yarrow",
-          "text": "So you read the Ash Shrine stone."
-        },
-        {
-          "kind": "line",
-          "speakerId": "yarrow",
-          "text": "The old marks remember everyone who climbed toward the crown. The bathhouse keeps a place for them."
+          "text": "You found the token without a mate? Follow its marks up the shrine road — the old ash-pilgrims carried the other half."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.cinder-caldera.boiling-crown-lair-reached"
+            "questStatus": "side.bathhouse-spring",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.cinder-caldera.ash-shrine-route-read"
-            }
+            "questStatus": "side.unclaimed-token",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.bathhouse-spring" },
+        { "questId": "side.unclaimed-token" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "yarrow",
-          "text": "You came down from the Boiling Crown."
+          "text": "The pools run warm again, and the tale-board has its pair at last."
         },
         {
           "kind": "line",
           "speakerId": "yarrow",
-          "text": "The rim has a temper. Now you know why we keep the pools at the foot of it."
+          "text": "Stay as long as the water holds you."
         }
       ]
     },
