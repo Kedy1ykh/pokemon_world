@@ -494,6 +494,7 @@ describe('production abilities bundle and loader', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
@@ -511,6 +512,8 @@ describe('production abilities bundle and loader', () => {
       'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
       'side.the-first-lantern',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
