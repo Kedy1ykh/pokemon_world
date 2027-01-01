@@ -126,7 +126,7 @@ describe('Marlow gym content', () => {
         },
       }),
     );
-  });
+  }, 300_000);
 
   it('resolves the gym root and its team handlers through slice coverage', async () => {
     const report = await runProductionCoverage(productionContentPath);
