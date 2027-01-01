@@ -4,18 +4,28 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.wayfarer.observatory-sky-read"
+        "any": [
+          {
+            "questStatus": "side.wayfarer-crooked-star",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.wayfarer-crooked-star",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "osric",
-          "text": "You have read the alignment from the terrace."
+          "text": "You have been reading the crooked star from the Stair's foot."
         },
         {
           "kind": "line",
           "speakerId": "osric",
-          "text": "Then you know the observatory asks the sky to be patient, and the sky mostly agrees."
+          "text": "The terrace keeps its twin, and the Tombs keep its record. Read stone and sky together, and the count comes out right."
         }
       ]
     },

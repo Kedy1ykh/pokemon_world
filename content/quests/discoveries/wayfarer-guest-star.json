@@ -1,0 +1,9 @@
+{
+  "id": "wayfarer-guest-star",
+  "title": "The Guest Star Tablets",
+  "prose": "The star niche beside the Tombs sarcophagi holds a stack of clay tablets ruled in the Wayfarers' script. They record a guest star that stood bright beside the moon for one season and then faded, and a corrected calendar scratched over the old one. The last tablet thanks the star for keeping its promise to return, though no date is given.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "tombs"
+  }
+}

@@ -654,7 +654,6 @@ describe('Wayfarer supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
       }
     }
@@ -664,28 +663,41 @@ describe('Wayfarer supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(quillConditions).toEqual({
-      world: {
-        all: [
-          { flag: 'world.wayfarer.written-stair-script-read' },
-          { flag: 'world.wayfarer.observatory-sky-read' },
-        ],
+      request: {
+        questStatus: 'side.wayfarer-fair-copy',
+        status: 'active',
       },
       mystery: {
-        all: [
-          { flag: 'world.wayfarer.written-stair-script-read' },
-          { not: { flag: 'world.wayfarer.observatory-sky-read' } },
-        ],
+        questStatus: 'side.wayfarer-crooked-star',
+        status: 'active',
       },
-      request: {
-        all: [
-          { flag: 'world.wayfarer.observatory-sky-read' },
-          { not: { flag: 'world.wayfarer.written-stair-script-read' } },
+      world: {
+        any: [
+          {
+            questStatus: 'side.wayfarer-fair-copy',
+            status: 'complete',
+          },
+          {
+            questStatus: 'side.wayfarer-crooked-star',
+            status: 'complete',
+          },
         ],
       },
     });
     expect(
       osricScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: 'world.wayfarer.observatory-sky-read' });
+    ).toEqual({
+      any: [
+        {
+          questStatus: 'side.wayfarer-crooked-star',
+          status: 'active',
+        },
+        {
+          questStatus: 'side.wayfarer-crooked-star',
+          status: 'complete',
+        },
+      ],
+    });
 
     for (const id of ['quill', 'osric']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -909,7 +921,7 @@ describe('Wayfarer ordinary trainers', () => {
 });
 
 describe('Wayfarer ticket boundaries', () => {
-  it('authors no Wayfarer quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Wayfarer stories, no gym, field task, rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -917,10 +929,13 @@ describe('Wayfarer ticket boundaries', () => {
       ),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'wayfarer',
-      ),
-    ).toEqual([]);
+      quests
+        .filter(
+          (quest) => 'zoneId' in quest && quest.zoneId === 'wayfarer',
+        )
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.wayfarer-crooked-star', 'side.wayfarer-fair-copy']);
     expect(
       (await session.listGyms()).every((gym) => gym.zoneId !== 'wayfarer'),
     ).toBe(true);

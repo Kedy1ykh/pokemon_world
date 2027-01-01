@@ -1,0 +1,21 @@
+{
+  "id": "lunar-solar-observatory-terrace-chart",
+  "target": {
+    "kind": "object",
+    "objectId": "lunar-solar-observatory-terrace-chart",
+    "site": { "zoneId": "wayfarer", "subAreaId": "lunar-solar-observatory" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.wayfarer-crooked-star",
+        "status": "active",
+        "beatId": "compare-terrace"
+      },
+      { "not": { "flag": "world.wayfarer.terrace-chart-compared" } }
+    ]
+  },
+  "scriptId": "lunar-solar-observatory-terrace-chart-script",
+  "effects": [{ "setFlag": "world.wayfarer.terrace-chart-compared" }]
+}

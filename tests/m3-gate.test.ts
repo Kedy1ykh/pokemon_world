@@ -97,7 +97,7 @@ describe('M3 content-complete gate', () => {
         lairs: 42,
         seamLayers: 0,
         waypoints: 60,
-        quests: { legendaryMythical: 1, side: 13, main: 0, mainBeats: 0, miniBosses: 3 },
+        quests: { legendaryMythical: 1, side: 15, main: 0, mainBeats: 0, miniBosses: 3 },
         cast: { supporting: 27, supportingStates: 82, battle: 4 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
@@ -127,10 +127,10 @@ describe('M3 content-complete gate', () => {
     });
     // The full cry corpus closes the assets.audioSlots category, and the
     // The merged wave-1/2 field zones close the maps, lairs, and waypoint
-    // categories, and the merged Harborline and Frostveil story families
-    // close their side-quest gaps. Gyms, the remaining side quests, League,
-    // rival, Seam, and the rest of the cast families remain open.
-    expect(report.gaps.length).toBe(21);
+    // categories, and the merged Harborline, Frostveil, and Wayfarer story
+    // families close their side-quest gaps. Gyms, the remaining side quests,
+    // League, rival, Seam, and the rest of the cast families remain open.
+    expect(report.gaps.length).toBe(20);
   });
 
   it('rejects every pair of gate modes', () => {

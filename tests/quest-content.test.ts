@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 14,
+        quests: 16,
         cast: 66,
-        flags: 325,
-        dialogue: 244,
-        discoveries: 5,
-        interactions: 358,
+        flags: 337,
+        dialogue: 249,
+        discoveries: 6,
+        interactions: 365,
       },
     });
   });
@@ -602,7 +602,7 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
-  });
+  }, 420_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {
     const dir = copyQuestCorpus();

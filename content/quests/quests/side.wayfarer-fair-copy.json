@@ -1,0 +1,73 @@
+{
+  "id": "side.wayfarer-fair-copy",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "wayfarer",
+  "title": "The Fair Copy",
+  "journal": {
+    "lead": "Quill is making a fair copy of the Written Stair's script, but three line-endings are worn past reading. Fresh rubbings wait at the Stair's carvings, the Tombs lintel and the Observatory's ring."
+  },
+  "leads": [
+    {
+      "id": "quill-fair-copy",
+      "kind": "social",
+      "source": { "interactionId": "quill-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "take-rubbings",
+      "title": "Take the three rubbings",
+      "goal": "Take fresh rubbings of the worn line-endings at the Written Stair, the Tombs and the Observatory.",
+      "objectives": [
+        {
+          "id": "take-rubbings",
+          "text": "Take three script rubbings",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.wayfarer.rubbing.stair",
+                "world.wayfarer.rubbing.tombs",
+                "world.wayfarer.rubbing.observatory"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.wayfarer.rubbing.stair",
+              "world.wayfarer.rubbing.tombs",
+              "world.wayfarer.rubbing.observatory"
+            ],
+            "target": 3
+          },
+          "assistHint": "The worn carvings are on the Written Stair, the Tombs lintel and the Observatory ring."
+        }
+      ],
+      "effects": [{ "setFlag": "side.wayfarer-fair-copy.rubbings-taken" }]
+    },
+    {
+      "id": "fit-fair-copy",
+      "title": "Fit the fair copy",
+      "goal": "Bring the three rubbings to Quill at the Dig Camp so he can fit the Stair's fair copy.",
+      "objectives": [
+        {
+          "id": "fit-fair-copy",
+          "text": "Bring the rubbings to Quill",
+          "doneWhen": {
+            "all": [
+              { "flag": "side.wayfarer-fair-copy.rubbings-taken" },
+              { "flag": "world.wayfarer.fair-copy-fitted" }
+            ]
+          },
+          "assistHint": "Quill keeps the fair copy frame at the Wayfarer Ruins dig camp."
+        }
+      ],
+      "effects": [{ "setFlag": "side.wayfarer-fair-copy.fair-copy-restored" }]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "hard-stone", "quantity": 1 } }
+  ]
+}

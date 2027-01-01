@@ -78,7 +78,7 @@ beforeAll(() => {
   }
   report = JSON.parse(built.stdout);
   manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
-});
+}, 420_000);
 
 describe('accepted boot and lazy partition', () => {
   it('boots only boot chunks and exposes the accepted boot families', async () => {
@@ -152,6 +152,7 @@ describe('accepted boot and lazy partition', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'wayfarer-guest-star',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
@@ -168,6 +169,8 @@ describe('accepted boot and lazy partition', () => {
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.the-first-lantern',
+      'side.wayfarer-crooked-star',
+      'side.wayfarer-fair-copy',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);

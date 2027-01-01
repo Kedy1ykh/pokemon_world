@@ -1724,6 +1724,66 @@
       "id": "side.harborline-low-water-ledger.tide-table-restored",
       "owner": "side.harborline-low-water-ledger",
       "initial": false
+    },
+    {
+      "id": "world.wayfarer.rubbing.stair",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.rubbing.tombs",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.rubbing.observatory",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.fair-copy-fitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.star-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.terrace-chart-compared",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.star-niche-opened",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-fair-copy.rubbings-taken",
+      "owner": "side.wayfarer-fair-copy",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-fair-copy.fair-copy-restored",
+      "owner": "side.wayfarer-fair-copy",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-crooked-star.mark-read",
+      "owner": "side.wayfarer-crooked-star",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-crooked-star.ring-matched",
+      "owner": "side.wayfarer-crooked-star",
+      "initial": false
+    },
+    {
+      "id": "side.wayfarer-crooked-star.niche-opened",
+      "owner": "side.wayfarer-crooked-star",
+      "initial": false
     }
   ]
 }

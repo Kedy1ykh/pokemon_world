@@ -11505,6 +11505,148 @@
           "width": 16,
           "x": 384,
           "y": 528
+        },
+        {
+          "height": 16,
+          "id": 198,
+          "name": "written-stair-script-rubbing",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Worn script carving"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "written-stair-script-rubbing"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 199,
+          "name": "written-stair-crooked-star",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crooked star mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "written-stair-crooked-star"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 384
+        },
+        {
+          "height": 16,
+          "id": 200,
+          "name": "written-stair-to-south-foot",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "south-foot"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "south-foot-from-written-stair"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Spireward South Foot"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 201,
+          "name": "written-stair-from-south-foot",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "written-stair-from-south-foot"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 32
         }
       ],
       "opacity": 1,
@@ -11515,7 +11657,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 198,
+  "nextobjectid": 202,
   "orientation": "orthogonal",
   "properties": [
     {
