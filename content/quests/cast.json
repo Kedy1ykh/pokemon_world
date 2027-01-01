@@ -574,6 +574,17 @@
       "kind": "battle",
       "overworldSpriteRow": 4,
       "scriptId": "league-tarn-script"
+    },
+    {
+      "id": "director",
+      "name": "The Concord Director",
+      "kind": "core"
+    },
+    {
+      "id": "concord-field-lead",
+      "name": "The Concord field lead",
+      "kind": "core",
+      "overworldSpriteRow": 4
     }
   ]
 }

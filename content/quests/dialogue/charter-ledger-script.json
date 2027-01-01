@@ -1,0 +1,34 @@
+{
+  "id": "charter-ledger-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "main.unfinished-bargain",
+          "beatId": "the-charter"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            {
+              "cameraPan": "harborline-academy-charter"
+            },
+            {
+              "wait": 0.2
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "text": "The first charter is bound in plain boards. It promises restraint: take only what the land can return."
+        },
+        {
+          "kind": "line",
+          "text": "A clerk's margin names a new Concord project reviving the old roads and the energy veins beneath them."
+        }
+      ]
+    }
+  ]
+}

@@ -535,6 +535,131 @@
           ]
         }
       ]
+    },
+    {
+      "id": "concord-field-lead",
+      "category": "field-lead",
+      "castId": "concord-field-lead",
+      "trainerName": "The Concord field lead",
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart",
+      "objectId": "concord-field-lead",
+      "winFlag": "world.field-lead.concord-field-lead.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "sticky-web",
+          "preferredMoveIds": [
+            "heavy-slam",
+            "drain-punch",
+            "discharge",
+            "bug-buzz",
+            "brave-bird",
+            "waterfall",
+            "dragon-dance",
+            "earthquake",
+            "stone-edge",
+            "knock-off",
+            "iron-head",
+            "stealth-rock",
+            "play-rough",
+            "curse",
+            "bulk-up",
+            "ice-fang",
+            "cross-poison",
+            "u-turn",
+            "taunt",
+            "thunder-wave"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "galvantula",
+          "formKey": "galvantula",
+          "level": 46,
+          "abilityId": "compound-eyes",
+          "natureId": "timid",
+          "heldItemId": "focus-sash",
+          "moves": [
+            "discharge",
+            "bug-buzz",
+            "sticky-web",
+            "thunder-wave"
+          ]
+        },
+        {
+          "speciesId": "crobat",
+          "formKey": "crobat",
+          "level": 46,
+          "abilityId": "inner-focus",
+          "natureId": "jolly",
+          "heldItemId": "sharp-beak",
+          "moves": [
+            "brave-bird",
+            "cross-poison",
+            "u-turn",
+            "taunt"
+          ]
+        },
+        {
+          "speciesId": "gyarados",
+          "formKey": "gyarados",
+          "level": 47,
+          "abilityId": "intimidate",
+          "natureId": "jolly",
+          "heldItemId": "life-orb",
+          "moves": [
+            "waterfall",
+            "earthquake",
+            "ice-fang",
+            "dragon-dance"
+          ]
+        },
+        {
+          "speciesId": "steelix",
+          "formKey": "steelix",
+          "level": 47,
+          "abilityId": "rock-head",
+          "natureId": "impish",
+          "heldItemId": "leftovers",
+          "moves": [
+            "earthquake",
+            "iron-head",
+            "stealth-rock",
+            "curse"
+          ]
+        },
+        {
+          "speciesId": "conkeldurr",
+          "formKey": "conkeldurr",
+          "level": 48,
+          "abilityId": "guts",
+          "natureId": "adamant",
+          "heldItemId": "flame-orb",
+          "moves": [
+            "drain-punch",
+            "stone-edge",
+            "knock-off",
+            "bulk-up"
+          ]
+        },
+        {
+          "speciesId": "copperajah",
+          "formKey": "copperajah",
+          "level": 48,
+          "abilityId": "sheer-force",
+          "natureId": "adamant",
+          "heldItemId": "life-orb",
+          "moves": [
+            "heavy-slam",
+            "earthquake",
+            "play-rough",
+            "stealth-rock"
+          ]
+        }
+      ]
     }
   ]
 }

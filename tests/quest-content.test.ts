@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 38,
-        cast: 78,
-        flags: 566,
-        dialogue: 357,
-        discoveries: 17,
-        interactions: 487,
+        quests: 39,
+        cast: 80,
+        flags: 574,
+        dialogue: 359,
+        discoveries: 18,
+        interactions: 489,
       },
     });
   });
@@ -299,7 +299,7 @@ describe('quest content family registration', () => {
     editJson(
       path.join(fourLineBox, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[0].text = 'one\ntwo\nthree\nfour';
+        value.variants[2].statements[0].text = 'one\ntwo\nthree\nfour';
       },
     );
     const fourLineResult = validateQuests(fourLineBox);
@@ -307,14 +307,14 @@ describe('quest content family registration', () => {
     expectIssue(
       fourLineResult.report,
       'QST-DIALOGUE',
-      'dialogue/starter-handoff.json.variants[1].statements[0].text',
+      'dialogue/starter-handoff.json.variants[2].statements[0].text',
     );
 
     const unknownItem = copyProductionQuests();
     editJson(
       path.join(unknownItem, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects[0].grantItem.itemId =
+        value.variants[2].statements[4].options[0].effects[0].grantItem.itemId =
           'not-an-item';
       },
     );
@@ -324,7 +324,7 @@ describe('quest content family registration', () => {
       expect.objectContaining({
         code: 'QST-ID',
         location: expect.stringContaining(
-          'dialogue/starter-handoff.json.variants[1].statements[4].options[0].effects[0].grantItem.itemId',
+          'dialogue/starter-handoff.json.variants[2].statements[4].options[0].effects[0].grantItem.itemId',
         ),
       }),
     );
@@ -333,8 +333,8 @@ describe('quest content family registration', () => {
     editJson(
       path.join(missingProducer, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects =
-          value.variants[1].statements[4].options[0].effects.slice(0, 2);
+        value.variants[2].statements[4].options[0].effects =
+          value.variants[2].statements[4].options[0].effects.slice(0, 2);
       },
     );
     const missingProducerResult = validateQuests(missingProducer);
@@ -1040,6 +1040,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.mini-boss',
       'world.trainer',
       'world.league',
+      'world.field-lead',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
       'legendary.mewtwo.creators-echo',
@@ -1082,11 +1083,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(9, 11)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[9],
+    ).toMatchObject({
+      id: 'world.field-lead',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10, 12)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 14)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(12, 15)).toMatchObject([
       {
         id: 'legendary.mewtwo.creators-echo',
         scope: 'legendary.mewtwo',
@@ -1103,7 +1111,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         milestone: 'M3',
       },
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(15)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',

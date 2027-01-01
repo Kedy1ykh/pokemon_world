@@ -292,6 +292,7 @@ export type TrainerKind =
   | 'elite-four'
   | 'champion'
   | 'rival'
+  | 'field-lead'
   | 'other';
 
 export type AiTier = 'wild' | 'trainer' | 'boss';

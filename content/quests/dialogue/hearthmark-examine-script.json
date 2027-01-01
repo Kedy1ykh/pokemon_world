@@ -2,10 +2,130 @@
   "id": "hearthmark-examine-script",
   "variants": [
     {
+      "id": "the-renewed-bargain",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "main.unfinished-bargain",
+            "status": "active",
+            "beatId": "the-renewed-bargain"
+          },
+          {
+            "not": {
+              "flag": "world.main.renewal"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "main.unfinished-bargain",
+          "beatId": "the-renewed-bargain"
+        }
+      ],
       "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            {
+              "enter": "director"
+            },
+            {
+              "cameraPan": "starter-town-hearthmark"
+            },
+            {
+              "wait": 0.2
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "director",
+          "text": "I built on a promise I called folklore. If the old terms are real, then the Concord must answer to them."
+        },
+        {
+          "kind": "line",
+          "text": "The cracked Hearthmark waits under your palm. The old terms can be spoken again, with limits this time."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Renew the bargain at the Hearthmark?",
+          "options": [
+            {
+              "label": "Renew the bargain",
+              "effects": [
+                {
+                  "setFlag": "world.main.renewal"
+                }
+              ]
+            },
+            {
+              "label": "Not yet",
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renewed-bargain",
+      "condition": {
+        "flag": "main.unfinished-bargain.renewed-bargain"
+      },
+      "budgetFor": [
+        {
+          "questId": "main.unfinished-bargain",
+          "beatId": "epilogue"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            {
+              "enter": "director"
+            },
+            {
+              "cameraPan": "starter-town-hearthmark"
+            },
+            {
+              "wait": 0.2
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "director",
+          "text": "The project is standing down. The old roads will be walked gently from here."
+        },
+        {
+          "kind": "line",
+          "text": "The Hearthmark is warm. The land has room to rest."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            {
+              "cameraPan": "starter-town-hearthmark"
+            },
+            {
+              "wait": 0.2
+            }
+          ]
+        },
         {
           "kind": "line",
           "text": "The Hearthmark's old fracture catches the light.\nThe stone is warm under your palm."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "main.unfinished-bargain",
+          "beatId": "the-cracked-road"
         }
       ]
     }

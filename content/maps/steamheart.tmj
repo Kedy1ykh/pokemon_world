@@ -9347,6 +9347,82 @@
           "width": 16,
           "x": 384,
           "y": 16
+        },
+        {
+          "height": 16,
+          "id": 113,
+          "name": "concord-field-lead",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Concord field lead"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "main.unfinished-bargain.reckoning-open"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "field-lead-battle"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 114,
+          "name": "steamheart-renewal-planter",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Renewed planter"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "main.unfinished-bargain.renewed-bargain"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 288
         }
       ],
       "opacity": 1,

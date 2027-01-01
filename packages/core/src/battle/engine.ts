@@ -394,7 +394,8 @@ function createInitialState(
   const bossTrainerKind =
     opponent.trainerKind === 'gym' ||
     opponent.trainerKind === 'elite-four' ||
-    opponent.trainerKind === 'champion';
+    opponent.trainerKind === 'champion' ||
+    opponent.trainerKind === 'field-lead';
   const defaultTier =
     init.kind === 'trainer'
       ? bossTrainerKind
@@ -2066,7 +2067,8 @@ class BattleEngine {
         trainerKind === 'gym' ||
         trainerKind === 'elite-four' ||
         trainerKind === 'champion' ||
-        trainerKind === 'rival'
+        trainerKind === 'rival' ||
+        trainerKind === 'field-lead'
           ? 2
           : 1;
       prizeMoney = 50 * highestOpponentLevel * multiplier;

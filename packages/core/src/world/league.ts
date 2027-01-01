@@ -60,6 +60,28 @@ export function leagueBattleState(
   };
 }
 
+export interface FieldLeadBattleState {
+  /** Whether the story battle can be started now. */
+  readonly available: boolean;
+  /** Whether the field lead has been beaten, which disables a rematch. */
+  readonly won: boolean;
+}
+
+/**
+ * Resolve the main quest's field-lead battle state (#40/#225). The story
+ * battle is optional, needs no badge, no League order, and no other quest: a
+ * win sets the persistent win flag and disables the battle permanently, and a
+ * loss leaves every fact unchanged so the same battle stays open. Only the
+ * win record is read.
+ */
+export function fieldLeadBattleState(
+  snapshot: Pick<SaveSnapshot, 'flags'>,
+  record: Pick<LeagueRecord, 'winFlag'>,
+): FieldLeadBattleState {
+  const won = snapshot.flags.includes(record.winFlag);
+  return { available: !won, won };
+}
+
 /**
  * Record the Champion's victory inside the battle-end snapshot: the Champion
  * win flag is written by the reward session's flag list, and this hook adds
