@@ -1,0 +1,19 @@
+{
+  "id": "terrakion-gate-break",
+  "target": {
+    "kind": "object",
+    "objectId": "terrakion-gate-break",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terrakion",
+    "status": "active",
+    "beatId": "old-escape-gate"
+  },
+  "handlerId": "legendary.terrakion.escape-gate",
+  "scriptId": "terrakion-gate-break-script"
+}

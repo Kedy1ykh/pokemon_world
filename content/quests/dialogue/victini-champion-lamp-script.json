@@ -1,0 +1,18 @@
+{
+  "id": "victini-champion-lamp-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You keep the last victory for the champion's lamp. The flame banks low, and the three gifts reset at the niche."
+        }
+      ]
+    }
+  ]
+}

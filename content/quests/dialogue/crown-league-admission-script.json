@@ -1,0 +1,17 @@
+{
+  "id": "crown-league-admission-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The doors of the Crown League open."
+        },
+        {
+          "kind": "line",
+          "text": "Four Keepers and the Champion wait beyond."
+        }
+      ]
+    }
+  ]
+}

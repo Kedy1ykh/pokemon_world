@@ -1,0 +1,13 @@
+{
+  "id": "terrakion-track-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Small track-marks cluster at the mouth of the Spoil Mines, pressed into the spilled ore."
+        }
+      ]
+    }
+  ]
+}

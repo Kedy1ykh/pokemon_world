@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 37,
-        cast: 76,
-        flags: 492,
-        dialogue: 326,
-        discoveries: 17,
-        interactions: 456,
+        quests: 41,
+        cast: 81,
+        flags: 611,
+        dialogue: 381,
+        discoveries: 20,
+        interactions: 511,
       },
     });
   });
@@ -1039,11 +1039,20 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.rival',
       'world.mini-boss',
       'world.trainer',
+      'world.league',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
+      'mythical.victini.given-victory',
+      'legendary.cobalion.still-command',
+      'legendary.cobalion.vigil-read',
+      'legendary.terrakion.shielded-small',
+      'legendary.terrakion.escape-gate',
+      'legendary.virizion.quick-paths',
+      'legendary.virizion.gale-run',
+      'legendary.virizion.vigil-of-green',
       'legendary.raikou.earthing-circuit',
       'legendary.raikou.crown-unmade',
       'legendary.entei.mountains-throat',
@@ -1071,11 +1080,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[8],
+    ).toMatchObject({
+      id: 'world.league',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(9, 11)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 14)).toMatchObject([
       {
         id: 'legendary.mewtwo.creators-echo',
         scope: 'legendary.mewtwo',
@@ -1091,32 +1107,24 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         scope: 'mythical.mew',
         milestone: 'M3',
       },
-      {
-        id: 'legendary.raikou.earthing-circuit',
-        scope: 'legendary.raikou',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.raikou.crown-unmade',
-        scope: 'legendary.raikou',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.entei.mountains-throat',
-        scope: 'legendary.entei',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.entei.summer-beacon',
-        scope: 'legendary.entei',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.suicune.cleansed-walk',
-        scope: 'legendary.suicune',
-        milestone: 'M3',
-      },
     ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14, 22)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'mythical.victini',
+        'legendary.cobalion',
+        'legendary.terrakion',
+        'legendary.virizion',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.raikou',
+        'legendary.entei',
+        'legendary.suicune',
+      ]).toContain(declaration.scope);
+    }
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

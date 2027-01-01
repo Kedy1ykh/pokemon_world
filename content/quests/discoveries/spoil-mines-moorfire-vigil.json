@@ -1,0 +1,9 @@
+{
+  "id": "spoil-mines-moorfire-vigil",
+  "title": "The Escape Vigil",
+  "prose": "The Spoil Mines' old escape gate remembers the Moorfire. Terrakion, the strong of the Swords, broke the wall for the small ones and carried the last of them out through the collapse. The gate's carvings say: shield, break, carry.",
+  "site": {
+    "zoneId": "cinderworks",
+    "subAreaId": "spoil-mines"
+  }
+}

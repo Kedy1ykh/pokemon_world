@@ -1,0 +1,7 @@
+{
+  "id": "league-linnet",
+  "target": { "kind": "npc", "castId": "linnet" },
+  "event": "interact",
+  "handlerId": "world.league",
+  "scriptId": "league-linnet-script"
+}

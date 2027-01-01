@@ -459,8 +459,7 @@ describe('Mirewood Basin stories content', () => {
       kind: 'one-off',
       scriptId: 'minter-net-house-script',
     });
-    // Mirewood adds no gym or battle-cast leader; the global
-    // Legendary/Mythical roster is the accepted Gen II-A batch plus Diancie.
+    // Mirewood adds no gym, no battle-cast leader, and no legendary quest.
     expect((await content.session.listGyms()).every((gym) => gym.zoneId !== 'mirewood')).toBe(
       true,
     );
@@ -469,12 +468,16 @@ describe('Mirewood Basin stories content', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.cobalion',
       'legendary.entei',
       'legendary.mewtwo',
       'legendary.raikou',
       'legendary.suicune',
+      'legendary.terrakion',
+      'legendary.virizion',
       'mythical.diancie',
       'mythical.mew',
+      'mythical.victini',
     ]);
   });
 

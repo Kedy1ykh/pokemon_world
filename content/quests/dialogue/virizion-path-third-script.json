@@ -1,0 +1,30 @@
+{
+  "id": "virizion-path-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.path-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You follow the third green trace to the last ember-vent."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step off the trace. The green path fades, and the segment resets."
+        }
+      ]
+    }
+  ]
+}

@@ -828,6 +828,14 @@ function finishDialogue(
               rivalId: dialogue.battleRivalId,
             },
           ]),
+      ...(dialogue.battleLeagueId === undefined
+        ? []
+        : [
+            {
+              type: 'battle.startLeague' as const,
+              leagueId: dialogue.battleLeagueId,
+            },
+          ]),
       ...(dialogue.battleClassTrainer === undefined
         ? []
         : [
@@ -1714,6 +1722,9 @@ function handleAppCommandFrom(
         ...(command.battleRivalId === undefined
           ? {}
           : { battleRivalId: command.battleRivalId }),
+        ...(command.battleLeagueId === undefined
+          ? {}
+          : { battleLeagueId: command.battleLeagueId }),
         ...(command.battleClassTrainer === undefined
           ? {}
           : { battleClassTrainer: command.battleClassTrainer }),

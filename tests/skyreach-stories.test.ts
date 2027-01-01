@@ -1307,12 +1307,16 @@ describe('Skyreach story boundaries', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.cobalion',
       'legendary.entei',
       'legendary.mewtwo',
       'legendary.raikou',
       'legendary.suicune',
+      'legendary.terrakion',
+      'legendary.virizion',
       'mythical.diancie',
       'mythical.mew',
+      'mythical.victini',
     ]);
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),

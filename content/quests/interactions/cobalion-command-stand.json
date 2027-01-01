@@ -1,0 +1,19 @@
+{
+  "id": "cobalion-command-stand",
+  "target": {
+    "kind": "object",
+    "objectId": "cobalion-command-stand",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cobalion",
+    "status": "active",
+    "beatId": "still-command"
+  },
+  "handlerId": "legendary.cobalion.still-command",
+  "scriptId": "cobalion-command-stand-script"
+}

@@ -1,0 +1,211 @@
+{
+  "id": "legendary.cobalion",
+  "kind": "legendary-mythical",
+  "speciesId": "cobalion",
+  "title": "The Herd That Will Not Rest",
+  "journal": {
+    "lead": "The grove-keeper says the temple's sanctuary herd has not rested since the old vigil-stone cracked, and a steel-horned figure has been seen standing between the herd and the scorched wall. The stone's first line reads: stand, do not chase."
+  },
+  "leads": [
+    {
+      "id": "grove-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "merrin-talk"
+      }
+    },
+    {
+      "id": "cracked-vigil-stone",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "cobalion-vigil-stone"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "herd-that-will-not-rest",
+      "role": "lead",
+      "title": "The Herd That Will Not Rest",
+      "goal": "Find why the sanctuary herd will not rest.",
+      "objectives": [
+        {
+          "id": "hear-grove-keeper",
+          "text": "Hear Canopy Reach's grove-keeper",
+          "doneWhen": {
+            "flag": "world.cobalion.grove-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-outer-court",
+          "text": "Examine the cracked vigil-stone and the trampled sanctuary at the temple's outer court",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.cobalion.vigil-stone-read",
+                "world.cobalion.sanctuary-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.cobalion.vigil-stone-read",
+              "world.cobalion.sanctuary-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-standing-marks",
+      "role": "trial",
+      "title": "The Three Standing-Marks",
+      "goal": "Re-carve the three standing-marks at the temple's outer gates.",
+      "objectives": [
+        {
+          "id": "hold-three-marks",
+          "text": "Hold the three standing-marks through the scripted gates",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cobalion.standing-first-held",
+                "legendary.cobalion.standing-second-held",
+                "legendary.cobalion.standing-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cobalion.standing-first-held",
+              "legendary.cobalion.standing-second-held",
+              "legendary.cobalion.standing-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "still-command",
+      "role": "trial",
+      "signatureId": "legendary.cobalion.still-command",
+      "title": "The Still Command",
+      "goal": "Shelter the herd before the scorched wall with the three commands in the vigil-stone's order.",
+      "objectives": [
+        {
+          "id": "give-three-commands",
+          "text": "Give stand firm, shelter, and follow in the vigil-stone's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cobalion.command-stand-held",
+                "legendary.cobalion.command-shelter-held",
+                "legendary.cobalion.command-follow-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cobalion.command-stand-held",
+              "legendary.cobalion.command-shelter-held",
+              "legendary.cobalion.command-follow-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cobalion.still-command"
+        },
+        {
+          "setFlag": "legendary.cobalion.herd-sheltered"
+        },
+        {
+          "setFlag": "legendary.cobalion.standing-hall-open"
+        }
+      ]
+    },
+    {
+      "id": "vigil-read",
+      "role": "trial",
+      "title": "The Vigil Read",
+      "goal": "Read the temple's vigil and release the Standing Hall seal.",
+      "objectives": [
+        {
+          "id": "set-three-rubbings",
+          "text": "Set the three standing-mark rubbings in the vigil-cups in the Moorfire order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cobalion.rubbing-first-held",
+                "legendary.cobalion.rubbing-second-held",
+                "legendary.cobalion.rubbing-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cobalion.rubbing-first-held",
+              "legendary.cobalion.rubbing-second-held",
+              "legendary.cobalion.rubbing-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cobalion.vigil-read"
+        },
+        {
+          "setFlag": "legendary.cobalion.seal-released"
+        },
+        {
+          "recordDiscovery": "overgrown-temple-moorfire-vigil"
+        }
+      ]
+    },
+    {
+      "id": "standing-hall",
+      "role": "confrontation",
+      "title": "The Standing Hall",
+      "goal": "Meet and capture Cobalion in the Standing Hall.",
+      "objectives": [
+        {
+          "id": "capture-cobalion",
+          "text": "Capture Cobalion",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "cobalion",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "cobalion"
+          }
+        },
+        {
+          "setFlag": "legendary.cobalion.herd-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "cobalion",
+    "site": {
+      "lairId": "overgrown-temple-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

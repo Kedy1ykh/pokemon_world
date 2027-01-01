@@ -5,5 +5,13 @@
     "castId": "gorse"
   },
   "event": "interact",
-  "scriptId": "gorse-talk-script"
+  "scriptId": "gorse-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.terrakion"
+    },
+    {
+      "setFlag": "world.terrakion.forge-master-heard"
+    }
+  ]
 }
