@@ -1,0 +1,12 @@
+{
+  "id": "crown-league-admission",
+  "target": {
+    "kind": "object",
+    "objectId": "crown-league-gate",
+    "site": { "zoneId": "spireward", "subAreaId": "crown" }
+  },
+  "event": "interact",
+  "condition": { "badgeAtLeast": 8 },
+  "scriptId": "crown-league-admission-script",
+  "effects": [{ "setFlag": "world.league.admitted" }]
+}

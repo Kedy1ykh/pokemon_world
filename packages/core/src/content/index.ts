@@ -81,6 +81,7 @@ export * from './records/field-tasks';
 export * from './records/gyms';
 export * from './records/trainers';
 export * from './records/rivals';
+export * from './records/league';
 export * from './records/world-index';
 /**
  * Handler declaration and implementation metadata is code-owned build and

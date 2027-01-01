@@ -1,0 +1,47 @@
+{
+  "id": "cobalion-command-follow-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.cobalion.standing-hall-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third command stills the herd before the scorched wall. The Standing Hall opens."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cobalion.command-follow-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You give the command to follow. The herd moves as one."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The herd scatters at the wrong command; the sanctuary court resets."
+        }
+      ]
+    }
+  ]
+}

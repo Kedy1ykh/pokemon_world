@@ -1,0 +1,30 @@
+{
+  "id": "terrakion-gate-shield-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terrakion.gate-shield-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shield fragment settles into the first carving; the gate-stone hums."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate refuses the order; set shield, break, carry as the Moorfire carves them."
+        }
+      ]
+    }
+  ]
+}

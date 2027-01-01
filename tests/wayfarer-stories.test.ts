@@ -908,11 +908,15 @@ describe('Wayfarer ticket boundaries', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.cobalion',
       'legendary.mewtwo',
+      'legendary.terrakion',
+      'legendary.virizion',
       'mythical.diancie',
       'mythical.genesect',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.victini',
     ]);
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),

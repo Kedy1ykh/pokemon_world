@@ -1,0 +1,30 @@
+{
+  "id": "terrakion-shield-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terrakion.shield-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second shield-stone takes the slide and cracks. The small one presses on."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slide shifts off the stone; the shield-line resets."
+        }
+      ]
+    }
+  ]
+}

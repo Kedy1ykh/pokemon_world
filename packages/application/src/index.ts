@@ -15,6 +15,7 @@ import {
   ITEM_ECONOMY_FAMILY_ID,
   ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
+  LEAGUE_FAMILY_ID,
   LIMITS_FAMILY_ID,
   MAPS_FAMILY_ID,
   MAP_INDEX_FAMILY_ID,
@@ -42,6 +43,7 @@ import {
   formRuntimeRecordSchema,
   glasshouseExhibitRecordSchema,
   gymRecordSchema,
+  leagueRecordSchema,
   habitatRecordSchema,
   itemEconomyRecordSchema,
   itemRecordSchema,
@@ -78,6 +80,7 @@ import {
   type FormIndexRecord,
   type GlasshouseExhibitRecord,
   type GymRecord,
+  type LeagueRecord,
   type RivalBattleRecord,
   type HabitatRecord,
   type ItemEconomyRecord,
@@ -175,6 +178,8 @@ export interface ContentSession {
   listVariantForms(): Promise<readonly VariantFormFact[]>;
   getGym(id: string): Promise<GymRecord>;
   listGyms(): Promise<readonly GymRecord[]>;
+  getLeagueRecord(id: string): Promise<LeagueRecord>;
+  listLeagueRecords(): Promise<readonly LeagueRecord[]>;
   getRivalBattle(id: string): Promise<RivalBattleRecord>;
   listRivalBattles(): Promise<readonly RivalBattleRecord[]>;
   getTrainerClass(id: string): Promise<TrainerClassRecord>;
@@ -387,6 +392,10 @@ export async function openContent(
       listFamily(VARIANT_FORMS_FAMILY_ID, variantFormFactSchema),
     getGym: (id) => loader.getRecord(GYMS_FAMILY_ID, id, gymRecordSchema),
     listGyms: () => listFamily(GYMS_FAMILY_ID, gymRecordSchema),
+    getLeagueRecord: (id) =>
+      loader.getRecord(LEAGUE_FAMILY_ID, id, leagueRecordSchema),
+    listLeagueRecords: () =>
+      listFamily(LEAGUE_FAMILY_ID, leagueRecordSchema),
     getRivalBattle: (id) =>
       loader.getRecord(RIVAL_BATTLES_FAMILY_ID, id, rivalBattleRecordSchema),
     listRivalBattles: () =>
@@ -644,6 +653,13 @@ export {
   loadGymCatalog,
   type GymCatalog,
 } from './world/gyms';
+export {
+  findLeagueAt,
+  findLeagueRecordAt,
+  leagueOpponents,
+  loadLeagueCatalog,
+  type LeagueCatalog,
+} from './world/league';
 export {
   findRivalAt,
   loadRivalCatalog,

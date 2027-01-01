@@ -1,0 +1,19 @@
+{
+  "id": "virizion-vent-third",
+  "target": {
+    "kind": "object",
+    "objectId": "virizion-vent-third",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.virizion",
+    "status": "active",
+    "beatId": "gale-run"
+  },
+  "handlerId": "legendary.virizion.gale-run",
+  "scriptId": "virizion-vent-third-script"
+}

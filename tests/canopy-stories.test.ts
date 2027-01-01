@@ -280,6 +280,10 @@ describe('The Mist Trail (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'walk-mist-trail' },
+      'legendary.cobalion': {
+        status: 'active',
+        beatId: 'herd-that-will-not-rest',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(TRAIL_FLAG);
@@ -294,6 +298,18 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'walk-mist-trail',
         objectives: [
           expect.objectContaining({ id: 'walk-mist-trail', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.cobalion',
+        category: 'legendary-mythical',
+        title: 'The Herd That Will Not Rest',
+        status: 'active',
+        beatId: 'herd-that-will-not-rest',
+        objectives: [
+          expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
+          expect.objectContaining({ id: 'read-the-outer-court', done: false }),
         ],
       }),
     ]);
@@ -364,6 +380,10 @@ describe('The Mist Trail (Request)', () => {
     state = cairn.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'set-upper-cairn' },
+      'legendary.cobalion': {
+        status: 'active',
+        beatId: 'herd-that-will-not-rest',
+      },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -397,6 +417,10 @@ describe('The Mist Trail (Request)', () => {
     state = reloaded.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'set-upper-cairn' },
+      'legendary.cobalion': {
+        status: 'active',
+        beatId: 'herd-that-will-not-rest',
+      },
     });
     expect(state.save?.flags).not.toContain('side.planters-promise.promise-read');
     expect(state.save?.player.money).toBe(moneyBefore + 1500);
@@ -926,11 +950,15 @@ describe('Canopy Reach story boundaries', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.cobalion',
       'legendary.mewtwo',
+      'legendary.terrakion',
+      'legendary.virizion',
       'mythical.diancie',
       'mythical.genesect',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.victini',
     ]);
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),

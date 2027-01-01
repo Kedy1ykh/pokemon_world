@@ -8,6 +8,7 @@ import type { SaveSnapshot } from '../save/snapshot';
 import type { ConditionFacts } from './condition';
 import { DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS } from './diancie-handlers';
 import { GENESECT_QUEST_HANDLER_IMPLEMENTATIONS } from './genesect-handlers';
+import { GEN5A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5a-handlers';
 import { MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS } from './meloetta-handlers';
 import { MEW_QUEST_HANDLER_IMPLEMENTATIONS } from './mew-handlers';
 import { MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS } from './mewtwo-handlers';
@@ -47,6 +48,7 @@ export type QuestHandlerImplementationRegistry = Readonly<
 export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementationRegistry =
   {
     ...DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN5A_QUEST_HANDLER_IMPLEMENTATIONS,
     ...MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GENESECT_QUEST_HANDLER_IMPLEMENTATIONS,
     ...MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS,
