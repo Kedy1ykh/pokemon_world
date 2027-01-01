@@ -1,0 +1,99 @@
+{
+  "id": "kestrel-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.spireward.first-marker-read"
+          },
+          {
+            "flag": "world.spireward.league-entrance-seen"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "You have read the First Marker and stood before the League complex."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The range has measured your breath and found it steady."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.spireward.first-marker-read"
+          },
+          {
+            "not": {
+              "flag": "world.spireward.league-entrance-seen"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "So you read the First Marker at the range foot."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The road remembers those who start at the bottom. Keep climbing."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.spireward.league-entrance-seen"
+          },
+          {
+            "not": {
+              "flag": "world.spireward.first-marker-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "You have reached the League complex at the Crown."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "Few come back down to the pass with their breath still even."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The pass gate and the trial bells are mine to keep."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "Climb when you are ready; the range will measure your breath."
+        }
+      ]
+    }
+  ]
+}

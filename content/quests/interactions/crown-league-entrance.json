@@ -1,0 +1,18 @@
+{
+  "id": "crown-league-entrance",
+  "target": {
+    "kind": "object",
+    "objectId": "crown-league-complex",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "crown"
+    }
+  },
+  "event": "enter",
+  "scriptId": "crown-league-entrance-script",
+  "effects": [
+    {
+      "setFlag": "world.spireward.league-entrance-seen"
+    }
+  ]
+}

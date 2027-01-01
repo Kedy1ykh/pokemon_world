@@ -65,6 +65,70 @@
       "objectId": "harborline-concord-surveyor-1",
       "trainerClassId": "concord-surveyor",
       "tier": "T2"
+    },
+    {
+      "id": "spireward-ridgewalker-1",
+      "zoneId": "spireward",
+      "subAreaId": "south-foot",
+      "objectId": "spireward-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-campsite-keeper-1",
+      "zoneId": "spireward",
+      "subAreaId": "south-foot",
+      "objectId": "spireward-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-duelist-1",
+      "zoneId": "spireward",
+      "subAreaId": "pass",
+      "objectId": "spireward-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-shrine-pilgrim-1",
+      "zoneId": "spireward",
+      "subAreaId": "pass",
+      "objectId": "spireward-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-field-naturalist-1",
+      "zoneId": "spireward",
+      "subAreaId": "upper-range",
+      "objectId": "spireward-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-relic-collector-1",
+      "zoneId": "spireward",
+      "subAreaId": "upper-range",
+      "objectId": "spireward-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-concord-surveyor-1",
+      "zoneId": "spireward",
+      "subAreaId": "crown",
+      "objectId": "spireward-concord-surveyor-1",
+      "trainerClassId": "concord-surveyor",
+      "tier": "T4"
+    },
+    {
+      "id": "spireward-archive-student-1",
+      "zoneId": "spireward",
+      "subAreaId": "crown",
+      "objectId": "spireward-archive-student-1",
+      "trainerClassId": "archive-student",
+      "tier": "T4"
     }
   ]
 }
