@@ -118,7 +118,7 @@ async function flag(id: string) {
 
 async function placementRecords(): Promise<TrainerPlacementRecord[]> {
   const ids = [...session.listRecordIds(TRAINER_PLACEMENTS_FAMILY_ID)].sort();
-  return Promise.all(
+  const records = await Promise.all(
     ids.map((id) =>
       session.getRecord(
         TRAINER_PLACEMENTS_FAMILY_ID,
@@ -127,6 +127,7 @@ async function placementRecords(): Promise<TrainerPlacementRecord[]> {
       ),
     ),
   );
+  return records.filter((record) => record.zoneId === 'harborline');
 }
 
 describe('Harborline maps and sites', () => {

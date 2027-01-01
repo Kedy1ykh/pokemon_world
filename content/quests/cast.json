@@ -181,6 +181,36 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "market-port-healer-script"
+    },
+    {
+      "id": "merrin",
+      "name": "Merrin",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 1,
+      "scriptId": "merrin-talk-script"
+    },
+    {
+      "id": "thistle",
+      "name": "Thistle",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "thistle-talk-script"
+    },
+    {
+      "id": "terraced-camp-shopkeeper",
+      "name": "Terraced Camp shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "terraced-camp-shop-script"
+    },
+    {
+      "id": "terraced-camp-healer",
+      "name": "Terraced Camp healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "terraced-camp-healing-script"
     }
   ]
 }

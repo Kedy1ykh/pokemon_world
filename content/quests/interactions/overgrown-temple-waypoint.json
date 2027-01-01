@@ -1,0 +1,18 @@
+{
+  "id": "overgrown-temple-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "overgrown-temple-waypoint",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "enter",
+  "scriptId": "overgrown-temple-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "overgrown-temple-waypoint"
+    }
+  ]
+}

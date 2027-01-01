@@ -1,0 +1,9 @@
+{
+  "id": "terraced-camp-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "terraced-camp-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

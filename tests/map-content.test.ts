@@ -67,6 +67,7 @@ describe('authored map sources compile to runtime scene data', () => {
     const mapIds = [
       'academy-library',
       'bog-sinkhole',
+      'canopy-cave',
       'drowned-bell',
       'harborlight',
       'haunted-grove',
@@ -80,6 +81,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'millrace-run',
       'moss-shrines',
       'old-barrow',
+      'overgrown-temple',
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
@@ -92,7 +94,11 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
       'sunken-lock',
+      'tanglefall',
       'tansy-gym',
+      'terraced-camp',
+      'terraced-camp-healing',
+      'terraced-camp-shop',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
