@@ -490,13 +490,17 @@ describe('production abilities bundle and loader', () => {
     expect(Object.keys(family('discoveries'))).toEqual([
       'deepreach-lost-hour',
       'frostveil-first-lantern',
+      'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.counting-posts',
+      'side.harborline-low-water-ledger',
+      'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
@@ -507,6 +511,8 @@ describe('production abilities bundle and loader', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
       'side.the-first-lantern',
       'side.tremor-log',
     ]);

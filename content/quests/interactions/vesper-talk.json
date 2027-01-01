@@ -5,5 +5,8 @@
     "castId": "vesper"
   },
   "event": "interact",
-  "scriptId": "vesper-talk-script"
+  "scriptId": "vesper-talk-script",
+  "effects": [
+    { "discoverQuest": "side.star-roof-chart" }
+  ]
 }

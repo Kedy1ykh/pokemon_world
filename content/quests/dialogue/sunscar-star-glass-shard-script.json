@@ -1,0 +1,18 @@
+{
+  "id": "sunscar-star-glass-shard-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.star-roof-chart" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A shard of dark star-glass lies half-buried here. Its edge still catches the light."
+        },
+        {
+          "kind": "line",
+          "text": "You lift it clear. It is one of the pieces Vesper described."
+        }
+      ]
+    }
+  ]
+}

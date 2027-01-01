@@ -22,8 +22,11 @@ import {
   buildBattleContent,
   constantRng,
   makeAbility,
+  makeBattleInit,
+  makeCombatant,
   makeMon,
   makeMove,
+  makeSide,
   sequenceRng,
   singleBattle,
 } from './support/battle-fixtures';
@@ -1006,6 +1009,55 @@ describe('passive modifiers', () => {
     expect(damage?.amount).toBe(
       Math.floor(active(normalEnd.state, 'player').maxHp / 8),
     );
+  });
+
+  it('does not restore a Poison-type holder that fainted during the turn', () => {
+    // Harborline's Maren gym fields a Poison-type Qwilfish with Black Sludge
+    // and a bench. A fainted holder is no longer on the field, so its
+    // end-of-turn item must not resurrect it while the battle continues.
+    const init = makeBattleInit({
+      kind: 'trainer',
+      player: makeSide([
+        makeCombatant({
+          instanceId: 'player-1',
+          speciesId: 'test-normal',
+          level: 50,
+          moves: [{ moveId: 'test-tackle' }],
+        }),
+      ]),
+      opponent: makeSide(
+        [
+          makeCombatant({
+            instanceId: 'opponent-1',
+            speciesId: 'test-poison',
+            level: 50,
+            currentHp: 1,
+            heldItemId: 'black-sludge',
+            moves: [{ moveId: 'test-tackle' }],
+          }),
+          makeCombatant({
+            instanceId: 'opponent-2',
+            speciesId: 'test-normal',
+            level: 50,
+            moves: [{ moveId: 'test-tackle' }],
+          }),
+        ],
+        { trainerName: 'Trainer Test', trainerKind: 'regular' },
+      ),
+    });
+    const started = createBattle(init, BATCH_CONTENT, constantRng(1));
+    const result = resolveTurn(
+      started.state,
+      { player: moveChoice('test-tackle'), opponent: PASS },
+      BATCH_CONTENT,
+      sequenceRng([1, 15]),
+    );
+    expect(result.state.opponent.party[0]?.fainted).toBe(true);
+    expect(
+      eventsOf(result.events, 'heal').some(
+        (event) => event.side === 'opponent' && event.source === 'item',
+      ),
+    ).toBe(false);
   });
 });
 

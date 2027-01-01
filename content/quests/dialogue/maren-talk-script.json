@@ -1,0 +1,35 @@
+{
+  "id": "maren-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "harborline-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "maren",
+          "text": "Steady as a buoy. Harborline's badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "maren",
+          "text": "The tide keeps no rematch. You have held your course."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "maren",
+          "text": "Tide's turning. Show me you can hold your course."
+        },
+        {
+          "kind": "line",
+          "speakerId": "maren",
+          "text": "Best my four Water Pokémon, and the Harborline badge is yours."
+        }
+      ]
+    }
+  ]
+}

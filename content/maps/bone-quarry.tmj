@@ -7164,6 +7164,49 @@
         },
         {
           "height": 16,
+          "id": 114,
+          "name": "bone-quarry-star-glass-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-glass shard"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bone-quarry-star-glass-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.sunscar.star-glass.2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 176
+        },
+        {
+          "height": 16,
           "id": 32,
           "name": "bone-quarry-wild-004",
           "properties": [
@@ -9877,7 +9920,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 114,
+  "nextobjectid": 115,
   "orientation": "orthogonal",
   "properties": [
     {

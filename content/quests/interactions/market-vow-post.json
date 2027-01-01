@@ -1,0 +1,17 @@
+{
+  "id": "market-vow-post",
+  "target": {
+    "kind": "object",
+    "objectId": "market-vow-post",
+    "site": { "zoneId": "harborline", "subAreaId": "market-port" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.harborline.vow-ribbons-returned" },
+      { "not": { "flag": "world.harborline.vow-post-restored" } }
+    ]
+  },
+  "scriptId": "market-vow-post-script",
+  "effects": [{ "setFlag": "world.harborline.vow-post-restored" }]
+}
