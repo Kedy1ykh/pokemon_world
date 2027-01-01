@@ -91,6 +91,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'fishing-hamlet',
       'fishing-hamlet-healing',
       'fishing-hamlet-shop',
+      'glasshouse',
       'harborlight',
       'haunted-grove',
       'hollowheart',

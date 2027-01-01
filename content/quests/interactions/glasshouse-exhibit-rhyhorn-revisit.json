@@ -1,0 +1,16 @@
+{
+  "id": "glasshouse-exhibit-rhyhorn-revisit",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-rhyhorn",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "flag": "world.harborline.glasshouse-exhibit-rhyhorn-viewed"
+  },
+  "scriptId": "glasshouse-exhibit-rhyhorn-revisit-script"
+}

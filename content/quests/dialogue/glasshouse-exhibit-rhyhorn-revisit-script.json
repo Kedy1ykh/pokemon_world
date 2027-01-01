@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-rhyhorn-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Rhyhorn exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Rhyhorn snorts once and settles back into the sun."
+        }
+      ]
+    }
+  ]
+}

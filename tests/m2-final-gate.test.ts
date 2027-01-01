@@ -99,7 +99,7 @@ describe('final M2 gate', () => {
         sliceHandlersUndeclared: 0,
         sliceHandlersUnimplemented: 0,
         slicePendingRoots: 0,
-        maps: 90,
+        maps: 91,
         quests: 12,
         shops: 15,
         fieldTasks: 4,

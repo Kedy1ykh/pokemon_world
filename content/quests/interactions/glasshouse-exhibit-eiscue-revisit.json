@@ -1,0 +1,16 @@
+{
+  "id": "glasshouse-exhibit-eiscue-revisit",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-eiscue",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "flag": "world.harborline.glasshouse-exhibit-eiscue-viewed"
+  },
+  "scriptId": "glasshouse-exhibit-eiscue-revisit-script"
+}

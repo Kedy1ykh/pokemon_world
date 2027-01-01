@@ -234,10 +234,10 @@ describe('quest content family registration', () => {
       counts: {
         quests: 12,
         cast: 65,
-        flags: 303,
-        dialogue: 221,
+        flags: 311,
+        dialogue: 237,
         discoveries: 4,
-        interactions: 333,
+        interactions: 349,
       },
     });
   });
