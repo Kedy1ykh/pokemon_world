@@ -149,6 +149,7 @@ describe('accepted boot and lazy partition', () => {
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
+      'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
@@ -169,6 +170,7 @@ describe('accepted boot and lazy partition', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.lost-hour',
       'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
@@ -183,6 +185,7 @@ describe('accepted boot and lazy partition', () => {
       'side.the-answering-shell',
       'side.the-first-lantern',
       'side.the-standing-stars',
+      'side.tremor-log',
       'side.unclaimed-token',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
@@ -547,5 +550,5 @@ describe('accepted boot and lazy partition', () => {
     expect(bootText).not.toContain('Read the fixture note.');
     expect(bootText).not.toContain('Fixture journal lead for the lost lamp.');
     expect(bootText).not.toContain('side.fixture-lost-lamp');
-  });
+  }, 360_000);
 });

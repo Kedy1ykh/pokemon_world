@@ -1,0 +1,13 @@
+{
+  "id": "emrys-file-log",
+  "target": { "kind": "npc", "castId": "emrys" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "side.tremor-log.readings-taken" },
+      { "not": { "flag": "world.deepreach.tremor-log-filed" } }
+    ]
+  },
+  "scriptId": "emrys-file-log-script",
+  "effects": [{ "setFlag": "world.deepreach.tremor-log-filed" }]
+}

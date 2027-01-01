@@ -439,6 +439,7 @@ describe('production moves bundle and loader', () => {
     expect(Object.keys(family('discoveries'))).toEqual([
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
+      'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
@@ -459,6 +460,7 @@ describe('production moves bundle and loader', () => {
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
+      'side.lost-hour',
       'side.mist-trail',
       'side.moss-clock',
       'side.naming-the-winter',
@@ -473,6 +475,7 @@ describe('production moves bundle and loader', () => {
       'side.the-answering-shell',
       'side.the-first-lantern',
       'side.the-standing-stars',
+      'side.tremor-log',
       'side.unclaimed-token',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',

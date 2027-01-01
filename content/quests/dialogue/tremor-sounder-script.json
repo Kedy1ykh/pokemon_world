@@ -1,0 +1,19 @@
+{
+  "id": "tremor-sounder-script",
+  "variants": [
+    {
+      "id": "sounder",
+      "budgetFor": [{ "questId": "side.tremor-log" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You knock the brass sounder. A low, steady note rolls out and fades into the stone."
+        },
+        {
+          "kind": "line",
+          "text": "The count holds. Whatever the Underthroat is doing, this sounder hears it true."
+        }
+      ]
+    }
+  ]
+}
