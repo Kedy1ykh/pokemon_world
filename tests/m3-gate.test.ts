@@ -50,9 +50,9 @@ describe('M3 content-complete gate', () => {
     expect(report.issues).toContainEqual(
       expect.objectContaining({
         code: 'M3-GAP',
-        location: 'm3.maps.subAreas',
-        expected: 57,
-        actual: 57,
+        location: 'm3.gyms',
+        expected: 8,
+        actual: 4,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -92,7 +92,7 @@ describe('M3 content-complete gate', () => {
         families: {
           'field-tasks': 4,
           'glasshouse-exhibits': 8,
-          gyms: 3,
+          gyms: 4,
           league: 0,
           'rival-battles': 1,
           'trainer-classes': 12,
@@ -101,12 +101,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 53, confrontationRooms: 1 },
-        lairs: 39,
+        maps: { subAreas: 57, confrontationRooms: 1 },
+        lairs: 42,
         seamLayers: 0,
         waypoints: 60,
-        quests: { legendaryMythical: 1, side: 11, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 27, supportingStates: 82, battle: 3 },
+        quests: { legendaryMythical: 1, side: 13, main: 0, mainBeats: 0, miniBosses: 3 },
+        cast: { supporting: 27, supportingStates: 82, battle: 4 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -137,7 +137,7 @@ describe('M3 content-complete gate', () => {
     // The merged wave-1/2 field zones now close the maps, lairs, and waypoint
     // categories, and the merged story families close their side-quest gaps.
     // Gyms, side quests, League, rival, Seam, and battle-cast families remain open.
-    expect(report.gaps.length).toBe(22);
+    expect(report.gaps.length).toBe(21);
   });
 
   it('rejects every pair of gate modes', () => {

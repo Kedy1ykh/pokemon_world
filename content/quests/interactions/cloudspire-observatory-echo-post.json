@@ -1,0 +1,38 @@
+{
+  "id": "cloudspire-observatory-echo-post",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-observatory-echo-post",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.the-answering-shell",
+        "status": "active",
+        "beatId": "hang-the-shell"
+      },
+      {
+        "flag": "world.skyreach.wind-shell-taken"
+      },
+      {
+        "flag": "world.skyreach.sky-ruins-route-read"
+      },
+      {
+        "not": {
+          "flag": "world.skyreach.echo-shell-hung"
+        }
+      }
+    ]
+  },
+  "scriptId": "cloudspire-observatory-echo-post-script",
+  "effects": [
+    {
+      "setFlag": "world.skyreach.echo-shell-hung"
+    }
+  ]
+}

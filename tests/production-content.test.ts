@@ -844,6 +844,7 @@ describe('production bundle and loader', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'skyreach-answering-shell',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
@@ -857,7 +858,9 @@ describe('production bundle and loader', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.the-answering-shell',
       'side.the-first-lantern',
+      'side.the-standing-stars',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

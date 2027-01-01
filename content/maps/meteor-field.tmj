@@ -11462,6 +11462,44 @@
           "width": 16,
           "x": 864,
           "y": 32
+        },
+        {
+          "height": 16,
+          "id": 147,
+          "name": "meteor-field-drift-plate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drift plate"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "meteor-field-drift-plate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 544
         }
       ],
       "opacity": 1,
@@ -11472,7 +11510,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 147,
+  "nextobjectid": 148,
   "orientation": "orthogonal",
   "properties": [
     {

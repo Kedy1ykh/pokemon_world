@@ -881,7 +881,7 @@ describe('Frostveil ticket boundaries', () => {
     ).toHaveLength(12);
   });
 
-  it('links Snowbound Ruins to the existing Spireward Pass and Wayfarer Written Stair as R18 and R17 and skips the absent R19 target', async () => {
+  it('links Snowbound Ruins to the existing Spireward Pass and Wayfarer Written Stair as R18 and R17 and to the Skyreach Cloudspire Observatory as R19', async () => {
     const snowbound = await content.session.getMap('snowbound-ruins');
     const pass = await content.session.getMap('pass');
     expect(snowbound.objects).toContainEqual(
@@ -945,9 +945,38 @@ describe('Frostveil ticket boundaries', () => {
     expect(writtenStair.spawns.map((spawn) => spawn.anchorId)).toContain(
       'written-stair-from-snowbound-ruins',
     );
-    // R19 (Skyreach Cloudspire Observatory) still targets an unauthored map,
-    // so this ticket adds no link for it.
-    const mapIds = new Set(content.session.listMapIds());
-    expect(mapIds.has('cloudspire-observatory')).toBe(false);
+    // R19 (Skyreach Cloudspire Observatory) landed with the M3-36 field
+    // content, so the high trail now closes its link in both directions.
+    const observatory = await content.session.getMap('cloudspire-observatory');
+    expect(snowbound.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'transition',
+        id: 'snowbound-ruins-to-cloudspire-observatory',
+        trigger: 'enter',
+        target: {
+          zoneId: 'skyreach',
+          subAreaId: 'cloudspire-observatory',
+          anchorId: 'cloudspire-observatory-from-snowbound-ruins',
+        },
+      }),
+    );
+    expect(observatory.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'transition',
+        id: 'cloudspire-observatory-to-snowbound-ruins',
+        trigger: 'enter',
+        target: {
+          zoneId: 'frostveil',
+          subAreaId: 'snowbound-ruins',
+          anchorId: 'snowbound-ruins-from-cloudspire-observatory',
+        },
+      }),
+    );
+    expect(snowbound.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'snowbound-ruins-from-cloudspire-observatory',
+    );
+    expect(observatory.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'cloudspire-observatory-from-snowbound-ruins',
+    );
   });
 });

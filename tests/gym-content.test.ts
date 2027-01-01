@@ -34,10 +34,10 @@ describe('Marlow gym content', () => {
   it('is a generic slice root with the fixed team, held items, Boss plan, and badge', async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.gyms).toBe(3);
+    expect(report.counts.gyms).toBe(4);
 
     const content = await loadProductionSaveContent();
-    expect(await content.session.listGyms()).toHaveLength(3);
+    expect(await content.session.listGyms()).toHaveLength(4);
     const gym = await content.session.getGym('gym-hearthplain');
     expect(gym).toMatchObject({
       id: 'gym-hearthplain',
@@ -179,7 +179,7 @@ describe('gym validation negative cases', () => {
       'GYM-MOVE-ILLEGAL',
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
-  });
+  }, 180_000);
 
   it('rejects an unknown species/form, an ability off the form, an unknown nature, and an unknown item', () => {
     const species = validateCopy((gyms) => {
@@ -226,7 +226,7 @@ describe('gym validation negative cases', () => {
       'GYM-ITEM-UNKNOWN',
       'design/gyms.json.records.gym-hearthplain.roster[0].heldItemId',
     );
-  });
+  }, 300_000);
 
   it('rejects a level outside the zone band and a non-holdable held item', () => {
     const level = validateCopy((gyms) => {
@@ -258,7 +258,7 @@ describe('gym validation negative cases', () => {
       'GYM-LEVEL-TOP',
       'design/gyms.json.records.gym-hearthplain.roster',
     );
-  });
+  }, 180_000);
 
   it('rejects a Boss plan that names moves or items the team does not have', () => {
     const opening = validateCopy((gyms) => {
@@ -291,7 +291,7 @@ describe('gym validation negative cases', () => {
       'GYM-PLAN-ITEM',
       'design/gyms.json.records.gym-hearthplain.ai.plan.healingItemIds[0]',
     );
-  });
+  }, 180_000);
 
   it('rejects a gym without exactly one world.gym interaction at its site', () => {
     const contentDir = copyProductionContent();

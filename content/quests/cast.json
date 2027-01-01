@@ -104,6 +104,13 @@
       "scriptId": "niv-talk-script"
     },
     {
+      "id": "ciel",
+      "name": "Ciel",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "ciel-talk-script"
+    },
+    {
       "id": "hollowheart-shopkeeper",
       "name": "Hollowheart shopkeeper",
       "kind": "one-off",
