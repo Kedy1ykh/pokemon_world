@@ -875,6 +875,7 @@ describe('Frostveil ticket boundaries', () => {
       'gym-glimmerwood',
       'gym-harborline',
       'gym-hearthplain',
+      'gym-sunscar',
     ]);
     expect(await content.session.listRivalBattles()).toHaveLength(1);
     expect(

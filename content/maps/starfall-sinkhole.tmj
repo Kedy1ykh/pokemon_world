@@ -7254,6 +7254,130 @@
         },
         {
           "height": 16,
+          "id": 117,
+          "name": "starfall-sinkhole-star-glass-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-glass shard"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "starfall-sinkhole-star-glass-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.sunscar.star-glass.3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 118,
+          "name": "starfall-sinkhole-star-plinth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose star-plinth"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "starfall-sinkhole-star-plinth"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.sunscar.star-plinth-set"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 119,
+          "name": "starfall-sinkhole-star-plinth-set",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Set star-plinth"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "side.star-socket.star-iron-set"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 192
+        },
+        {
+          "height": 16,
           "id": 35,
           "name": "starfall-sinkhole-wild-004",
           "properties": [
@@ -9967,7 +10091,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 117,
+  "nextobjectid": 120,
   "orientation": "orthogonal",
   "properties": [
     {

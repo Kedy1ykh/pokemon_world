@@ -54,6 +54,7 @@ const SUNSCAR_MAPS = [
   'bone-quarry',
   'oasis-town-shop',
   'oasis-town-healing',
+  'bram-gym',
 ] as const;
 
 const FIELD_MAPS = [
@@ -172,7 +173,7 @@ function reachableTiles(record: RuntimeMapRecord): Set<string> {
 }
 
 describe('Sunscar maps, sites, and internal links', () => {
-  it('authors the four sub-areas and two service interiors with their accepted sites', async () => {
+  it('authors the four sub-areas, two service interiors, and the gym venue with their accepted sites', async () => {
     const expected: Record<
       string,
       { subAreaId: string; environment: string; sites: string[] }
@@ -180,7 +181,7 @@ describe('Sunscar maps, sites, and internal links', () => {
       'oasis-town': {
         subAreaId: 'oasis-town',
         environment: 'town',
-        sites: ['waypoint', 'shop', 'healing-service', 'fossil-lab', 'poi'],
+        sites: ['waypoint', 'shop', 'healing-service', 'fossil-lab', 'poi', 'gym'],
       },
       'starfall-sinkhole': {
         subAreaId: 'starfall-sinkhole',
@@ -207,6 +208,11 @@ describe('Sunscar maps, sites, and internal links', () => {
         environment: 'interior',
         sites: ['healing-service'],
       },
+      'bram-gym': {
+        subAreaId: 'bram-gym',
+        environment: 'interior',
+        sites: ['gym'],
+      },
     };
     for (const id of SUNSCAR_MAPS) {
       const record = await map(id);
@@ -219,13 +225,17 @@ describe('Sunscar maps, sites, and internal links', () => {
       expect(siteKinds(record), id).toEqual(
         expect.arrayContaining(sites),
       );
-      expect(
-        record.objects.some(
-          (object) => object.kind === 'site' && object.siteKind === 'gym',
-        ),
-        id,
-      ).toBe(false);
     }
+    // The story ticket (#186) adds exactly one gym venue to the zone; the
+    // other Sunscar maps carry no gym site.
+    const gymMaps = (
+      await Promise.all(SUNSCAR_MAPS.map((id) => map(id)))
+    ).filter((record) =>
+      record.objects.some(
+        (object) => object.kind === 'site' && object.siteKind === 'gym',
+      ),
+    );
+    expect(gymMaps.map((record) => record.id)).toEqual(['oasis-town', 'bram-gym']);
   });
 
   it('places the three lairs, four waypoints, route stone, field heal, landmark, and fossil lab', async () => {
@@ -656,38 +666,29 @@ describe('Sunscar supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
       }
     }
+    // The story ticket (#186) re-keys the two zone voices to their stories,
+    // keeping the 4/2 state caps. The field flags remain declared world facts.
     const vesperConditions = Object.fromEntries(
       vesperScript.variants
         .filter((variant) => variant.id !== 'base')
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(vesperConditions).toEqual({
+      request: { questStatus: 'side.star-roof-chart', status: 'active' },
+      mystery: { questStatus: 'side.star-socket', status: 'active' },
       world: {
-        all: [
-          { flag: 'world.sunscar.starfall-rim-seen' },
-          { flag: 'world.sunscar.sun-tombs-route-read' },
-        ],
-      },
-      mystery: {
-        all: [
-          { flag: 'world.sunscar.starfall-rim-seen' },
-          { not: { flag: 'world.sunscar.sun-tombs-route-read' } },
-        ],
-      },
-      request: {
-        all: [
-          { flag: 'world.sunscar.sun-tombs-route-read' },
-          { not: { flag: 'world.sunscar.starfall-rim-seen' } },
+        any: [
+          { questStatus: 'side.star-roof-chart', status: 'complete' },
+          { questStatus: 'side.star-socket', status: 'complete' },
         ],
       },
     });
     expect(
       tobinScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: 'world.sunscar.fossil-lab-labelled' });
+    ).toEqual({ flag: 'side.star-roof-chart.chart-refitted' });
 
     for (const id of ['vesper', 'tobin']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -917,21 +918,32 @@ describe('Sunscar ordinary trainers', () => {
 });
 
 describe('Sunscar ticket boundaries', () => {
-  it('authors no Sunscar quest, gym, field task, or rival content', async () => {
+  it('authors the two side stories and the gym only, with no field task or rival content', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
       ),
     );
+    const zoneQuests = quests.filter(
+      (quest) => 'zoneId' in quest && quest.zoneId === 'sunscar',
+    );
+    expect(zoneQuests.map((quest) => quest.id).sort()).toEqual([
+      'side.star-roof-chart',
+      'side.star-socket',
+    ]);
+    for (const quest of zoneQuests) {
+      expect(quest.kind).toBe('side');
+      if (quest.kind === 'side') {
+        expect(quest.shape).not.toBe('site-trial');
+        expect(quest.miniBoss).toBeUndefined();
+      }
+    }
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'sunscar',
-      ),
-    ).toEqual([]);
-    expect(
-      (await session.listGyms()).every((gym) => gym.zoneId !== 'sunscar'),
-    ).toBe(true);
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'sunscar')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-sunscar']);
     expect(
       Object.values(services.fieldTasks).filter(
         (task) => task.zoneId === 'sunscar',

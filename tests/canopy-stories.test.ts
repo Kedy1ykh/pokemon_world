@@ -941,6 +941,7 @@ describe('Canopy Reach story boundaries', () => {
       'gym-glimmerwood',
       'gym-harborline',
       'gym-hearthplain',
+      'gym-sunscar',
     ]);
     expect(await content.session.listRivalBattles()).toHaveLength(1);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(
