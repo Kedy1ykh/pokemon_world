@@ -2589,6 +2589,673 @@
       "id": "mythical.mew.ancestor-found",
       "owner": "mythical.mew",
       "initial": false
+    },
+    {
+      "id": "world.league.admitted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.hale.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.rook.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.oriel.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.linnet.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.league.tarn.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.lamp-first-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.lamp-second-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.lamp-third-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.flame-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.old-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.victini.pass-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.victini.gift-first-given",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-gift-first"
+    },
+    {
+      "id": "mythical.victini.gift-first-kept",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-gift-first"
+    },
+    {
+      "id": "mythical.victini.gift-second-given",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-gift-second"
+    },
+    {
+      "id": "mythical.victini.gift-second-kept",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-gift-second"
+    },
+    {
+      "id": "mythical.victini.gift-third-given",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-gift-third"
+    },
+    {
+      "id": "mythical.victini.gift-third-kept",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-gift-third"
+    },
+    {
+      "id": "mythical.victini.lamp-first-lit",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-lamp-first"
+    },
+    {
+      "id": "mythical.victini.lamp-first-dimmed",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-lamp-first"
+    },
+    {
+      "id": "mythical.victini.lamp-second-lit",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-lamp-second"
+    },
+    {
+      "id": "mythical.victini.lamp-second-dimmed",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-lamp-second"
+    },
+    {
+      "id": "mythical.victini.lamp-third-lit",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-lamp-third"
+    },
+    {
+      "id": "mythical.victini.lamp-third-dimmed",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-lamp-third"
+    },
+    {
+      "id": "mythical.victini.return-first-held",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-return-first"
+    },
+    {
+      "id": "mythical.victini.return-first-unheld",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-return-first"
+    },
+    {
+      "id": "mythical.victini.return-second-held",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-return-second"
+    },
+    {
+      "id": "mythical.victini.return-second-unheld",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-return-second"
+    },
+    {
+      "id": "mythical.victini.return-third-held",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-return-third"
+    },
+    {
+      "id": "mythical.victini.return-third-unheld",
+      "owner": "mythical.victini",
+      "initial": false,
+      "group": "victini-return-third"
+    },
+    {
+      "id": "mythical.victini.given-victory",
+      "owner": "mythical.victini",
+      "initial": false
+    },
+    {
+      "id": "mythical.victini.pass-returned",
+      "owner": "mythical.victini",
+      "initial": false
+    },
+    {
+      "id": "mythical.victini.liberty-grotto-open",
+      "owner": "mythical.victini",
+      "initial": false
+    },
+    {
+      "id": "mythical.victini.festival-returned",
+      "owner": "mythical.victini",
+      "initial": false
+    },
+    {
+      "id": "world.cobalion.grove-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cobalion.vigil-stone-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cobalion.sanctuary-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.cobalion.standing-first-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-standing-first"
+    },
+    {
+      "id": "legendary.cobalion.standing-first-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-standing-first"
+    },
+    {
+      "id": "legendary.cobalion.standing-second-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-standing-second"
+    },
+    {
+      "id": "legendary.cobalion.standing-second-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-standing-second"
+    },
+    {
+      "id": "legendary.cobalion.standing-third-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-standing-third"
+    },
+    {
+      "id": "legendary.cobalion.standing-third-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-standing-third"
+    },
+    {
+      "id": "legendary.cobalion.command-stand-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-command-stand"
+    },
+    {
+      "id": "legendary.cobalion.command-stand-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-command-stand"
+    },
+    {
+      "id": "legendary.cobalion.command-shelter-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-command-shelter"
+    },
+    {
+      "id": "legendary.cobalion.command-shelter-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-command-shelter"
+    },
+    {
+      "id": "legendary.cobalion.command-follow-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-command-follow"
+    },
+    {
+      "id": "legendary.cobalion.command-follow-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-command-follow"
+    },
+    {
+      "id": "legendary.cobalion.rubbing-first-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-rubbing-first"
+    },
+    {
+      "id": "legendary.cobalion.rubbing-first-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-rubbing-first"
+    },
+    {
+      "id": "legendary.cobalion.rubbing-second-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-rubbing-second"
+    },
+    {
+      "id": "legendary.cobalion.rubbing-second-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-rubbing-second"
+    },
+    {
+      "id": "legendary.cobalion.rubbing-third-held",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-rubbing-third"
+    },
+    {
+      "id": "legendary.cobalion.rubbing-third-unheld",
+      "owner": "legendary.cobalion",
+      "initial": false,
+      "group": "cobalion-rubbing-third"
+    },
+    {
+      "id": "legendary.cobalion.still-command",
+      "owner": "legendary.cobalion",
+      "initial": false
+    },
+    {
+      "id": "legendary.cobalion.herd-sheltered",
+      "owner": "legendary.cobalion",
+      "initial": false
+    },
+    {
+      "id": "legendary.cobalion.standing-hall-open",
+      "owner": "legendary.cobalion",
+      "initial": false
+    },
+    {
+      "id": "legendary.cobalion.vigil-read",
+      "owner": "legendary.cobalion",
+      "initial": false
+    },
+    {
+      "id": "legendary.cobalion.seal-released",
+      "owner": "legendary.cobalion",
+      "initial": false
+    },
+    {
+      "id": "legendary.cobalion.herd-settled",
+      "owner": "legendary.cobalion",
+      "initial": false
+    },
+    {
+      "id": "world.terrakion.forge-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terrakion.collapse-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terrakion.track-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terrakion.oath-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.cave-in-first-cleared",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-cave-in-first"
+    },
+    {
+      "id": "legendary.terrakion.cave-in-first-uncleared",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-cave-in-first"
+    },
+    {
+      "id": "legendary.terrakion.cave-in-second-cleared",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-cave-in-second"
+    },
+    {
+      "id": "legendary.terrakion.cave-in-second-uncleared",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-cave-in-second"
+    },
+    {
+      "id": "legendary.terrakion.cave-in-third-cleared",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-cave-in-third"
+    },
+    {
+      "id": "legendary.terrakion.cave-in-third-uncleared",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-cave-in-third"
+    },
+    {
+      "id": "legendary.terrakion.shield-first-held",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-shield-first"
+    },
+    {
+      "id": "legendary.terrakion.shield-first-unheld",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-shield-first"
+    },
+    {
+      "id": "legendary.terrakion.shield-second-held",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-shield-second"
+    },
+    {
+      "id": "legendary.terrakion.shield-second-unheld",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-shield-second"
+    },
+    {
+      "id": "legendary.terrakion.shield-third-held",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-shield-third"
+    },
+    {
+      "id": "legendary.terrakion.shield-third-unheld",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-shield-third"
+    },
+    {
+      "id": "legendary.terrakion.gate-shield-held",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-gate-shield"
+    },
+    {
+      "id": "legendary.terrakion.gate-shield-unheld",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-gate-shield"
+    },
+    {
+      "id": "legendary.terrakion.gate-break-held",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-gate-break"
+    },
+    {
+      "id": "legendary.terrakion.gate-break-unheld",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-gate-break"
+    },
+    {
+      "id": "legendary.terrakion.gate-carry-held",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-gate-carry"
+    },
+    {
+      "id": "legendary.terrakion.gate-carry-unheld",
+      "owner": "legendary.terrakion",
+      "initial": false,
+      "group": "terrakion-gate-carry"
+    },
+    {
+      "id": "legendary.terrakion.small-first-freed",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.small-second-freed",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.shielded-small",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.small-last-freed",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.passage-opened",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.gate-open",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "legendary.terrakion.small-returned",
+      "owner": "legendary.terrakion",
+      "initial": false
+    },
+    {
+      "id": "world.virizion.grove-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.virizion.scorch-fans-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.virizion.hoof-traces-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.virizion.mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.virizion.path-first-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-path-first"
+    },
+    {
+      "id": "legendary.virizion.path-first-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-path-first"
+    },
+    {
+      "id": "legendary.virizion.path-second-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-path-second"
+    },
+    {
+      "id": "legendary.virizion.path-second-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-path-second"
+    },
+    {
+      "id": "legendary.virizion.path-third-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-path-third"
+    },
+    {
+      "id": "legendary.virizion.path-third-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-path-third"
+    },
+    {
+      "id": "legendary.virizion.vent-first-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-vent-first"
+    },
+    {
+      "id": "legendary.virizion.vent-first-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-vent-first"
+    },
+    {
+      "id": "legendary.virizion.vent-second-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-vent-second"
+    },
+    {
+      "id": "legendary.virizion.vent-second-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-vent-second"
+    },
+    {
+      "id": "legendary.virizion.vent-third-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-vent-third"
+    },
+    {
+      "id": "legendary.virizion.vent-third-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-vent-third"
+    },
+    {
+      "id": "legendary.virizion.gate-horn-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-gate-horn"
+    },
+    {
+      "id": "legendary.virizion.gate-horn-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-gate-horn"
+    },
+    {
+      "id": "legendary.virizion.gate-leaf-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-gate-leaf"
+    },
+    {
+      "id": "legendary.virizion.gate-leaf-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-gate-leaf"
+    },
+    {
+      "id": "legendary.virizion.gate-hoof-held",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-gate-hoof"
+    },
+    {
+      "id": "legendary.virizion.gate-hoof-unheld",
+      "owner": "legendary.virizion",
+      "initial": false,
+      "group": "virizion-gate-hoof"
+    },
+    {
+      "id": "legendary.virizion.gale-run",
+      "owner": "legendary.virizion",
+      "initial": false
+    },
+    {
+      "id": "legendary.virizion.herd-shielded",
+      "owner": "legendary.virizion",
+      "initial": false
+    },
+    {
+      "id": "legendary.virizion.gale-gallery-open",
+      "owner": "legendary.virizion",
+      "initial": false
+    },
+    {
+      "id": "legendary.virizion.vigil-of-green",
+      "owner": "legendary.virizion",
+      "initial": false
+    },
+    {
+      "id": "legendary.virizion.gallery-gate-open",
+      "owner": "legendary.virizion",
+      "initial": false
+    },
+    {
+      "id": "legendary.virizion.root-fire-out",
+      "owner": "legendary.virizion",
+      "initial": false
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "id": "virizion-path-second",
+  "target": {
+    "kind": "object",
+    "objectId": "virizion-path-second",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.virizion",
+    "status": "active",
+    "beatId": "three-quick-paths"
+  },
+  "handlerId": "legendary.virizion.quick-paths",
+  "scriptId": "virizion-path-second-script"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "virizion-gate-horn-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.gate-horn-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The horn emblem seats in the gate; a green root light wakes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate refuses the order; set horn, leaf, hoof as the root-carvings show."
+        }
+      ]
+    }
+  ]
+}

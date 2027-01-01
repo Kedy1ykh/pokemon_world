@@ -12,6 +12,7 @@ import {
   type BattleStyle,
   type GameContent,
   type GymRecord,
+  type LeagueRecord,
   type PokemonGender,
   type RivalBattleRecord,
   type SaveSnapshot,
@@ -229,6 +230,82 @@ export interface BuildRivalBattleInitOptions {
   readonly content: BattleContent;
   /** Device battle style; Shift is the accepted default. */
   readonly style?: BattleStyle;
+}
+
+export interface BuildLeagueBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshot;
+  readonly opponent: LeagueRecord;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
+}
+
+/**
+ * Start one authored League gauntlet battle. The fixed team, levels, items,
+ * abilities, natures, moves, and Boss plan all come from the League record;
+ * the engine owns the doubled elite-four/champion prize and every rule
+ * (capture/Run refusal, Shift prompt, Boss AI). A future field-lead record is
+ * rejected here: it is built by the story battle seam, never as a League
+ * opponent.
+ */
+export function buildLeagueBattleInit(
+  options: BuildLeagueBattleInitOptions,
+): BattleInit | null {
+  const { battleId, save, opponent, game, content } = options;
+  const player = playerCombatants(save);
+  const activeIndex = activeLeadIndex(save.party.instances);
+  if (activeIndex < 0) return null;
+  if (
+    opponent.category !== 'elite-four' &&
+    opponent.category !== 'champion'
+  ) {
+    throw new Error(
+      `League opponent "${opponent.id}" must be elite-four or champion.`,
+    );
+  }
+  const seed = spawnSeed(`${battleId}|${opponent.id}`);
+  const party = opponent.roster.map((member, index) => {
+    if (game.progression.forms[member.formKey] === undefined) {
+      throw new Error(`Unknown League opponent form "${member.formKey}".`);
+    }
+    const moves = member.moves.map((moveId) => {
+      const move = content.moves[moveId];
+      if (move === undefined) {
+        throw new Error(`Unknown League opponent move "${moveId}".`);
+      }
+      return { moveId, pp: move.pp };
+    });
+    return {
+      instanceId: `league-${battleId}-${index + 1}`,
+      speciesId: member.speciesId,
+      formKey: member.formKey,
+      level: member.level,
+      abilityId: member.abilityId,
+      natureId: member.natureId,
+      gender: pickGender(
+        content,
+        member.speciesId,
+        spawnSeed(`${seed}|${index}`),
+      ),
+      moves,
+      heldItemId: member.heldItemId ?? null,
+    };
+  });
+  return {
+    battleId,
+    kind: 'trainer',
+    style: options.style ?? 'shift',
+    player: { party: player, activeIndex },
+    opponent: {
+      trainerName: opponent.trainerName,
+      trainerKind: opponent.category,
+      party,
+      activeIndex: 0,
+    },
+    ai: { tier: opponent.ai.tier, plan: opponent.ai.plan },
+  };
 }
 
 /**

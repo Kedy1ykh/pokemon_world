@@ -1,0 +1,7 @@
+{
+  "id": "league-oriel",
+  "target": { "kind": "npc", "castId": "oriel" },
+  "event": "interact",
+  "handlerId": "world.league",
+  "scriptId": "league-oriel-script"
+}

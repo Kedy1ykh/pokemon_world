@@ -1,0 +1,21 @@
+{
+  "id": "virizion-scorch-fans",
+  "target": {
+    "kind": "object",
+    "objectId": "virizion-scorch-fans",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "virizion-scorch-fans-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.virizion"
+    },
+    {
+      "setFlag": "world.virizion.scorch-fans-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "virizion-vent-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.vent-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You strike the first ember-vent at the spark's beat; the draft cuts and the vent closes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spark-line scatters past your strike; the vent resets."
+        }
+      ]
+    }
+  ]
+}
