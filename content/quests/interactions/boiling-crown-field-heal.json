@@ -1,0 +1,13 @@
+{
+  "id": "boiling-crown-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "boiling-crown-field-heal",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

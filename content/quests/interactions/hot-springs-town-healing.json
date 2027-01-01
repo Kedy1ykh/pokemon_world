@@ -1,0 +1,9 @@
+{
+  "id": "hot-springs-town-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "hot-springs-town-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}
