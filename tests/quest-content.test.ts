@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 32,
+        quests: 34,
         cast: 73,
-        flags: 419,
-        dialogue: 288,
+        flags: 447,
+        dialogue: 303,
         discoveries: 14,
-        interactions: 418,
+        interactions: 433,
       },
     });
   });
@@ -1041,6 +1041,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1063,10 +1066,27 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)).toMatchObject([
+      {
+        id: 'legendary.mewtwo.creators-echo',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.mewtwo.quiet-descent',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.mew.mirage-census',
+        scope: 'mythical.mew',
+        milestone: 'M3',
+      },
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

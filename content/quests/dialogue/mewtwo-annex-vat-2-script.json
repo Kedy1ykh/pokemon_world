@@ -1,0 +1,30 @@
+{
+  "id": "mewtwo-annex-vat-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mewtwo.vat-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mewtwo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second splice-vat closes. The echo's voices falter, then pick up the next entry."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The echo pushes back. The second vat is not ready to close; its clamp slips and it springs open."
+        }
+      ]
+    }
+  ]
+}

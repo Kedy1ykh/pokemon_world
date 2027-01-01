@@ -1,0 +1,21 @@
+{
+  "id": "mewtwo-annex-door",
+  "target": {
+    "kind": "object",
+    "objectId": "mewtwo-annex-door",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "scriptId": "mewtwo-annex-door-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.mewtwo"
+    },
+    {
+      "setFlag": "world.mewtwo.annex-door-read"
+    }
+  ]
+}

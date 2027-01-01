@@ -1,0 +1,30 @@
+{
+  "id": "mewtwo-echo-west-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mewtwo.echo-west-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mewtwo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The west echo crystal dims. The vault door hums, waiting for the east."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The west crystal flares and resets. The vault door stays shut; the ledgers say west before east."
+        }
+      ]
+    }
+  ]
+}
