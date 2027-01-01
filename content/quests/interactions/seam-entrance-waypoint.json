@@ -1,0 +1,18 @@
+{
+  "id": "seam-entrance-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "seam-entrance-waypoint",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "enter",
+  "scriptId": "seam-entrance-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "seam-entrance-waypoint"
+    }
+  ]
+}

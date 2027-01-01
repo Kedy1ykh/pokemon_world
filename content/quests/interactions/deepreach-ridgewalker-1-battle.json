@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-ridgewalker-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-ridgewalker-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "entrance-post"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

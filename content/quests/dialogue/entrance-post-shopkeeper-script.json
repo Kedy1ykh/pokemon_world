@@ -1,0 +1,14 @@
+{
+  "id": "entrance-post-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "entrance-post-shopkeeper",
+          "text": "The Deepreach shelves carry T4 stock: Beast Balls, the T4 travel goods, and the long-expedition supplies."
+        }
+      ]
+    }
+  ]
+}

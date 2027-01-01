@@ -1398,6 +1398,164 @@
       "id": "side.star-socket.star-iron-set",
       "owner": "side.star-socket",
       "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.frozen-lake",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.hot-springs",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.cold-sign.docks",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.winter-named",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.festival-ledger-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.ice-lantern-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.frostveil.festival-lantern-lit",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.naming-the-winter.signs-read",
+      "owner": "side.naming-the-winter",
+      "initial": false
+    },
+    {
+      "id": "side.naming-the-winter.winter-named",
+      "owner": "side.naming-the-winter",
+      "initial": false
+    },
+    {
+      "id": "side.the-first-lantern.lantern-found",
+      "owner": "side.the-first-lantern",
+      "initial": false
+    },
+    {
+      "id": "side.the-first-lantern.lantern-lit",
+      "owner": "side.the-first-lantern",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.underthroat-climbed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.sealed-ruin-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.crystal-gallery-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.deepreach-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-angler-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-angler-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
     }
   ]
 }

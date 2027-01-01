@@ -1,0 +1,13 @@
+{
+  "id": "seam-entrance-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Seam entrance waypoint settles onto your map.\nSomething below the chasm answers."
+        }
+      ]
+    }
+  ]
+}

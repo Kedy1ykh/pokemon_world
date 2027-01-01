@@ -1,0 +1,9 @@
+{
+  "id": "entrance-post-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "entrance-post-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

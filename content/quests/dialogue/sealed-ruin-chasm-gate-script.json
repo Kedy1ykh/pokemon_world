@@ -1,0 +1,17 @@
+{
+  "id": "sealed-ruin-chasm-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The chasm falls away toward the Seam."
+        },
+        {
+          "kind": "line",
+          "text": "Glide would carry you across."
+        }
+      ]
+    }
+  ]
+}

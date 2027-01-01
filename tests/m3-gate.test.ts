@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 48,
+        actual: 53,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -92,7 +92,7 @@ describe('M3 content-complete gate', () => {
         families: {
           'field-tasks': 4,
           'glasshouse-exhibits': 8,
-          gyms: 3,
+          gyms: 4,
           league: 0,
           'rival-battles': 1,
           'trainer-classes': 12,
@@ -101,12 +101,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 48, confrontationRooms: 1 },
-        lairs: 36,
+        maps: { subAreas: 53, confrontationRooms: 1 },
+        lairs: 39,
         seamLayers: 0,
-        waypoints: 50,
-        quests: { legendaryMythical: 1, side: 11, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 23, supportingStates: 70, battle: 3 },
+        waypoints: 56,
+        quests: { legendaryMythical: 1, side: 13, main: 0, mainBeats: 0, miniBosses: 3 },
+        cast: { supporting: 25, supportingStates: 76, battle: 4 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -134,9 +134,10 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category, and the
-    // merged Mirewood, Glimmerwood, and Sunscar field and story families
-    // (#167-#170, #175, #186) close their zone side-quest gaps.
-    expect(report.gaps.length).toBe(25);
+    // The full cry corpus closes the assets.audioSlots category, and the
+    // merged Mirewood, Glimmerwood, Frostveil, Deepreach, and Sunscar field
+    // and story families close their zone side-quest gaps.
+    expect(report.gaps.length).toBe(24);
   });
 
   it('rejects every pair of gate modes', () => {

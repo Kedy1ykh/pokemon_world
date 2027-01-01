@@ -1,0 +1,16 @@
+{
+  "id": "underground-lake-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "underground-lake-lair",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "swim-dive"
+  },
+  "scriptId": "underground-lake-lair-script"
+}
