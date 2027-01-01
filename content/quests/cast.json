@@ -413,6 +413,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "sunscar-healer-script"
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "bram-talk-script"
     }
   ]
 }

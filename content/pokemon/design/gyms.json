@@ -105,6 +105,79 @@
       ],
       "subAreaId": "tansy-gym",
       "zoneId": "glimmerwood"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "bulldoze",
+          "preferredMoveIds": [
+            "sucker-punch",
+            "sandstorm",
+            "bulldoze",
+            "knock-off",
+            "assurance",
+            "rollout",
+            "iron-head",
+            "mud-slap",
+            "dig",
+            "crunch",
+            "sand-tomb",
+            "stomp",
+            "strength",
+            "counter"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "sunscar-badge",
+      "id": "gym-sunscar",
+      "leader": {
+        "castId": "bram",
+        "trainerName": "Bram"
+      },
+      "name": "Bram's Gym",
+      "objectId": "bram",
+      "roster": [
+        {
+          "abilityId": "stamina",
+          "formKey": "mudbray",
+          "heldItemId": "eviolite",
+          "level": 26,
+          "moves": ["bulldoze", "stomp", "strength", "counter"],
+          "natureId": "impish",
+          "speciesId": "mudbray"
+        },
+        {
+          "abilityId": "sturdy",
+          "formKey": "donphan",
+          "heldItemId": "soft-sand",
+          "level": 26,
+          "moves": ["bulldoze", "knock-off", "assurance", "rollout"],
+          "natureId": "adamant",
+          "speciesId": "donphan"
+        },
+        {
+          "abilityId": "sand-stream",
+          "formKey": "hippopotas",
+          "heldItemId": "eviolite",
+          "level": 26,
+          "moves": ["dig", "crunch", "sand-tomb", "sandstorm"],
+          "natureId": "impish",
+          "speciesId": "hippopotas"
+        },
+        {
+          "abilityId": "tangling-hair",
+          "formKey": "dugtrio-alola",
+          "heldItemId": "soft-sand",
+          "level": 26,
+          "moves": ["iron-head", "bulldoze", "sucker-punch", "mud-slap"],
+          "natureId": "jolly",
+          "speciesId": "dugtrio"
+        }
+      ],
+      "subAreaId": "bram-gym",
+      "zoneId": "sunscar"
     }
   ],
   "schemaVersion": 1

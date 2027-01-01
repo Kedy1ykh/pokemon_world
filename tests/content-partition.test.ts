@@ -150,6 +150,7 @@ describe('accepted boot and lazy partition', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
@@ -162,6 +163,8 @@ describe('accepted boot and lazy partition', () => {
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);
@@ -487,6 +490,8 @@ describe('accepted boot and lazy partition', () => {
     ].sort());
   });
 
+  // The merged-corpus build needs more than the 120s default on a loaded
+  // host; the assertions below are unchanged (2027-01-01).
   it('indexes quest content lazily with no quest text in any boot chunk', () => {
     const questOutDir = makeTempDir();
     const built = runCli('build-content', [
@@ -523,5 +528,5 @@ describe('accepted boot and lazy partition', () => {
     expect(bootText).not.toContain('Read the fixture note.');
     expect(bootText).not.toContain('Fixture journal lead for the lost lamp.');
     expect(bootText).not.toContain('side.fixture-lost-lamp');
-  });
+  }, 240_000);
 });

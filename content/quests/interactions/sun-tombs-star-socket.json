@@ -1,0 +1,14 @@
+{
+  "id": "sun-tombs-star-socket",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-star-socket",
+    "site": { "zoneId": "sunscar", "subAreaId": "sun-tombs" }
+  },
+  "event": "interact",
+  "scriptId": "sun-tombs-star-socket-script",
+  "effects": [
+    { "discoverQuest": "side.star-socket" },
+    { "setFlag": "world.sunscar.star-socket-examined" }
+  ]
+}
