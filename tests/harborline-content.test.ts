@@ -136,7 +136,7 @@ describe('Harborline maps and sites', () => {
       'market-port': {
         subAreaId: 'market-port',
         environment: 'town',
-        sites: ['waypoint', 'shop', 'healing-service', 'poi'],
+        sites: ['waypoint', 'shop', 'healing-service', 'poi', 'gym'],
       },
       harborlight: {
         subAreaId: 'harborlight',
@@ -177,12 +177,12 @@ describe('Harborline maps and sites', () => {
       );
     }
     for (const id of HARBORLINE_MAPS) {
-      expect(
-        (await map(id)).objects.some(
+      const gyms = (await map(id)).objects
+        .filter(
           (object) => object.kind === 'site' && object.siteKind === 'gym',
-        ),
-        id,
-      ).toBe(false);
+        )
+        .map((object) => object.id);
+      expect(gyms, id).toEqual(id === 'market-port' ? ['market-gym'] : []);
     }
   });
 
@@ -944,19 +944,32 @@ describe('Harborline ordinary trainers', () => {
 });
 
 describe('Harborline ticket boundaries', () => {
-  it('authors no Harborline quest, gym, rival battle, or extra trainer class', async () => {
+  it('authors only the zone Request, Mystery, and Maren gym, with no Site trial, rival, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
       ),
     );
+    const harborlineQuests = quests.filter(
+      (quest) => 'zoneId' in quest && quest.zoneId === 'harborline',
+    );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'harborline',
-      ),
-    ).toEqual([]);
-    expect((await session.listGyms()).every((gym) => gym.zoneId !== 'harborline')).toBe(true);
+      harborlineQuests.map((quest) => quest.id).sort(),
+    ).toEqual([
+      'side.harborline-low-water-ledger',
+      'side.harborline-vow-post',
+    ]);
+    for (const quest of harborlineQuests) {
+      if (quest.kind !== 'side') throw new Error('Expected a side quest.');
+      expect(quest.shape).not.toBe('site-trial');
+      expect(quest.miniBoss).toBeUndefined();
+    }
+    expect(
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'harborline')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-harborline']);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
     expect(await session.listRivalBattles()).toHaveLength(1);
   });
