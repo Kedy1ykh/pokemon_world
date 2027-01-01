@@ -1,0 +1,9 @@
+{
+  "id": "terraced-camp-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "terraced-camp-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

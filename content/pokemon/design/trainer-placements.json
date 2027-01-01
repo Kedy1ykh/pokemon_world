@@ -67,6 +67,70 @@
       "tier": "T2"
     },
     {
+      "id": "canopy-campsite-keeper-1",
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp",
+      "objectId": "canopy-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-ridgewalker-1",
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp",
+      "objectId": "canopy-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-angler-1",
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall",
+      "objectId": "canopy-angler-1",
+      "trainerClassId": "angler",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-field-naturalist-1",
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall",
+      "objectId": "canopy-field-naturalist-1",
+      "trainerClassId": "field-naturalist",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-relic-collector-1",
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave",
+      "objectId": "canopy-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-tinker-1",
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave",
+      "objectId": "canopy-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-shrine-pilgrim-1",
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple",
+      "objectId": "canopy-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T3"
+    },
+    {
+      "id": "canopy-storyteller-1",
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple",
+      "objectId": "canopy-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T3"
+    },
+    {
       "id": "cinder-caldera-duelist-1",
       "zoneId": "cinder-caldera",
       "subAreaId": "hot-springs-town",
