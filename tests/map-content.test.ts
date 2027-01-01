@@ -66,6 +66,7 @@ describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
       'academy-library',
+      'academy-library-sealed-annex',
       'ash-shrine',
       'aurora-spire',
       'bog-sinkhole',
@@ -82,6 +83,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'crown-healing',
       'crown-shop',
       'crystal-gallery',
+      'crystal-gallery-clones-cradle',
       'dead-line',
       'dig-camp',
       'dig-camp-healing',
@@ -110,6 +112,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'industrial-town-healing',
       'industrial-town-shop',
       'island-shrines',
+      'island-shrines-ninth-island',
       'kett-gym',
       'lava-tubes',
       'lunar-solar-observatory',

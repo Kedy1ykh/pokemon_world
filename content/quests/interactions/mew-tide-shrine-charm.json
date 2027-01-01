@@ -1,0 +1,19 @@
+{
+  "id": "mew-tide-shrine-charm",
+  "target": {
+    "kind": "object",
+    "objectId": "mew-tide-shrine-charm",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.mew",
+    "status": "active",
+    "beatId": "mirage-census"
+  },
+  "handlerId": "mythical.mew.mirage-census",
+  "scriptId": "mew-tide-shrine-charm-script"
+}

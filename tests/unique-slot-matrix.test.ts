@@ -1912,16 +1912,18 @@ describe('U1–U21 content-derived uniqueness matrix', () => {
     const u3 = matrix.rows.find((row) => row.id === 'U3')!;
     expect(u3.pendingContentIds).toEqual([...uniqueSpecies].sort());
     const u17 = matrix.rows.find((row) => row.id === 'U17')!;
+    const scopeQuestIds = new Set(matrix.scope.questIds);
     expect(u17.pendingContentIds).toEqual(
       [...uniqueSpecies]
-        .filter(
-          (speciesId) =>
-            !Object.values(quests.quests).some(
-              (quest) =>
-                quest.kind === 'legendary-mythical' &&
-                quest.speciesId === speciesId,
-            ),
-        )
+        .flatMap((speciesId) => {
+          const quest = Object.values(quests.quests).find(
+            (candidate) =>
+              candidate.kind === 'legendary-mythical' &&
+              candidate.speciesId === speciesId,
+          );
+          if (quest === undefined) return [speciesId];
+          return scopeQuestIds.has(quest.id) ? [] : [quest.id];
+        })
         .sort(),
     );
     const u18 = matrix.rows.find((row) => row.id === 'U18')!;

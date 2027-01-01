@@ -1,0 +1,13 @@
+{
+  "id": "mew-tide-shrine-net-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A Mew-shaped mirage hovers over the neglected shrine. You loose the net-tangled Pokémon; it darts away, and the mirage fades as one tide-mark fills with light on the chart."
+        }
+      ]
+    }
+  ]
+}
