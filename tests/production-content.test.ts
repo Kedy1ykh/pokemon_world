@@ -841,6 +841,7 @@ describe('production bundle and loader', () => {
 
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'cinderworks-second-gauge',
+      'frostveil-first-lantern',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
@@ -853,11 +854,13 @@ describe('production bundle and loader', () => {
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
       'side.moss-clock',
+      'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
       'side.steamheart-second-gauge',
+      'side.the-first-lantern',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

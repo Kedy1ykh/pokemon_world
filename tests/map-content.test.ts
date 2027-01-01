@@ -112,6 +112,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'marlow-gym',
       'millrace-run',
       'moss-shrines',
+      'niv-gym',
       'oasis-town',
       'oasis-town-healing',
       'oasis-town-shop',

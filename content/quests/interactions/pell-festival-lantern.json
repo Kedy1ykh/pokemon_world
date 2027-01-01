@@ -1,0 +1,21 @@
+{
+  "id": "pell-festival-lantern",
+  "target": {
+    "kind": "npc",
+    "castId": "pell"
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.the-first-lantern",
+        "status": "active",
+        "beatId": "light-lantern"
+      },
+      { "flag": "side.the-first-lantern.lantern-found" },
+      { "not": { "flag": "world.frostveil.festival-lantern-lit" } }
+    ]
+  },
+  "scriptId": "pell-festival-lantern-script",
+  "effects": [{ "setFlag": "world.frostveil.festival-lantern-lit" }]
+}

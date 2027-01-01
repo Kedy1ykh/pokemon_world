@@ -1,0 +1,21 @@
+{
+  "id": "ice-fishing-town-cold-sign-spring",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-fishing-town-cold-sign-spring",
+    "site": { "zoneId": "frostveil", "subAreaId": "ice-fishing-town" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.naming-the-winter",
+        "status": "active",
+        "beatId": "read-cold-signs"
+      },
+      { "not": { "flag": "world.frostveil.cold-sign.hot-springs" } }
+    ]
+  },
+  "scriptId": "ice-fishing-town-cold-sign-script",
+  "effects": [{ "setFlag": "world.frostveil.cold-sign.hot-springs" }]
+}

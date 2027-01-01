@@ -1,0 +1,18 @@
+{
+  "id": "ice-fishing-town-cold-sign-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.naming-the-winter" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cold sign is a small post banded with old frost, scratched with the marks of past winters."
+        },
+        {
+          "kind": "line",
+          "text": "You read it carefully and keep its word for the winter's name."
+        }
+      ]
+    }
+  ]
+}
