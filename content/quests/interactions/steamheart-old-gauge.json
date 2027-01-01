@@ -1,0 +1,17 @@
+{
+  "id": "steamheart-old-gauge",
+  "target": {
+    "kind": "object",
+    "objectId": "steamheart-old-gauge",
+    "site": { "zoneId": "cinderworks", "subAreaId": "steamheart" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.cinderworks.lab-car-log-read" },
+      { "not": { "flag": "world.cinderworks.steamheart-gauge-trued" } }
+    ]
+  },
+  "scriptId": "steamheart-old-gauge-script",
+  "effects": [{ "setFlag": "world.cinderworks.steamheart-gauge-trued" }]
+}

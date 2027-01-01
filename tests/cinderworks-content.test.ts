@@ -56,6 +56,7 @@ const CINDERWORKS_MAPS = [
   'steamheart',
   'spoil-mines',
   'dead-line',
+  'kett-gym',
 ] as const;
 
 const LAIRS = ['works-tunnels-lair', 'spoil-mines-lair', 'dead-line-lair'];
@@ -156,7 +157,7 @@ async function placementRecords(): Promise<TrainerPlacementRecord[]> {
 }
 
 describe('Cinderworks maps and sites', () => {
-  it('authors the four sub-areas and two service interiors with their accepted sites', async () => {
+  it('authors the four sub-areas, two service interiors, and the gym venue with their accepted sites', async () => {
     const expected: Record<
       string,
       { subAreaId: string; environment: string; sites: string[] }
@@ -164,7 +165,7 @@ describe('Cinderworks maps and sites', () => {
       'industrial-town': {
         subAreaId: 'industrial-town',
         environment: 'town',
-        sites: ['waypoint', 'shop', 'healing-service', 'poi'],
+        sites: ['waypoint', 'shop', 'healing-service', 'gym', 'poi'],
       },
       steamheart: {
         subAreaId: 'steamheart',
@@ -191,6 +192,11 @@ describe('Cinderworks maps and sites', () => {
         environment: 'interior',
         sites: ['healing-service'],
       },
+      'kett-gym': {
+        subAreaId: 'kett-gym',
+        environment: 'interior',
+        sites: ['gym'],
+      },
     };
     for (const id of CINDERWORKS_MAPS) {
       const record = await map(id);
@@ -202,14 +208,16 @@ describe('Cinderworks maps and sites', () => {
       });
       expect(siteKinds(record), id).toEqual(expect.arrayContaining(sites));
     }
-    for (const id of CINDERWORKS_MAPS) {
-      expect(
-        (await map(id)).objects.some(
-          (object) => object.kind === 'site' && object.siteKind === 'gym',
-        ),
-        id,
-      ).toBe(false);
-    }
+    // The story ticket (#185) adds exactly one gym venue to the zone; the
+    // other Cinderworks maps carry no gym site.
+    const gymMaps = (
+      await Promise.all(CINDERWORKS_MAPS.map((id) => map(id)))
+    ).filter((record) =>
+      record.objects.some(
+        (object) => object.kind === 'site' && object.siteKind === 'gym',
+      ),
+    );
+    expect(gymMaps.map((record) => record.id)).toEqual(['industrial-town', 'kett-gym']);
   });
 
   it('places the three lairs, five waypoints, route stone, landmark, and field heal reachably', async () => {
@@ -294,8 +302,24 @@ describe('Cinderworks maps and sites', () => {
       return target.site?.zoneId === 'cinderworks';
     });
     expect(zoneRecords.length).toBeGreaterThan(0);
+    // The story ticket (#185) adds story-state conditions to the zone's story
+    // objects; every approach, service, and waypoint interaction stays open.
+    const storyObjectIds = new Set([
+      'dead-line-rail-clip-1',
+      'dead-line-rail-clip-2',
+      'dead-line-rail-clip-3',
+      'dead-line-lab-car-ledger',
+      'steamheart-old-gauge',
+    ]);
     for (const record of zoneRecords) {
+      if (storyObjectIds.has(record.id)) continue;
       expect(record.condition, record.id).toBeUndefined();
+    }
+    for (const id of storyObjectIds) {
+      // Story objects may read story state, never a field-ability gate.
+      expect(JSON.stringify((await interaction(id)).condition ?? {})).not.toContain(
+        'fieldAbility',
+      );
     }
     for (const id of LAIRS) {
       const lair = (await Promise.all(CINDERWORKS_MAPS.map((mapId) => map(mapId))))
@@ -761,23 +785,31 @@ describe('Cinderworks supporting cast', () => {
         .filter((variant) => variant.id !== 'base')
         .map((variant) => [variant.id, variant.condition]),
     );
+    // The story ticket (#185) re-keys the two zone voices to their stories,
+    // keeping the 4/2 state caps. The field flags remain declared world facts.
     expect(hollisConditions).toEqual({
-      world: {
+      request: {
         all: [
-          { flag: ZONE_FLAGS[0] },
-          { flag: ZONE_FLAGS[1] },
+          { flag: 'world.cinderworks.cold-joint-heard' },
+          { not: { flag: 'side.cold-joint.joint-forged' } },
         ],
       },
       mystery: {
-        all: [{ flag: ZONE_FLAGS[0] }, { not: { flag: ZONE_FLAGS[1] } }],
+        all: [
+          { flag: 'world.cinderworks.lab-car-log-read' },
+          { not: { flag: 'side.steamheart-second-gauge.gauge-trued' } },
+        ],
       },
-      request: {
-        all: [{ flag: ZONE_FLAGS[1] }, { not: { flag: ZONE_FLAGS[0] } }],
+      world: {
+        any: [
+          { flag: 'side.cold-joint.joint-forged' },
+          { flag: 'side.steamheart-second-gauge.gauge-trued' },
+        ],
       },
     });
     expect(
       gorseScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: ZONE_FLAGS[1] });
+    ).toEqual({ flag: 'side.cold-joint.joint-forged' });
 
     for (const id of ['hollis', 'gorse']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -1000,21 +1032,32 @@ describe('Cinderworks ordinary trainers', () => {
 });
 
 describe('Cinderworks ticket boundaries', () => {
-  it('authors no Cinderworks quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('authors the two side stories and the gym only, with no field task, rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
         session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema),
       ),
     );
+    const zoneQuests = quests.filter(
+      (quest) => 'zoneId' in quest && quest.zoneId === 'cinderworks',
+    );
+    expect(zoneQuests.map((quest) => quest.id).sort()).toEqual([
+      'side.cold-joint',
+      'side.steamheart-second-gauge',
+    ]);
+    for (const quest of zoneQuests) {
+      expect(quest.kind).toBe('side');
+      if (quest.kind === 'side') {
+        expect(quest.shape).not.toBe('site-trial');
+        expect(quest.miniBoss).toBeUndefined();
+      }
+    }
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'cinderworks',
-      ),
-    ).toEqual([]);
-    expect(
-      (await session.listGyms()).every((gym) => gym.zoneId !== 'cinderworks'),
-    ).toBe(true);
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'cinderworks')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-cinderworks']);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
     expect(await session.listRivalBattles()).toHaveLength(1);
 
