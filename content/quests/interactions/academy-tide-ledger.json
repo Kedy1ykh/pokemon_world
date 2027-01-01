@@ -1,0 +1,14 @@
+{
+  "id": "academy-tide-ledger",
+  "target": {
+    "kind": "object",
+    "objectId": "academy-tide-ledger",
+    "site": { "zoneId": "harborline", "subAreaId": "academy-library" }
+  },
+  "event": "interact",
+  "scriptId": "academy-tide-ledger-script",
+  "effects": [
+    { "discoverQuest": "side.harborline-low-water-ledger" },
+    { "setFlag": "world.harborline.tide-ledger-read" }
+  ]
+}

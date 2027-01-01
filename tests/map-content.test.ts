@@ -110,6 +110,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'island-shrines',
       'lava-tubes',
       'lunar-solar-observatory',
+      'maren-gym',
       'market-port',
       'market-port-healing',
       'market-port-shop',

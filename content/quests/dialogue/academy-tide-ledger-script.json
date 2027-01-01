@@ -1,0 +1,18 @@
+{
+  "id": "academy-tide-ledger-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.harborline-low-water-ledger" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Library's tide-ledger is rebound in new boards. Its low-water page has been cut away."
+        },
+        {
+          "kind": "line",
+          "text": "The stub names the Harborlight tidepools, where the old keepers chalked the year's lowest mark."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "market-vow-post-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.harborline-vow-post" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The three tide-ribbons seat on the vow-post's pegs as if the wind had never touched them."
+        },
+        {
+          "kind": "line",
+          "text": "The Loyalty Festival's promises hang straight again."
+        }
+      ]
+    }
+  ]
+}
