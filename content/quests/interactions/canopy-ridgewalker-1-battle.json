@@ -1,0 +1,13 @@
+{
+  "id": "canopy-ridgewalker-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-ridgewalker-1",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

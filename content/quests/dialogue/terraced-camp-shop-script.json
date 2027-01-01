@@ -1,0 +1,14 @@
+{
+  "id": "terraced-camp-shop-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "terraced-camp-shopkeeper",
+          "text": "The Terraced Camp shelves carry T3 stock: balls, medicine, TMs, and the road’s usual travel goods."
+        }
+      ]
+    }
+  ]
+}

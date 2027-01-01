@@ -1,0 +1,18 @@
+{
+  "id": "terraced-camp-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "terraced-camp-waypoint",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp"
+    }
+  },
+  "event": "enter",
+  "scriptId": "terraced-camp-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "terraced-camp-waypoint"
+    }
+  ]
+}

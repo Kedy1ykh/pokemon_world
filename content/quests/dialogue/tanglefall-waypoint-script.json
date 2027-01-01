@@ -1,0 +1,13 @@
+{
+  "id": "tanglefall-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Tanglefall's waypoint settles onto your map.\nWater thunders down the stair."
+        }
+      ]
+    }
+  ]
+}

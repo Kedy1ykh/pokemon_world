@@ -1,0 +1,99 @@
+{
+  "id": "merrin-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.canopy.overgrown-temple-route-read"
+          },
+          {
+            "flag": "world.canopy.tanglefall-trail-read"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "You read the Overgrown Temple waystone and walked Thistle’s mist trail."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The terraced orchards owe you a harvest’s worth of thanks."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.canopy.overgrown-temple-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.canopy.tanglefall-trail-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "So you found the Overgrown Temple waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The old planters cut their promises into that stone. The terraces still keep them."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.canopy.tanglefall-trail-read"
+          },
+          {
+            "not": {
+              "flag": "world.canopy.overgrown-temple-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "You walked Thistle’s mist trail up the Tanglefall."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The orchards above the falls are sweeter for it. Watch the sky when the rain comes in."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The terraced orchards climb the slopes one shelf at a time."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "I remember every seedling. Tell me if the Tanglefall mist hides anything new."
+        }
+      ]
+    }
+  ]
+}
