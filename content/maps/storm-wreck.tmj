@@ -7943,6 +7943,92 @@
           "width": 16,
           "x": 112,
           "y": 272
+        },
+        {
+          "height": 16,
+          "id": 93,
+          "name": "storm-wreck-ebb-offering",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Washed-up salt-offering"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "storm-wreck-ebb-offering"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.offering.storm-wreck"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 94,
+          "name": "storm-wreck-storm-watch-lantern",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-watch lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "storm-wreck-storm-watch-lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.tideglass.storm-lantern-found"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 352
         }
       ],
       "opacity": 1,
@@ -7953,7 +8039,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 93,
+  "nextobjectid": 95,
   "orientation": "orthogonal",
   "properties": [
     {

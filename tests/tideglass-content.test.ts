@@ -916,9 +916,6 @@ describe('Tideglass supporting cast', () => {
       for (const variant of script.variants) {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
-        const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
-        expect(text).not.toContain('badgeAtLeast');
       }
     }
     const islaConditions = Object.fromEntries(
@@ -927,29 +924,42 @@ describe('Tideglass supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(islaConditions).toEqual({
-      world: {
-        all: [
-          { flag: 'world.tideglass.route-read' },
-          { flag: 'world.tideglass.deep-charted' },
-        ],
+      request: {
+        questStatus: 'side.ebb-tide-offerings',
+        status: 'active',
       },
       mystery: {
-        all: [
-          { flag: 'world.tideglass.route-read' },
-          { not: { flag: 'world.tideglass.deep-charted' } },
-        ],
+        questStatus: 'side.storm-watch-lantern',
+        status: 'active',
       },
-      request: {
-        all: [
-          { flag: 'world.tideglass.deep-charted' },
-          { not: { flag: 'world.tideglass.route-read' } },
+      world: {
+        any: [
+          {
+            questStatus: 'side.ebb-tide-offerings',
+            status: 'complete',
+          },
+          {
+            questStatus: 'side.storm-watch-lantern',
+            status: 'complete',
+          },
         ],
       },
     });
     expect(
       heronScript.variants.find((variant) => variant.id === 'changed')
         ?.condition,
-    ).toEqual({ flag: 'world.tideglass.storm-wreck-charted' });
+    ).toEqual({
+      any: [
+        {
+          questStatus: 'side.storm-watch-lantern',
+          status: 'active',
+        },
+        {
+          questStatus: 'side.storm-watch-lantern',
+          status: 'complete',
+        },
+      ],
+    });
 
     for (const id of ['isla', 'heron']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -1195,7 +1205,7 @@ describe('Tideglass ordinary trainers', () => {
 });
 
 describe('Tideglass ticket boundaries', () => {
-  it('authors no Tideglass quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('authors only the zone Request and Mystery, with no gym, field task, rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1203,10 +1213,13 @@ describe('Tideglass ticket boundaries', () => {
       ),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'tideglass',
-      ),
-    ).toEqual([]);
+      quests
+        .filter(
+          (quest) => 'zoneId' in quest && quest.zoneId === 'tideglass',
+        )
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.ebb-tide-offerings', 'side.storm-watch-lantern']);
     expect(
       (await session.listGyms()).every((gym) => gym.zoneId !== 'tideglass'),
     ).toBe(true);
