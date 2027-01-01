@@ -10479,6 +10479,181 @@
           "width": 16,
           "x": 304,
           "y": 128
+        },
+        {
+          "id": 131,
+          "name": "tideglass-deep-drowned-bellows-entrance",
+          "type": "transition",
+          "x": 672,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tideglass-deep-drowned-bellows"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "drowned-bellows-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Drowned Bellows"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lugia.deep-gate-open"
+            }
+          ]
+        },
+        {
+          "id": 132,
+          "name": "tideglass-deep-drowned-bellows-exit",
+          "type": "spawn",
+          "x": 688,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "tideglass-deep-drowned-bellows-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "name": "drowned-bellows-partner",
+          "type": "npc",
+          "x": 656,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tideglass boatwright"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 134,
+          "name": "tideglass-deep-still-eye",
+          "type": "prop",
+          "x": 656,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Still-Eye"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lugia.still-eye-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ]
+        },
+        {
+          "id": 135,
+          "name": "tideglass-deep-sea-settled",
+          "type": "prop",
+          "x": 704,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Calm sea"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lugia.sea-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -10489,7 +10664,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 131,
+  "nextobjectid": 136,
   "orientation": "orthogonal",
   "properties": [
     {

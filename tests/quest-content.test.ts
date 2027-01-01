@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 28,
-        cast: 72,
-        flags: 397,
-        dialogue: 278,
+        quests: 31,
+        cast: 76,
+        flags: 456,
+        dialogue: 305,
         discoveries: 12,
-        interactions: 404,
+        interactions: 434,
       },
     });
   });
@@ -1041,6 +1041,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1063,10 +1067,38 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10).map((declaration) => ({
+        id: declaration.id,
+        scope: declaration.scope,
+        milestone: declaration.milestone,
+      })),
+    ).toEqual([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

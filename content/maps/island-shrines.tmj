@@ -8875,6 +8875,196 @@
           "width": 16,
           "x": 176,
           "y": 128
+        },
+        {
+          "id": 115,
+          "name": "lugia-tide-gauge-1",
+          "type": "prop",
+          "x": 176,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-gauge"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-tide-gauge-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 116,
+          "name": "lugia-tide-gauge-2",
+          "type": "prop",
+          "x": 224,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-gauge"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-tide-gauge-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 117,
+          "name": "lugia-old-mark",
+          "type": "prop",
+          "x": 192,
+          "y": 128,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The old mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-old-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "name": "lugia-storm-shrine-1",
+          "type": "prop",
+          "x": 128,
+          "y": 160,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-shrine"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-storm-shrine-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ]
+        },
+        {
+          "id": 119,
+          "name": "lugia-storm-shrine-2",
+          "type": "prop",
+          "x": 160,
+          "y": 160,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-shrine"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-storm-shrine-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -8885,7 +9075,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 115,
+  "nextobjectid": 120,
   "orientation": "orthogonal",
   "properties": [
     {

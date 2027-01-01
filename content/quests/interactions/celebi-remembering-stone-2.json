@@ -1,0 +1,21 @@
+{
+  "id": "celebi-remembering-stone-2",
+  "target": {
+    "kind": "object",
+    "objectId": "celebi-remembering-stone-2",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "celebi-remembering-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.celebi"
+    },
+    {
+      "setFlag": "world.celebi.remembering-stone.2"
+    }
+  ]
+}

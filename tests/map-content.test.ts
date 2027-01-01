@@ -126,6 +126,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'oasis-town-shop',
       'old-barrow',
       'overgrown-temple',
+      'overgrown-temple-grove-remembers',
       'pass',
       'quarry-stair',
       'quarry-stair-heart-cut',
@@ -155,10 +156,12 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp-healing',
       'terraced-camp-shop',
       'tideglass-deep',
+      'tideglass-deep-drowned-bellows',
       'tombs',
       'underground-lake',
       'underthroat',
       'upper-range',
+      'upper-range-rainbow-nave',
       'written-stair',
     ];
     const outDir = makeTempDir('map-build');

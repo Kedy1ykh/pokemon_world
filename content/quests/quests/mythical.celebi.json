@@ -1,0 +1,148 @@
+{
+  "id": "mythical.celebi",
+  "kind": "legendary-mythical",
+  "speciesId": "celebi",
+  "title": "The Threefold Grove",
+  "journal": {
+    "lead": "The grove-keeper says the temple's flower grove has withered out of season and the remembering stones have gone dark. One seed remains at the grove's heart; the old mark says: what the forest remembers, the forest becomes."
+  },
+  "leads": [
+    {
+      "id": "withering-hour-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "canopy-grove-keeper-talk"
+      }
+    },
+    {
+      "id": "withering-hour-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "celebi-remembering-stone-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "withering-hour",
+      "role": "lead",
+      "title": "The Withering Hour",
+      "goal": "Learn why the Overgrown Temple's flower grove is withering out of season.",
+      "objectives": [
+        {
+          "id": "hear-grove-keeper",
+          "text": "Hear the Canopy Reach grove-keeper's account",
+          "doneWhen": {
+            "flag": "world.celebi.grove-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-temple",
+          "text": "Examine the three remembering stones, the withered grove, and the time-worn seed",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.celebi.remembering-stone.1",
+                "world.celebi.remembering-stone.2",
+                "world.celebi.remembering-stone.3",
+                "world.celebi.grove-read",
+                "world.celebi.time-worn-seed"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.celebi.remembering-stone.1",
+              "world.celebi.remembering-stone.2",
+              "world.celebi.remembering-stone.3",
+              "world.celebi.grove-read",
+              "world.celebi.time-worn-seed"
+            ],
+            "target": 5
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.celebi.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "threefold-grove",
+      "role": "trial",
+      "signatureId": "mythical.celebi.threefold-grove",
+      "title": "The Threefold Grove",
+      "goal": "Walk the grove in past, present, and future and restore it.",
+      "objectives": [
+        {
+          "id": "walk-the-grove",
+          "text": "Walk the same grove in past, present, and future",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.celebi.seed-planted",
+                "mythical.celebi.roots-cleared",
+                "mythical.celebi.seed-returned"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.celebi.seed-planted",
+              "mythical.celebi.roots-cleared",
+              "mythical.celebi.seed-returned"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.celebi.grove-restored"
+        },
+        {
+          "setFlag": "mythical.celebi.grove-open"
+        }
+      ]
+    },
+    {
+      "id": "grove-remembers-tomorrow",
+      "role": "confrontation",
+      "title": "The Grove That Remembers Tomorrow",
+      "goal": "Enter the time-shifted grove and capture Celebi.",
+      "objectives": [
+        {
+          "id": "capture-celebi",
+          "text": "Capture Celebi",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "celebi",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "celebi"
+          }
+        },
+        {
+          "setFlag": "mythical.celebi.temple-grove-blooms"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "celebi",
+    "site": {
+      "lairId": "overgrown-temple-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

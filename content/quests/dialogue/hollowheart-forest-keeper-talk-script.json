@@ -1,0 +1,126 @@
+{
+  "id": "hollowheart-forest-keeper-talk-script",
+  "variants": [
+    {
+      "id": "ho-oh-lead",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.ho-oh",
+            "status": "active",
+            "beatId": "bare-bough"
+          },
+          {
+            "not": {
+              "flag": "legendary.ho-oh.lead-complete"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollowheart-forest-keeper",
+          "text": "The rainbow bough has not leafed since the harvest failed. Only the old seven-color rite at the Crown Shrine will bring the phoenix back."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollowheart-forest-keeper",
+          "text": "Take the bough's last quill, the Prism Quill. The mark says the rainbow comes to the pure of heart, not to the grasping hand."
+        }
+      ]
+    },
+    {
+      "id": "ho-oh-rite",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.ho-oh",
+            "status": "active",
+            "beatId": "rite-of-seven-colors"
+          },
+          {
+            "not": {
+              "flag": "legendary.ho-oh.rite-complete"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollowheart-forest-keeper",
+          "text": "The Crown Shrine keeper will show you the chime-stand. Ring the Clear Chime, then step the daises in the rainbow's order."
+        }
+      ]
+    },
+    {
+      "id": "ho-oh-quill",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.ho-oh",
+            "status": "active",
+            "beatId": "quill-returned"
+          },
+          {
+            "not": {
+              "flag": "legendary.ho-oh.purity-confirmed"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollowheart-forest-keeper",
+          "text": "Return the Prism Quill at the inner court's rainbow dais. The phoenix answers the open hand, not the closed one."
+        }
+      ]
+    },
+    {
+      "id": "ho-oh-world",
+      "condition": {
+        "questStatus": "legendary.ho-oh",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollowheart-forest-keeper",
+          "text": "The Hollowheart has leafed again. The rainbow bough is blooming, and the harvest will return."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollowheart-forest-keeper",
+          "text": "The Hollowheart's bough remembers every spring. This one has been long in coming."
+        }
+      ],
+      "id": "base"
+    }
+  ]
+}

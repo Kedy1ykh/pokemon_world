@@ -1,0 +1,19 @@
+{
+  "id": "celebi-seed-altar",
+  "target": {
+    "kind": "object",
+    "objectId": "celebi-seed-altar",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.celebi",
+    "status": "active",
+    "beatId": "threefold-grove"
+  },
+  "handlerId": "mythical.celebi.threefold-grove",
+  "scriptId": "celebi-seed-altar-script"
+}

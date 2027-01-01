@@ -1,0 +1,30 @@
+{
+  "id": "lugia-storm-shrine-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lugia.front-island-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lugia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You ring the call. The boatwright answers, and the second front thins over the island."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell's call dies unanswered. The front leans in again."
+        }
+      ]
+    }
+  ]
+}

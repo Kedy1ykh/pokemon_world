@@ -467,7 +467,12 @@ describe('Mirewood Basin stories content', () => {
       Object.values(quests.quests)
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
-    ).toEqual(['mythical.diancie']);
+    ).toEqual([
+      'legendary.ho-oh',
+      'legendary.lugia',
+      'mythical.celebi',
+      'mythical.diancie',
+    ]);
   });
 
   it('keys Sedge and Fenwick to the accepted four and two story-flag states', async () => {
