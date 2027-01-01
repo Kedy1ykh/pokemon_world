@@ -1,0 +1,14 @@
+{
+  "id": "crown-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "crown-healer",
+          "text": "Rest here before the summit. The thin air takes its toll."
+        }
+      ]
+    }
+  ]
+}

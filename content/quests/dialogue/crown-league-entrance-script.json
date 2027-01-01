@@ -1,0 +1,17 @@
+{
+  "id": "crown-league-entrance-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The League complex crowns the plateau."
+        },
+        {
+          "kind": "line",
+          "text": "Its doors wait for challengers who have proven themselves."
+        }
+      ]
+    }
+  ]
+}

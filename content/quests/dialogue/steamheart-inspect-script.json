@@ -1,0 +1,17 @@
+{
+  "id": "steamheart-inspect-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Steamheart’s engine tower rises on a bed of old stone."
+        },
+        {
+          "kind": "line",
+          "text": "Steam turns somewhere deep inside it, steady as a slow heartbeat."
+        }
+      ]
+    }
+  ]
+}

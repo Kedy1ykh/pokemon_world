@@ -1,0 +1,13 @@
+{
+  "id": "spireward-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "spireward-relic-collector-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}
