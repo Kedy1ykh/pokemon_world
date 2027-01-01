@@ -7,6 +7,8 @@ import {
 import type { SaveSnapshot } from '../save/snapshot';
 import type { ConditionFacts } from './condition';
 import { DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS } from './diancie-handlers';
+import { GENESECT_QUEST_HANDLER_IMPLEMENTATIONS } from './genesect-handlers';
+import { MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS } from './meloetta-handlers';
 
 /**
  * Code-owned quest handler seam (#42/#48/#82). A handler is ID-addressed,
@@ -43,6 +45,8 @@ export type QuestHandlerImplementationRegistry = Readonly<
 export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementationRegistry =
   {
     ...DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GENESECT_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

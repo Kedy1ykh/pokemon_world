@@ -857,6 +857,8 @@ describe('production bundle and loader', () => {
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.meloetta',
       'side.bathhouse-spring',
       'side.cold-joint',
       'side.counting-posts',

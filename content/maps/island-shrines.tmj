@@ -8875,6 +8875,229 @@
           "width": 16,
           "x": 176,
           "y": 128
+        },
+        {
+          "height": 16,
+          "name": "island-shrines-sunken-choir-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "island-shrines-sunken-choir"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "sunken-choir-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sunken Choir"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.meloetta.sunken-choir-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 160,
+          "id": 115
+        },
+        {
+          "height": 16,
+          "name": "island-shrines-sunken-choir-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "island-shrines-sunken-choir-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 160,
+          "id": 116
+        },
+        {
+          "height": 16,
+          "name": "meloetta-bell-stand",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-worn bell-stand"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "meloetta-bell-stand"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 160,
+          "id": 117
+        },
+        {
+          "height": 16,
+          "name": "meloetta-tide-mark-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First tide-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "meloetta-round-one"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 144,
+          "id": 118
+        },
+        {
+          "height": 16,
+          "name": "meloetta-tide-mark-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second tide-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "meloetta-round-two"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 144,
+          "id": 119
+        },
+        {
+          "height": 16,
+          "name": "meloetta-tide-mark-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third tide-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "meloetta-round-three"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 144,
+          "id": 120
         }
       ],
       "opacity": 1,
@@ -8885,7 +9108,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 115,
+  "nextobjectid": 121,
   "orientation": "orthogonal",
   "properties": [
     {

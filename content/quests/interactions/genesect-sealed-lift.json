@@ -1,0 +1,14 @@
+{
+  "id": "genesect-sealed-lift",
+  "target": {
+    "kind": "object",
+    "objectId": "genesect-sealed-lift",
+    "site": { "zoneId": "sunscar", "subAreaId": "bone-quarry" }
+  },
+  "event": "interact",
+  "scriptId": "genesect-sealed-lift-script",
+  "effects": [
+    { "discoverQuest": "mythical.genesect" },
+    { "setFlag": "world.genesect.sealed-lift-read" }
+  ]
+}

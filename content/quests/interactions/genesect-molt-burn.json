@@ -1,0 +1,16 @@
+{
+  "id": "genesect-molt-burn",
+  "target": {
+    "kind": "object",
+    "objectId": "genesect-molt-burn",
+    "site": { "zoneId": "sunscar", "subAreaId": "bone-quarry" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.genesect",
+    "status": "active",
+    "beatId": "four-hunter-molts"
+  },
+  "handlerId": "mythical.genesect.four-hunter-molts",
+  "scriptId": "genesect-molt-burn-script"
+}

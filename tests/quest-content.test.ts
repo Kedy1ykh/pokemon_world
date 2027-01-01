@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 32,
-        cast: 73,
-        flags: 419,
-        dialogue: 288,
+        quests: 34,
+        cast: 75,
+        flags: 466,
+        dialogue: 308,
         discoveries: 14,
-        interactions: 418,
+        interactions: 439,
       },
     });
   });
@@ -1041,6 +1041,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'mythical.meloetta.three-verses',
+      'mythical.meloetta.three-part-round',
+      'mythical.genesect.survey-notes',
+      'mythical.genesect.four-hunter-molts',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1063,10 +1067,22 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8, 10)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10).map((declaration) => [
+        declaration.id,
+        declaration.scope,
+        declaration.milestone,
+      ]),
+    ).toEqual([
+      ['mythical.meloetta.three-verses', 'mythical.meloetta', 'M3'],
+      ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
+      ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
+      ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

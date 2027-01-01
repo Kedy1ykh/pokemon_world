@@ -1,0 +1,17 @@
+{
+  "id": "genesect-sealed-lift-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old sealed lift hums beneath the quarry floor."
+        },
+        {
+          "kind": "line",
+          "text": "A faded warning is cut into its frame: the strongest hunter was never the point."
+        }
+      ]
+    }
+  ]
+}

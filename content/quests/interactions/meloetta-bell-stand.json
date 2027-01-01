@@ -1,0 +1,15 @@
+{
+  "id": "meloetta-bell-stand",
+  "target": {
+    "kind": "object",
+    "objectId": "meloetta-bell-stand",
+    "site": { "zoneId": "tideglass", "subAreaId": "island-shrines" }
+  },
+  "event": "interact",
+  "scriptId": "meloetta-bell-stand-script",
+  "effects": [
+    { "discoverQuest": "mythical.meloetta" },
+    { "setFlag": "world.meloetta.bell-stand-read" },
+    { "setFlag": "world.meloetta.tide-chime-taken" }
+  ]
+}
