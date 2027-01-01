@@ -1,0 +1,9 @@
+{
+  "id": "skyreach-answering-shell",
+  "title": "Skyreach's Answering Shell",
+  "prose": "Wind-shells are cut from the spires where the wind has worn them thin enough to answer a voice. Mica carves them into charms that carry the mountain's echoes down into the observatory, and the oldest charm-shell on her rack hums whenever the Sky Ruins waystone is read aloud. Hang an answering shell on the echo-post by the star court and the whole observatory can hear what the old marks say.",
+  "site": {
+    "zoneId": "skyreach",
+    "subAreaId": "cloudspire-observatory"
+  }
+}

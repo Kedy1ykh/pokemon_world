@@ -1,0 +1,9 @@
+{
+  "id": "deepreach-lost-hour",
+  "title": "The Gallery's Lost Hour",
+  "prose": "The hour-crystals of the Crystal Gallery keep a slow, uneven count, and one crystal at the south shelf was a full beat behind its neighbours. Its facet carries a Wayfarer hour-mark: the gallery counts its hours from dusk, not dawn, and this crystal was left out of the tally. Set right, it no longer argues with the count, and the gallery's hours run whole again.",
+  "site": {
+    "zoneId": "deepreach",
+    "subAreaId": "crystal-gallery"
+  }
+}

@@ -2,81 +2,67 @@
   "id": "emrys-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.deepreach.underthroat-climbed"
-          },
-          {
-            "flag": "world.deepreach.sealed-ruin-route-read"
-          }
-        ]
+        "questStatus": "side.tremor-log",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.tremor-log" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "emrys",
-          "text": "You climbed the Underthroat and read the Sealed Ruin stone."
+          "text": "The post runs on three brass sounders: one here, one at the Underthroat's top landing, one down in the Crystal Gallery."
         },
         {
           "kind": "line",
           "speakerId": "emrys",
-          "text": "The research post will be logging those tremors for a long while."
+          "text": "All three have gone quiet at once. Knock each one and bring me its count, and I will file the tremor log again."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.deepreach.sealed-ruin-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.deepreach.underthroat-climbed"
-            }
-          }
-        ]
+        "questStatus": "side.lost-hour",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.lost-hour" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "emrys",
-          "text": "So you read the Sealed Ruin waystone."
+          "text": "So the Gallery's count ran a beat short."
         },
         {
           "kind": "line",
           "speakerId": "emrys",
-          "text": "The ruin keeps its own hours down there. Mind the chasm before you cross it."
+          "text": "Garnet catalogues those hours. Find the slow crystal and the post will want the corrected count."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
-          {
-            "flag": "world.deepreach.underthroat-climbed"
-          },
-          {
-            "not": {
-              "flag": "world.deepreach.sealed-ruin-route-read"
-            }
-          }
+        "any": [
+          { "questStatus": "side.tremor-log", "status": "complete" },
+          { "questStatus": "side.lost-hour", "status": "complete" }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.tremor-log" },
+        { "questId": "side.lost-hour" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "emrys",
-          "text": "You made the Underthroat descent. Good — the post needed that measured."
+          "text": "The post's ledgers read a little straighter since you came down."
         },
         {
           "kind": "line",
           "speakerId": "emrys",
-          "text": "The Crystal Gallery lies beyond, and the Sealed Ruin beyond that. Bring back what the stones say."
+          "text": "Tremors logged, hours counted — the deep sends up fewer surprises today."
         }
       ]
     },

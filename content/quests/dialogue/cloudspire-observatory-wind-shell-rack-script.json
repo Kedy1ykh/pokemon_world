@@ -1,0 +1,18 @@
+{
+  "id": "cloudspire-observatory-wind-shell-rack-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-answering-shell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wind-shell on Mica's carving rack hums with the mountain's echo."
+        },
+        {
+          "kind": "line",
+          "text": "It answers the old marks of the Sky Ruins. You lift it carefully."
+        }
+      ]
+    }
+  ]
+}

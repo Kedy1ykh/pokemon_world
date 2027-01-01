@@ -1,0 +1,72 @@
+{
+  "id": "side.tremor-log",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "deepreach",
+  "title": "The Tremor Log",
+  "journal": {
+    "lead": "Emrys's three brass tremor sounders have all gone quiet at once — one at the entrance post, one at the Underthroat's top landing, and one in the Crystal Gallery."
+  },
+  "leads": [
+    {
+      "id": "emrys-tremor-log",
+      "kind": "social",
+      "source": { "interactionId": "emrys-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "knock-sounders",
+      "title": "Knock the tremor sounders",
+      "goal": "Knock all three of Emrys's brass sounders and read their counts.",
+      "objectives": [
+        {
+          "id": "knock-sounders",
+          "text": "Knock Emrys's three tremor sounders",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.deepreach.tremor-sounder.1",
+                "world.deepreach.tremor-sounder.2",
+                "world.deepreach.tremor-sounder.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.deepreach.tremor-sounder.1",
+              "world.deepreach.tremor-sounder.2",
+              "world.deepreach.tremor-sounder.3"
+            ],
+            "target": 3
+          },
+          "assistHint": "The sounders stand at the entrance post, the Underthroat's top landing, and the Crystal Gallery."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.tremor-log.readings-taken" }
+      ]
+    },
+    {
+      "id": "file-log",
+      "title": "File the tremor log",
+      "goal": "Bring the three sounder counts back to Emrys at the entrance post.",
+      "objectives": [
+        {
+          "id": "file-log",
+          "text": "Report the sounder counts to Emrys",
+          "doneWhen": { "flag": "world.deepreach.tremor-log-filed" },
+          "assistHint": "Emrys keeps the research post at the entrance."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.tremor-log.log-filed" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "iron-ball", "quantity": 1 } }
+  ]
+}

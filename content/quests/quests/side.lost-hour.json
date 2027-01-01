@@ -1,0 +1,55 @@
+{
+  "id": "side.lost-hour",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "deepreach",
+  "title": "The Gallery's Lost Hour",
+  "journal": {
+    "lead": "The hour-crystals in the Crystal Gallery pulse in a slow, uneven count, and one crystal lags a beat behind the rest."
+  },
+  "leads": [
+    {
+      "id": "crystal-gallery-hour-crystals-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "crystal-gallery-hour-crystals" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-hour-crystals",
+      "title": "Read the hour-crystals",
+      "goal": "Read the hour-crystals in the Crystal Gallery and notice the uneven count.",
+      "objectives": [
+        {
+          "id": "read-hour-crystals",
+          "text": "Read the hour-crystals in the Crystal Gallery",
+          "doneWhen": { "flag": "world.deepreach.crystal-gallery-seen" },
+          "assistHint": "The hour-crystals stand near the Crystal Gallery's western shelves."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.lost-hour.clue-found" }
+      ]
+    },
+    {
+      "id": "retime-slow-hour",
+      "title": "Retime the slow hour",
+      "goal": "Find the crystal that lags a beat behind the others and bring it back into the gallery's count.",
+      "objectives": [
+        {
+          "id": "retime-slow-hour",
+          "text": "Find the slow hour-crystal",
+          "doneWhen": { "flag": "world.deepreach.slow-hour-found" },
+          "assistHint": "One crystal at the gallery's south shelf keeps a different beat."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.lost-hour.gallery-retimed" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "deepreach-lost-hour" },
+    { "grantItem": { "itemId": "timer-ball", "quantity": 1 } }
+  ]
+}

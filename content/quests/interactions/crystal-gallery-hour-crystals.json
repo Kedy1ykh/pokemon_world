@@ -12,6 +12,9 @@
   "scriptId": "crystal-gallery-hour-crystals-script",
   "effects": [
     {
+      "discoverQuest": "side.lost-hour"
+    },
+    {
       "setFlag": "world.deepreach.crystal-gallery-seen"
     }
   ]

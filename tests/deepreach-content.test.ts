@@ -719,7 +719,10 @@ describe('Deepreach services and waypoints', () => {
       },
       event: 'enter',
       scriptId: 'crystal-gallery-hour-crystals-script',
-      effects: [{ setFlag: 'world.deepreach.crystal-gallery-seen' }],
+      effects: expect.arrayContaining([
+        { discoverQuest: 'side.lost-hour' },
+        { setFlag: 'world.deepreach.crystal-gallery-seen' },
+      ]),
     });
     for (const id of [
       'world.deepreach.underthroat-climbed',
@@ -781,7 +784,6 @@ describe('Deepreach supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
       }
     }
@@ -791,28 +793,18 @@ describe('Deepreach supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(emrysConditions).toEqual({
+      request: { questStatus: 'side.tremor-log', status: 'active' },
+      mystery: { questStatus: 'side.lost-hour', status: 'active' },
       world: {
-        all: [
-          { flag: 'world.deepreach.underthroat-climbed' },
-          { flag: 'world.deepreach.sealed-ruin-route-read' },
-        ],
-      },
-      mystery: {
-        all: [
-          { flag: 'world.deepreach.sealed-ruin-route-read' },
-          { not: { flag: 'world.deepreach.underthroat-climbed' } },
-        ],
-      },
-      request: {
-        all: [
-          { flag: 'world.deepreach.underthroat-climbed' },
-          { not: { flag: 'world.deepreach.sealed-ruin-route-read' } },
+        any: [
+          { questStatus: 'side.tremor-log', status: 'complete' },
+          { questStatus: 'side.lost-hour', status: 'complete' },
         ],
       },
     });
     expect(
       garnetScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: 'world.deepreach.crystal-gallery-seen' });
+    ).toEqual({ questStatus: 'side.lost-hour', status: 'complete' });
 
     for (const id of ['emrys', 'garnet']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -1037,7 +1029,7 @@ describe('Deepreach ordinary trainers', () => {
 });
 
 describe('Deepreach ticket boundaries', () => {
-  it('authors no Deepreach quest, field task, gym, or rival battle here', async () => {
+  it('carries only the accepted Deepreach stories and no gym, field task, or rival battle', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1045,10 +1037,13 @@ describe('Deepreach ticket boundaries', () => {
       ),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'deepreach',
-      ),
-    ).toEqual([]);
+      quests
+        .filter(
+          (quest) => 'zoneId' in quest && quest.zoneId === 'deepreach',
+        )
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.lost-hour', 'side.tremor-log']);
     const taskIds = session.listRecordIds(FIELD_TASKS_FAMILY_ID);
     const tasks = await Promise.all(
       taskIds.map((id) =>

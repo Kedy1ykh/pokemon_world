@@ -2,81 +2,73 @@
   "id": "nim-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.skyreach.sky-ruins-route-read"
-          },
-          {
-            "flag": "world.skyreach.cloudspire-lair-reached"
-          }
-        ]
+        "questStatus": "side.the-standing-stars",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.the-standing-stars" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "nim",
-          "text": "You have read the Sky Ruins stone and stood on the Cloudspire."
+          "text": "Good, you're here. The wind has been shoving my star-plates off their marks all night."
         },
         {
           "kind": "line",
           "speakerId": "nim",
-          "text": "Then the tallies will hold. The sky still will not."
+          "text": "Read the three drift plates — the star court, the Cloudspire shelf, the Meteor Field — and we can set the great tally true."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.skyreach.sky-ruins-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.skyreach.cloudspire-lair-reached"
-            }
-          }
-        ]
+        "questStatus": "side.the-answering-shell",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.the-answering-shell" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "nim",
-          "text": "So you read the Sky Ruins stone."
+          "text": "Mica's wind-shell has been answering the wind again."
         },
         {
           "kind": "line",
           "speakerId": "nim",
-          "text": "The old marks outlast every tally I keep. The Cloudspire is still waiting."
+          "text": "If it is calling the Sky Ruins marks, carry it to the waystone and see what answers."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.skyreach.cloudspire-lair-reached"
+            "questStatus": "side.the-standing-stars",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.skyreach.sky-ruins-route-read"
-            }
+            "questStatus": "side.the-answering-shell",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.the-standing-stars" },
+        { "questId": "side.the-answering-shell" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "nim",
-          "text": "You came down from the Cloudspire."
+          "text": "The tally holds and the echo-post answers. That is a good night for counting."
         },
         {
           "kind": "line",
           "speakerId": "nim",
-          "text": "The spire's wind keeps a sharper temper than the stars. Now you know why we count from the base."
+          "text": "The sky still will not stay put. But the tallies will hold."
         }
       ]
     },
