@@ -1,0 +1,17 @@
+{
+  "id": "tideglass-deep-landmark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Tideglass Deep opens like a door in the sea."
+        },
+        {
+          "kind": "line",
+          "text": "You sound its depths and chart the blue hole's rim."
+        }
+      ]
+    }
+  ]
+}

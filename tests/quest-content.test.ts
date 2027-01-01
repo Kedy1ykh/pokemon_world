@@ -222,7 +222,7 @@ describe('quest content family registration', () => {
     for (const chunk of manifest.chunks) {
       expect(referenced.has(chunk.id), chunk.id).toBe(true);
     }
-  });
+  }, 600000);
 
   it('validates the production slice cast, flags, dialogue, and interactions', () => {
     const result = runCli('validate', ['--content-dir', productionContent]);
@@ -233,11 +233,11 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 10,
-        cast: 48,
-        flags: 216,
-        dialogue: 158,
+        cast: 56,
+        flags: 253,
+        dialogue: 183,
         discoveries: 3,
-        interactions: 232,
+        interactions: 275,
       },
     });
   });

@@ -1,0 +1,9 @@
+{
+  "id": "fishing-hamlet-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "fishing-hamlet-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

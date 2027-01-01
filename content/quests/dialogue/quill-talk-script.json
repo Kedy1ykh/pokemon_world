@@ -1,0 +1,99 @@
+{
+  "id": "quill-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.wayfarer.written-stair-script-read"
+          },
+          {
+            "flag": "world.wayfarer.observatory-sky-read"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "You climbed the Stair and read the sky from the observatory."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Then you have seen how the Wayfarers wrote both stone and stars. Carry the grammar gently."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.wayfarer.written-stair-script-read"
+          },
+          {
+            "not": {
+              "flag": "world.wayfarer.observatory-sky-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "You read the Written Stair’s script."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The grammar runs a little crooked near the summit. Osric will want to hear how it ends."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.wayfarer.observatory-sky-read"
+          },
+          {
+            "not": {
+              "flag": "world.wayfarer.written-stair-script-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "You stood on the observatory terrace and read the sky."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Lunar/Solar alignment is older than the dig camp. The Stair explains some of what it measures."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Ink on my fingers, dust on my knees — the way it should be."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Written Stair is the finest sentence the Wayfarers ever cut. Mind its punctuation."
+        }
+      ]
+    }
+  ]
+}

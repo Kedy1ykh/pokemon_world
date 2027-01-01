@@ -1,0 +1,13 @@
+{
+  "id": "tideglass-deep-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-deep-field-heal",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

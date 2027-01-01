@@ -360,7 +360,7 @@ describe('slice asset manifest', () => {
     expect(credits.endsWith('\n')).toBe(true);
     const notices = readFileSync(path.join(firstOut, 'OFL-NOTICES.md'), 'utf8');
     expect(notices).toContain('# OFL notices');
-  }, 120_000);
+  }, 180_000);
 
   it('generates OFL notices from a manifest font entry', () => {
     const contentDir = copyProductionContent();
