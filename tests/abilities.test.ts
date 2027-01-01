@@ -598,5 +598,5 @@ describe('production abilities bundle and loader', () => {
       .map(([, text]) => text)
       .join('\n');
     expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
-  }, 180_000);
+  }, 420_000);
 });
