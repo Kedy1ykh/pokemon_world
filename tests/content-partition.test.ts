@@ -149,8 +149,8 @@ describe('accepted boot and lazy partition', () => {
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'canopy-planters-promise',
       'cinder-caldera-bathhouse-token',
-      'deepreach-lost-hour',
       'cinderworks-second-gauge',
+      'deepreach-lost-hour',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
