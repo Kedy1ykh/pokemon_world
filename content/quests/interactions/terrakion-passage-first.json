@@ -1,0 +1,18 @@
+{
+  "id": "terrakion-passage-first",
+  "target": {
+    "kind": "object",
+    "objectId": "terrakion-passage-first",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terrakion",
+    "status": "active",
+    "beatId": "three-cave-ins"
+  },
+  "scriptId": "terrakion-passage-first-script"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cobalion-sanctuary-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sanctuary grass is trampled in a wide, restless circle. No herd has rested here."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "legendary.terrakion",
+  "kind": "legendary-mythical",
+  "speciesId": "terrakion",
+  "title": "The Cave-In at the Spoil",
+  "journal": {
+    "lead": "The forge-master says the Spoil Mines' old escape passage has caved in, and a small band of tunnel-dwellers is still behind the fall. The carved oath at the mouth reads: the strong break the wall for the small."
+  },
+  "leads": [
+    {
+      "id": "forge-master-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "gorse-talk"
+      }
+    },
+    {
+      "id": "collapsed-escape-passage",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "terrakion-collapse"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "cave-in-at-the-spoil",
+      "role": "lead",
+      "title": "The Cave-In at the Spoil",
+      "goal": "Find why the Spoil Mines' escape passage has collapsed.",
+      "objectives": [
+        {
+          "id": "hear-forge-master",
+          "text": "Hear Cinderworks' forge-master",
+          "doneWhen": {
+            "flag": "world.terrakion.forge-master-heard"
+          }
+        },
+        {
+          "id": "read-the-spoil",
+          "text": "Examine the collapsed three-way passage, the small track-marks, and the carved oath at the mouth",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.terrakion.collapse-read",
+                "world.terrakion.track-marks-read",
+                "world.terrakion.oath-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.terrakion.collapse-read",
+              "world.terrakion.track-marks-read",
+              "world.terrakion.oath-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-cave-ins",
+      "role": "trial",
+      "title": "The Three Cave-Ins",
+      "goal": "Clear the three cave-ins and free the small ones behind the first two falls.",
+      "objectives": [
+        {
+          "id": "clear-three-cave-ins",
+          "text": "Strike the ringing stone at each of the three cave-ins",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.terrakion.cave-in-first-cleared",
+                "legendary.terrakion.cave-in-second-cleared",
+                "legendary.terrakion.cave-in-third-cleared"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.terrakion.cave-in-first-cleared",
+              "legendary.terrakion.cave-in-second-cleared",
+              "legendary.terrakion.cave-in-third-cleared"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.terrakion.small-first-freed"
+        },
+        {
+          "setFlag": "legendary.terrakion.small-second-freed"
+        }
+      ]
+    },
+    {
+      "id": "shielded-small",
+      "role": "trial",
+      "signatureId": "legendary.terrakion.shielded-small",
+      "title": "The Shielded Small",
+      "goal": "Protect the last small one from the rockfall with the three shield-stones in trace order.",
+      "objectives": [
+        {
+          "id": "stand-three-shields",
+          "text": "Stand on the three shield-stones in the small one's trace order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.terrakion.shield-first-held",
+                "legendary.terrakion.shield-second-held",
+                "legendary.terrakion.shield-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.terrakion.shield-first-held",
+              "legendary.terrakion.shield-second-held",
+              "legendary.terrakion.shield-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.terrakion.shielded-small"
+        },
+        {
+          "setFlag": "legendary.terrakion.small-last-freed"
+        },
+        {
+          "setFlag": "legendary.terrakion.passage-opened"
+        }
+      ]
+    },
+    {
+      "id": "old-escape-gate",
+      "role": "trial",
+      "title": "The Old Escape Gate",
+      "goal": "Open the Escape Vault gate by setting the three shield-stone fragments in the Moorfire order.",
+      "objectives": [
+        {
+          "id": "set-gate-fragments",
+          "text": "Set shield, break, and carry fragments in the gate's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.terrakion.gate-shield-held",
+                "legendary.terrakion.gate-break-held",
+                "legendary.terrakion.gate-carry-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.terrakion.gate-shield-held",
+              "legendary.terrakion.gate-break-held",
+              "legendary.terrakion.gate-carry-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.terrakion.gate-open"
+        },
+        {
+          "recordDiscovery": "spoil-mines-moorfire-vigil"
+        }
+      ]
+    },
+    {
+      "id": "escape-vault",
+      "role": "confrontation",
+      "title": "The Escape Vault",
+      "goal": "Meet and capture Terrakion in the Escape Vault.",
+      "objectives": [
+        {
+          "id": "capture-terrakion",
+          "text": "Capture Terrakion",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "terrakion",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "terrakion"
+          }
+        },
+        {
+          "setFlag": "legendary.terrakion.small-returned"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "terrakion",
+    "site": {
+      "lairId": "spoil-mines-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

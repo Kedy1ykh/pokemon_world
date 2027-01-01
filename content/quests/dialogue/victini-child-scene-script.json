@@ -1,0 +1,50 @@
+{
+  "id": "victini-child-scene-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fisher's child waits by the tide-line, never having placed in the harbor's contest."
+        },
+        {
+          "kind": "line",
+          "text": "The borrowed aura has made you the certain winner."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "What do you do with the win?",
+          "options": [
+            {
+              "label": "Give the win away",
+              "effects": [
+                {
+                  "choose": "mythical.victini.gift-first-given"
+                },
+                {
+                  "choose": "mythical.victini.lamp-first-lit"
+                }
+              ]
+            },
+            {
+              "label": "Keep the win",
+              "effects": [
+                {
+                  "choose": "mythical.victini.gift-first-kept"
+                },
+                {
+                  "choose": "mythical.victini.lamp-first-dimmed"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

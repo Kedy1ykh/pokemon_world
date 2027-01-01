@@ -1,0 +1,30 @@
+{
+  "id": "virizion-path-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.path-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You follow the first green trace through the root corridor; the turning grass points on."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step off the trace. The green path fades, and the segment resets."
+        }
+      ]
+    }
+  ]
+}

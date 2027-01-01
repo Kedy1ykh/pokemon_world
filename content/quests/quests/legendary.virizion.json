@@ -1,0 +1,213 @@
+{
+  "id": "legendary.virizion",
+  "kind": "legendary-mythical",
+  "speciesId": "virizion",
+  "title": "The Sparks in the Roots",
+  "journal": {
+    "lead": "The grove-keeper says the root caves have been catching alight since the dry month, and the herd keeps moving deeper because the sparks travel faster than the wind. Three scorch-fans ring the cave mouth, and green hoof-traces cut across them. The mark says: the swift one cuts the spark, not the flame."
+  },
+  "leads": [
+    {
+      "id": "grove-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "bracken-talk"
+      }
+    },
+    {
+      "id": "scorch-fans-at-the-mouth",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "virizion-scorch-fans"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sparks-in-the-roots",
+      "role": "lead",
+      "title": "The Sparks in the Roots",
+      "goal": "Find why the root caves keep catching fire.",
+      "objectives": [
+        {
+          "id": "hear-grove-keeper",
+          "text": "Hear Hollowheart's grove-keeper",
+          "doneWhen": {
+            "flag": "world.virizion.grove-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-root-caves",
+          "text": "Examine the three scorch-fans, the green hoof-traces, and the mark at the cave mouth",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.virizion.scorch-fans-read",
+                "world.virizion.hoof-traces-read",
+                "world.virizion.mark-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.virizion.scorch-fans-read",
+              "world.virizion.hoof-traces-read",
+              "world.virizion.mark-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-quick-paths",
+      "role": "trial",
+      "title": "The Three Quick Paths",
+      "goal": "Follow the green traces through the three gale-path segments to the ember-vents.",
+      "objectives": [
+        {
+          "id": "follow-three-paths",
+          "text": "Follow the three green path segments in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.virizion.path-first-held",
+                "legendary.virizion.path-second-held",
+                "legendary.virizion.path-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.virizion.path-first-held",
+              "legendary.virizion.path-second-held",
+              "legendary.virizion.path-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "gale-run",
+      "role": "trial",
+      "signatureId": "legendary.virizion.gale-run",
+      "title": "The Gale Run",
+      "goal": "Close the three ember-vents at the spark beat before the draft reaches the Hollowheart.",
+      "objectives": [
+        {
+          "id": "close-three-vents",
+          "text": "Close the three ember-vents in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.virizion.vent-first-held",
+                "legendary.virizion.vent-second-held",
+                "legendary.virizion.vent-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.virizion.vent-first-held",
+              "legendary.virizion.vent-second-held",
+              "legendary.virizion.vent-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.virizion.gale-run"
+        },
+        {
+          "setFlag": "legendary.virizion.herd-shielded"
+        },
+        {
+          "setFlag": "legendary.virizion.gale-gallery-open"
+        }
+      ]
+    },
+    {
+      "id": "vigil-of-green",
+      "role": "trial",
+      "title": "The Vigil of Green",
+      "goal": "Set the ember-vent emblems and open the Gale Gallery gate.",
+      "objectives": [
+        {
+          "id": "set-gate-emblems",
+          "text": "Set horn, leaf, and hoof emblems in the gate's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.virizion.gate-horn-held",
+                "legendary.virizion.gate-leaf-held",
+                "legendary.virizion.gate-hoof-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.virizion.gate-horn-held",
+              "legendary.virizion.gate-leaf-held",
+              "legendary.virizion.gate-hoof-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.virizion.vigil-of-green"
+        },
+        {
+          "setFlag": "legendary.virizion.gallery-gate-open"
+        },
+        {
+          "recordDiscovery": "root-caves-moorfire-vigil"
+        }
+      ]
+    },
+    {
+      "id": "gale-gallery",
+      "role": "confrontation",
+      "title": "The Gale Gallery",
+      "goal": "Meet and capture Virizion in the Gale Gallery.",
+      "objectives": [
+        {
+          "id": "capture-virizion",
+          "text": "Capture Virizion",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "virizion",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "virizion"
+          }
+        },
+        {
+          "setFlag": "legendary.virizion.root-fire-out"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "virizion",
+    "site": {
+      "lairId": "root-caves-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

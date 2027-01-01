@@ -1,0 +1,30 @@
+{
+  "id": "terrakion-gate-break-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terrakion.gate-break-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The break fragment settles into the second carving; a seam of light opens in the gate."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate refuses the order; set shield, break, carry as the Moorfire carves them."
+        }
+      ]
+    }
+  ]
+}

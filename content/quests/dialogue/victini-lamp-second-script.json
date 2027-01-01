@@ -1,0 +1,13 @@
+{
+  "id": "victini-lamp-second-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second drowned victory-lamp lies deeper in the shallows, its bowl full of sea-water."
+        }
+      ]
+    }
+  ]
+}
