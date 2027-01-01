@@ -71,6 +71,9 @@ describe('authored map sources compile to runtime scene data', () => {
       'bog-sinkhole',
       'boiling-crown',
       'canopy-cave',
+      'crown',
+      'crown-healing',
+      'crown-shop',
       'drowned-bell',
       'harborlight',
       'haunted-grove',
@@ -93,11 +96,13 @@ describe('authored map sources compile to runtime scene data', () => {
       'moss-shrines',
       'old-barrow',
       'overgrown-temple',
+      'pass',
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
       'sewers-works',
       'snowbound-ruins',
+      'south-foot',
       'starter-archive',
       'starter-town',
       'starter-town-healing',
@@ -111,6 +116,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp',
       'terraced-camp-healing',
       'terraced-camp-shop',
+      'upper-range',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

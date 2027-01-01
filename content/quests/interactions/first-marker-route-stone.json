@@ -1,0 +1,18 @@
+{
+  "id": "first-marker-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "first-marker-route-stone",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "enter",
+  "scriptId": "first-marker-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.spireward.first-marker-read"
+    }
+  ]
+}

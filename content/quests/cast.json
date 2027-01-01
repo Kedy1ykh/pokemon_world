@@ -271,6 +271,28 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "ice-fishing-town-healer-script"
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "kestrel-talk-script"
+    },
+    {
+      "id": "crown-shopkeeper",
+      "name": "The Crown shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "crown-shopkeeper-script"
+    },
+    {
+      "id": "crown-healer",
+      "name": "The Crown healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-healer-script"
     }
   ]
 }
