@@ -1,0 +1,9 @@
+{
+  "id": "yarrow-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "yarrow"
+  },
+  "event": "interact",
+  "scriptId": "yarrow-talk-script"
+}

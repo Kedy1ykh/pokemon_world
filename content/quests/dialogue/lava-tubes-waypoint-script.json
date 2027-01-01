@@ -1,0 +1,13 @@
+{
+  "id": "lava-tubes-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Lava Tubes' waypoint settles onto your map.\nWarm stone ticks somewhere below."
+        }
+      ]
+    }
+  ]
+}

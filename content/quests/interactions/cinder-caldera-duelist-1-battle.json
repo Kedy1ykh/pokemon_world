@@ -1,0 +1,13 @@
+{
+  "id": "cinder-caldera-duelist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinder-caldera-duelist-1",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

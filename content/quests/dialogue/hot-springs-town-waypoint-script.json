@@ -1,0 +1,13 @@
+{
+  "id": "hot-springs-town-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Cinder Caldera's waypoint settles onto your map.\nThe bathhouse steam answers the rim."
+        }
+      ]
+    }
+  ]
+}

@@ -66,7 +66,9 @@ describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
       'academy-library',
+      'ash-shrine',
       'bog-sinkhole',
+      'boiling-crown',
       'dig-camp',
       'dig-camp-healing',
       'dig-camp-shop',
@@ -76,6 +78,10 @@ describe('authored map sources compile to runtime scene data', () => {
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
+      'hot-springs-town',
+      'hot-springs-town-healing',
+      'hot-springs-town-shop',
+      'lava-tubes',
       'lunar-solar-observatory',
       'market-port',
       'market-port-healing',
@@ -251,7 +257,7 @@ describe('authored map sources compile to runtime scene data', () => {
     buildContent(first);
     buildContent(second);
     expect(snapshotTree(first)).toEqual(snapshotTree(second));
-  }, 180000);
+  }, 360000);
 });
 
 describe('map compiler negative cases', () => {

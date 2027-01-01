@@ -129,6 +129,70 @@
       "objectId": "wayfarer-archive-student-1",
       "trainerClassId": "archive-student",
       "tier": "T3"
+    },
+    {
+      "id": "cinder-caldera-duelist-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town",
+      "objectId": "cinder-caldera-duelist-1",
+      "trainerClassId": "duelist",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-storyteller-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town",
+      "objectId": "cinder-caldera-storyteller-1",
+      "trainerClassId": "storyteller",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-ridgewalker-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown",
+      "objectId": "cinder-caldera-ridgewalker-1",
+      "trainerClassId": "ridgewalker",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-relic-collector-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown",
+      "objectId": "cinder-caldera-relic-collector-1",
+      "trainerClassId": "relic-collector",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-tinker-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes",
+      "objectId": "cinder-caldera-tinker-1",
+      "trainerClassId": "tinker",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-campsite-keeper-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes",
+      "objectId": "cinder-caldera-campsite-keeper-1",
+      "trainerClassId": "campsite-keeper",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-shrine-pilgrim-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine",
+      "objectId": "cinder-caldera-shrine-pilgrim-1",
+      "trainerClassId": "shrine-pilgrim",
+      "tier": "T2"
+    },
+    {
+      "id": "cinder-caldera-road-carrier-1",
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine",
+      "objectId": "cinder-caldera-road-carrier-1",
+      "trainerClassId": "road-carrier",
+      "tier": "T2"
     }
   ]
 }
