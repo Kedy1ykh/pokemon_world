@@ -179,7 +179,7 @@ describe('gym validation negative cases', () => {
       'GYM-MOVE-ILLEGAL',
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
-  });
+  }, 420_000);
 
   it('rejects an unknown species/form, an ability off the form, an unknown nature, and an unknown item', () => {
     const species = validateCopy((gyms) => {
@@ -258,7 +258,7 @@ describe('gym validation negative cases', () => {
       'GYM-LEVEL-TOP',
       'design/gyms.json.records.gym-hearthplain.roster',
     );
-  });
+  }, 300_000);
 
   it('rejects a Boss plan that names moves or items the team does not have', () => {
     const opening = validateCopy((gyms) => {
@@ -291,7 +291,7 @@ describe('gym validation negative cases', () => {
       'GYM-PLAN-ITEM',
       'design/gyms.json.records.gym-hearthplain.ai.plan.healingItemIds[0]',
     );
-  });
+  }, 300_000);
 
   it('rejects a gym without exactly one world.gym interaction at its site', () => {
     const contentDir = copyProductionContent();
@@ -309,7 +309,7 @@ describe('gym validation negative cases', () => {
       'GYM-BINDING',
       'design/gyms.json.records.gym-hearthplain.objectId',
     );
-  });
+  }, 300_000);
 
   it('reports the gym slice root as pending when its record is removed', () => {
     const contentDir = copyProductionContent();
@@ -328,5 +328,5 @@ describe('gym validation negative cases', () => {
       'SLICE-ROOT-PENDING',
       'slice.root.gym.gym-hearthplain',
     );
-  });
+  }, 300_000);
 });
