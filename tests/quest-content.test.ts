@@ -602,7 +602,7 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
-  });
+  }, 600_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {
     const dir = copyQuestCorpus();

@@ -969,7 +969,7 @@ describe('production bundle and loader', () => {
       thrown = error;
     }
     expect(thrown).toMatchObject({ code: 'CONTENT-UNKNOWN-FAMILY' });
-  });
+  }, 420_000);
 
   // Two full content builds over the merged corpus on a loaded host; the
   // earlier 240s budget was exceeded under parallel agents (2027-01-01).

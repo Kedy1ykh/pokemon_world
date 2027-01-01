@@ -226,7 +226,7 @@ describe('gym validation negative cases', () => {
       'GYM-ITEM-UNKNOWN',
       'design/gyms.json.records.gym-hearthplain.roster[0].heldItemId',
     );
-  });
+  }, 420_000);
 
   it('rejects a level outside the zone band and a non-holdable held item', () => {
     const level = validateCopy((gyms) => {

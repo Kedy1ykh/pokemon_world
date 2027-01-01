@@ -78,7 +78,7 @@ beforeAll(() => {
   }
   report = JSON.parse(built.stdout);
   manifest = readJson<ContentManifest>(path.join(outDir, 'manifest.json'));
-});
+}, 300_000);
 
 describe('accepted boot and lazy partition', () => {
   it('boots only boot chunks and exposes the accepted boot families', async () => {

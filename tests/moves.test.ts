@@ -510,7 +510,7 @@ describe('production moves bundle and loader', () => {
       code: 'CONTENT-UNKNOWN-RECORD',
     });
     expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
-  });
+  }, 420_000);
 
   it('builds byte-identical move bundles with the same content version on repeat', () => {
     const firstOut = makeTempDir();

@@ -1715,6 +1715,44 @@ describe('gym dialogue badge gates', () => {
     expect(state.battle).toBeNull();
     controller.dispose();
   });
+
+  it("shows Kett's pre-battle line when only earlier badges are earned", async () => {
+    const controller = createController(
+      seedMemory(
+        withBadges(kettVictorySnapshot(), [
+          'hearthplain-badge',
+          'glimmerwood-badge',
+        ]),
+      ),
+      new RecordingAudio(),
+    );
+    await startInKettGym(controller);
+    await standBeforeKett(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    expect(controller.store.getState().dialogue?.variantId).toBeNull();
+    await advanceDialogue(controller);
+    await until(() => controller.store.getState().battle !== null);
+    expect(
+      controller.store.getState().battle?.state.opponent.trainerName,
+    ).toBe('Kett');
+    controller.dispose();
+  });
+
+  it("shows Kett's post-battle line only after the Cinderworks badge", async () => {
+    const controller = createController(
+      seedMemory(withBadges(kettVictorySnapshot(), ['cinderworks-badge'])),
+      new RecordingAudio(),
+    );
+    await startInKettGym(controller);
+    await standBeforeKett(controller);
+    controller.dispatch({ type: 'world.interact' });
+    await until(() => controller.store.getState().dialogue !== null);
+    const state = controller.store.getState();
+    expect(state.dialogue?.variantId).toBe('after-badge');
+    expect(state.battle).toBeNull();
+    controller.dispose();
+  });
 });
 
 const BRAM_GYM_LOCATION: LocationState = {
@@ -1912,43 +1950,5 @@ describe('Bram gym battle flow', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(reloaded.store.getState().battle).toBeNull();
     reloaded.dispose();
-  });
-
-  it("shows Kett's pre-battle line when only earlier badges are earned", async () => {
-    const controller = createController(
-      seedMemory(
-        withBadges(kettVictorySnapshot(), [
-          'hearthplain-badge',
-          'glimmerwood-badge',
-        ]),
-      ),
-      new RecordingAudio(),
-    );
-    await startInKettGym(controller);
-    await standBeforeKett(controller);
-    controller.dispatch({ type: 'world.interact' });
-    await until(() => controller.store.getState().dialogue !== null);
-    expect(controller.store.getState().dialogue?.variantId).toBeNull();
-    await advanceDialogue(controller);
-    await until(() => controller.store.getState().battle !== null);
-    expect(
-      controller.store.getState().battle?.state.opponent.trainerName,
-    ).toBe('Kett');
-    controller.dispose();
-  });
-
-  it("shows Kett's post-battle line only after the Cinderworks badge", async () => {
-    const controller = createController(
-      seedMemory(withBadges(kettVictorySnapshot(), ['cinderworks-badge'])),
-      new RecordingAudio(),
-    );
-    await startInKettGym(controller);
-    await standBeforeKett(controller);
-    controller.dispatch({ type: 'world.interact' });
-    await until(() => controller.store.getState().dialogue !== null);
-    const state = controller.store.getState();
-    expect(state.dialogue?.variantId).toBe('after-badge');
-    expect(state.battle).toBeNull();
-    controller.dispose();
   });
 });
