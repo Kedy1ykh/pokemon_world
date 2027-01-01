@@ -1,0 +1,10 @@
+{
+  "id": "niv-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "niv"
+  },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "niv-talk-script"
+}

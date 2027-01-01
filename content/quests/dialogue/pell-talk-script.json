@@ -4,18 +4,28 @@
     {
       "id": "changed",
       "condition": {
-        "flag": "world.frostveil.aurora-spire-seen"
+        "any": [
+          {
+            "questStatus": "side.the-first-lantern",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.the-first-lantern",
+            "status": "complete"
+          }
+        ]
       },
+      "budgetFor": [{ "questId": "side.the-first-lantern" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "pell",
-          "text": "You watched the Aurora Spire."
+          "text": "You found the ledger, then? The first lantern of the festival is older than the festival itself."
         },
         {
           "kind": "line",
           "speakerId": "pell",
-          "text": "Then the snows will hold for the festival. I keep the lanterns dry till dawn."
+          "text": "Bring it to me and I'll light it. I keep the lanterns dry till dawn."
         }
       ]
     },

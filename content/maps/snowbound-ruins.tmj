@@ -8432,6 +8432,72 @@
           "width": 16,
           "x": 608,
           "y": 272
+        },
+        {
+          "height": 16,
+          "id": 95,
+          "name": "snowbound-ruins-to-pass",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "pass"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "pass-from-snowbound-ruins"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Spireward Pass"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 96,
+          "name": "snowbound-ruins-from-pass",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "snowbound-ruins-from-pass"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 32
         }
       ],
       "opacity": 1,
@@ -8442,7 +8508,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 95,
+  "nextobjectid": 97,
   "orientation": "orthogonal",
   "properties": [
     {

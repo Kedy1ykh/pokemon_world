@@ -2,81 +2,63 @@
   "id": "hedda-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.frostveil.snowbound-ruins-route-read"
-          },
-          {
-            "flag": "world.frostveil.aurora-spire-seen"
-          }
-        ]
+        "questStatus": "side.naming-the-winter",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.naming-the-winter" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "hedda",
-          "text": "You have read the Snowbound Ruins stone and watched the Aurora Spire."
+          "text": "The lake closed this winter and no one wrote its name. My memory-rack has one tablet left blank."
         },
         {
           "kind": "line",
           "speakerId": "hedda",
-          "text": "Then you know what this town remembers. Welcome to the memory-rack."
+          "text": "Read the three cold signs — the lake, the spring, the docks — and the rack will know what to call it."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.frostveil.snowbound-ruins-route-read"
-          },
-          {
-            "not": {
-              "flag": "world.frostveil.aurora-spire-seen"
-            }
-          }
-        ]
+        "questStatus": "side.the-first-lantern",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.the-first-lantern" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "hedda",
-          "text": "So you read the Snowbound Ruins waystone."
-        },
-        {
-          "kind": "line",
-          "speakerId": "hedda",
-          "text": "The old winter names outlast the ice. The lake will still be here when you return."
+          "text": "A ledger and an old lantern? That sounds like a winter this town has been trying not to name."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.frostveil.aurora-spire-seen"
+            "questStatus": "side.naming-the-winter",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.frostveil.snowbound-ruins-route-read"
-            }
+            "questStatus": "side.the-first-lantern",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.naming-the-winter" },
+        { "questId": "side.the-first-lantern" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "hedda",
-          "text": "You stood at the foot of the Aurora Spire."
-        },
-        {
-          "kind": "line",
-          "speakerId": "hedda",
-          "text": "The glacier keeps its own memory. Come tell me what the snows say."
+          "text": "The rack has its name, and the festival has its first lantern. This winter will be remembered kindly."
         }
       ]
     },

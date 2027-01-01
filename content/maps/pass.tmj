@@ -10833,6 +10833,72 @@
           "width": 16,
           "x": 576,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 169,
+          "name": "pass-to-snowbound-ruins",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "snowbound-ruins"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "snowbound-ruins-from-pass"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frostveil Snowbound Ruins"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 560
+        },
+        {
+          "height": 16,
+          "id": 170,
+          "name": "pass-from-snowbound-ruins",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "pass-from-snowbound-ruins"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 528
         }
       ],
       "opacity": 1,
@@ -10843,7 +10909,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 169,
+  "nextobjectid": 171,
   "orientation": "orthogonal",
   "properties": [
     {

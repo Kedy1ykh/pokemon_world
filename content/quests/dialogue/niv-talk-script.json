@@ -1,0 +1,35 @@
+{
+  "id": "niv-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "frostveil-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "niv",
+          "text": "You read the freeze. Frostveil's badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "niv",
+          "text": "The lake's quiet will remember you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "niv",
+          "text": "The lake's frozen quiet. Let's make some noise."
+        },
+        {
+          "kind": "line",
+          "speakerId": "niv",
+          "text": "Best my five Ice Pokémon, and Frostveil's badge is yours."
+        }
+      ]
+    }
+  ]
+}
