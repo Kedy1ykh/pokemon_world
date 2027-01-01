@@ -1,0 +1,17 @@
+{
+  "id": "island-shrines-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Island Shrines' waystone is scored with tide-marks."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the shrines in your notes."
+        }
+      ]
+    }
+  ]
+}

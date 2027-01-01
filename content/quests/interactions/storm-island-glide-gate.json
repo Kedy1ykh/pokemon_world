@@ -1,0 +1,18 @@
+{
+  "id": "storm-island-glide-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "storm-island-glide-gate",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "glide"
+    }
+  },
+  "scriptId": "storm-island-glide-gate-script"
+}

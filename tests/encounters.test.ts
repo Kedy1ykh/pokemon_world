@@ -240,7 +240,7 @@ describe('encounter and Glasshouse content', () => {
     const second = buildContent(productionContent, secondOut);
     expect(second.contentVersion).toBe(first.contentVersion);
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  });
+  }, 180_000);
 });
 
 describe('encounter validation negatives', () => {

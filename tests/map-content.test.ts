@@ -68,11 +68,15 @@ describe('authored map sources compile to runtime scene data', () => {
       'academy-library',
       'bog-sinkhole',
       'drowned-bell',
+      'fishing-hamlet',
+      'fishing-hamlet-healing',
+      'fishing-hamlet-shop',
       'harborlight',
       'haunted-grove',
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
+      'island-shrines',
       'market-port',
       'market-port-healing',
       'market-port-shop',
@@ -91,8 +95,10 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet',
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
+      'storm-wreck',
       'sunken-lock',
       'tansy-gym',
+      'tideglass-deep',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

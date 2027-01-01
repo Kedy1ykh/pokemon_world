@@ -1,0 +1,18 @@
+{
+  "id": "island-shrines-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "island-shrines-waypoint",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "enter",
+  "scriptId": "island-shrines-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "island-shrines-waypoint"
+    }
+  ]
+}

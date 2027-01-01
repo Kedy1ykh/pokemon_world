@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 16,
+        actual: 20,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -101,12 +101,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 16, confrontationRooms: 1 },
-        lairs: 12,
+        maps: { subAreas: 20, confrontationRooms: 1 },
+        lairs: 15,
         seamLayers: 0,
-        waypoints: 17,
+        waypoints: 21,
         quests: { legendaryMythical: 1, side: 9, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 8, supportingStates: 24, battle: 2 },
+        cast: { supporting: 10, supportingStates: 30, battle: 2 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -135,7 +135,8 @@ describe('M3 content-complete gate', () => {
     });
     // The full cry corpus closes the assets.audioSlots category, and the
     // merged Mirewood and Glimmerwood field and story families (#167-#170)
-    // close the remaining side-quest gaps.
+    // close the remaining side-quest gaps. The Harborline and Tideglass
+    // field families (#173, #180) leave the aggregate M3 gaps open.
     expect(report.gaps.length).toBe(26);
   });
 

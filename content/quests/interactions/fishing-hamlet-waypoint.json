@@ -1,0 +1,18 @@
+{
+  "id": "fishing-hamlet-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "fishing-hamlet-waypoint",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "fishing-hamlet"
+    }
+  },
+  "event": "enter",
+  "scriptId": "fishing-hamlet-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "fishing-hamlet-waypoint"
+    }
+  ]
+}

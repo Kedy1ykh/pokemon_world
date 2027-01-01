@@ -1,0 +1,13 @@
+{
+  "id": "tideglass-campsite-keeper-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "tideglass-campsite-keeper-1",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}
