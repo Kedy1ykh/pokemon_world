@@ -1,0 +1,30 @@
+{
+  "id": "cobalion-command-stand-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cobalion.command-stand-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You give the command to stand firm. The herd halts and turns to face you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The herd scatters at the wrong command; the sanctuary court resets."
+        }
+      ]
+    }
+  ]
+}

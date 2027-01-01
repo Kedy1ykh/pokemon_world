@@ -1,0 +1,21 @@
+{
+  "id": "terrakion-collapse",
+  "target": {
+    "kind": "object",
+    "objectId": "terrakion-collapse",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "terrakion-collapse-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.terrakion"
+    },
+    {
+      "setFlag": "world.terrakion.collapse-read"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "virizion-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A mark is cut above the cave mouth: the swift one cuts the spark, not the flame."
+        }
+      ]
+    }
+  ]
+}

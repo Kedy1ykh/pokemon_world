@@ -12002,6 +12002,571 @@
           "width": 16,
           "x": 496,
           "y": 48
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-standing-hall-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "overgrown-temple-standing-hall"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "standing-hall-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Standing Hall"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cobalion.seal-released"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 160,
+          "id": 171
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-standing-hall-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "overgrown-temple-standing-hall-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 160,
+          "id": 172
+        },
+        {
+          "height": 16,
+          "name": "cobalion-vigil-stone",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cracked vigil-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-vigil-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 496,
+          "id": 173
+        },
+        {
+          "height": 16,
+          "name": "cobalion-sanctuary",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Trampled sanctuary"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-sanctuary"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 496,
+          "id": 174
+        },
+        {
+          "height": 16,
+          "name": "cobalion-gate-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First outer gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-gate-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 512,
+          "id": 175
+        },
+        {
+          "height": 16,
+          "name": "cobalion-gate-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second outer gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-gate-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 512,
+          "id": 176
+        },
+        {
+          "height": 16,
+          "name": "cobalion-gate-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third outer gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-gate-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 512,
+          "id": 177
+        },
+        {
+          "height": 16,
+          "name": "cobalion-command-stand",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Still command: stand"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-command-stand"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 352,
+          "id": 178
+        },
+        {
+          "height": 16,
+          "name": "cobalion-command-shelter",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Still command: shelter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-command-shelter"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 368,
+          "id": 179
+        },
+        {
+          "height": 16,
+          "name": "cobalion-command-follow",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Still command: follow"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-command-follow"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 352,
+          "id": 180
+        },
+        {
+          "height": 16,
+          "name": "cobalion-vigil-cup-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First vigil-cup"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-vigil-cup-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 176,
+          "id": 181
+        },
+        {
+          "height": 16,
+          "name": "cobalion-vigil-cup-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second vigil-cup"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-vigil-cup-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 176,
+          "id": 182
+        },
+        {
+          "height": 16,
+          "name": "cobalion-vigil-cup-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third vigil-cup"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cobalion-vigil-cup-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 176,
+          "id": 183
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-standing-hall-open",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Standing Hall stands open"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cobalion.standing-hall-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 144,
+          "id": 184
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-scorch-greened",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Scorch-line greening"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cobalion.herd-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 160,
+          "id": 185
         }
       ],
       "opacity": 1,
@@ -12012,7 +12577,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 171,
+  "nextobjectid": 186,
   "orientation": "orthogonal",
   "properties": [
     {

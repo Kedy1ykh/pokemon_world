@@ -1,0 +1,21 @@
+{
+  "id": "victini-unnumbered-pass",
+  "target": {
+    "kind": "object",
+    "objectId": "victini-unnumbered-pass",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "scriptId": "victini-unnumbered-pass-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.victini"
+    },
+    {
+      "setFlag": "world.victini.pass-taken"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "virizion-vent-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.vent-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You strike the second ember-vent at the spark's beat; the herd shelters in the next chamber."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spark-line scatters past your strike; the vent resets."
+        }
+      ]
+    }
+  ]
+}

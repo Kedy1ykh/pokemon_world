@@ -1,0 +1,30 @@
+{
+  "id": "virizion-gate-leaf-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.gate-leaf-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The leaf emblem seats in the gate; the roots stir."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate refuses the order; set horn, leaf, hoof as the root-carvings show."
+        }
+      ]
+    }
+  ]
+}

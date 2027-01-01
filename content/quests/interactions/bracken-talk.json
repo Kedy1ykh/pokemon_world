@@ -18,6 +18,12 @@
     },
     {
       "setFlag": "world.thundurus.keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.virizion"
+    },
+    {
+      "setFlag": "world.virizion.grove-keeper-heard"
     }
   ]
 }

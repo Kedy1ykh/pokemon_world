@@ -1,0 +1,49 @@
+{
+  "id": "league-rook-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.league.rook.won" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "rook",
+          "text": "Tempered well. The Crown acknowledges you."
+        }
+      ]
+    },
+    {
+      "id": "needs-all-badges",
+      "condition": { "not": { "badgeAtLeast": 8 } },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "rook",
+          "text": "The Crown tests only those who carry all eight badges. Return when the last one is yours."
+        }
+      ]
+    },
+    {
+      "id": "needs-hale",
+      "condition": {
+        "not": { "all": [{ "flag": "world.league.hale.won" }] }
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "rook",
+          "text": "Hale remembers every challenger before I test their craft. Face the Keeper of Memory first."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "rook",
+          "text": "Good steel is tested, not trusted. Show me your edge."
+        }
+      ]
+    }
+  ]
+}

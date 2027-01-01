@@ -1,0 +1,19 @@
+{
+  "id": "virizion-gate-leaf",
+  "target": {
+    "kind": "object",
+    "objectId": "virizion-gate-leaf",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.virizion",
+    "status": "active",
+    "beatId": "vigil-of-green"
+  },
+  "handlerId": "legendary.virizion.vigil-of-green",
+  "scriptId": "virizion-gate-leaf-script"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "victini-lamp-first",
+  "target": {
+    "kind": "object",
+    "objectId": "victini-lamp-first",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "scriptId": "victini-lamp-first-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.victini"
+    },
+    {
+      "setFlag": "world.victini.lamp-first-read"
+    }
+  ]
+}
