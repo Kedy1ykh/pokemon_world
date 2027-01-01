@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-scale-star-iron-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.scale-star-iron-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You place the star-iron on the first scale. The pan sinks, and the second scale waits."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first scale will not take a later finding. Your hand disturbs the pans, and the weighing resets."
+        }
+      ]
+    }
+  ]
+}

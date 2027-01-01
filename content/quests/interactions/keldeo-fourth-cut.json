@@ -1,0 +1,33 @@
+{
+  "id": "keldeo-fourth-cut",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-fourth-cut",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "mythical.keldeo",
+        "status": "active",
+        "beatId": "fourth-lesson"
+      },
+      {
+        "countAtLeast": {
+          "flags": [
+            "mythical.keldeo.cup-cobalion-held",
+            "mythical.keldeo.cup-terrakion-held",
+            "mythical.keldeo.cup-virizion-held"
+          ],
+          "n": 3
+        }
+      }
+    ]
+  },
+  "handlerId": "mythical.keldeo.pledge-basin",
+  "scriptId": "keldeo-fourth-cut-script"
+}

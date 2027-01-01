@@ -1,0 +1,30 @@
+{
+  "id": "keldeo-cup-cobalion-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.keldeo.cup-cobalion-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.keldeo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You pour the first gourd into the first hoof-cup. The basin takes Cobalion's stillness."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cup will not take a later water. It spills and resets."
+        }
+      ]
+    }
+  ]
+}

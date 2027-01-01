@@ -1,0 +1,13 @@
+{
+  "id": "landorus-furrows-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three furrows stand unplowed under the orchard wall. The soil is hard as fired clay, and no wind has turned it."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "landorus-seed-bowl-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.seed-bowl-filled"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first seed in the field-shrine's bowl. The shrine keeps it; the barrow's seal releases."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seed bowl waits for the harvest's first seed."
+        }
+      ]
+    }
+  ]
+}

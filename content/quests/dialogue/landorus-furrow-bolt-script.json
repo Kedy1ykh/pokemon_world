@@ -1,0 +1,30 @@
+{
+  "id": "landorus-furrow-bolt-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.furrow-bolt-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bolt-token seats against the wind-turn. A line of green follows the iron plow across the terrace."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bolt-token is out of the almanac's order. The furrow spills its seed and resets."
+        }
+      ]
+    }
+  ]
+}
