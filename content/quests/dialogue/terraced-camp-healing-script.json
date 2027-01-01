@@ -1,0 +1,14 @@
+{
+  "id": "terraced-camp-healing-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "terraced-camp-healer",
+          "text": "Rest here. The terrace air and a warm broth set most travellers right."
+        }
+      ]
+    }
+  ]
+}

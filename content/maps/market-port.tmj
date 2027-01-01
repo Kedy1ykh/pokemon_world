@@ -8735,6 +8735,72 @@
           "width": 16,
           "x": 96,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 135,
+          "name": "market-port-to-terraced-camp",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "terraced-camp"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "terraced-camp-from-market-port"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Canopy Reach coastal road"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 16,
+          "y": 464
+        },
+        {
+          "height": 16,
+          "id": 136,
+          "name": "market-port-from-terraced-camp",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "market-port-from-terraced-camp"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 48,
+          "y": 464
         }
       ],
       "opacity": 1,
@@ -8745,7 +8811,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 135,
+  "nextobjectid": 137,
   "orientation": "orthogonal",
   "properties": [
     {

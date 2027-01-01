@@ -1,0 +1,13 @@
+{
+  "id": "canopy-storyteller-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-storyteller-1",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "hedda-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.frostveil.snowbound-ruins-route-read"
+          },
+          {
+            "flag": "world.frostveil.aurora-spire-seen"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "You have read the Snowbound Ruins stone and watched the Aurora Spire."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "Then you know what this town remembers. Welcome to the memory-rack."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.frostveil.snowbound-ruins-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.frostveil.aurora-spire-seen"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "So you read the Snowbound Ruins waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "The old winter names outlast the ice. The lake will still be here when you return."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.frostveil.aurora-spire-seen"
+          },
+          {
+            "not": {
+              "flag": "world.frostveil.snowbound-ruins-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "You stood at the foot of the Aurora Spire."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "The glacier keeps its own memory. Come tell me what the snows say."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "Every winter the lake has frozen shut, I have written its name here."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hedda",
+          "text": "Ask me what this town remembers."
+        }
+      ]
+    }
+  ]
+}

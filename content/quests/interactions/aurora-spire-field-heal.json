@@ -1,0 +1,13 @@
+{
+  "id": "aurora-spire-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "aurora-spire-field-heal",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

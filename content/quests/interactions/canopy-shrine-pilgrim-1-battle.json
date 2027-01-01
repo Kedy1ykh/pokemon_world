@@ -1,0 +1,13 @@
+{
+  "id": "canopy-shrine-pilgrim-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-shrine-pilgrim-1",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

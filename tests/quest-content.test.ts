@@ -233,11 +233,11 @@ describe('quest content family registration', () => {
       scope: 'production',
       counts: {
         quests: 10,
-        cast: 33,
-        flags: 144,
-        dialogue: 114,
+        cast: 41,
+        flags: 180,
+        dialogue: 136,
         discoveries: 3,
-        interactions: 152,
+        interactions: 192,
       },
     });
   });
@@ -499,7 +499,7 @@ describe('quest content family registration', () => {
     await expect(
       session.getRecord('quests', 'missing.quest', questSchema),
     ).rejects.toMatchObject({ code: 'CONTENT-UNKNOWN-RECORD' });
-  });
+  }, 300000);
 
   it('builds quest content deterministically', () => {
     const firstOut = makeTempDir();

@@ -1,0 +1,9 @@
+{
+  "id": "ice-fishing-town-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "ice-fishing-town-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

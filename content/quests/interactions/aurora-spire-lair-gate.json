@@ -1,0 +1,16 @@
+{
+  "id": "aurora-spire-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "aurora-spire-lair",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "climb"
+  },
+  "scriptId": "aurora-spire-lair-script"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "snowbound-ruins-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "snowbound-ruins-route-stone",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "enter",
+  "scriptId": "snowbound-ruins-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.frostveil.snowbound-ruins-route-read"
+    }
+  ]
+}

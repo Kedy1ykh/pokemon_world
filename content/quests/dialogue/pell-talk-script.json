@@ -1,0 +1,38 @@
+{
+  "id": "pell-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "flag": "world.frostveil.aurora-spire-seen"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "You watched the Aurora Spire."
+        },
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "Then the snows will hold for the festival. I keep the lanterns dry till dawn."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "I read the snows before dawn and keep the festival lanterns dry."
+        },
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "The lake is not the only thing that freezes shut."
+        }
+      ]
+    }
+  ]
+}

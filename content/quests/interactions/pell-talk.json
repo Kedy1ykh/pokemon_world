@@ -1,0 +1,9 @@
+{
+  "id": "pell-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "pell"
+  },
+  "event": "interact",
+  "scriptId": "pell-talk-script"
+}

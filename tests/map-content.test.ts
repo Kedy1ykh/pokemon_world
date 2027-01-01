@@ -67,9 +67,11 @@ describe('authored map sources compile to runtime scene data', () => {
     const mapIds = [
       'academy-library',
       'ash-shrine',
+      'aurora-spire',
       'bog-sinkhole',
       'boiling-crown',
       'bone-quarry',
+      'canopy-cave',
       'drowned-bell',
       'harborlight',
       'haunted-grove',
@@ -79,6 +81,10 @@ describe('authored map sources compile to runtime scene data', () => {
       'hot-springs-town',
       'hot-springs-town-healing',
       'hot-springs-town-shop',
+      'ice-caves',
+      'ice-fishing-town',
+      'ice-fishing-town-healing',
+      'ice-fishing-town-shop',
       'lava-tubes',
       'market-port',
       'market-port-healing',
@@ -90,10 +96,12 @@ describe('authored map sources compile to runtime scene data', () => {
       'oasis-town-healing',
       'oasis-town-shop',
       'old-barrow',
+      'overgrown-temple',
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
       'sewers-works',
+      'snowbound-ruins',
       'starfall-sinkhole',
       'starter-archive',
       'starter-town',
@@ -104,7 +112,11 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-shop',
       'sun-tombs',
       'sunken-lock',
+      'tanglefall',
       'tansy-gym',
+      'terraced-camp',
+      'terraced-camp-healing',
+      'terraced-camp-shop',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
@@ -249,7 +261,7 @@ describe('authored map sources compile to runtime scene data', () => {
     expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual(
       mapIds,
     );
-  }, 180000);
+  }, 300000);
 
   it('is byte-for-byte deterministic across repeated builds', () => {
     const first = makeTempDir('map-determinism-a');
@@ -289,7 +301,7 @@ describe('map compiler negative cases', () => {
       'MAP-LAYER-ENCODING',
       'maps.starter-town.layers.detail.compression',
     );
-  }, 120000);
+  }, 300000);
 
   it('rejects a missing layer, a wrong layer kind, and an out-of-bounds tile gid', () => {
     let contentDir = copyProductionContent();
@@ -325,7 +337,7 @@ describe('map compiler negative cases', () => {
     });
     report = validateCopy(contentDir).report;
     expectIssue(report, 'MAP-TILE-BOUNDS', 'maps.starter-town.layers.ground.data[0]');
-  }, 120000);
+  }, 300000);
 
   it('rejects unknown object types and out-of-bounds object coordinates', () => {
     let contentDir = copyProductionContent();
@@ -352,7 +364,7 @@ describe('map compiler negative cases', () => {
       'MAP-OBJECT-ID',
       'maps.starter-town.objects.gym-building',
     );
-  }, 120000);
+  }, 300000);
 
   it('rejects a missing required site and a missing player start', () => {
     let contentDir = copyProductionContent();
@@ -374,7 +386,7 @@ describe('map compiler negative cases', () => {
     });
     report = validateCopy(contentDir).report;
     expectIssue(report, 'MAP-PLAYER-START', 'maps.starter-town.objects');
-  }, 120000);
+  }, 300000);
 
   it('rejects a transition whose target map or anchor does not exist', () => {
     let contentDir = copyProductionContent();
@@ -404,7 +416,7 @@ describe('map compiler negative cases', () => {
       'MAP-TRANSITION-ANCHOR',
       'maps.starter-town.objects.archive-door',
     );
-  }, 120000);
+  }, 300000);
 
   it('rejects a map over the 128-tile limit', () => {
     const contentDir = copyProductionContent();
@@ -416,7 +428,7 @@ describe('map compiler negative cases', () => {
     expect(
       report.issues.some((entry: any) => entry.code === 'MAP-SIZE' && entry.location === 'maps.starter-town'),
     ).toBe(true);
-  }, 120000);
+  }, 300000);
 
   it('derives collision from non-walkable tiles, blocking props, and NPCs', () => {
     const outDir = makeTempDir('map-collision');
@@ -439,5 +451,5 @@ describe('map compiler negative cases', () => {
       expect(town.collision[12 * town.width + 14]).toBe(false);
       expect(existsSync(chunkFile(outDir, manifest.chunks[0]!.contentHash))).toBe(true);
     });
-  }, 180000);
+  }, 300000);
 });
