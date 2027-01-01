@@ -1,0 +1,18 @@
+{
+  "id": "meteor-field-glide-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "meteor-field-glide-gate",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "glide"
+    }
+  },
+  "scriptId": "meteor-field-glide-gate-script"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "skyreach-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "skyreach-relic-collector-1",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

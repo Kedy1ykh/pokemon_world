@@ -52,7 +52,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.maps.subAreas',
         expected: 57,
-        actual: 53,
+        actual: 57,
       }),
     );
     expect(report.issues).toContainEqual(
@@ -101,12 +101,12 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 53, confrontationRooms: 1 },
-        lairs: 39,
+        maps: { subAreas: 57, confrontationRooms: 1 },
+        lairs: 42,
         seamLayers: 0,
-        waypoints: 56,
+        waypoints: 60,
         quests: { legendaryMythical: 1, side: 13, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 25, supportingStates: 76, battle: 3 },
+        cast: { supporting: 27, supportingStates: 82, battle: 3 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -134,9 +134,11 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category, and the
-    // merged Mirewood and Glimmerwood field and story families (#167-#170)
-    // close the remaining side-quest gaps.
-    expect(report.gaps.length).toBe(24);
+    // The merged wave-1/2 field zones close the maps, lairs, and waypoint
+    // categories; the merged story families close the side-quest gaps for
+    // Hearthplain, Glimmerwood, Mirewood, Frostveil, and Deepreach. The other
+    // side quests, gyms, League, rival, Seam, and battle-cast families remain open.
+    expect(report.gaps.length).toBe(21);
   });
 
   it('rejects every pair of gate modes', () => {

@@ -1,0 +1,17 @@
+{
+  "id": "sky-ruins-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sky Ruins' mouth opens on the far terrace."
+        },
+        {
+          "kind": "line",
+          "text": "You can reach the lair now that you can glide to the ruins."
+        }
+      ]
+    }
+  ]
+}

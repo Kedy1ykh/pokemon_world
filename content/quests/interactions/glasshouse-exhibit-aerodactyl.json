@@ -1,0 +1,23 @@
+{
+  "id": "glasshouse-exhibit-aerodactyl",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-aerodactyl",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.harborline.glasshouse-exhibit-aerodactyl-viewed"
+    }
+  },
+  "scriptId": "glasshouse-exhibit-aerodactyl-script",
+  "effects": [
+    {
+      "setFlag": "world.harborline.glasshouse-exhibit-aerodactyl-viewed"
+    }
+  ]
+}
