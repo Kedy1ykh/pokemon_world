@@ -445,11 +445,13 @@ describe('production moves bundle and loader', () => {
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
       'sunscar-star-socket',
+      'tideglass-storm-watch-lantern',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.bathhouse-spring',
       'side.counting-posts',
+      'side.ebb-tide-offerings',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
       'side.high-walk',
@@ -465,6 +467,7 @@ describe('production moves bundle and loader', () => {
       'side.siding-signal',
       'side.star-roof-chart',
       'side.star-socket',
+      'side.storm-watch-lantern',
       'side.the-first-lantern',
       'side.unclaimed-token',
     ]);

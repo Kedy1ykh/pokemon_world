@@ -1,0 +1,72 @@
+{
+  "id": "side.ebb-tide-offerings",
+  "kind": "side",
+  "shape": "request",
+  "zoneId": "tideglass",
+  "title": "The Ebb-Tide Offerings",
+  "journal": {
+    "lead": "Isla says the last spring tide lifted the Island Shrines' three salt-offerings out of their bowl and carried them along the reef: one to the shrine's outer shelf, one to the Storm-Wreck cove, and one to the reef-island shelter in the Tideglass Deep."
+  },
+  "leads": [
+    {
+      "id": "isla-offerings",
+      "kind": "social",
+      "source": { "interactionId": "isla-talk" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gather-offerings",
+      "title": "Gather the ebb-tide offerings",
+      "goal": "Recover the three salt-offerings the spring tide carried out of the shrine bowl: one from the Island Shrines' outer shelf, one from the Storm-Wreck cove, and one from the reef-island shelter in the Tideglass Deep.",
+      "objectives": [
+        {
+          "id": "gather-offerings",
+          "text": "Recover the three scattered salt-offerings",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tideglass.offering.island-shrines",
+                "world.tideglass.offering.storm-wreck",
+                "world.tideglass.offering.tideglass-deep"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tideglass.offering.island-shrines",
+              "world.tideglass.offering.storm-wreck",
+              "world.tideglass.offering.tideglass-deep"
+            ],
+            "target": 3
+          },
+          "assistHint": "The offerings lie at the Island Shrines' outer shelf, the Storm-Wreck cove, and the reef-island shelter in the Tideglass Deep."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.ebb-tide-offerings.offerings-gathered" }
+      ]
+    },
+    {
+      "id": "restore-offerings",
+      "title": "Restore the shrine bowl",
+      "goal": "Carry the three salt-offerings to the Island Shrines and set them back in the offering bowl at the shrine gate.",
+      "objectives": [
+        {
+          "id": "restore-offerings",
+          "text": "Set the offerings back in the shrine's offering bowl",
+          "doneWhen": { "flag": "world.tideglass.offerings-restored" },
+          "assistHint": "The offering bowl stands before the ancient shrine at the Island Shrines."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.ebb-tide-offerings.offerings-restored" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "grantMoney": 1000 },
+    { "grantItem": { "itemId": "deep-sea-tooth", "quantity": 1 } }
+  ]
+}

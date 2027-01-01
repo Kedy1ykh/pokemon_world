@@ -1,0 +1,9 @@
+{
+  "id": "tideglass-storm-watch-lantern",
+  "title": "The Storm-Watch Lantern",
+  "prose": "The fishing hamlet's storm-watch has kept a lantern over the harbor for as long as the oldest mooring-post has stood. The tally below it records each watch in chalk, night after night, and the old fishers say the lantern burns steady against any wind so long as someone is awake to see it. When the last squall lifted it off the pier, the tally broke off mid-count; with it relit, the watch is whole again and the harbor has its light back.",
+  "site": {
+    "zoneId": "tideglass",
+    "subAreaId": "fishing-hamlet"
+  }
+}

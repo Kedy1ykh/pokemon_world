@@ -1,0 +1,18 @@
+{
+  "id": "heron-storm-watch-lantern",
+  "target": { "kind": "npc", "castId": "heron" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.storm-watch-lantern",
+        "status": "active",
+        "beatId": "relight-lantern"
+      },
+      { "flag": "side.storm-watch-lantern.lantern-found" },
+      { "not": { "flag": "world.tideglass.storm-lantern-lit" } }
+    ]
+  },
+  "scriptId": "heron-storm-watch-lantern-script",
+  "effects": [{ "setFlag": "world.tideglass.storm-lantern-lit" }]
+}

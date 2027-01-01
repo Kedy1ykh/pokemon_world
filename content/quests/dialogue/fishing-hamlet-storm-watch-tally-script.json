@@ -1,0 +1,18 @@
+{
+  "id": "fishing-hamlet-storm-watch-tally-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.storm-watch-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-watch tally is a column of chalk marks ending at the night of the last squall."
+        },
+        {
+          "kind": "line",
+          "text": "Beneath the last mark, a fisher's note: 'Lantern gone off the pier — see Heron.'"
+        }
+      ]
+    }
+  ]
+}
