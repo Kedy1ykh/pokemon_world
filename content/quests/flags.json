@@ -1776,6 +1776,16 @@
       "initial": false
     },
     {
+      "id": "world.arc.maskwright.claim-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.arc.crown-wards.claim-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.cinderworks.rail-clip.1",
       "owner": "world",
       "initial": false
