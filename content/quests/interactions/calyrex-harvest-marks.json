@@ -1,0 +1,21 @@
+{
+  "id": "calyrex-harvest-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-harvest-marks",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "scriptId": "calyrex-harvest-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.calyrex"
+    },
+    {
+      "setFlag": "world.calyrex.harvest-marks-read"
+    }
+  ]
+}

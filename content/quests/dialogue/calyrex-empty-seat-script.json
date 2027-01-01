@@ -1,0 +1,13 @@
+{
+  "id": "calyrex-empty-seat-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The harvest seat at the Crown Shrine is empty, its stone cold under the sun. A faint voice asks for a listener."
+        }
+      ]
+    }
+  ]
+}

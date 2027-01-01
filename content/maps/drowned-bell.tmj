@@ -9338,6 +9338,44 @@
           "width": 16,
           "x": 480,
           "y": 288
+        },
+        {
+          "height": 16,
+          "name": "enamorus-thaw-water",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Drowned Bell's spring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "enamorus-thaw-water"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 256,
+          "id": 110
         }
       ],
       "opacity": 1,
@@ -9348,7 +9386,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 110,
+  "nextobjectid": 111,
   "orientation": "orthogonal",
   "properties": [
     {

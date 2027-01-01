@@ -1,0 +1,21 @@
+{
+  "id": "enamorus-spring-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-spring-marks",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "enamorus-spring-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.enamorus"
+    },
+    {
+      "setFlag": "world.enamorus.spring-marks-read"
+    }
+  ]
+}

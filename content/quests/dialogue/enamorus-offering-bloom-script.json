@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-offering-bloom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.offering-bloom-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bloom completes the fourth line: 'And the Herald walks the field.'"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth niche rejects the order; the last part of the line clears."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "spectrier-shade-root-bed",
+  "target": {
+    "kind": "object",
+    "objectId": "spectrier-shade-root-bed",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "scriptId": "spectrier-shade-root-bed-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.spectrier"
+    },
+    {
+      "setFlag": "world.spectrier.shade-root-bed-read"
+    }
+  ]
+}

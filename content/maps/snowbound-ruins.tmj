@@ -8630,6 +8630,419 @@
      "width": 16,
      "x": 704,
      "y": 16
+    },
+    {
+     "height": 16,
+     "name": "spectrier-hoof-marks",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Hoof-marks on the night road"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-hoof-marks"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 320,
+     "id": 101
+    },
+    {
+     "height": 16,
+     "name": "spectrier-shade-root-bed",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Shade-root bed"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-shade-root-bed"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 320,
+     "id": 102
+    },
+    {
+     "height": 16,
+     "name": "spectrier-shade-bed-first",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First shade-root tending"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-shade-bed-first"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 352,
+     "id": 103
+    },
+    {
+     "height": 16,
+     "name": "spectrier-shade-bed-second",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second shade-root tending"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-shade-bed-second"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 352,
+     "id": 104
+    },
+    {
+     "height": 16,
+     "name": "spectrier-shade-bed-third",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third shade-root tending"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-shade-bed-third"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 352,
+     "id": 105
+    },
+    {
+     "height": 16,
+     "name": "spectrier-road-stone-first",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First road-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-road-stone-first"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 416,
+     "id": 106
+    },
+    {
+     "height": 16,
+     "name": "spectrier-road-stone-second",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second road-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-road-stone-second"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 416,
+     "id": 107
+    },
+    {
+     "height": 16,
+     "name": "spectrier-road-stone-third",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third road-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spectrier-road-stone-third"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 512,
+     "y": 416,
+     "id": 108
+    },
+    {
+     "height": 16,
+     "name": "snowbound-ruins-night-quiet",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The night road is quiet"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.spectrier.night-quiet"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 144,
+     "id": 109
+    },
+    {
+     "height": 16,
+     "name": "snowbound-ruins-night-steeds-ruin-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "frostveil"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "snowbound-ruins-night-steeds-ruin"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "night-steeds-ruin-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Night-Steed's Ruin"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.spectrier.night-ruin-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 144,
+     "id": 110
+    },
+    {
+     "height": 16,
+     "name": "snowbound-ruins-night-steeds-ruin-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "snowbound-ruins-night-steeds-ruin-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 144,
+     "id": 111
     }
    ],
    "opacity": 1,
@@ -8640,7 +9053,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 101,
+ "nextobjectid": 112,
  "orientation": "orthogonal",
  "properties": [
   {

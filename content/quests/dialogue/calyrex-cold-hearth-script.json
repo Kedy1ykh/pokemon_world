@@ -1,0 +1,13 @@
+{
+  "id": "calyrex-cold-hearth-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The festival hearth is cold. No harvest fire has been lit here in many seasons."
+        }
+      ]
+    }
+  ]
+}

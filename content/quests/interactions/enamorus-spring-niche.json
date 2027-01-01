@@ -1,0 +1,21 @@
+{
+  "id": "enamorus-spring-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-spring-niche",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "enamorus-spring-niche-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.enamorus"
+    },
+    {
+      "setFlag": "world.enamorus.spring-niche-read"
+    }
+  ]
+}

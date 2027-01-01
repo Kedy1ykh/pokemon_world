@@ -1,0 +1,19 @@
+{
+  "id": "glastrier-frost-gate-second",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-frost-gate-second",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.glastrier",
+    "status": "active",
+    "beatId": "frozen-lake"
+  },
+  "handlerId": "legendary.glastrier.frozen-lake",
+  "scriptId": "glastrier-frost-gate-second-script"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-road-stone-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.road-stone-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third road-stone lights the way to the ruins; the midnight ride is complete."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lantern gutters at the third road-stone; the dream slips and the stage resets."
+        }
+      ]
+    }
+  ]
+}

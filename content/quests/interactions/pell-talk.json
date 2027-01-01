@@ -5,5 +5,13 @@
     "castId": "pell"
   },
   "event": "interact",
-  "scriptId": "pell-talk-script"
+  "scriptId": "pell-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.glastrier"
+    },
+    {
+      "setFlag": "world.glastrier.ice-festival-keeper-heard"
+    }
+  ]
 }
