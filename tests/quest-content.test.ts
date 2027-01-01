@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 35,
+        quests: 37,
         cast: 76,
-        flags: 462,
-        dialogue: 303,
+        flags: 490,
+        dialogue: 318,
         discoveries: 14,
-        interactions: 441,
+        interactions: 456,
       },
     });
   });
@@ -1044,6 +1044,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.articuno.whiteout-passage',
       'legendary.zapdos.struck-spire',
       'legendary.moltres.borrowed-ember',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1077,13 +1080,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         declaration.milestone,
       ]),
     ).toEqual([
-      [
-        'legendary.articuno.whiteout-passage',
-        'legendary.articuno',
-        'M3',
-      ],
+      ['legendary.articuno.whiteout-passage', 'legendary.articuno', 'M3'],
       ['legendary.zapdos.struck-spire', 'legendary.zapdos', 'M3'],
       ['legendary.moltres.borrowed-ember', 'legendary.moltres', 'M3'],
+      ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
+      ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
+      ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
     ]);
 
     const dir = copyQuestCorpus();

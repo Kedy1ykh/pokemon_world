@@ -49,6 +49,11 @@ export {
   ZAPDOS_STRUCK_SPIRE_HANDLER_ID,
 } from './bird-handlers';
 export {
+  MEWTWO_CREATORS_ECHO_HANDLER_ID,
+  MEWTWO_QUIET_DESCENT_HANDLER_ID,
+} from './mewtwo-handlers';
+export { MEW_MIRAGE_CENSUS_HANDLER_ID } from './mew-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

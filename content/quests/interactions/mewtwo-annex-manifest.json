@@ -1,0 +1,21 @@
+{
+  "id": "mewtwo-annex-manifest",
+  "target": {
+    "kind": "object",
+    "objectId": "mewtwo-annex-manifest",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "scriptId": "mewtwo-annex-manifest-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.mewtwo"
+    },
+    {
+      "setFlag": "world.mewtwo.manifest-read"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cora-mewtwo-sealed-annex",
+  "target": {
+    "kind": "npc",
+    "castId": "cora"
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.mewtwo.librarian-heard"
+    }
+  },
+  "scriptId": "mewtwo-librarian-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.mewtwo"
+    },
+    {
+      "setFlag": "world.mewtwo.librarian-heard"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mew-chart-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The chart stone is worn smooth, but its tide-marks come alive at the fog tide. The bearing points outward, past the last reef."
+        }
+      ]
+    }
+  ]
+}

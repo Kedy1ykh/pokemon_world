@@ -164,9 +164,11 @@ describe('accepted boot and lazy partition', () => {
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.articuno',
+      'legendary.mewtwo',
       'legendary.moltres',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.mew',
       'side.bathhouse-spring',
       'side.cold-joint',
       'side.counting-posts',

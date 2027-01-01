@@ -1,0 +1,30 @@
+{
+  "id": "mewtwo-annex-vat-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mewtwo.vat-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mewtwo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first splice-vat closes with a wet click. In the echo, a voice reads the log and moves on."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The echo pushes back. Out of order, the clamp slips and the first vat springs open again."
+        }
+      ]
+    }
+  ]
+}

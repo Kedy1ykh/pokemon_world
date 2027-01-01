@@ -1,0 +1,13 @@
+{
+  "id": "mewtwo-annex-manifest-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The manifest beside the door lists a single line: 'Subject: Ancestor.' Below it, in a different hand: 'Sealed by order of the old wing.'"
+        }
+      ]
+    }
+  ]
+}
