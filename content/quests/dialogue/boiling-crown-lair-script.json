@@ -1,0 +1,17 @@
+{
+  "id": "boiling-crown-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Boiling Crown's mouth opens above the crater lake."
+        },
+        {
+          "kind": "line",
+          "text": "You can reach the lair now that you can climb the rim and glide down."
+        }
+      ]
+    }
+  ]
+}
