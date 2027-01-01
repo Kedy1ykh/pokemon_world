@@ -97,13 +97,6 @@
       "scriptId": "tansy-talk-script"
     },
     {
-      "id": "niv",
-      "name": "Niv",
-      "kind": "battle",
-      "overworldSpriteRow": 4,
-      "scriptId": "niv-talk-script"
-    },
-    {
       "id": "hollowheart-shopkeeper",
       "name": "Hollowheart shopkeeper",
       "kind": "one-off",
@@ -420,6 +413,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "sunscar-healer-script"
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "bram-talk-script"
+    },
+    {
+      "id": "niv",
+      "name": "Niv",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "niv-talk-script"
     },
     {
       "id": "emrys",

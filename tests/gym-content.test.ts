@@ -34,10 +34,10 @@ describe('Marlow gym content', () => {
   it('is a generic slice root with the fixed team, held items, Boss plan, and badge', async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.gyms).toBe(5);
+    expect(report.counts.gyms).toBe(6);
 
     const content = await loadProductionSaveContent();
-    expect(await content.session.listGyms()).toHaveLength(5);
+    expect(await content.session.listGyms()).toHaveLength(6);
     const gym = await content.session.getGym('gym-hearthplain');
     expect(gym).toMatchObject({
       id: 'gym-hearthplain',

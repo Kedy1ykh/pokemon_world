@@ -1,0 +1,7 @@
+{
+  "id": "bram-talk",
+  "target": { "kind": "npc", "castId": "bram" },
+  "event": "interact",
+  "handlerId": "world.gym",
+  "scriptId": "bram-talk-script"
+}

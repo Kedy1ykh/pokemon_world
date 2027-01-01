@@ -71,6 +71,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'bog-sinkhole',
       'boiling-crown',
       'bone-quarry',
+      'bram-gym',
       'canopy-cave',
       'cloudspire',
       'cloudspire-observatory',

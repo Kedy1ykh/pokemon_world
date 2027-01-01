@@ -1,0 +1,17 @@
+{
+  "id": "starfall-sinkhole-star-plinth",
+  "target": {
+    "kind": "object",
+    "objectId": "starfall-sinkhole-star-plinth",
+    "site": { "zoneId": "sunscar", "subAreaId": "starfall-sinkhole" }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "flag": "world.sunscar.star-socket-examined" },
+      { "not": { "flag": "world.sunscar.star-plinth-set" } }
+    ]
+  },
+  "scriptId": "starfall-sinkhole-star-plinth-script",
+  "effects": [{ "setFlag": "world.sunscar.star-plinth-set" }]
+}
