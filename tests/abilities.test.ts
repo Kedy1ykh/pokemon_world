@@ -495,6 +495,7 @@ describe('production abilities bundle and loader', () => {
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'spireward-warden-bell',
       'sunscar-star-socket',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
@@ -511,6 +512,7 @@ describe('production abilities bundle and loader', () => {
       'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
+      'side.pass-way-cairn',
       'side.planters-promise',
       'side.press-stones-hollow',
       'side.siding-signal',
@@ -518,6 +520,7 @@ describe('production abilities bundle and loader', () => {
       'side.star-socket',
       'side.the-first-lantern',
       'side.unclaimed-token',
+      'side.warden-bell',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
