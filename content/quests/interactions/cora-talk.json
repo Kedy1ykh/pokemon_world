@@ -5,5 +5,13 @@
     "castId": "cora"
   },
   "event": "interact",
-  "scriptId": "cora-talk-script"
+  "scriptId": "cora-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.mewtwo"
+    },
+    {
+      "setFlag": "world.mewtwo.librarian-heard"
+    }
+  ]
 }

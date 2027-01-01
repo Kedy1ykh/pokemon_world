@@ -1,0 +1,50 @@
+{
+  "id": "victini-trail-guide-scene-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A tired trail guide eyes the cliff path and one more climb."
+        },
+        {
+          "kind": "line",
+          "text": "The borrowed aura has made you the certain winner."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "What do you do with the win?",
+          "options": [
+            {
+              "label": "Give the win away",
+              "effects": [
+                {
+                  "choose": "mythical.victini.gift-third-given"
+                },
+                {
+                  "choose": "mythical.victini.lamp-third-lit"
+                }
+              ]
+            },
+            {
+              "label": "Keep the win",
+              "effects": [
+                {
+                  "choose": "mythical.victini.gift-third-kept"
+                },
+                {
+                  "choose": "mythical.victini.lamp-third-dimmed"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

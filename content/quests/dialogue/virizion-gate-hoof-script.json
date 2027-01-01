@@ -1,0 +1,47 @@
+{
+  "id": "virizion-gate-hoof-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.virizion.gallery-gate-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hoof emblem seats; the roots part and the Gale Gallery gate opens."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.gate-hoof-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hoof emblem seats in the gate."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate refuses the order; set horn, leaf, hoof as the root-carvings show."
+        }
+      ]
+    }
+  ]
+}

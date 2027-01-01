@@ -1,0 +1,47 @@
+{
+  "id": "terrakion-gate-carry-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.terrakion.gate-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third fragment seats with a grind. The Escape Vault gate stands open."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terrakion.gate-carry-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The carry fragment settles into the third carving."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate refuses the order; set shield, break, carry as the Moorfire carves them."
+        }
+      ]
+    }
+  ]
+}

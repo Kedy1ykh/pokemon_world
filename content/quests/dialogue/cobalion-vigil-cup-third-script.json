@@ -1,0 +1,47 @@
+{
+  "id": "cobalion-vigil-cup-third-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.cobalion.seal-released"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third rubbing settles into the cup. The stone reads the Moorfire, and the seal releases."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cobalion.rubbing-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third rubbing settles into the cup. The stone stirs."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone refuses the order; the three rubbings must be set as the Moorfire remembers."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "virizion-path-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.path-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You follow the second green trace; the hoof-prints hold steady in the dim roots."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step off the trace. The green path fades, and the segment resets."
+        }
+      ]
+    }
+  ]
+}

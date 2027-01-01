@@ -1,0 +1,21 @@
+{
+  "id": "cobalion-vigil-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "cobalion-vigil-stone",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cobalion-vigil-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.cobalion"
+    },
+    {
+      "setFlag": "world.cobalion.vigil-stone-read"
+    }
+  ]
+}

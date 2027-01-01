@@ -1,0 +1,47 @@
+{
+  "id": "terrakion-shield-third-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.terrakion.passage-opened"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third shield-stone breaks and the rockfall spends itself. The escape opens."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terrakion.shield-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third shield-stone catches the slide."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slide shifts off the stone; the shield-line resets."
+        }
+      ]
+    }
+  ]
+}

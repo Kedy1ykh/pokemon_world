@@ -1,0 +1,30 @@
+{
+  "id": "victini-niche-give-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.victini.return-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first lamp's victory sinks into the niche; the flame takes it and burns brighter."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flame refuses the gift out of order; the three victories must be given in the tidepool order."
+        }
+      ]
+    }
+  ]
+}

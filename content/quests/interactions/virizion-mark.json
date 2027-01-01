@@ -1,0 +1,21 @@
+{
+  "id": "virizion-mark",
+  "target": {
+    "kind": "object",
+    "objectId": "virizion-mark",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "virizion-mark-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.virizion"
+    },
+    {
+      "setFlag": "world.virizion.mark-read"
+    }
+  ]
+}

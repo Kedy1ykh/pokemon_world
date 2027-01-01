@@ -1,0 +1,19 @@
+{
+  "id": "victini-champion-lamp",
+  "target": {
+    "kind": "object",
+    "objectId": "victini-champion-lamp",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.victini",
+    "status": "active",
+    "beatId": "given-victory"
+  },
+  "handlerId": "mythical.victini.given-victory",
+  "scriptId": "victini-champion-lamp-script"
+}
