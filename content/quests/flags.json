@@ -586,6 +586,41 @@
       "initial": false
     },
     {
+      "id": "world.canopy.tanglefall-upper-cairn-set",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.canopy.planters-carving-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.canopy.planters-promise-kept",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.mist-trail.trail-walked",
+      "owner": "side.mist-trail",
+      "initial": false
+    },
+    {
+      "id": "side.mist-trail.cairn-set",
+      "owner": "side.mist-trail",
+      "initial": false
+    },
+    {
+      "id": "side.planters-promise.promise-read",
+      "owner": "side.planters-promise",
+      "initial": false
+    },
+    {
+      "id": "side.planters-promise.promise-kept",
+      "owner": "side.planters-promise",
+      "initial": false
+    },
+    {
       "id": "world.trainer.canopy-campsite-keeper-1.defeated",
       "owner": "world",
       "initial": false

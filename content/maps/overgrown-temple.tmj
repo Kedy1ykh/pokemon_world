@@ -7461,6 +7461,11 @@
               "name": "label",
               "type": "string",
               "value": "Jungle carvings"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "overgrown-temple-planters-carving"
             }
           ],
           "rotation": 0,

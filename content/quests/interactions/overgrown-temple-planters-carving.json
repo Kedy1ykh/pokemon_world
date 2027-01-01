@@ -1,0 +1,32 @@
+{
+  "id": "overgrown-temple-planters-carving",
+  "target": {
+    "kind": "object",
+    "objectId": "overgrown-temple-carvings",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "side.planters-promise",
+        "status": "active",
+        "beatId": "read-the-promise"
+      },
+      {
+        "not": {
+          "flag": "world.canopy.planters-carving-read"
+        }
+      }
+    ]
+  },
+  "scriptId": "overgrown-temple-planters-carving-script",
+  "effects": [
+    {
+      "setFlag": "world.canopy.planters-carving-read"
+    }
+  ]
+}

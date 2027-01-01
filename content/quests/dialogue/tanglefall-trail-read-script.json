@@ -2,6 +2,7 @@
   "id": "tanglefall-trail-read-script",
   "variants": [
     {
+      "budgetFor": [{ "questId": "side.mist-trail" }],
       "statements": [
         {
           "kind": "line",

@@ -12,6 +12,9 @@
   "scriptId": "overgrown-temple-route-stone-script",
   "effects": [
     {
+      "discoverQuest": "side.planters-promise"
+    },
+    {
       "setFlag": "world.canopy.overgrown-temple-route-read"
     }
   ]

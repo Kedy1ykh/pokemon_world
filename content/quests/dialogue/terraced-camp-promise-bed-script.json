@@ -1,0 +1,18 @@
+{
+  "id": "terraced-camp-promise-bed-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.planters-promise" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A small planter bed sits at the edge of the terraced orchards, its soil dark and waiting."
+        },
+        {
+          "kind": "line",
+          "text": "You set the cutting from the Overgrown Temple into the bed and press the soil firm."
+        }
+      ]
+    }
+  ]
+}
