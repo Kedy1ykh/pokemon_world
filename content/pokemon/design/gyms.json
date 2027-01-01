@@ -110,6 +110,81 @@
       "ai": {
         "plan": {
           "lookahead": true,
+          "openingMoveId": "aurora-veil",
+          "preferredMoveIds": [
+            "aurora-veil",
+            "blizzard",
+            "icicle-crash",
+            "ice-punch",
+            "confuse-ray",
+            "ice-shard",
+            "ancient-power"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "frostveil-badge",
+      "id": "gym-frostveil",
+      "leader": {
+        "castId": "niv",
+        "trainerName": "Niv"
+      },
+      "name": "Niv's Gym",
+      "objectId": "niv",
+      "roster": [
+        {
+          "abilityId": "snow-warning",
+          "formKey": "ninetales-alola",
+          "heldItemId": "light-clay",
+          "level": 36,
+          "moves": ["blizzard", "aurora-beam", "aurora-veil", "confuse-ray"],
+          "natureId": "timid",
+          "speciesId": "ninetales"
+        },
+        {
+          "abilityId": "slush-rush",
+          "formKey": "sandslash-alola",
+          "heldItemId": "never-melt-ice",
+          "level": 36,
+          "moves": ["blizzard", "icicle-crash", "iron-head", "slash"],
+          "natureId": "adamant",
+          "speciesId": "sandslash"
+        },
+        {
+          "abilityId": "gorilla-tactics",
+          "formKey": "darmanitan-galar",
+          "heldItemId": "choice-scarf",
+          "level": 36,
+          "moves": ["ice-punch", "ice-fang", "headbutt", "uproar"],
+          "natureId": "jolly",
+          "speciesId": "darmanitan"
+        },
+        {
+          "abilityId": "water-absorb",
+          "formKey": "lapras",
+          "heldItemId": "leftovers",
+          "level": 36,
+          "moves": ["confuse-ray", "ice-shard"],
+          "natureId": "modest",
+          "speciesId": "lapras"
+        },
+        {
+          "abilityId": "thick-fat",
+          "formKey": "mamoswine",
+          "heldItemId": "life-orb",
+          "level": 36,
+          "moves": ["ice-shard", "ancient-power", "mist"],
+          "natureId": "adamant",
+          "speciesId": "mamoswine"
+        }
+      ],
+      "subAreaId": "niv-gym",
+      "zoneId": "frostveil"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
           "openingMoveId": "water-pulse",
           "preferredMoveIds": ["water-pulse", "aqua-ring", "wide-guard", "minimize", "fell-stinger", "aqua-jet", "bind", "bite", "rapid-spin", "tackle", "water-gun", "harden", "growl", "pound", "play-nice"]
         },

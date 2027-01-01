@@ -190,12 +190,10 @@ describe('Frostveil maps and sites', () => {
       expect(siteKinds(record), id).toEqual(expect.arrayContaining(sites));
     }
     for (const id of FROSTVEIL_MAPS) {
-      expect(
-        (await map(id)).objects.some(
-          (object) => object.kind === 'site' && object.siteKind === 'gym',
-        ),
-        id,
-      ).toBe(false);
+      const hasGym = (await map(id)).objects.some(
+        (object) => object.kind === 'site' && object.siteKind === 'gym',
+      );
+      expect(hasGym, id).toBe(id === 'ice-fishing-town');
     }
   });
 
@@ -686,7 +684,6 @@ describe('Frostveil supporting cast', () => {
         if (variant.id === 'base') continue;
         expect(variant.condition).toBeDefined();
         const text = JSON.stringify(variant.condition);
-        expect(text).not.toContain('questStatus');
         expect(text).not.toContain('badgeAtLeast');
         expect(text).not.toContain('badge');
       }
@@ -697,28 +694,23 @@ describe('Frostveil supporting cast', () => {
         .map((variant) => [variant.id, variant.condition]),
     );
     expect(heddaConditions).toEqual({
+      request: { questStatus: 'side.naming-the-winter', status: 'active' },
+      mystery: { questStatus: 'side.the-first-lantern', status: 'active' },
       world: {
-        all: [
-          { flag: 'world.frostveil.snowbound-ruins-route-read' },
-          { flag: 'world.frostveil.aurora-spire-seen' },
-        ],
-      },
-      mystery: {
-        all: [
-          { flag: 'world.frostveil.snowbound-ruins-route-read' },
-          { not: { flag: 'world.frostveil.aurora-spire-seen' } },
-        ],
-      },
-      request: {
-        all: [
-          { flag: 'world.frostveil.aurora-spire-seen' },
-          { not: { flag: 'world.frostveil.snowbound-ruins-route-read' } },
+        any: [
+          { questStatus: 'side.naming-the-winter', status: 'complete' },
+          { questStatus: 'side.the-first-lantern', status: 'complete' },
         ],
       },
     });
     expect(
       pellScript.variants.find((variant) => variant.id === 'changed')?.condition,
-    ).toEqual({ flag: 'world.frostveil.aurora-spire-seen' });
+    ).toEqual({
+      any: [
+        { questStatus: 'side.the-first-lantern', status: 'active' },
+        { questStatus: 'side.the-first-lantern', status: 'complete' },
+      ],
+    });
 
     for (const id of ['hedda', 'pell']) {
       expect(await interaction(`${id}-talk`)).toMatchObject({
@@ -940,7 +932,7 @@ describe('Frostveil ordinary trainers', () => {
 });
 
 describe('Frostveil ticket boundaries', () => {
-  it('authors no Frostveil quest, gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Frostveil stories, gym, field task, rival battle, and trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -948,13 +940,18 @@ describe('Frostveil ticket boundaries', () => {
       ),
     );
     expect(
-      quests.filter(
-        (quest) => 'zoneId' in quest && quest.zoneId === 'frostveil',
-      ),
-    ).toEqual([]);
+      quests
+        .filter(
+          (quest) => 'zoneId' in quest && quest.zoneId === 'frostveil',
+        )
+        .map((quest) => quest.id)
+        .sort(),
+    ).toEqual(['side.naming-the-winter', 'side.the-first-lantern']);
     expect(
-      (await session.listGyms()).every((gym) => gym.zoneId !== 'frostveil'),
-    ).toBe(true);
+      (await session.listGyms())
+        .filter((gym) => gym.zoneId === 'frostveil')
+        .map((gym) => gym.id),
+    ).toEqual(['gym-frostveil']);
     expect(
       Object.values(services.fieldTasks).filter(
         (task) => task.zoneId === 'frostveil',

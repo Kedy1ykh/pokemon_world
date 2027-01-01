@@ -1,0 +1,18 @@
+{
+  "id": "ice-fishing-town-memory-rack-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.naming-the-winter" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The memory-rack stands outside the ice-fishing hall, one tablet for every winter the lake froze shut."
+        },
+        {
+          "kind": "line",
+          "text": "You set the winter's name into the blank tablet. The rack settles, as if a held breath let go."
+        }
+      ]
+    }
+  ]
+}

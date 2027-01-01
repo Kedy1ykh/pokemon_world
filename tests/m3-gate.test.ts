@@ -92,7 +92,7 @@ describe('M3 content-complete gate', () => {
         families: {
           'field-tasks': 4,
           'glasshouse-exhibits': 8,
-          gyms: 3,
+          gyms: 4,
           league: 0,
           'rival-battles': 1,
           'trainer-classes': 12,
@@ -105,8 +105,8 @@ describe('M3 content-complete gate', () => {
         lairs: 39,
         seamLayers: 0,
         waypoints: 56,
-        quests: { legendaryMythical: 1, side: 11, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 25, supportingStates: 76, battle: 3 },
+        quests: { legendaryMythical: 1, side: 13, main: 0, mainBeats: 0, miniBosses: 3 },
+        cast: { supporting: 25, supportingStates: 76, battle: 4 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },
@@ -134,9 +134,9 @@ describe('M3 content-complete gate', () => {
       ok: false,
     });
     // The full cry corpus closes the assets.audioSlots category, and the
-    // merged Mirewood, Glimmerwood and Harborline field and story families
-    // (#167-#173, #184) close the remaining side-quest gaps.
-    expect(report.gaps.length).toBe(25);
+    // merged Mirewood, Glimmerwood, Harborline and Frostveil field and story
+    // families (#167-#173, #184, #189) close the remaining side-quest gaps.
+    expect(report.gaps.length).toBe(24);
   });
 
   it('rejects every pair of gate modes', () => {
