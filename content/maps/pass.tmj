@@ -10965,6 +10965,315 @@
      "width": 16,
      "x": 640,
      "y": 16
+    },
+    {
+     "height": 16,
+     "id": 173,
+     "name": "pass-waystone-heal",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Loose heal-spring marker-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "pass-waystone-heal"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.spireward.waystone.heal-spring"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 352
+    },
+    {
+     "height": 16,
+     "id": 174,
+     "name": "pass-waystone-gate",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Loose gate marker-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "pass-waystone-gate"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.spireward.waystone.old-gate"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 736,
+     "y": 288
+    },
+    {
+     "height": 16,
+     "id": 175,
+     "name": "pass-way-cairn",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Pass way-cairn"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock-pair"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "pass-way-cairn"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "side.pass-way-cairn.waystones-restored"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 288
+    },
+    {
+     "height": 16,
+     "id": 176,
+     "name": "pass-way-cairn-restored",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Pass way-cairn, set true"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock-pair"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.pass-way-cairn.waystones-restored"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 288
+    },
+    {
+     "height": 16,
+     "id": 177,
+     "name": "pass-warden-bell",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The warden's bell"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "side.warden-bell.bell-rung"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 400,
+     "y": 224
+    },
+    {
+     "height": 16,
+     "id": 178,
+     "name": "pass-warden-bell-rung",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The warden's bell, ringing clear"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "side.warden-bell.bell-rung"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 400,
+     "y": 224
+    },
+    {
+     "height": 16,
+     "id": 179,
+     "name": "pass-to-bone-quarry",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "sunscar"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "bone-quarry"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "bone-quarry-from-pass"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Sunscar Bone Quarry"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 16,
+     "y": 416
+    },
+    {
+     "height": 16,
+     "id": 180,
+     "name": "pass-from-bone-quarry",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "pass-from-bone-quarry"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "right"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 32,
+     "y": 416
     }
    ],
    "opacity": 1,
@@ -10975,7 +11284,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 173,
+ "nextobjectid": 181,
  "orientation": "orthogonal",
  "properties": [
   {

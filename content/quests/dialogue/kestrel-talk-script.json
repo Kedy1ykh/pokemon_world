@@ -2,81 +2,73 @@
   "id": "kestrel-talk-script",
   "variants": [
     {
-      "id": "world",
+      "id": "request",
       "condition": {
-        "all": [
-          {
-            "flag": "world.spireward.first-marker-read"
-          },
-          {
-            "flag": "world.spireward.league-entrance-seen"
-          }
-        ]
+        "questStatus": "side.pass-way-cairn",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.pass-way-cairn" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "kestrel",
-          "text": "You have read the First Marker and stood before the League complex."
+          "text": "The storm pulled the three marker-stones from the way-cairn below the trial bells. They rolled down to the South Foot, the heal-spring, and the old gate."
         },
         {
           "kind": "line",
           "speakerId": "kestrel",
-          "text": "The range has measured your breath and found it steady."
+          "text": "Bring them back to the cairn and set it true. Travellers read that cairn before the climb."
         }
       ]
     },
     {
       "id": "mystery",
       "condition": {
-        "all": [
-          {
-            "flag": "world.spireward.first-marker-read"
-          },
-          {
-            "not": {
-              "flag": "world.spireward.league-entrance-seen"
-            }
-          }
-        ]
+        "questStatus": "side.warden-bell",
+        "status": "active"
       },
+      "budgetFor": [{ "questId": "side.warden-bell" }],
       "statements": [
         {
           "kind": "line",
           "speakerId": "kestrel",
-          "text": "So you read the First Marker at the range foot."
+          "text": "The old warden's bell at the Pass hangs without its clapper."
         },
         {
           "kind": "line",
           "speakerId": "kestrel",
-          "text": "The road remembers those who start at the bottom. Keep climbing."
+          "text": "The wardens rang it to measure a traveller's breath. I heard the clapper came down near the First Marker."
         }
       ]
     },
     {
-      "id": "request",
+      "id": "world",
       "condition": {
-        "all": [
+        "any": [
           {
-            "flag": "world.spireward.league-entrance-seen"
+            "questStatus": "side.pass-way-cairn",
+            "status": "complete"
           },
           {
-            "not": {
-              "flag": "world.spireward.first-marker-read"
-            }
+            "questStatus": "side.warden-bell",
+            "status": "complete"
           }
         ]
       },
+      "budgetFor": [
+        { "questId": "side.pass-way-cairn" },
+        { "questId": "side.warden-bell" }
+      ],
       "statements": [
         {
           "kind": "line",
           "speakerId": "kestrel",
-          "text": "You have reached the League complex at the Crown."
+          "text": "You leave the pass better marked than you found it."
         },
         {
           "kind": "line",
           "speakerId": "kestrel",
-          "text": "Few come back down to the pass with their breath still even."
+          "text": "A true road and a clear bell are small mercies on a long climb."
         }
       ]
     },

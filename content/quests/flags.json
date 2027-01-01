@@ -2141,6 +2141,61 @@
       "initial": false
     },
     {
+      "id": "world.spireward.waystone.south-foot",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.waystone.heal-spring",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.waystone.old-gate",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.way-cairn-reset",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.warden-bell-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.bell-clapper-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.warden-bell-rung",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.pass-way-cairn.stones-recovered",
+      "owner": "side.pass-way-cairn",
+      "initial": false
+    },
+    {
+      "id": "side.pass-way-cairn.waystones-restored",
+      "owner": "side.pass-way-cairn",
+      "initial": false
+    },
+    {
+      "id": "side.warden-bell.bell-read",
+      "owner": "side.warden-bell",
+      "initial": false
+    },
+    {
+      "id": "side.warden-bell.bell-rung",
+      "owner": "side.warden-bell",
+      "initial": false
+    },
+    {
       "id": "world.league.admitted",
       "owner": "world",
       "initial": false

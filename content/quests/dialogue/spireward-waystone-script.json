@@ -1,0 +1,18 @@
+{
+  "id": "spireward-waystone-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.pass-way-cairn" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A loose marker-stone lies where the storm dropped it."
+        },
+        {
+          "kind": "line",
+          "text": "You heft it clear of the scree and add it to your pack for the way-cairn."
+        }
+      ]
+    }
+  ]
+}

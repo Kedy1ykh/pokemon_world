@@ -6,6 +6,7 @@ import {
   isLeagueOpponentCategory,
   MAPS_FAMILY_ID,
   QUEST_FAMILY_IDS,
+  SEAM_LAYERS,
   SPECIES_FAMILY_ID,
   STARTERS_FAMILY_ID,
   UNIQUE_SPECIES_FAMILY_ID,
@@ -332,7 +333,12 @@ export function deriveM3CorpusReport(input: M3CorpusInput): M3CorpusReport {
   ).size;
   const seamLayers = new Set(
     maps
-      .filter((map) => map.zoneId === expectations.world.seamZoneId)
+      .filter(
+        (map) =>
+          map.zoneId === expectations.world.seamZoneId &&
+          typeof map.subAreaId === 'string' &&
+          (SEAM_LAYERS as readonly string[]).includes(map.subAreaId),
+      )
       .map((map) => `${String(map.zoneId)}/${String(map.subAreaId)}`),
   ).size;
 

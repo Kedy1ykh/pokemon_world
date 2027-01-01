@@ -1,0 +1,18 @@
+{
+  "id": "pass-bell-hang-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.warden-bell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You hang the worn clapper on its bracket and test the bell's swing."
+        },
+        {
+          "kind": "line",
+          "text": "Its clear note rolls down the Pass, the way the old wardens meant it to."
+        }
+      ]
+    }
+  ]
+}

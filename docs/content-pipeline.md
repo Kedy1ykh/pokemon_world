@@ -848,6 +848,13 @@ branch. A spawn role of `unique` names the confronted species in its
 quest's confrontation beat and the unique slot, never from a wild entry. The
 Heart-Cut's interior is the first authored lair room.
 
+Unique confrontation rooms inside the Seam are separate interior maps in zone
+`seam` whose `subAreaId` is the room id, not `warp`, `rift`, or `inverse`. The
+M3 gate counts `seamLayers` only from the three accepted Seam layer sub-areas
+(`SEAM_LAYERS` in `@pokeworld/core`) and counts every distinct map with a
+`role: unique` spawn as `maps.confrontationRooms`, so extra Seam rooms never
+inflate the layer count while still counting as rooms.
+
 ## Test-only fixture family
 
 The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixtures/fixture-family/` and its commands remain for test-only use:
@@ -976,6 +983,35 @@ battle-end acquisition write. Flee, defeat, and knockout leave the slot
 unacquired, the quest on the confrontation beat, and the same node available.
 The quest grants no inventory item, currency, form choice, Mega form, or
 Diancite.
+
+### Unique capture closure and non-capture routes
+
+On a successful unique capture, the capture closure applies the final beat's
+full effect list and the quest's `rewards` through the shared effect path in
+the same battle-end autosave that fills the unique slot, records the Dex
+state, closes the quest, and writes the static final-beat flags. Items, money,
+discoveries, field abilities, discovered waypoints, completion marks, flags,
+and `choose` effects all land in that one snapshot. A failed, fled, or
+knocked-out capture attempt applies none of them and leaves the same node
+available.
+
+A quest or its final beat may declare `handlerId`. The capture closure invokes
+each declared handler through `runQuestHandler` with the owning quest's scope
+and the declaration's allowed effect kinds and flag writes. The handlers run
+after the acquisition and the static final-beat effects/rewards, against that
+completed snapshot, so they can read this quest's own inventory and flags;
+their returned effects are applied in the same commit. A handler failure
+aborts the capture commit instead of saving a partial state. Use a handler for
+conditional or shared deliveries (for example, grant an item only while the
+bag has none, or grant the item selected by an earlier choice flag); leave
+unconditional delivery in the final beat or `rewards`.
+
+Non-capture unique encounters (`acquisition` `gift`, `choice`, or `evolution`)
+never activate a map `role: unique` battle node; their authored
+interaction/hatch completes the quest. The confrontation room still carries
+the `role: unique` spawn for the room gate. When an active capture node has a
+`formChoice`, the spawn uses the option whose `flagId` is set in the save and
+falls back to the species' default form when none is set.
 
 ### Human review checks
 

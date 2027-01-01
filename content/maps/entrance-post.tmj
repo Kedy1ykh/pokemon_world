@@ -5935,6 +5935,72 @@
           "width": 16,
           "x": 304,
           "y": 160
+        },
+        {
+          "height": 16,
+          "id": 55,
+          "name": "entrance-post-to-south-foot",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "south-foot"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "south-foot-from-entrance-post"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Spireward South Foot"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "entrance-post-from-south-foot",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "entrance-post-from-south-foot"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 32
         }
       ],
       "opacity": 1,
@@ -5945,7 +6011,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 55,
+  "nextobjectid": 57,
   "orientation": "orthogonal",
   "properties": [
     {
