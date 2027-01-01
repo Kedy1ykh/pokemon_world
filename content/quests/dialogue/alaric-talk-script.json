@@ -1,0 +1,107 @@
+{
+  "id": "alaric-talk-script",
+  "variants": [
+    {
+      "id": "arc-done",
+      "condition": {
+        "all": [
+          { "flag": "world.arc.crown-wards.claim-heard" },
+          { "flag": "world.canopy.tanglefall-trail-read" }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "You have heard my claim and walked the Tanglefall trail."
+        },
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "Then let the old watch be renewed by right, and by the proof of the place itself."
+        }
+      ]
+    },
+    {
+      "id": "arc-late",
+      "condition": {
+        "all": [
+          { "flag": "world.canopy.tanglefall-trail-read" },
+          { "not": { "flag": "world.arc.crown-wards.claim-heard" } }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "You have walked the Tanglefall trail."
+        },
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "You have seen the old weald where the sword-wolf slept. Will you hear the claim that goes with it?"
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hear the Sword-heir's claim?",
+          "options": [
+            {
+              "label": "Listen",
+              "effects": [
+                { "setFlag": "world.arc.crown-wards.claim-heard" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arc-early",
+      "condition": {
+        "all": [
+          { "flag": "world.arc.crown-wards.claim-heard" },
+          { "not": { "flag": "world.canopy.tanglefall-trail-read" } }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "You have heard my claim to the old sword-watch."
+        },
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "Walk the Tanglefall trail and see the old weald for yourself."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "The old sword-watch should be renewed, and the right of descent is ours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "alaric",
+          "text": "The empty plinth at the Tanglefall speaks plainly enough."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Hear the Sword-heir's claim?",
+          "options": [
+            {
+              "label": "Listen",
+              "effects": [
+                { "setFlag": "world.arc.crown-wards.claim-heard" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

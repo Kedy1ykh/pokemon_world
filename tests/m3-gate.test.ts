@@ -106,7 +106,7 @@ describe('M3 content-complete gate', () => {
         seamLayers: 0,
         waypoints: 56,
         quests: { legendaryMythical: 1, side: 11, main: 0, mainBeats: 0, miniBosses: 3 },
-        cast: { supporting: 25, supportingStates: 76, battle: 3 },
+        cast: { supporting: 28, supportingStates: 88, battle: 3 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
       },

@@ -8915,6 +8915,39 @@
           "width": 16,
           "x": 608,
           "y": 352
+        },
+        {
+          "height": 16,
+          "id": 140,
+          "name": "corwin",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Corwin"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "corwin-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 320
         }
       ],
       "opacity": 1,
@@ -8925,7 +8958,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 140,
+  "nextobjectid": 141,
   "orientation": "orthogonal",
   "properties": [
     {

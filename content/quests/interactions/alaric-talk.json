@@ -1,0 +1,9 @@
+{
+  "id": "alaric-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "alaric"
+  },
+  "event": "interact",
+  "scriptId": "alaric-talk-script"
+}
