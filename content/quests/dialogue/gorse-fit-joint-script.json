@@ -1,0 +1,21 @@
+{
+  "id": "gorse-fit-joint-script",
+  "variants": [
+    {
+      "id": "fit-joint",
+      "budgetFor": [{ "questId": "side.cold-joint" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "Three clips, and all of them still hold their temper. Good."
+        },
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "Hold the trestle end steady. I will seat the joint while the iron is hot."
+        }
+      ]
+    }
+  ]
+}

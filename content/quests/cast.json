@@ -323,6 +323,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "industrial-town-healer-script"
+    },
+    {
+      "id": "kett",
+      "name": "Kett",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "kett-talk-script"
     }
   ]
 }

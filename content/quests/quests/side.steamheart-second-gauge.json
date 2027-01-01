@@ -1,0 +1,55 @@
+{
+  "id": "side.steamheart-second-gauge",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "cinderworks",
+  "title": "The Steamheart's Second Gauge",
+  "journal": {
+    "lead": "An old gauge at the Steamheart's base keeps a second reading even when the tower is cool. The abandoned lab-car on the Dead Line may still hold its log."
+  },
+  "leads": [
+    {
+      "id": "dead-line-lab-car-ledger",
+      "kind": "environmental",
+      "source": { "interactionId": "dead-line-lab-car-ledger" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-lab-car-log",
+      "title": "Read the lab-car's log",
+      "goal": "Search the abandoned lab-car on the Dead Line for the old gauge's log.",
+      "objectives": [
+        {
+          "id": "read-lab-car-log",
+          "text": "Read the lab-car's log",
+          "doneWhen": { "flag": "world.cinderworks.lab-car-log-read" },
+          "assistHint": "The abandoned lab-car stands along the Dead Line, east of the railhead."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.steamheart-second-gauge.log-found" }
+      ]
+    },
+    {
+      "id": "true-the-gauge",
+      "title": "True the second gauge",
+      "goal": "Re-seat the tell-tale on the old gauge at the Steamheart's base so it reads true.",
+      "objectives": [
+        {
+          "id": "true-the-gauge",
+          "text": "True the old gauge at the Steamheart",
+          "doneWhen": { "flag": "world.cinderworks.steamheart-gauge-trued" },
+          "assistHint": "The old gauge sits below the Steamheart's engine tower."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.steamheart-second-gauge.gauge-trued" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "cinderworks-second-gauge" },
+    { "grantItem": { "itemId": "ultra-ball", "quantity": 1 } }
+  ]
+}

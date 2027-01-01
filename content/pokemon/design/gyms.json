@@ -105,6 +105,74 @@
       ],
       "subAreaId": "tansy-gym",
       "zoneId": "glimmerwood"
+    },
+    {
+      "ai": {
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "spark",
+          "preferredMoveIds": [
+            "spark",
+            "bite",
+            "thunder-wave",
+            "gyro-ball",
+            "electro-ball",
+            "thunder-shock",
+            "fell-stinger",
+            "thunderbolt",
+            "discharge"
+          ]
+        },
+        "tier": "boss"
+      },
+      "badgeId": "cinderworks-badge",
+      "id": "gym-cinderworks",
+      "leader": {
+        "castId": "kett",
+        "trainerName": "Kett"
+      },
+      "name": "Kett's Gym",
+      "objectId": "kett",
+      "roster": [
+        {
+          "abilityId": "intimidate",
+          "formKey": "luxio",
+          "heldItemId": "magnet",
+          "level": 22,
+          "moves": ["spark", "bite", "charge", "leer"],
+          "natureId": "adamant",
+          "speciesId": "luxio"
+        },
+        {
+          "abilityId": "sturdy",
+          "formKey": "magnemite",
+          "heldItemId": "eviolite",
+          "level": 22,
+          "moves": ["spark", "gyro-ball", "electro-ball", "thunder-wave"],
+          "natureId": "modest",
+          "speciesId": "magnemite"
+        },
+        {
+          "abilityId": "iron-barbs",
+          "formKey": "togedemaru",
+          "heldItemId": "rocky-helmet",
+          "level": 22,
+          "moves": ["thunder-shock", "fell-stinger", "charge", "defense-curl"],
+          "natureId": "adamant",
+          "speciesId": "togedemaru"
+        },
+        {
+          "abilityId": "static",
+          "formKey": "raichu",
+          "heldItemId": "life-orb",
+          "level": 22,
+          "moves": ["thunderbolt", "agility", "charm", "discharge"],
+          "natureId": "timid",
+          "speciesId": "raichu"
+        }
+      ],
+      "subAreaId": "kett-gym",
+      "zoneId": "cinderworks"
     }
   ],
   "schemaVersion": 1

@@ -1044,6 +1044,61 @@
       "owner": "world",
       "initial": false,
       "refreshOnRest": true
+    },
+    {
+      "id": "world.cinderworks.rail-clip.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.rail-clip.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.rail-clip.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.dead-line-joint-seated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.cold-joint-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.lab-car-log-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.steamheart-gauge-trued",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "side.cold-joint.clips-recovered",
+      "owner": "side.cold-joint",
+      "initial": false
+    },
+    {
+      "id": "side.cold-joint.joint-forged",
+      "owner": "side.cold-joint",
+      "initial": false
+    },
+    {
+      "id": "side.steamheart-second-gauge.log-found",
+      "owner": "side.steamheart-second-gauge",
+      "initial": false
+    },
+    {
+      "id": "side.steamheart-second-gauge.gauge-trued",
+      "owner": "side.steamheart-second-gauge",
+      "initial": false
     }
   ]
 }

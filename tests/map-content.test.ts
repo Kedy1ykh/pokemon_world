@@ -91,6 +91,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'industrial-town',
       'industrial-town-healing',
       'industrial-town-shop',
+      'kett-gym',
       'lava-tubes',
       'market-port',
       'market-port-healing',
