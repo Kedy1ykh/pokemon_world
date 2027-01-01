@@ -1,0 +1,30 @@
+{
+  "id": "raikou-crown-bolt-one-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.raikou.bolt-one"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first grounding bolt comes free, and the iron crown shudders."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bolt still holds the crown to the tower."
+        }
+      ]
+    }
+  ]
+}

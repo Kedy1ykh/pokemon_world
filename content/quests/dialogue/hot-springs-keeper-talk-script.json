@@ -1,0 +1,92 @@
+{
+  "id": "hot-springs-keeper-talk-script",
+  "variants": [
+    {
+      "id": "entei-lead",
+      "condition": {
+        "questStatus": "legendary.entei",
+        "status": "active",
+        "beatId": "new-vent"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The springs have run scalding since the new fissure opened, and the ground under the ash field groans. A red beast has been seen running the rim.",
+          "speakerId": "hot-springs-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "The Ash Shrine's vent-stones are cracked. The old mark says: when the mountain is newly born, give its first roar a throat.",
+          "speakerId": "hot-springs-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "Take the vent-iron. Open the sealed flues in the order the ash-marks show, then relight the cold summer beacon.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    },
+    {
+      "id": "entei-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.entei",
+            "status": "active",
+            "beatId": "mountains-throat"
+          },
+          {
+            "questStatus": "legendary.entei",
+            "status": "active",
+            "beatId": "summer-beacon"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Open the three flue-stones, then relight the summer beacon. The mountain's first roar will have its throat.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    },
+    {
+      "id": "entei-world",
+      "condition": {
+        "questStatus": "legendary.entei",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The springs are cool again, and the new vent has settled. The mountain sleeps.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bathhouse is warm. Mind the steam.",
+          "speakerId": "hot-springs-keeper"
+        }
+      ]
+    }
+  ]
+}

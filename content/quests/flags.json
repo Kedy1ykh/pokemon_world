@@ -3477,6 +3477,253 @@
       "id": "legendary.virizion.root-fire-out",
       "owner": "legendary.virizion",
       "initial": false
+    },
+    {
+      "id": "world.raikou.engineer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.raikou.crown-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.ring-spoil-held",
+      "owner": "legendary.raikou",
+      "initial": false,
+      "group": "raikou-ring-spoil"
+    },
+    {
+      "id": "legendary.raikou.ring-spoil-unheld",
+      "owner": "legendary.raikou",
+      "initial": false,
+      "group": "raikou-ring-spoil"
+    },
+    {
+      "id": "legendary.raikou.ring-dead-line-held",
+      "owner": "legendary.raikou",
+      "initial": false,
+      "group": "raikou-ring-dead-line"
+    },
+    {
+      "id": "legendary.raikou.ring-dead-line-unheld",
+      "owner": "legendary.raikou",
+      "initial": false,
+      "group": "raikou-ring-dead-line"
+    },
+    {
+      "id": "legendary.raikou.ring-steamheart-held",
+      "owner": "legendary.raikou",
+      "initial": false,
+      "group": "raikou-ring-steamheart"
+    },
+    {
+      "id": "legendary.raikou.ring-steamheart-unheld",
+      "owner": "legendary.raikou",
+      "initial": false,
+      "group": "raikou-ring-steamheart"
+    },
+    {
+      "id": "legendary.raikou.earthing-circuit",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.bolt-one",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.bolt-two",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.bolt-three",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.crown-unmade",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.storm-vault-open",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "legendary.raikou.storm-moved-on",
+      "owner": "legendary.raikou",
+      "initial": false
+    },
+    {
+      "id": "world.entei.keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.entei.vent-stones-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.entei.fissure-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.entei.flue-ash-held",
+      "owner": "legendary.entei",
+      "initial": false,
+      "group": "entei-flue-ash"
+    },
+    {
+      "id": "legendary.entei.flue-ash-unheld",
+      "owner": "legendary.entei",
+      "initial": false,
+      "group": "entei-flue-ash"
+    },
+    {
+      "id": "legendary.entei.flue-tubes-held",
+      "owner": "legendary.entei",
+      "initial": false,
+      "group": "entei-flue-tubes"
+    },
+    {
+      "id": "legendary.entei.flue-tubes-unheld",
+      "owner": "legendary.entei",
+      "initial": false,
+      "group": "entei-flue-tubes"
+    },
+    {
+      "id": "legendary.entei.flue-crown-held",
+      "owner": "legendary.entei",
+      "initial": false,
+      "group": "entei-flue-crown"
+    },
+    {
+      "id": "legendary.entei.flue-crown-unheld",
+      "owner": "legendary.entei",
+      "initial": false,
+      "group": "entei-flue-crown"
+    },
+    {
+      "id": "legendary.entei.mountains-throat",
+      "owner": "legendary.entei",
+      "initial": false
+    },
+    {
+      "id": "legendary.entei.beacon-lit",
+      "owner": "legendary.entei",
+      "initial": false
+    },
+    {
+      "id": "legendary.entei.summer-beacon",
+      "owner": "legendary.entei",
+      "initial": false
+    },
+    {
+      "id": "legendary.entei.cradle-vent-open",
+      "owner": "legendary.entei",
+      "initial": false
+    },
+    {
+      "id": "legendary.entei.vent-settled",
+      "owner": "legendary.entei",
+      "initial": false
+    },
+    {
+      "id": "world.suicune.fen-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.suicune.waterline-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.suicune.bell-rope-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.suicune.stain-sluice-held",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-stain-sluice"
+    },
+    {
+      "id": "legendary.suicune.stain-sluice-unheld",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-stain-sluice"
+    },
+    {
+      "id": "legendary.suicune.stain-spring-held",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-stain-spring"
+    },
+    {
+      "id": "legendary.suicune.stain-spring-unheld",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-stain-spring"
+    },
+    {
+      "id": "legendary.suicune.stain-bell-held",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-stain-bell"
+    },
+    {
+      "id": "legendary.suicune.stain-bell-unheld",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-stain-bell"
+    },
+    {
+      "id": "legendary.suicune.ford-walked-held",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-ford"
+    },
+    {
+      "id": "legendary.suicune.ford-walked-unheld",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-ford"
+    },
+    {
+      "id": "legendary.suicune.bell-rung-held",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-bell"
+    },
+    {
+      "id": "legendary.suicune.bell-rung-unheld",
+      "owner": "legendary.suicune",
+      "initial": false,
+      "group": "suicune-bell"
+    },
+    {
+      "id": "legendary.suicune.cleansed-walk",
+      "owner": "legendary.suicune",
+      "initial": false
+    },
+    {
+      "id": "legendary.suicune.clear-spring-open",
+      "owner": "legendary.suicune",
+      "initial": false
+    },
+    {
+      "id": "legendary.suicune.basin-cleared",
+      "owner": "legendary.suicune",
+      "initial": false
     }
   ]
 }

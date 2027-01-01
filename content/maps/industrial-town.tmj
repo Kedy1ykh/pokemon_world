@@ -8516,6 +8516,39 @@
           "width": 16,
           "x": 256,
           "y": 336
+        },
+        {
+          "height": 16,
+          "name": "cinderworks-engineer",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks engineer"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-engineer-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 320,
+          "id": 128
         }
       ],
       "opacity": 1,
@@ -8526,7 +8559,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 128,
+  "nextobjectid": 129,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -69,6 +69,13 @@ export {
 } from './mewtwo-handlers';
 export { MEW_MIRAGE_CENSUS_HANDLER_ID } from './mew-handlers';
 export {
+  ENTEI_MOUNTAINS_THROAT_HANDLER_ID,
+  ENTEI_SUMMER_BEACON_HANDLER_ID,
+  RAIKOU_CROWN_UNMADE_HANDLER_ID,
+  RAIKOU_EARTHING_CIRCUIT_HANDLER_ID,
+  SUICUNE_CLEANSED_WALK_HANDLER_ID,
+} from './gen2a-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

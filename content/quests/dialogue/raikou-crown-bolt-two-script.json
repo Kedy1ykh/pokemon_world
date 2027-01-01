@@ -1,0 +1,30 @@
+{
+  "id": "raikou-crown-bolt-two-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.raikou.bolt-two"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second grounding bolt comes free; a crack of lightning escapes the crown."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bolt still holds the crown to the tower."
+        }
+      ]
+    }
+  ]
+}

@@ -951,8 +951,11 @@ describe('Canopy Reach story boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.cobalion',
+      'legendary.entei',
       'legendary.mewtwo',
+      'legendary.raikou',
       'legendary.reshiram',
+      'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',

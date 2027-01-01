@@ -1,0 +1,97 @@
+{
+  "id": "cinderworks-engineer-talk-script",
+  "variants": [
+    {
+      "id": "raikou-lead",
+      "condition": {
+        "questStatus": "legendary.raikou",
+        "status": "active",
+        "beatId": "tower-that-calls-lightning"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Steamheart's new iron lightning-crown has been struck every storm since we bypassed the old earthing rings.",
+          "speakerId": "cinderworks-engineer"
+        },
+        {
+          "kind": "line",
+          "text": "A yellow beast runs the spoil heaps. The ring at the tower's foot keeps one mark: when the sky is drawn to iron, give it the old road to ground.",
+          "speakerId": "cinderworks-engineer"
+        },
+        {
+          "kind": "line",
+          "text": "Take the earthing key. Ground the rings at the Spoil Mines, the Dead Line, and the tower's foot in the order the spark-scars show.",
+          "speakerId": "cinderworks-engineer"
+        }
+      ]
+    },
+    {
+      "id": "raikou-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.raikou",
+            "status": "active",
+            "beatId": "earthing-circuit"
+          },
+          {
+            "questStatus": "legendary.raikou",
+            "status": "active",
+            "beatId": "crown-unmade"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm follows the key. Ground the rings in the order the spark-scars show; a wrong ring only resets itself.",
+          "speakerId": "cinderworks-engineer"
+        },
+        {
+          "kind": "line",
+          "text": "Then reach the crown platform and pull its three grounding bolts. Once the crown is free, the storm can leave the works.",
+          "speakerId": "cinderworks-engineer"
+        }
+      ]
+    },
+    {
+      "id": "raikou-world",
+      "condition": {
+        "questStatus": "legendary.raikou",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storms are moving on to the highlands. The works will stand.",
+          "speakerId": "cinderworks-engineer"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Mind the rail line and the live iron. The Steamheart is not forgiving.",
+          "speakerId": "cinderworks-engineer"
+        }
+      ]
+    }
+  ]
+}

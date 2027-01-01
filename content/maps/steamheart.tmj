@@ -9836,6 +9836,267 @@
           "width": 16,
           "x": 112,
           "y": 160
+        },
+        {
+          "height": 16,
+          "name": "raikou-lightning-crown",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Iron lightning-crown"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-lightning-crown-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 192,
+          "id": 126
+        },
+        {
+          "height": 16,
+          "name": "raikou-ring-steamheart",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Scorched earthing-ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-ring-steamheart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 192,
+          "id": 127
+        },
+        {
+          "height": 16,
+          "name": "raikou-crown-bolt-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Grounding bolt"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-crown-bolt-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 176,
+          "id": 128
+        },
+        {
+          "height": 16,
+          "name": "raikou-crown-bolt-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Grounding bolt"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-crown-bolt-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 176,
+          "id": 129
+        },
+        {
+          "height": 16,
+          "name": "raikou-crown-bolt-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Grounding bolt"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-crown-bolt-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 176,
+          "id": 130
+        },
+        {
+          "height": 16,
+          "name": "steamheart-storm-vault-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "works-tunnels-storm-vault"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "storm-vault-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Storm Vault"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.raikou.storm-vault-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 128,
+          "id": 131
+        },
+        {
+          "height": 16,
+          "name": "steamheart-storm-vault-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "steamheart-storm-vault-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 128,
+          "id": 132
         }
       ],
       "opacity": 1,
@@ -9846,7 +10107,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 126,
+  "nextobjectid": 133,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -4548,7 +4548,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Mirewood Basin — Stilt Hamlet"
+              "value": "Mirewood Basin \u2014 Stilt Hamlet"
             },
             {
               "name": "interactionId",
@@ -8692,6 +8692,39 @@
           "width": 16,
           "x": 672,
           "y": 128
+        },
+        {
+          "height": 16,
+          "name": "mirewood-fen-warden",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fen-warden"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-fen-warden-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 288,
+          "id": 135
         }
       ],
       "opacity": 1,
@@ -8702,7 +8735,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 135,
+  "nextobjectid": 136,
   "orientation": "orthogonal",
   "properties": [
     {

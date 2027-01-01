@@ -1,0 +1,30 @@
+{
+  "id": "raikou-ring-spoil-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.raikou.ring-spoil-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The earthing key bites into the first ring. The spark-scars flare once, and the storm above the works dims a notch."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The key does not fit; the scars at the ring's edge show this is not the first ring. The charge jumps clear and the ring resets."
+        }
+      ]
+    }
+  ]
+}

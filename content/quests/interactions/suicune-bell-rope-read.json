@@ -1,0 +1,21 @@
+{
+  "id": "suicune-bell-rope-read",
+  "target": {
+    "kind": "object",
+    "objectId": "suicune-dry-bell-rope",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "scriptId": "suicune-bell-rope-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.suicune"
+    },
+    {
+      "setFlag": "world.suicune.bell-rope-read"
+    }
+  ]
+}

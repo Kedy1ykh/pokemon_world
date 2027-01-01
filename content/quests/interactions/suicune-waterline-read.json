@@ -1,0 +1,24 @@
+{
+  "id": "suicune-waterline-read",
+  "target": {
+    "kind": "object",
+    "objectId": "suicune-black-waterline",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "scriptId": "suicune-waterline-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.suicune"
+    },
+    {
+      "setFlag": "world.suicune.waterline-read"
+    },
+    {
+      "recordDiscovery": "suicune-ford-stones"
+    }
+  ]
+}

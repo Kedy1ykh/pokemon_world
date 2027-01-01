@@ -1,0 +1,21 @@
+{
+  "id": "entei-fissure-marks-read",
+  "target": {
+    "kind": "object",
+    "objectId": "entei-fissure-marks",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes"
+    }
+  },
+  "event": "interact",
+  "scriptId": "entei-fissure-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.entei"
+    },
+    {
+      "setFlag": "world.entei.fissure-marks-read"
+    }
+  ]
+}
