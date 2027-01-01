@@ -13502,6 +13502,72 @@
         {
           "height": 16,
           "id": 227,
+          "name": "alaric",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Alaric"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "alaric-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 368
+        },
+        {
+          "height": 16,
+          "id": 228,
+          "name": "edda",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Edda"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "edda-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 229,
           "name": "terraced-camp-promise-bed",
           "properties": [
             {
@@ -13544,7 +13610,7 @@
         },
         {
           "height": 16,
-          "id": 228,
+          "id": 230,
           "name": "terraced-camp-promise-sapling",
           "properties": [
             {
@@ -13582,7 +13648,7 @@
         },
         {
           "height": 16,
-          "id": 229,
+          "id": 231,
           "name": "terraced-camp-to-oasis-town",
           "properties": [
             {
@@ -13620,7 +13686,7 @@
         },
         {
           "height": 16,
-          "id": 230,
+          "id": 232,
           "name": "terraced-camp-from-oasis-town",
           "properties": [
             {
@@ -13655,7 +13721,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 231,
+  "nextobjectid": 233,
   "orientation": "orthogonal",
   "properties": [
     {

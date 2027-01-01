@@ -937,6 +937,7 @@ describe('Canopy Reach story boundaries', () => {
     expect(
       (await content.session.listGyms()).map((gym) => gym.id).sort(),
     ).toEqual([
+      'gym-cinder-caldera',
       'gym-frostveil',
       'gym-glimmerwood',
       'gym-harborline',

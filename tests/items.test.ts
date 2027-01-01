@@ -718,6 +718,7 @@ describe('production items bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
       'canopy-planters-promise',
+      'cinder-caldera-bathhouse-token',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
@@ -727,6 +728,7 @@ describe('production items bundle and loader', () => {
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
@@ -744,6 +746,7 @@ describe('production items bundle and loader', () => {
       'side.star-roof-chart',
       'side.star-socket',
       'side.the-first-lantern',
+      'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);

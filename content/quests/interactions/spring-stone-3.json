@@ -1,0 +1,11 @@
+{
+  "id": "spring-stone-3",
+  "target": {
+    "kind": "object",
+    "objectId": "spring-stone-3",
+    "site": { "zoneId": "cinder-caldera", "subAreaId": "lava-tubes" }
+  },
+  "event": "interact",
+  "scriptId": "spring-stone-script",
+  "effects": [{ "setFlag": "world.cinder-caldera.spring-stone.3" }]
+}

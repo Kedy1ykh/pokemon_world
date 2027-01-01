@@ -871,6 +871,7 @@ describe('Frostveil ticket boundaries', () => {
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
     ).toEqual([]);
     expect((await content.session.listGyms()).map((gym) => gym.id).sort()).toEqual([
+      'gym-cinder-caldera',
       'gym-frostveil',
       'gym-glimmerwood',
       'gym-harborline',

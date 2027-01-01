@@ -148,6 +148,7 @@ describe('accepted boot and lazy partition', () => {
     }
     expect(Object.keys(familyRecords('discoveries'))).toEqual([
       'canopy-planters-promise',
+      'cinder-caldera-bathhouse-token',
       'frostveil-first-lantern',
       'harborline-low-water-table',
       'lamplighter-lantern',
@@ -157,6 +158,7 @@ describe('accepted boot and lazy partition', () => {
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'mythical.diancie',
+      'side.bathhouse-spring',
       'side.counting-posts',
       'side.harborline-low-water-ledger',
       'side.harborline-vow-post',
@@ -174,6 +176,7 @@ describe('accepted boot and lazy partition', () => {
       'side.star-roof-chart',
       'side.star-socket',
       'side.the-first-lantern',
+      'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);

@@ -229,6 +229,13 @@
       "scriptId": "nell-talk-script"
     },
     {
+      "id": "rhea",
+      "name": "Rhea",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "rhea-talk-script"
+    },
+    {
       "id": "hot-springs-town-shopkeeper",
       "name": "Hot-Springs shopkeeper",
       "kind": "one-off",
@@ -494,6 +501,30 @@
       "kind": "battle",
       "overworldSpriteRow": 4,
       "scriptId": "maren-talk-script"
+    },
+    {
+      "id": "corwin",
+      "name": "Corwin",
+      "kind": "supporting",
+      "supportingRole": "arc-role",
+      "overworldSpriteRow": 3,
+      "scriptId": "corwin-talk-script"
+    },
+    {
+      "id": "alaric",
+      "name": "Alaric",
+      "kind": "supporting",
+      "supportingRole": "arc-role",
+      "overworldSpriteRow": 1,
+      "scriptId": "alaric-talk-script"
+    },
+    {
+      "id": "edda",
+      "name": "Edda",
+      "kind": "supporting",
+      "supportingRole": "arc-role",
+      "overworldSpriteRow": 2,
+      "scriptId": "edda-talk-script"
     }
   ]
 }
