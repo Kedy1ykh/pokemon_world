@@ -556,6 +556,104 @@
       "refreshOnRest": true
     },
     {
+      "id": "world.canopy.overgrown-temple-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.canopy.tanglefall-trail-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.canopy-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-angler-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-angler-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.canopy-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.canopy-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
       "id": "world.cinder-caldera.ash-shrine-route-read",
       "owner": "world",
       "initial": false
@@ -747,6 +845,609 @@
     },
     {
       "id": "world.rematch.frostveil-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.spireward.first-marker-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spireward.league-entrance-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.spireward-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.spireward-archive-student-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.spireward-archive-student-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.cinderworks.works-tunnels-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cinderworks.steamheart-inspected",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.cinderworks-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-road-carrier-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-road-carrier-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.cinderworks-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.cinderworks-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.wayfarer.written-stair-script-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wayfarer.observatory-sky-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.wayfarer-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.wayfarer-archive-student-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.wayfarer-archive-student-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.tideglass.route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.deep-charted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tideglass.storm-wreck-charted",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.tideglass-angler-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-angler-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.tideglass-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.tideglass-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.sunscar.starfall-rim-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.sun-tombs-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.sunscar.fossil-lab-labelled",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.sunscar-oasis-campsite-keeper-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-oasis-campsite-keeper-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-oasis-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-oasis-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-sinkhole-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-sinkhole-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-sinkhole-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-sinkhole-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-tombs-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-tombs-shrine-pilgrim-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-tombs-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-tombs-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-quarry-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-quarry-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.sunscar-quarry-concord-surveyor-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.sunscar-quarry-concord-surveyor-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.deepreach.underthroat-climbed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.sealed-ruin-route-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deepreach.crystal-gallery-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.trainer.deepreach-ridgewalker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-ridgewalker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-storyteller-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-storyteller-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-tinker-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-tinker-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-field-naturalist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-field-naturalist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-relic-collector-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-relic-collector-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-angler-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-angler-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-duelist-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-duelist-1",
+      "owner": "world",
+      "initial": false,
+      "refreshOnRest": true
+    },
+    {
+      "id": "world.trainer.deepreach-shrine-pilgrim-1.defeated",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rematch.deepreach-shrine-pilgrim-1",
       "owner": "world",
       "initial": false,
       "refreshOnRest": true

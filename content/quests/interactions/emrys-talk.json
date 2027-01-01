@@ -1,0 +1,9 @@
+{
+  "id": "emrys-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "emrys"
+  },
+  "event": "interact",
+  "scriptId": "emrys-talk-script"
+}

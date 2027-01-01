@@ -70,7 +70,23 @@ describe('authored map sources compile to runtime scene data', () => {
       'aurora-spire',
       'bog-sinkhole',
       'boiling-crown',
+      'bone-quarry',
+      'canopy-cave',
+      'crown',
+      'crown-healing',
+      'crown-shop',
+      'crystal-gallery',
+      'dead-line',
+      'dig-camp',
+      'dig-camp-healing',
+      'dig-camp-shop',
       'drowned-bell',
+      'entrance-post',
+      'entrance-post-healing',
+      'entrance-post-shop',
+      'fishing-hamlet',
+      'fishing-hamlet-healing',
+      'fishing-hamlet-shop',
       'harborlight',
       'haunted-grove',
       'hollowheart',
@@ -83,7 +99,12 @@ describe('authored map sources compile to runtime scene data', () => {
       'ice-fishing-town',
       'ice-fishing-town-healing',
       'ice-fishing-town-shop',
+      'industrial-town',
+      'industrial-town-healing',
+      'industrial-town-shop',
+      'island-shrines',
       'lava-tubes',
+      'lunar-solar-observatory',
       'maren-gym',
       'market-port',
       'market-port-healing',
@@ -91,21 +112,43 @@ describe('authored map sources compile to runtime scene data', () => {
       'marlow-gym',
       'millrace-run',
       'moss-shrines',
+      'oasis-town',
+      'oasis-town-healing',
+      'oasis-town-shop',
       'old-barrow',
+      'overgrown-temple',
+      'pass',
       'quarry-stair',
       'quarry-stair-heart-cut',
       'root-caves',
+      'sealed-ruin',
       'sewers-works',
       'snowbound-ruins',
+      'south-foot',
+      'spoil-mines',
+      'starfall-sinkhole',
       'starter-archive',
       'starter-town',
       'starter-town-healing',
       'starter-town-shop',
+      'steamheart',
       'stilt-hamlet',
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
+      'storm-wreck',
+      'sun-tombs',
       'sunken-lock',
+      'tanglefall',
       'tansy-gym',
+      'terraced-camp',
+      'terraced-camp-healing',
+      'terraced-camp-shop',
+      'tideglass-deep',
+      'tombs',
+      'underground-lake',
+      'underthroat',
+      'upper-range',
+      'written-stair',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
@@ -250,7 +293,7 @@ describe('authored map sources compile to runtime scene data', () => {
     expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual(
       mapIds,
     );
-  }, 180000);
+  }, 420000);
 
   it('is byte-for-byte deterministic across repeated builds', () => {
     const first = makeTempDir('map-determinism-a');
@@ -258,7 +301,7 @@ describe('authored map sources compile to runtime scene data', () => {
     buildContent(first);
     buildContent(second);
     expect(snapshotTree(first)).toEqual(snapshotTree(second));
-  }, 180000);
+  }, 600000);
 });
 
 describe('map compiler negative cases', () => {
@@ -290,7 +333,7 @@ describe('map compiler negative cases', () => {
       'MAP-LAYER-ENCODING',
       'maps.starter-town.layers.detail.compression',
     );
-  }, 120000);
+  }, 420000);
 
   it('rejects a missing layer, a wrong layer kind, and an out-of-bounds tile gid', () => {
     let contentDir = copyProductionContent();
@@ -326,7 +369,7 @@ describe('map compiler negative cases', () => {
     });
     report = validateCopy(contentDir).report;
     expectIssue(report, 'MAP-TILE-BOUNDS', 'maps.starter-town.layers.ground.data[0]');
-  }, 120000);
+  }, 420000);
 
   it('rejects unknown object types and out-of-bounds object coordinates', () => {
     let contentDir = copyProductionContent();
@@ -353,7 +396,7 @@ describe('map compiler negative cases', () => {
       'MAP-OBJECT-ID',
       'maps.starter-town.objects.gym-building',
     );
-  }, 120000);
+  }, 420000);
 
   it('rejects a missing required site and a missing player start', () => {
     let contentDir = copyProductionContent();
@@ -375,7 +418,7 @@ describe('map compiler negative cases', () => {
     });
     report = validateCopy(contentDir).report;
     expectIssue(report, 'MAP-PLAYER-START', 'maps.starter-town.objects');
-  }, 120000);
+  }, 420000);
 
   it('rejects a transition whose target map or anchor does not exist', () => {
     let contentDir = copyProductionContent();
@@ -405,7 +448,7 @@ describe('map compiler negative cases', () => {
       'MAP-TRANSITION-ANCHOR',
       'maps.starter-town.objects.archive-door',
     );
-  }, 120000);
+  }, 420000);
 
   it('rejects a map over the 128-tile limit', () => {
     const contentDir = copyProductionContent();
@@ -417,7 +460,7 @@ describe('map compiler negative cases', () => {
     expect(
       report.issues.some((entry: any) => entry.code === 'MAP-SIZE' && entry.location === 'maps.starter-town'),
     ).toBe(true);
-  }, 120000);
+  }, 420000);
 
   it('derives collision from non-walkable tiles, blocking props, and NPCs', () => {
     const outDir = makeTempDir('map-collision');
@@ -440,5 +483,5 @@ describe('map compiler negative cases', () => {
       expect(town.collision[12 * town.width + 14]).toBe(false);
       expect(existsSync(chunkFile(outDir, manifest.chunks[0]!.contentHash))).toBe(true);
     });
-  }, 180000);
+  }, 420000);
 });

@@ -1,0 +1,18 @@
+{
+  "id": "works-tunnels-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "works-tunnels-route-stone",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "enter",
+  "scriptId": "works-tunnels-route-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.cinderworks.works-tunnels-route-read"
+    }
+  ]
+}

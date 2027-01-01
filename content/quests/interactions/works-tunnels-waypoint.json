@@ -1,0 +1,18 @@
+{
+  "id": "works-tunnels-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "works-tunnels-waypoint",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "enter",
+  "scriptId": "works-tunnels-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "works-tunnels-waypoint"
+    }
+  ]
+}

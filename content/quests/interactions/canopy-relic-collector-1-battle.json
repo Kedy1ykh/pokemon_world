@@ -1,0 +1,13 @@
+{
+  "id": "canopy-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-relic-collector-1",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

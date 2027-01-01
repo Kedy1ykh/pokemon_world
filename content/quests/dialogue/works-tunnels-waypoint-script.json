@@ -1,0 +1,13 @@
+{
+  "id": "works-tunnels-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Works Tunnels' waypoint settles onto your map.\nOld current hums under stone."
+        }
+      ]
+    }
+  ]
+}

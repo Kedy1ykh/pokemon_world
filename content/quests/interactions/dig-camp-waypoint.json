@@ -1,0 +1,18 @@
+{
+  "id": "dig-camp-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "dig-camp-waypoint",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "dig-camp"
+    }
+  },
+  "event": "enter",
+  "scriptId": "dig-camp-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "dig-camp-waypoint"
+    }
+  ]
+}

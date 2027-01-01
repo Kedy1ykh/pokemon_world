@@ -1,0 +1,18 @@
+{
+  "id": "market-port-tideglass-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "market-port-tideglass-gate",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "swim-dive"
+    }
+  },
+  "scriptId": "market-port-tideglass-gate-script"
+}

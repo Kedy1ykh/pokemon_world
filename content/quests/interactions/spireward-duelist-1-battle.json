@@ -1,0 +1,13 @@
+{
+  "id": "spireward-duelist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "spireward-duelist-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "merrin-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "merrin"
+  },
+  "event": "interact",
+  "scriptId": "merrin-talk-script"
+}

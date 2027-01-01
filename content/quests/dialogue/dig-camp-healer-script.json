@@ -1,0 +1,14 @@
+{
+  "id": "dig-camp-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "dig-camp-healer",
+          "text": "Rest here whenever the stair has worn you thin. The camp keeps a quiet cot for every climber."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "underthroat-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-waypoint",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "enter",
+  "scriptId": "underthroat-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "underthroat-waypoint"
+    }
+  ]
+}

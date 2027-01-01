@@ -1,0 +1,9 @@
+{
+  "id": "thistle-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "thistle"
+  },
+  "event": "interact",
+  "scriptId": "thistle-talk-script"
+}

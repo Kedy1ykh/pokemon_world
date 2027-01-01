@@ -1,0 +1,13 @@
+{
+  "id": "deepreach-field-naturalist-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "deepreach-field-naturalist-1",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

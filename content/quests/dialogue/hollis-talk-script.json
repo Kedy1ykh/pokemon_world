@@ -1,0 +1,99 @@
+{
+  "id": "hollis-talk-script",
+  "variants": [
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.cinderworks.works-tunnels-route-read"
+          },
+          {
+            "flag": "world.cinderworks.steamheart-inspected"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "You read the Works Tunnels waystone and stood at the engine tower’s base."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "The old vein and the old heart are speaking again. Thank you for listening to both."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.cinderworks.works-tunnels-route-read"
+          },
+          {
+            "not": {
+              "flag": "world.cinderworks.steamheart-inspected"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "So the Works Tunnels waystone took your mark."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "The old energy vein under the Steamheart still remembers what it was built for."
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.cinderworks.steamheart-inspected"
+          },
+          {
+            "not": {
+              "flag": "world.cinderworks.works-tunnels-route-read"
+            }
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "You found the Steamheart. I can hear the difference in the mains from here."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "The tower runs steady today, and the Dead Line rail wants the same patience."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "The steam mains keep their own counsel, and the Dead Line rails keep theirs."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "Give them heat, patience, and a careful hand, and both will hold."
+        }
+      ]
+    }
+  ]
+}

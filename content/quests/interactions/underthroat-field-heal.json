@@ -1,0 +1,13 @@
+{
+  "id": "underthroat-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-field-heal",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

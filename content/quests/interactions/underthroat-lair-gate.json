@@ -1,0 +1,21 @@
+{
+  "id": "underthroat-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-lair",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "fieldAbility": "climb"
+  },
+  "scriptId": "underthroat-lair-script",
+  "effects": [
+    {
+      "setFlag": "world.deepreach.underthroat-climbed"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cinderworks-concord-surveyor-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinderworks-concord-surveyor-1",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

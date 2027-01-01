@@ -1,0 +1,13 @@
+{
+  "id": "tanglefall-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "tanglefall-field-heal",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sealed-ruin-chasm-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "sealed-ruin-chasm-gate",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "fieldAbility": "glide"
+    }
+  },
+  "scriptId": "sealed-ruin-chasm-gate-script"
+}

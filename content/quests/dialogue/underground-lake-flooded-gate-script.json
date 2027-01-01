@@ -1,0 +1,17 @@
+{
+  "id": "underground-lake-flooded-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lake's lower chamber lies under deep, dark water."
+        },
+        {
+          "kind": "line",
+          "text": "Swim/Dive would let you cross."
+        }
+      ]
+    }
+  ]
+}

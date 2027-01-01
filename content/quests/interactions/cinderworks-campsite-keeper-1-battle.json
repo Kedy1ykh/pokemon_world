@@ -1,0 +1,13 @@
+{
+  "id": "cinderworks-campsite-keeper-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinderworks-campsite-keeper-1",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}
