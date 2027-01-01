@@ -1,0 +1,9 @@
+{
+  "id": "edda-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "edda"
+  },
+  "event": "interact",
+  "scriptId": "edda-talk-script"
+}

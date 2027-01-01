@@ -1,0 +1,9 @@
+{
+  "id": "corwin-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "corwin"
+  },
+  "event": "interact",
+  "scriptId": "corwin-talk-script"
+}
