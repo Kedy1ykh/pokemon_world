@@ -1,0 +1,18 @@
+{
+  "id": "sky-ruins-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "sky-ruins-waypoint",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "enter",
+  "scriptId": "sky-ruins-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "sky-ruins-waypoint"
+    }
+  ]
+}

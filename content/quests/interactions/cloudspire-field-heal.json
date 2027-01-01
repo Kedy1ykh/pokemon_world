@@ -1,0 +1,13 @@
+{
+  "id": "cloudspire-field-heal",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-field-heal",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "enter",
+  "handlerId": "world.field-heal"
+}

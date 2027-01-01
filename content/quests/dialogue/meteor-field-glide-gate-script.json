@@ -1,0 +1,17 @@
+{
+  "id": "meteor-field-glide-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The meteor field drops away too fast to cross on foot."
+        },
+        {
+          "kind": "line",
+          "text": "Glide would carry you out to the far field."
+        }
+      ]
+    }
+  ]
+}

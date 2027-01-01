@@ -9664,6 +9664,130 @@
           "width": 16,
           "x": 736,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 149,
+          "name": "harborlight-vow-ribbon-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose tide-ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "harborlight-vow-ribbon-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-ribbon.3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 150,
+          "name": "harborlight-tidepage",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Low-water page"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "log"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "harborlight-tidepage"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.low-water-page-found"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 151,
+          "name": "harborlight-low-water-mark",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Low-water mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.harborline.tide-table-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320
         }
       ],
       "opacity": 1,
@@ -9674,7 +9798,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 149,
+  "nextobjectid": 152,
   "orientation": "orthogonal",
   "properties": [
     {

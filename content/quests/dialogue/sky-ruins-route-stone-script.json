@@ -1,0 +1,17 @@
+{
+  "id": "sky-ruins-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sky Ruins' waystone is carved with marks older than the spire."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the ruins in your notes."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "nim-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "nim"
+  },
+  "event": "interact",
+  "scriptId": "nim-talk-script"
+}

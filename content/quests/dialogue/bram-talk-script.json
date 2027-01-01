@@ -1,0 +1,35 @@
+{
+  "id": "bram-talk-script",
+  "variants": [
+    {
+      "id": "after-badge",
+      "condition": { "badge": "sunscar-badge" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bram",
+          "text": "Solid footing. Sunscar's badge is yours."
+        },
+        {
+          "kind": "line",
+          "speakerId": "bram",
+          "text": "The desert keeps its old bones. You have a steady hand for what lies under them."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "bram",
+          "text": "The desert keeps its secrets under the sand. Let's see what you've dug up."
+        },
+        {
+          "kind": "line",
+          "speakerId": "bram",
+          "text": "Best my four Ground Pokémon, and the Sunscar badge is yours."
+        }
+      ]
+    }
+  ]
+}

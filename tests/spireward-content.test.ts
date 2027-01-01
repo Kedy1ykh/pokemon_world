@@ -314,7 +314,7 @@ describe('Spireward maps and sites', () => {
     ).toBe(true);
   });
 
-  it('chains the four sub-areas internally and adds no unauthored cross-zone transition', async () => {
+  it('chains the four sub-areas internally and links the authored cross-zone Pass routes', async () => {
     const southFoot = await map('south-foot');
     const pass = await map('pass');
     const upperRange = await map('upper-range');
@@ -382,14 +382,113 @@ describe('Spireward maps and sites', () => {
       ).toBe(true);
     }
 
-    // R13/R15/R18/R20/R21/R23 all target zones whose maps are not authored
-    // yet, so the field ticket deliberately authors no cross-zone link.
+    // R18 links the Pass to Frostveil's Snowbound Ruins and R21 links it to
+    // Skyreach's Cloudspire Observatory. R13/R15/R20/R23 targets have no
+    // authored maps yet, so no other cross-zone link is authored.
+    const snowbound = await map('snowbound-ruins');
+    expect(
+      snowbound.objects.find(
+        (object) =>
+          object.kind === 'transition' &&
+          object.id === 'snowbound-ruins-to-pass',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'spireward',
+        subAreaId: 'pass',
+        anchorId: 'pass-from-snowbound-ruins',
+      },
+    });
+    expect(
+      pass.objects.find(
+        (object) =>
+          object.kind === 'transition' &&
+          object.id === 'pass-to-snowbound-ruins',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'frostveil',
+        subAreaId: 'snowbound-ruins',
+        anchorId: 'snowbound-ruins-from-pass',
+      },
+    });
+    expect(pass.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'pass-from-snowbound-ruins',
+    );
+    expect(snowbound.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'snowbound-ruins-from-pass',
+    );
+
+    const skyreachObservatory = await map('cloudspire-observatory');
+    expect(
+      pass.objects.find(
+        (object) =>
+          object.kind === 'transition' &&
+          object.id === 'pass-to-cloudspire-observatory',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'skyreach',
+        subAreaId: 'cloudspire-observatory',
+        anchorId: 'cloudspire-observatory-from-pass',
+      },
+    });
+    expect(
+      skyreachObservatory.objects.find(
+        (object) =>
+          object.kind === 'transition' &&
+          object.id === 'cloudspire-observatory-to-pass',
+      ),
+    ).toMatchObject({
+      kind: 'transition',
+      target: {
+        zoneId: 'spireward',
+        subAreaId: 'pass',
+        anchorId: 'pass-from-cloudspire-observatory',
+      },
+    });
+    expect(pass.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'pass-from-cloudspire-observatory',
+    );
+    expect(skyreachObservatory.spawns.map((spawn) => spawn.anchorId)).toContain(
+      'cloudspire-observatory-from-pass',
+    );
+
+    const externalTransitions: unknown[] = [];
     for (const record of await Promise.all(SPIREWARD_MAPS.map((id) => map(id)))) {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        expect(object.target.zoneId, object.id).toBe('spireward');
+        if (object.target.zoneId === 'spireward') continue;
+        externalTransitions.push({
+          map: record.id,
+          id: object.id,
+          target: object.target,
+        });
       }
     }
+    expect(externalTransitions).toEqual([
+      {
+        map: 'pass',
+        id: 'pass-to-snowbound-ruins',
+        target: {
+          zoneId: 'frostveil',
+          subAreaId: 'snowbound-ruins',
+          anchorId: 'snowbound-ruins-from-pass',
+        },
+      },
+      {
+        map: 'pass',
+        id: 'pass-to-cloudspire-observatory',
+        target: {
+          zoneId: 'skyreach',
+          subAreaId: 'cloudspire-observatory',
+          anchorId: 'cloudspire-observatory-from-pass',
+        },
+      },
+    ]);
   });
 });
 

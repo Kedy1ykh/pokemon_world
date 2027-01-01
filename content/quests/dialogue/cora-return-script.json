@@ -1,0 +1,33 @@
+{
+  "id": "cora-return-script",
+  "variants": [
+    {
+      "id": "return",
+      "budgetFor": [{ "questId": "side.harborline-low-water-ledger" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "cora",
+          "text": "That is the low-water page I could not find. You read the tidepools well."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Return the low-water page to Cora?",
+          "options": [
+            {
+              "label": "Return the page",
+              "effects": [
+                { "setFlag": "world.harborline.tide-table-restored" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "cora",
+          "text": "The ledger reads true again. Take this; the harbor remembers those who return what it lends."
+        }
+      ]
+    }
+  ]
+}

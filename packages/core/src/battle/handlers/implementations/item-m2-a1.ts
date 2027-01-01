@@ -482,6 +482,8 @@ const BLACK_SLUDGE: BattleHandlerImplementation = {
   hooks: {
     'turn-end': (context) => {
       const active = context.active(context.side);
+      // A holder that fainted during the turn is no longer on the field.
+      if (active.fainted || active.hp <= 0) return;
       const itemName = itemDisplayName(context, 'black-sludge');
       if (active.types.includes('poison')) {
         const healed = context.applyHeal(

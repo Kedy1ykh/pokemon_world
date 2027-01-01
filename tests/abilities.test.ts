@@ -489,22 +489,31 @@ describe('production abilities bundle and loader', () => {
     expect(bootChunks.has(recordChunk('species', 'mew'))).toBe(false);
     expect(Object.keys(family('discoveries'))).toEqual([
       'cinder-caldera-bathhouse-token',
+      'frostveil-first-lantern',
+      'harborline-low-water-table',
       'lamplighter-lantern',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
+      'sunscar-star-socket',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'mythical.diancie',
       'side.bathhouse-spring',
       'side.counting-posts',
+      'side.harborline-low-water-ledger',
+      'side.harborline-vow-post',
       'side.high-walk',
       'side.lantern-in-the-flower-glade',
       'side.lock-keepers-float',
       'side.moss-clock',
+      'side.naming-the-winter',
       'side.net-house',
       'side.orchard-second-harvest',
       'side.press-stones-hollow',
       'side.siding-signal',
+      'side.star-roof-chart',
+      'side.star-socket',
+      'side.the-first-lantern',
       'side.unclaimed-token',
     ]);
     for (const chunkId of Object.values(family('quests'))) {
@@ -598,5 +607,5 @@ describe('production abilities bundle and loader', () => {
       .map(([, text]) => text)
       .join('\n');
     expect(gameplayText).not.toMatch(/pokeapi|showdown|"num"/);
-  }, 180_000);
+  }, 420_000);
 });

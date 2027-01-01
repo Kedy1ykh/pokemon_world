@@ -1,0 +1,18 @@
+{
+  "id": "harborlight-tidepage-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.harborline-low-water-ledger" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A water-stained page is wedged under the tidepool rocks, its numbers still legible."
+        },
+        {
+          "kind": "line",
+          "text": "The year's lowest mark is here, and a keeper's hand beneath it: the tide keeps its promises better than the town does."
+        }
+      ]
+    }
+  ]
+}

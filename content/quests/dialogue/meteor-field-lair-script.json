@@ -1,0 +1,17 @@
+{
+  "id": "meteor-field-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Meteor Field's mouth opens across the gap."
+        },
+        {
+          "kind": "line",
+          "text": "You can reach the lair now that you can glide the updraft."
+        }
+      ]
+    }
+  ]
+}

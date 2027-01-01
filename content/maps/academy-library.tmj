@@ -5107,8 +5107,9 @@
           "type": "prop",
           "visible": true,
           "width": 16,
-          "x": 528,
-          "y": 128
+          "x": 544,
+          "y": 128,
+          "point": null
         },
         {
           "height": 16,
@@ -5473,11 +5474,6 @@
               "name": "facing",
               "type": "string",
               "value": "down"
-            },
-            {
-              "name": "interactionId",
-              "type": "string",
-              "value": "cora-talk"
             }
           ],
           "rotation": 0,
@@ -5485,7 +5481,8 @@
           "visible": true,
           "width": 16,
           "x": 336,
-          "y": 160
+          "y": 160,
+          "point": null
         },
         {
           "height": 16,
@@ -6087,6 +6084,153 @@
           "width": 16,
           "x": 576,
           "y": 224
+        },
+        {
+          "height": 16,
+          "id": 54,
+          "name": "academy-vow-ribbon-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose tide-ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "academy-vow-ribbon-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-ribbon.2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 55,
+          "name": "academy-tide-ledger",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-ledger"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "academy-tide-ledger"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "academy-library-to-glasshouse",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "glasshouse"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "glasshouse-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Glasshouse"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 57,
+          "name": "academy-library-from-glasshouse",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "academy-library-from-glasshouse"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 144
         }
       ],
       "opacity": 1,
@@ -6097,7 +6241,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 54,
+  "nextobjectid": 58,
   "orientation": "orthogonal",
   "properties": [
     {

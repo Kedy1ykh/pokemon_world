@@ -1,0 +1,23 @@
+{
+  "id": "glasshouse-exhibit-cryogonal",
+  "target": {
+    "kind": "object",
+    "objectId": "glasshouse-exhibit-cryogonal",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "glasshouse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.harborline.glasshouse-exhibit-cryogonal-viewed"
+    }
+  },
+  "scriptId": "glasshouse-exhibit-cryogonal-script",
+  "effects": [
+    {
+      "setFlag": "world.harborline.glasshouse-exhibit-cryogonal-viewed"
+    }
+  ]
+}
