@@ -8667,6 +8667,72 @@
         },
         {
           "height": 16,
+          "id": 91,
+          "name": "dead-line-to-bone-quarry",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "bone-quarry"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "bone-quarry-from-dead-line"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunscar Bone Quarry"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 92,
+          "name": "dead-line-from-bone-quarry",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "dead-line-from-bone-quarry"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 320
+        },
+        {
+          "height": 16,
           "name": "raikou-ring-dead-line",
           "properties": [
             {
@@ -8701,7 +8767,7 @@
           "width": 16,
           "x": 336,
           "y": 192,
-          "id": 91
+          "id": 93
         }
       ],
       "opacity": 1,
@@ -8712,7 +8778,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 92,
+  "nextobjectid": 94,
   "orientation": "orthogonal",
   "properties": [
     {

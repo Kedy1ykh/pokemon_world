@@ -57,7 +57,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
-        actual: 4,
+        actual: 6,
       }),
     );
     const categoryIds = Object.keys(report.m3Corpus.categories);
@@ -98,11 +98,11 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 57, confrontationRooms: 4 },
+        maps: { subAreas: 57, confrontationRooms: 6 },
         lairs: 42,
         seamLayers: 0,
         waypoints: 60,
-        quests: { legendaryMythical: 4, side: 31, main: 0, mainBeats: 0, miniBosses: 3 },
+        quests: { legendaryMythical: 6, side: 31, main: 0, mainBeats: 0, miniBosses: 3 },
         cast: { supporting: 30, supportingStates: 94, battle: 8 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },

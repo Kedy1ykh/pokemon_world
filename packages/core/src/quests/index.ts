@@ -44,6 +44,11 @@ export {
   DIANCIE_DIAMOND_STORM_HANDLER_ID,
 } from './diancie-handlers';
 export {
+  MEWTWO_CREATORS_ECHO_HANDLER_ID,
+  MEWTWO_QUIET_DESCENT_HANDLER_ID,
+} from './mewtwo-handlers';
+export { MEW_MIRAGE_CENSUS_HANDLER_ID } from './mew-handlers';
+export {
   ENTEI_MOUNTAINS_THROAT_HANDLER_ID,
   ENTEI_SUMMER_BEACON_HANDLER_ID,
   RAIKOU_CROWN_UNMADE_HANDLER_ID,

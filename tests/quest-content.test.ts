@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 35,
+        quests: 37,
         cast: 76,
-        flags: 464,
-        dialogue: 311,
+        flags: 492,
+        dialogue: 326,
         discoveries: 17,
-        interactions: 441,
+        interactions: 456,
       },
     });
   });
@@ -1041,6 +1041,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.trainer',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
       'legendary.raikou.earthing-circuit',
       'legendary.raikou.crown-unmade',
       'legendary.entei.mountains-throat',
@@ -1072,14 +1075,48 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.raikou',
-        'legendary.entei',
-        'legendary.suicune',
-      ]).toContain(declaration.scope);
-    }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10)).toMatchObject([
+      {
+        id: 'legendary.mewtwo.creators-echo',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.mewtwo.quiet-descent',
+        scope: 'legendary.mewtwo',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.mew.mirage-census',
+        scope: 'mythical.mew',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.raikou.earthing-circuit',
+        scope: 'legendary.raikou',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.raikou.crown-unmade',
+        scope: 'legendary.raikou',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.entei.mountains-throat',
+        scope: 'legendary.entei',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.entei.summer-beacon',
+        scope: 'legendary.entei',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.suicune.cleansed-walk',
+        scope: 'legendary.suicune',
+        milestone: 'M3',
+      },
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

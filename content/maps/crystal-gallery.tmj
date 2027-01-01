@@ -10738,6 +10738,153 @@
           "width": 16,
           "x": 512,
           "y": 416
+        },
+        {
+          "height": 16,
+          "name": "crystal-gallery-clones-cradle-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "deepreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "crystal-gallery-clones-cradle"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "clones-cradle-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Clone's Cradle"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.mewtwo.vault-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 160,
+          "id": 148
+        },
+        {
+          "height": 16,
+          "name": "crystal-gallery-clones-cradle-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "crystal-gallery-clones-cradle-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 144,
+          "id": 149
+        },
+        {
+          "height": 16,
+          "name": "mewtwo-echo-west",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "West echo crystal"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mewtwo-echo-west"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 160,
+          "id": 150
+        },
+        {
+          "height": 16,
+          "name": "mewtwo-echo-east",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "East echo crystal"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mewtwo-echo-east"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 160,
+          "id": 151
         }
       ],
       "opacity": 1,
@@ -10748,7 +10895,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 148,
+  "nextobjectid": 152,
   "orientation": "orthogonal",
   "properties": [
     {

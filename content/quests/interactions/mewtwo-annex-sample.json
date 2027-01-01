@@ -1,0 +1,19 @@
+{
+  "id": "mewtwo-annex-sample",
+  "target": {
+    "kind": "object",
+    "objectId": "mewtwo-annex-sample",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library-sealed-annex"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.mewtwo",
+    "status": "active",
+    "beatId": "creators-echo"
+  },
+  "handlerId": "legendary.mewtwo.creators-echo",
+  "scriptId": "mewtwo-annex-sample-script"
+}

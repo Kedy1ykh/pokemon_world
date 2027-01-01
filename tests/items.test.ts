@@ -737,9 +737,11 @@ describe('production items bundle and loader', () => {
     ]);
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.entei',
+      'legendary.mewtwo',
       'legendary.raikou',
       'legendary.suicune',
       'mythical.diancie',
+      'mythical.mew',
       'side.bathhouse-spring',
       'side.cold-joint',
       'side.counting-posts',

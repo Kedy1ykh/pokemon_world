@@ -9284,6 +9284,72 @@
         },
         {
           "height": 16,
+          "id": 111,
+          "name": "steamheart-to-hot-springs-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "hot-springs-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "hot-springs-town-from-steamheart"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinder Caldera Hot-Springs Town"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 0
+        },
+        {
+          "height": 16,
+          "id": 112,
+          "name": "steamheart-from-hot-springs-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "steamheart-from-hot-springs-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 16
+        },
+        {
+          "height": 16,
           "name": "raikou-lightning-crown",
           "properties": [
             {
@@ -9318,7 +9384,7 @@
           "width": 16,
           "x": 576,
           "y": 192,
-          "id": 111
+          "id": 113
         },
         {
           "height": 16,
@@ -9356,7 +9422,7 @@
           "width": 16,
           "x": 608,
           "y": 192,
-          "id": 112
+          "id": 114
         },
         {
           "height": 16,
@@ -9394,7 +9460,7 @@
           "width": 16,
           "x": 560,
           "y": 176,
-          "id": 113
+          "id": 115
         },
         {
           "height": 16,
@@ -9432,7 +9498,7 @@
           "width": 16,
           "x": 592,
           "y": 176,
-          "id": 114
+          "id": 116
         },
         {
           "height": 16,
@@ -9470,7 +9536,7 @@
           "width": 16,
           "x": 624,
           "y": 176,
-          "id": 115
+          "id": 117
         },
         {
           "height": 16,
@@ -9513,7 +9579,7 @@
           "width": 16,
           "x": 96,
           "y": 128,
-          "id": 116
+          "id": 118
         },
         {
           "height": 16,
@@ -9541,7 +9607,7 @@
           "width": 16,
           "x": 112,
           "y": 128,
-          "id": 117
+          "id": 119
         }
       ],
       "opacity": 1,
@@ -9552,7 +9618,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 118,
+  "nextobjectid": 120,
   "orientation": "orthogonal",
   "properties": [
     {

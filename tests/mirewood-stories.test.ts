@@ -470,9 +470,11 @@ describe('Mirewood Basin stories content', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.entei',
+      'legendary.mewtwo',
       'legendary.raikou',
       'legendary.suicune',
       'mythical.diancie',
+      'mythical.mew',
     ]);
   });
 

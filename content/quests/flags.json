@@ -2196,6 +2196,158 @@
       "initial": false
     },
     {
+      "id": "world.mewtwo.librarian-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mewtwo.annex-door-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mewtwo.manifest-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.mewtwo.annex-access",
+      "owner": "legendary.mewtwo",
+      "initial": false
+    },
+    {
+      "id": "legendary.mewtwo.vat-1-held",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-vat-1"
+    },
+    {
+      "id": "legendary.mewtwo.vat-1-unheld",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-vat-1"
+    },
+    {
+      "id": "legendary.mewtwo.vat-2-held",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-vat-2"
+    },
+    {
+      "id": "legendary.mewtwo.vat-2-unheld",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-vat-2"
+    },
+    {
+      "id": "legendary.mewtwo.vat-3-held",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-vat-3"
+    },
+    {
+      "id": "legendary.mewtwo.vat-3-unheld",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-vat-3"
+    },
+    {
+      "id": "legendary.mewtwo.sample-sealed",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-sample"
+    },
+    {
+      "id": "legendary.mewtwo.sample-unsealed",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-sample"
+    },
+    {
+      "id": "legendary.mewtwo.annex-sealed",
+      "owner": "legendary.mewtwo",
+      "initial": false
+    },
+    {
+      "id": "legendary.mewtwo.echo-west-held",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-echo-west"
+    },
+    {
+      "id": "legendary.mewtwo.echo-west-unheld",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-echo-west"
+    },
+    {
+      "id": "legendary.mewtwo.echo-east-held",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-echo-east"
+    },
+    {
+      "id": "legendary.mewtwo.echo-east-unheld",
+      "owner": "legendary.mewtwo",
+      "initial": false,
+      "group": "mewtwo-echo-east"
+    },
+    {
+      "id": "legendary.mewtwo.vault-open",
+      "owner": "legendary.mewtwo",
+      "initial": false
+    },
+    {
+      "id": "legendary.mewtwo.project-closed",
+      "owner": "legendary.mewtwo",
+      "initial": false
+    },
+    {
+      "id": "world.mew.fisher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mew.chart-stone-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.chart-taken",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.restoration-tide-charm",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.restoration-net",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.restoration-offering",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.chart-complete",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.ninth-island-open",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
+      "id": "mythical.mew.ancestor-found",
+      "owner": "mythical.mew",
+      "initial": false
+    },
+    {
       "id": "world.raikou.engineer-heard",
       "owner": "world",
       "initial": false

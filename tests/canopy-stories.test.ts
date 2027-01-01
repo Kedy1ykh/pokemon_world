@@ -927,9 +927,11 @@ describe('Canopy Reach story boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.entei',
+      'legendary.mewtwo',
       'legendary.raikou',
       'legendary.suicune',
       'mythical.diancie',
+      'mythical.mew',
     ]);
     expect(
       Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
@@ -943,6 +945,8 @@ describe('Canopy Reach story boundaries', () => {
       (await content.session.listGyms()).map((gym) => gym.id).sort(),
     ).toEqual([
       'gym-cinder-caldera',
+      'gym-cinderworks',
+      'gym-cloudspire',
       'gym-frostveil',
       'gym-glimmerwood',
       'gym-harborline',
