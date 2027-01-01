@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 37,
+        quests: 41,
         cast: 78,
-        flags: 511,
-        dialogue: 341,
-        discoveries: 14,
-        interactions: 477,
+        flags: 624,
+        dialogue: 387,
+        discoveries: 17,
+        interactions: 523,
       },
     });
   });
@@ -1045,6 +1045,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
+      'legendary.landorus.tails-furrow',
+      'legendary.landorus.reveal-glass',
+      'legendary.kyurem.unfilled-seat',
+      'mythical.keldeo.pledge-basin',
+      'mythical.victini.given-victory',
+      'legendary.cobalion.still-command',
+      'legendary.cobalion.vigil-read',
+      'legendary.terrakion.shielded-small',
+      'legendary.terrakion.escape-gate',
+      'legendary.virizion.quick-paths',
+      'legendary.virizion.gale-run',
+      'legendary.virizion.vigil-of-green',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1078,7 +1090,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 14)).toMatchObject([
       {
         id: 'legendary.mewtwo.creators-echo',
         scope: 'legendary.mewtwo',
@@ -1095,6 +1107,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         milestone: 'M3',
       },
     ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'mythical.victini',
+        'legendary.cobalion',
+        'legendary.terrakion',
+        'legendary.virizion',
+        'legendary.landorus',
+        'legendary.kyurem',
+        'mythical.keldeo',
+      ]).toContain(declaration.scope);
+    }
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

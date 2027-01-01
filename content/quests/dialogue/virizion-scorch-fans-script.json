@@ -1,0 +1,13 @@
+{
+  "id": "virizion-scorch-fans-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three scorch-fans ring the Root Caves' mouth, the grass curled black toward the roots."
+        }
+      ]
+    }
+  ]
+}

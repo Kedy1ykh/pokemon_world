@@ -1,0 +1,19 @@
+{
+  "id": "terrakion-shield-first",
+  "target": {
+    "kind": "object",
+    "objectId": "terrakion-shield-first",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terrakion",
+    "status": "active",
+    "beatId": "shielded-small"
+  },
+  "handlerId": "legendary.terrakion.shielded-small",
+  "scriptId": "terrakion-shield-first-script"
+}

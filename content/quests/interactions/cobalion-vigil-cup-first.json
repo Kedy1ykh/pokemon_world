@@ -1,0 +1,19 @@
+{
+  "id": "cobalion-vigil-cup-first",
+  "target": {
+    "kind": "object",
+    "objectId": "cobalion-vigil-cup-first",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cobalion",
+    "status": "active",
+    "beatId": "vigil-read"
+  },
+  "handlerId": "legendary.cobalion.vigil-read",
+  "scriptId": "cobalion-vigil-cup-first-script"
+}

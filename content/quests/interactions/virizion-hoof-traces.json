@@ -1,0 +1,21 @@
+{
+  "id": "virizion-hoof-traces",
+  "target": {
+    "kind": "object",
+    "objectId": "virizion-hoof-traces",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "virizion-hoof-traces-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.virizion"
+    },
+    {
+      "setFlag": "world.virizion.hoof-traces-read"
+    }
+  ]
+}

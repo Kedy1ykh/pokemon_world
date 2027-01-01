@@ -1,0 +1,30 @@
+{
+  "id": "terrakion-shield-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terrakion.shield-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terrakion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first shield-stone takes the rockfall and splits. The small one scurries behind it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slide shifts off the stone; the shield-line resets."
+        }
+      ]
+    }
+  ]
+}

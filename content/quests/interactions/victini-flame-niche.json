@@ -1,0 +1,21 @@
+{
+  "id": "victini-flame-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "victini-flame-niche",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "scriptId": "victini-flame-niche-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.victini"
+    },
+    {
+      "setFlag": "world.victini.flame-niche-read"
+    }
+  ]
+}

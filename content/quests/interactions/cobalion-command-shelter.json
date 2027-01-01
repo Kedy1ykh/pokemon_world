@@ -1,0 +1,19 @@
+{
+  "id": "cobalion-command-shelter",
+  "target": {
+    "kind": "object",
+    "objectId": "cobalion-command-shelter",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cobalion",
+    "status": "active",
+    "beatId": "still-command"
+  },
+  "handlerId": "legendary.cobalion.still-command",
+  "scriptId": "cobalion-command-shelter-script"
+}

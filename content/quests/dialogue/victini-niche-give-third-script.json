@@ -1,0 +1,47 @@
+{
+  "id": "victini-niche-give-third-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "mythical.victini.liberty-grotto-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third victory lifts the seal. The Liberty Grotto opens, and the Unnumbered Pass settles back into the niche."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.victini.return-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.victini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third lamp's victory sinks into the niche; the seal begins to lift."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flame refuses the last gift out of order; the three victories must be given in the tidepool order."
+        }
+      ]
+    }
+  ]
+}

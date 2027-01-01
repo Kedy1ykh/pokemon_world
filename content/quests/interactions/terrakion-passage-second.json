@@ -1,0 +1,18 @@
+{
+  "id": "terrakion-passage-second",
+  "target": {
+    "kind": "object",
+    "objectId": "terrakion-passage-second",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terrakion",
+    "status": "active",
+    "beatId": "three-cave-ins"
+  },
+  "scriptId": "terrakion-passage-second-script"
+}

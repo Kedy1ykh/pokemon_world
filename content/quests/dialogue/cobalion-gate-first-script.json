@@ -1,0 +1,52 @@
+{
+  "id": "cobalion-gate-first-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An unruly herd-beast paws at the first outer gate, blocking the standing-mark."
+        },
+        {
+          "kind": "line",
+          "text": "It watches you, ready to bolt."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "How do you answer it?",
+          "options": [
+            {
+              "label": "Stand your ground",
+              "effects": [
+                {
+                  "choose": "legendary.cobalion.standing-first-held"
+                }
+              ]
+            },
+            {
+              "label": "Chase the beast off",
+              "effects": [
+                {
+                  "choose": "legendary.cobalion.standing-first-unheld"
+                }
+              ]
+            },
+            {
+              "label": "Give ground",
+              "effects": [
+                {
+                  "choose": "legendary.cobalion.standing-first-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

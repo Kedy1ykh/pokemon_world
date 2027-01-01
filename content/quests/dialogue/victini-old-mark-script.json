@@ -1,0 +1,13 @@
+{
+  "id": "victini-old-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A salt-worn mark is cut above the niche: what is given away burns longer."
+        }
+      ]
+    }
+  ]
+}

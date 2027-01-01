@@ -1,0 +1,30 @@
+{
+  "id": "cobalion-vigil-cup-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cobalion.rubbing-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first rubbing sits in the vigil-cup; the stone warms beneath your hand."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone refuses the order; the three rubbings must be set as the Moorfire remembers."
+        }
+      ]
+    }
+  ]
+}

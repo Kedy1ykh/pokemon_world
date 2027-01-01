@@ -1,0 +1,9 @@
+{
+  "id": "root-caves-moorfire-vigil",
+  "title": "The Gale Vigil",
+  "prose": "The Root Caves' gate remembers the Moorfire. Virizion, the swift of the Swords, outran the sparks and turned the fire aside so the herd could reach the green roots. The root-carvings say: horn, leaf, hoof.",
+  "site": {
+    "zoneId": "glimmerwood",
+    "subAreaId": "root-caves"
+  }
+}
