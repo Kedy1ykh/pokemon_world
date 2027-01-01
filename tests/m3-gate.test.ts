@@ -361,7 +361,10 @@ describe('M2 gate pin', () => {
       'ACQUISITION-PLAN-HASH',
       'design/m2-gate.json.acceptance.planHash',
     );
-  }, 180_000);
+    // The merged wave-2 story content makes three full content validations
+    // exceed the old 180s budget under a loaded parallel host; the assertions
+    // are unchanged.
+  }, 600_000);
 
   it('retains the M1 pin and keeps the pinned M1 gate green', () => {
     const result = runCli('validate', [
