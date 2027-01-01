@@ -1,0 +1,13 @@
+{
+  "id": "aurora-spire-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Aurora Spire waypoint settles onto your map.\nLight runs along the glacier shelves."
+        }
+      ]
+    }
+  ]
+}

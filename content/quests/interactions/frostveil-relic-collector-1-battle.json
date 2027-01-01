@@ -1,0 +1,13 @@
+{
+  "id": "frostveil-relic-collector-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "frostveil-relic-collector-1",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

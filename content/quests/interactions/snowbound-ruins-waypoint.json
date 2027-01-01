@@ -1,0 +1,18 @@
+{
+  "id": "snowbound-ruins-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "snowbound-ruins-waypoint",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "enter",
+  "scriptId": "snowbound-ruins-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "snowbound-ruins-waypoint"
+    }
+  ]
+}

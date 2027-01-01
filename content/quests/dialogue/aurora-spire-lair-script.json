@@ -1,0 +1,17 @@
+{
+  "id": "aurora-spire-lair-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The glacier shelves open toward the Aurora Spire's lair."
+        },
+        {
+          "kind": "line",
+          "text": "You can climb to the lair now that you have Climb."
+        }
+      ]
+    }
+  ]
+}

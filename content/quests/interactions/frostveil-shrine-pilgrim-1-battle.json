@@ -1,0 +1,13 @@
+{
+  "id": "frostveil-shrine-pilgrim-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "frostveil-shrine-pilgrim-1",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}
