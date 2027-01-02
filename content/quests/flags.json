@@ -16,6 +16,26 @@
       "initial": false
     },
     {
+      "id": "world.rival.wren-2.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rival.wren-4.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rival.wren-6.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rival.wren-8.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.bike-dash.crank-pin",
       "owner": "world",
       "initial": false
@@ -4881,577 +4901,284 @@
       "initial": false
     },
     {
-      "id": "world.uxie.memory-keeper-heard",
+      "id": "world.cresselia.observatory-keeper-heard",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.uxie.memory-rack-read",
+      "id": "world.cresselia.dream-pool-read",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.uxie.memory-hook.1",
+      "id": "world.cresselia.moon-bud.1",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.uxie.memory-hook.2",
+      "id": "world.cresselia.moon-bud.2",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.uxie.memory-hook.3",
+      "id": "world.cresselia.moon-bud.3",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.uxie.blank-tag-taken",
+      "id": "world.cresselia.moon-thread",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "legendary.uxie.lead-complete",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.dream-toy",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.page-1",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.dream-notes",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.page-2",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.dream-net",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.page-3",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bud-toy-open",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.memory-1-restored",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bud-notes-open",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.memory-2-restored",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bud-net-open",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.memory-3-restored",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bloom-toy",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.index-1-held",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-index-1"
-    },
-    {
-      "id": "legendary.uxie.index-1-unheld",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-index-1"
-    },
-    {
-      "id": "legendary.uxie.index-2-held",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-index-2"
-    },
-    {
-      "id": "legendary.uxie.index-2-unheld",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-index-2"
-    },
-    {
-      "id": "legendary.uxie.index-3-held",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-index-3"
-    },
-    {
-      "id": "legendary.uxie.index-3-unheld",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-index-3"
-    },
-    {
-      "id": "legendary.uxie.index-solved",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bloom-notes",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.pool-revealed",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bloom-net",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.niche-1-held",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-niche-1"
-    },
-    {
-      "id": "legendary.uxie.niche-1-unheld",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-niche-1"
-    },
-    {
-      "id": "legendary.uxie.niche-2-held",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-niche-2"
-    },
-    {
-      "id": "legendary.uxie.niche-2-unheld",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-niche-2"
-    },
-    {
-      "id": "legendary.uxie.niche-3-held",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-niche-3"
-    },
-    {
-      "id": "legendary.uxie.niche-3-unheld",
-      "owner": "legendary.uxie",
-      "initial": false,
-      "group": "uxie-niche-3"
-    },
-    {
-      "id": "legendary.uxie.lair-open",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.dream-restored",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "legendary.uxie.lake-settled",
-      "owner": "legendary.uxie",
+      "id": "legendary.cresselia.bower-open",
+      "owner": "legendary.cresselia",
       "initial": false
     },
     {
-      "id": "world.mesprit.fen-warden-heard",
+      "id": "legendary.cresselia.dreamers-rest",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "world.phione.tide-priest-heard",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.mesprit.feeling-bowl.1",
+      "id": "world.phione.cold-tidepool-read",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.mesprit.feeling-bowl.2",
+      "id": "world.phione.tablet-1-examined",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.mesprit.feeling-bowl.3",
+      "id": "world.phione.tablet-2-examined",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.mesprit.empty-seat-read",
+      "id": "world.phione.tablet-3-examined",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "legendary.mesprit.lead-complete",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.joy-feeling",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.sorrow-feeling",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.pain-feeling",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.joy-bowl",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.sorrow-bowl",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.pain-bowl",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.path-1-held",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-path-1"
-    },
-    {
-      "id": "legendary.mesprit.path-1-unheld",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-path-1"
-    },
-    {
-      "id": "legendary.mesprit.path-2-held",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-path-2"
-    },
-    {
-      "id": "legendary.mesprit.path-2-unheld",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-path-2"
-    },
-    {
-      "id": "legendary.mesprit.path-3-held",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-path-3"
-    },
-    {
-      "id": "legendary.mesprit.path-3-unheld",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-path-3"
-    },
-    {
-      "id": "legendary.mesprit.path-walked",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.feeling-pool-revealed",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.lock-1-held",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-lock-1"
-    },
-    {
-      "id": "legendary.mesprit.lock-1-unheld",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-lock-1"
-    },
-    {
-      "id": "legendary.mesprit.lock-2-held",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-lock-2"
-    },
-    {
-      "id": "legendary.mesprit.lock-2-unheld",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-lock-2"
-    },
-    {
-      "id": "legendary.mesprit.lock-3-held",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-lock-3"
-    },
-    {
-      "id": "legendary.mesprit.lock-3-unheld",
-      "owner": "legendary.mesprit",
-      "initial": false,
-      "group": "mesprit-lock-3"
-    },
-    {
-      "id": "legendary.mesprit.lair-open",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "legendary.mesprit.fen-feels-again",
-      "owner": "legendary.mesprit",
-      "initial": false
-    },
-    {
-      "id": "world.azelf.hot-springs-keeper-heard",
+      "id": "world.phione.pink-shell",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.azelf.refusal-stone.1",
+      "id": "world.phione.warm-stone",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.azelf.refusal-stone.2",
+      "id": "world.phione.sea-grass",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.azelf.refusal-stone.3",
+      "id": "mythical.phione.tablet-return-held",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-return"
+    },
+    {
+      "id": "mythical.phione.tablet-return-unheld",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-return"
+    },
+    {
+      "id": "mythical.phione.tablet-warmth-held",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-warmth"
+    },
+    {
+      "id": "mythical.phione.tablet-warmth-unheld",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-warmth"
+    },
+    {
+      "id": "mythical.phione.tablet-salt-held",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-salt"
+    },
+    {
+      "id": "mythical.phione.tablet-salt-unheld",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-salt"
+    },
+    {
+      "id": "mythical.phione.offering-shell",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.offering-stone",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.offering-grass",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.warm-current-restored",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.warm-current-hollow-open",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.shallows-bloom",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.tide-priest-heard",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.azelf.still-lake-read",
+      "id": "world.manaphy.egg-shrine-read",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "legendary.azelf.lead-complete",
-      "owner": "legendary.azelf",
-      "initial": false
-    },
-    {
-      "id": "legendary.azelf.refusal-first-held",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-refusal-first"
-    },
-    {
-      "id": "legendary.azelf.refusal-first-unheld",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-refusal-first"
-    },
-    {
-      "id": "legendary.azelf.refusal-second-held",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-refusal-second"
-    },
-    {
-      "id": "legendary.azelf.refusal-second-unheld",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-refusal-second"
-    },
-    {
-      "id": "legendary.azelf.refusal-third-held",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-refusal-third"
-    },
-    {
-      "id": "legendary.azelf.refusal-third-unheld",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-refusal-third"
-    },
-    {
-      "id": "legendary.azelf.lake-open",
-      "owner": "legendary.azelf",
-      "initial": false
-    },
-    {
-      "id": "legendary.azelf.crossing-1-held",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-crossing-1"
-    },
-    {
-      "id": "legendary.azelf.crossing-1-unheld",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-crossing-1"
-    },
-    {
-      "id": "legendary.azelf.crossing-2-held",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-crossing-2"
-    },
-    {
-      "id": "legendary.azelf.crossing-2-unheld",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-crossing-2"
-    },
-    {
-      "id": "legendary.azelf.crossing-3-held",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-crossing-3"
-    },
-    {
-      "id": "legendary.azelf.crossing-3-unheld",
-      "owner": "legendary.azelf",
-      "initial": false,
-      "group": "azelf-crossing-3"
-    },
-    {
-      "id": "legendary.azelf.lair-open",
-      "owner": "legendary.azelf",
-      "initial": false
-    },
-    {
-      "id": "legendary.azelf.crater-resolve",
-      "owner": "legendary.azelf",
-      "initial": false
-    },
-    {
-      "id": "world.dialga.epigrapher-heard",
+      "id": "world.manaphy.egg-carried",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.dialga.noon-shadow-read",
+      "id": "world.manaphy.petal-1-sealed",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.dialga.sun-dial-read",
+      "id": "world.manaphy.petal-2-sealed",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "world.dialga.hour-stone-read",
+      "id": "world.manaphy.petal-3-sealed",
       "owner": "world",
       "initial": false
     },
     {
-      "id": "legendary.dialga.lead-complete",
-      "owner": "legendary.dialga",
+      "id": "mythical.manaphy.sea-crown-open",
+      "owner": "mythical.manaphy",
       "initial": false
     },
     {
-      "id": "legendary.dialga.mark-water-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-mark-water"
-    },
-    {
-      "id": "legendary.dialga.mark-water-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-mark-water"
-    },
-    {
-      "id": "legendary.dialga.mark-bell-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-mark-bell"
-    },
-    {
-      "id": "legendary.dialga.mark-bell-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-mark-bell"
-    },
-    {
-      "id": "legendary.dialga.mark-shadow-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-mark-shadow"
-    },
-    {
-      "id": "legendary.dialga.mark-shadow-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-mark-shadow"
-    },
-    {
-      "id": "legendary.dialga.loop-water-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-loop-water"
-    },
-    {
-      "id": "legendary.dialga.loop-water-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-loop-water"
-    },
-    {
-      "id": "legendary.dialga.loop-bell-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-loop-bell"
-    },
-    {
-      "id": "legendary.dialga.loop-bell-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-loop-bell"
-    },
-    {
-      "id": "legendary.dialga.loop-shadow-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-loop-shadow"
-    },
-    {
-      "id": "legendary.dialga.loop-shadow-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-loop-shadow"
-    },
-    {
-      "id": "legendary.dialga.hourglass-open",
-      "owner": "legendary.dialga",
+      "id": "mythical.manaphy.reunion-1",
+      "owner": "mythical.manaphy",
       "initial": false
     },
     {
-      "id": "legendary.dialga.hand-shadow-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-hand-shadow"
-    },
-    {
-      "id": "legendary.dialga.hand-shadow-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-hand-shadow"
-    },
-    {
-      "id": "legendary.dialga.hand-bell-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-hand-bell"
-    },
-    {
-      "id": "legendary.dialga.hand-bell-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-hand-bell"
-    },
-    {
-      "id": "legendary.dialga.hand-water-held",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-hand-water"
-    },
-    {
-      "id": "legendary.dialga.hand-water-unheld",
-      "owner": "legendary.dialga",
-      "initial": false,
-      "group": "dialga-hand-water"
-    },
-    {
-      "id": "legendary.dialga.lair-open",
-      "owner": "legendary.dialga",
+      "id": "mythical.manaphy.reunion-2",
+      "owner": "mythical.manaphy",
       "initial": false
     },
     {
-      "id": "legendary.dialga.noon-loop-broken",
-      "owner": "legendary.dialga",
+      "id": "mythical.manaphy.reunion-3",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.petal-1-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.petal-2-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.petal-3-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.inner-crown-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.central-altar",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.hatched",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.crown-settled",
+      "owner": "mythical.manaphy",
       "initial": false
     },
     {
@@ -7021,6 +6748,580 @@
     {
       "id": "legendary.giratina.shadows-returned",
       "owner": "legendary.giratina",
+      "initial": false
+    },
+    {
+      "id": "world.uxie.memory-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.uxie.memory-rack-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.uxie.memory-hook.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.uxie.memory-hook.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.uxie.memory-hook.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.uxie.blank-tag-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.lead-complete",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.page-1",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.page-2",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.page-3",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.memory-1-restored",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.memory-2-restored",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.memory-3-restored",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.index-1-held",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-index-1"
+    },
+    {
+      "id": "legendary.uxie.index-1-unheld",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-index-1"
+    },
+    {
+      "id": "legendary.uxie.index-2-held",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-index-2"
+    },
+    {
+      "id": "legendary.uxie.index-2-unheld",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-index-2"
+    },
+    {
+      "id": "legendary.uxie.index-3-held",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-index-3"
+    },
+    {
+      "id": "legendary.uxie.index-3-unheld",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-index-3"
+    },
+    {
+      "id": "legendary.uxie.index-solved",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.pool-revealed",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.niche-1-held",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-niche-1"
+    },
+    {
+      "id": "legendary.uxie.niche-1-unheld",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-niche-1"
+    },
+    {
+      "id": "legendary.uxie.niche-2-held",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-niche-2"
+    },
+    {
+      "id": "legendary.uxie.niche-2-unheld",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-niche-2"
+    },
+    {
+      "id": "legendary.uxie.niche-3-held",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-niche-3"
+    },
+    {
+      "id": "legendary.uxie.niche-3-unheld",
+      "owner": "legendary.uxie",
+      "initial": false,
+      "group": "uxie-niche-3"
+    },
+    {
+      "id": "legendary.uxie.lair-open",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "legendary.uxie.lake-settled",
+      "owner": "legendary.uxie",
+      "initial": false
+    },
+    {
+      "id": "world.mesprit.fen-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mesprit.feeling-bowl.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mesprit.feeling-bowl.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mesprit.feeling-bowl.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.mesprit.empty-seat-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.lead-complete",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.joy-feeling",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.sorrow-feeling",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.pain-feeling",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.joy-bowl",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.sorrow-bowl",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.pain-bowl",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.path-1-held",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-path-1"
+    },
+    {
+      "id": "legendary.mesprit.path-1-unheld",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-path-1"
+    },
+    {
+      "id": "legendary.mesprit.path-2-held",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-path-2"
+    },
+    {
+      "id": "legendary.mesprit.path-2-unheld",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-path-2"
+    },
+    {
+      "id": "legendary.mesprit.path-3-held",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-path-3"
+    },
+    {
+      "id": "legendary.mesprit.path-3-unheld",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-path-3"
+    },
+    {
+      "id": "legendary.mesprit.path-walked",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.feeling-pool-revealed",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.lock-1-held",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-lock-1"
+    },
+    {
+      "id": "legendary.mesprit.lock-1-unheld",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-lock-1"
+    },
+    {
+      "id": "legendary.mesprit.lock-2-held",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-lock-2"
+    },
+    {
+      "id": "legendary.mesprit.lock-2-unheld",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-lock-2"
+    },
+    {
+      "id": "legendary.mesprit.lock-3-held",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-lock-3"
+    },
+    {
+      "id": "legendary.mesprit.lock-3-unheld",
+      "owner": "legendary.mesprit",
+      "initial": false,
+      "group": "mesprit-lock-3"
+    },
+    {
+      "id": "legendary.mesprit.lair-open",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "legendary.mesprit.fen-feels-again",
+      "owner": "legendary.mesprit",
+      "initial": false
+    },
+    {
+      "id": "world.azelf.hot-springs-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.azelf.refusal-stone.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.azelf.refusal-stone.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.azelf.refusal-stone.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.azelf.still-lake-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.azelf.lead-complete",
+      "owner": "legendary.azelf",
+      "initial": false
+    },
+    {
+      "id": "legendary.azelf.refusal-first-held",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-refusal-first"
+    },
+    {
+      "id": "legendary.azelf.refusal-first-unheld",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-refusal-first"
+    },
+    {
+      "id": "legendary.azelf.refusal-second-held",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-refusal-second"
+    },
+    {
+      "id": "legendary.azelf.refusal-second-unheld",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-refusal-second"
+    },
+    {
+      "id": "legendary.azelf.refusal-third-held",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-refusal-third"
+    },
+    {
+      "id": "legendary.azelf.refusal-third-unheld",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-refusal-third"
+    },
+    {
+      "id": "legendary.azelf.lake-open",
+      "owner": "legendary.azelf",
+      "initial": false
+    },
+    {
+      "id": "legendary.azelf.crossing-1-held",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-crossing-1"
+    },
+    {
+      "id": "legendary.azelf.crossing-1-unheld",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-crossing-1"
+    },
+    {
+      "id": "legendary.azelf.crossing-2-held",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-crossing-2"
+    },
+    {
+      "id": "legendary.azelf.crossing-2-unheld",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-crossing-2"
+    },
+    {
+      "id": "legendary.azelf.crossing-3-held",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-crossing-3"
+    },
+    {
+      "id": "legendary.azelf.crossing-3-unheld",
+      "owner": "legendary.azelf",
+      "initial": false,
+      "group": "azelf-crossing-3"
+    },
+    {
+      "id": "legendary.azelf.lair-open",
+      "owner": "legendary.azelf",
+      "initial": false
+    },
+    {
+      "id": "legendary.azelf.crater-resolve",
+      "owner": "legendary.azelf",
+      "initial": false
+    },
+    {
+      "id": "world.dialga.epigrapher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.dialga.noon-shadow-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.dialga.sun-dial-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.dialga.hour-stone-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.dialga.lead-complete",
+      "owner": "legendary.dialga",
+      "initial": false
+    },
+    {
+      "id": "legendary.dialga.mark-water-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-mark-water"
+    },
+    {
+      "id": "legendary.dialga.mark-water-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-mark-water"
+    },
+    {
+      "id": "legendary.dialga.mark-bell-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-mark-bell"
+    },
+    {
+      "id": "legendary.dialga.mark-bell-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-mark-bell"
+    },
+    {
+      "id": "legendary.dialga.mark-shadow-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-mark-shadow"
+    },
+    {
+      "id": "legendary.dialga.mark-shadow-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-mark-shadow"
+    },
+    {
+      "id": "legendary.dialga.loop-water-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-loop-water"
+    },
+    {
+      "id": "legendary.dialga.loop-water-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-loop-water"
+    },
+    {
+      "id": "legendary.dialga.loop-bell-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-loop-bell"
+    },
+    {
+      "id": "legendary.dialga.loop-bell-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-loop-bell"
+    },
+    {
+      "id": "legendary.dialga.loop-shadow-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-loop-shadow"
+    },
+    {
+      "id": "legendary.dialga.loop-shadow-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-loop-shadow"
+    },
+    {
+      "id": "legendary.dialga.hourglass-open",
+      "owner": "legendary.dialga",
+      "initial": false
+    },
+    {
+      "id": "legendary.dialga.hand-shadow-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-hand-shadow"
+    },
+    {
+      "id": "legendary.dialga.hand-shadow-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-hand-shadow"
+    },
+    {
+      "id": "legendary.dialga.hand-bell-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-hand-bell"
+    },
+    {
+      "id": "legendary.dialga.hand-bell-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-hand-bell"
+    },
+    {
+      "id": "legendary.dialga.hand-water-held",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-hand-water"
+    },
+    {
+      "id": "legendary.dialga.hand-water-unheld",
+      "owner": "legendary.dialga",
+      "initial": false,
+      "group": "dialga-hand-water"
+    },
+    {
+      "id": "legendary.dialga.lair-open",
+      "owner": "legendary.dialga",
+      "initial": false
+    },
+    {
+      "id": "legendary.dialga.noon-loop-broken",
+      "owner": "legendary.dialga",
       "initial": false
     },
     {
@@ -9792,6 +10093,755 @@
     {
       "id": "legendary.cosmoem.mirrors-shine",
       "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "world.hoopa.vault-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.hoopa.vault-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.hoopa.dune-ring-stand-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.riddle-learned",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.anchor-sinkhole-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-sinkhole"
+    },
+    {
+      "id": "mythical.hoopa.anchor-sinkhole-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-sinkhole"
+    },
+    {
+      "id": "mythical.hoopa.anchor-tombs-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-tombs"
+    },
+    {
+      "id": "mythical.hoopa.anchor-tombs-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-tombs"
+    },
+    {
+      "id": "mythical.hoopa.anchor-deadline-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-deadline"
+    },
+    {
+      "id": "mythical.hoopa.anchor-deadline-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-deadline"
+    },
+    {
+      "id": "mythical.hoopa.inverse-gate-attuned",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.gate-oasis-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-oasis"
+    },
+    {
+      "id": "mythical.hoopa.gate-oasis-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-oasis"
+    },
+    {
+      "id": "mythical.hoopa.gate-works-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-works"
+    },
+    {
+      "id": "mythical.hoopa.gate-works-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-works"
+    },
+    {
+      "id": "mythical.hoopa.gate-port-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-port"
+    },
+    {
+      "id": "mythical.hoopa.gate-port-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-port"
+    },
+    {
+      "id": "mythical.hoopa.seal-piece-oasis",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.seal-piece-works",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.seal-piece-port",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.treasure-oasis-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-oasis"
+    },
+    {
+      "id": "mythical.hoopa.treasure-oasis-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-oasis"
+    },
+    {
+      "id": "mythical.hoopa.treasure-works-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-works"
+    },
+    {
+      "id": "mythical.hoopa.treasure-works-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-works"
+    },
+    {
+      "id": "mythical.hoopa.treasure-port-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-port"
+    },
+    {
+      "id": "mythical.hoopa.treasure-port-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-port"
+    },
+    {
+      "id": "mythical.hoopa.bottle-formed",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.hoard-heart-open",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.rings-closed",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "world.volcanion.spring-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.volcanion.rockfall-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.volcanion.survey-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.survey-identified",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.survey-south-foot-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.survey-south-foot-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.survey-high-marker-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.survey-high-marker-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.survey-cave-rim-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.survey-cave-rim-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.vent-order",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-south-foot-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-south-foot-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-high-marker-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-high-marker-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-cave-rim-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-cave-rim-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.rockfall-cleared",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.inner-chamber-open",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-south-foot-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-south-foot-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-high-marker-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-high-marker-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-cave-rim-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-cave-rim-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.springs-restored",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.pass-safe",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.springs-run-hot",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-boxer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-mark-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-mark-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-mark-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-ring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.marshadow.stance-1-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-1"
+    },
+    {
+      "id": "mythical.marshadow.stance-1-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-1"
+    },
+    {
+      "id": "mythical.marshadow.stance-2-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-2"
+    },
+    {
+      "id": "mythical.marshadow.stance-2-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-2"
+    },
+    {
+      "id": "mythical.marshadow.stance-3-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-3"
+    },
+    {
+      "id": "mythical.marshadow.stance-3-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-3"
+    },
+    {
+      "id": "mythical.marshadow.trace-1-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-1"
+    },
+    {
+      "id": "mythical.marshadow.trace-1-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-1"
+    },
+    {
+      "id": "mythical.marshadow.trace-2-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-2"
+    },
+    {
+      "id": "mythical.marshadow.trace-2-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-2"
+    },
+    {
+      "id": "mythical.marshadow.trace-3-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-3"
+    },
+    {
+      "id": "mythical.marshadow.trace-3-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-3"
+    },
+    {
+      "id": "mythical.marshadow.shadow-ring-open",
+      "owner": "mythical.marshadow",
+      "initial": false
+    },
+    {
+      "id": "mythical.marshadow.moves-returned",
+      "owner": "mythical.marshadow",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.charred-edge-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.lightning-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-rod-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-rod-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-rod-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.zeraora.rod-key-1-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-1"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-1-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-1"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-2-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-2"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-2-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-2"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-3-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-3"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-3-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-3"
+    },
+    {
+      "id": "mythical.zeraora.redirection-1-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-1"
+    },
+    {
+      "id": "mythical.zeraora.redirection-1-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-1"
+    },
+    {
+      "id": "mythical.zeraora.redirection-2-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-2"
+    },
+    {
+      "id": "mythical.zeraora.redirection-2-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-2"
+    },
+    {
+      "id": "mythical.zeraora.redirection-3-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-3"
+    },
+    {
+      "id": "mythical.zeraora.redirection-3-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-3"
+    },
+    {
+      "id": "mythical.zeraora.lightning-post-open",
+      "owner": "mythical.zeraora",
+      "initial": false
+    },
+    {
+      "id": "mythical.zeraora.pass-safe",
+      "owner": "mythical.zeraora",
+      "initial": false
+    },
+    {
+      "id": "mythical.zeraora.name-cleared",
+      "owner": "mythical.zeraora",
+      "initial": false
+    },
+    {
+      "id": "world.meltan.miller-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meltan.gnawed-iron-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meltan.sluice-box-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.meltan.tide-screw-1-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-1"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-1-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-1"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-2-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-2"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-2-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-2"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-3-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-3"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-3-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-3"
+    },
+    {
+      "id": "mythical.meltan.seal-1-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-1"
+    },
+    {
+      "id": "mythical.meltan.seal-1-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-1"
+    },
+    {
+      "id": "mythical.meltan.seal-2-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-2"
+    },
+    {
+      "id": "mythical.meltan.seal-2-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-2"
+    },
+    {
+      "id": "mythical.meltan.seal-3-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-3"
+    },
+    {
+      "id": "mythical.meltan.seal-3-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-3"
+    },
+    {
+      "id": "mythical.meltan.sluice-box-open",
+      "owner": "mythical.meltan",
+      "initial": false
+    },
+    {
+      "id": "mythical.meltan.iron-returns",
+      "owner": "mythical.meltan",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.forge-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.cold-forge-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.empty-heart-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.empty-heart-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.empty-heart-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.melmetal.heart-1-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-1"
+    },
+    {
+      "id": "mythical.melmetal.heart-1-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-1"
+    },
+    {
+      "id": "mythical.melmetal.heart-2-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-2"
+    },
+    {
+      "id": "mythical.melmetal.heart-2-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-2"
+    },
+    {
+      "id": "mythical.melmetal.heart-3-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-3"
+    },
+    {
+      "id": "mythical.melmetal.heart-3-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-3"
+    },
+    {
+      "id": "mythical.melmetal.forge-1-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-1"
+    },
+    {
+      "id": "mythical.melmetal.forge-1-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-1"
+    },
+    {
+      "id": "mythical.melmetal.forge-2-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-2"
+    },
+    {
+      "id": "mythical.melmetal.forge-2-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-2"
+    },
+    {
+      "id": "mythical.melmetal.forge-3-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-3"
+    },
+    {
+      "id": "mythical.melmetal.forge-3-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-3"
+    },
+    {
+      "id": "mythical.melmetal.living-forge-open",
+      "owner": "mythical.melmetal",
+      "initial": false
+    },
+    {
+      "id": "mythical.melmetal.forge-relit",
+      "owner": "mythical.melmetal",
       "initial": false
     },
     {

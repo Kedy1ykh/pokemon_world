@@ -1,0 +1,21 @@
+{
+  "id": "zeraora-lightning-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "zeraora-lightning-marks",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zeraora-pass-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.zeraora"
+    },
+    {
+      "setFlag": "world.zeraora.lightning-marks-read"
+    }
+  ]
+}

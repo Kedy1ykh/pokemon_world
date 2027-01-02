@@ -1,0 +1,17 @@
+{
+  "id": "storm-warden-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "storm-warden"
+  },
+  "event": "interact",
+  "scriptId": "storm-warden-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.zeraora"
+    },
+    {
+      "setFlag": "world.zeraora.storm-warden-heard"
+    }
+  ]
+}

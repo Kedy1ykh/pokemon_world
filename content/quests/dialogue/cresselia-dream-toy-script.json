@@ -1,0 +1,30 @@
+{
+  "id": "cresselia-dream-toy-script",
+  "variants": [
+    {
+      "id": "returned",
+      "condition": {
+        "flag": "legendary.cresselia.dream-toy"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the lost toy back in the child's hands. The dream brightens, and a moon-bud outside the dream opens one petal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A child's lost toy lies in the dream-grass, just out of reach of a sleeping child."
+        }
+      ]
+    }
+  ]
+}

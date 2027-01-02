@@ -1,0 +1,86 @@
+{
+  "id": "marshadow-shadow-marks-script",
+  "variants": [
+    {
+      "id": "shadow-mark-1-read",
+      "condition": {
+        "flag": "world.marshadow.shadow-mark-1-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fresh shadow-mark crosses the first path: a low, drifting stance, like a boxer stepping off the line."
+        },
+        {
+          "kind": "line",
+          "text": "The shadow-echo has been here. The mark points toward the Haunted Grove's shadow-ring."
+        }
+      ]
+    },
+    {
+      "id": "shadow-mark-2-read",
+      "condition": {
+        "flag": "world.marshadow.shadow-mark-2-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second shadow-mark shows a braced guard, one arm drawn back to answer a blow."
+        }
+      ]
+    },
+    {
+      "id": "shadow-mark-3-read",
+      "condition": {
+        "flag": "world.marshadow.shadow-mark-3-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third shadow-mark ends in a rising sweep. The three marks read as one form, broken into steps."
+        }
+      ]
+    },
+    {
+      "id": "shadow-ring-read",
+      "condition": {
+        "flag": "world.marshadow.shadow-ring-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A ring of shade lies across the Grove's clearing. When a stance is mirrored inside it, the shade answers."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mark is faint, but the shadow-echo's stance still shows: one step, one guard, one rising answer."
+        }
+      ]
+    }
+  ]
+}

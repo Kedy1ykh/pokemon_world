@@ -7151,6 +7151,457 @@
         },
         {
           "height": 16,
+          "name": "marshadow-shadow-mark-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First shadow-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-shadow-mark-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 96,
+          "id": 82
+        },
+        {
+          "height": 16,
+          "name": "marshadow-shadow-mark-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second shadow-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-shadow-mark-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 96,
+          "id": 83
+        },
+        {
+          "height": 16,
+          "name": "marshadow-shadow-mark-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third shadow-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-shadow-mark-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 96,
+          "id": 84
+        },
+        {
+          "height": 16,
+          "name": "marshadow-shadow-ring",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring of shade"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-shadow-ring"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 96,
+          "id": 85
+        },
+        {
+          "height": 16,
+          "name": "marshadow-stance-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shadow-echo stance"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-stance-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 128,
+          "id": 86
+        },
+        {
+          "height": 16,
+          "name": "marshadow-stance-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shadow-echo stance"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-stance-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 128,
+          "id": 87
+        },
+        {
+          "height": 16,
+          "name": "marshadow-stance-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shadow-echo stance"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-stance-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 128,
+          "id": 88
+        },
+        {
+          "height": 16,
+          "name": "marshadow-trace-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shadow-ring trace"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-trace-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 160,
+          "id": 89
+        },
+        {
+          "height": 16,
+          "name": "marshadow-trace-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shadow-ring trace"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-trace-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 160,
+          "id": 90
+        },
+        {
+          "height": 16,
+          "name": "marshadow-trace-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shadow-ring trace"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "marshadow-trace-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 160,
+          "id": 91
+        },
+        {
+          "height": 16,
+          "name": "haunted-grove-shadow-ring-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "glimmerwood"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "haunted-grove-shadow-ring"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "shadow-ring-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Shadow Ring"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.marshadow.shadow-ring-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 144,
+          "id": 92
+        },
+        {
+          "height": 16,
+          "name": "haunted-grove-shadow-ring-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "haunted-grove-shadow-ring-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 160,
+          "id": 93
+        },
+        {
+          "height": 16,
           "name": "haunted-grove-never-rotting-grove-entrance",
           "properties": [
             {
@@ -7190,7 +7641,7 @@
           "width": 16,
           "x": 192,
           "y": 144,
-          "id": 82
+          "id": 94
         },
         {
           "height": 16,
@@ -7218,7 +7669,7 @@
           "width": 16,
           "x": 192,
           "y": 160,
-          "id": 83
+          "id": 95
         },
         {
           "height": 16,
@@ -7256,7 +7707,7 @@
           "width": 16,
           "x": 544,
           "y": 272,
-          "id": 84
+          "id": 96
         },
         {
           "height": 16,
@@ -7294,7 +7745,7 @@
           "width": 16,
           "x": 368,
           "y": 240,
-          "id": 85
+          "id": 97
         },
         {
           "height": 16,
@@ -7332,7 +7783,7 @@
           "width": 16,
           "x": 512,
           "y": 272,
-          "id": 86
+          "id": 98
         },
         {
           "height": 16,
@@ -7370,7 +7821,7 @@
           "width": 16,
           "x": 416,
           "y": 272,
-          "id": 87
+          "id": 99
         },
         {
           "height": 16,
@@ -7408,7 +7859,7 @@
           "width": 16,
           "x": 320,
           "y": 272,
-          "id": 88
+          "id": 100
         }
       ],
       "opacity": 1,
@@ -7419,7 +7870,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 89,
+  "nextobjectid": 101,
   "orientation": "orthogonal",
   "properties": [
     {

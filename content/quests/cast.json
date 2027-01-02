@@ -67,6 +67,13 @@
       "scriptId": "dabney-siding-script"
     },
     {
+      "id": "storm-warden",
+      "name": "Storm-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "storm-warden-talk-script"
+    },
+    {
       "id": "bracken",
       "name": "Bracken",
       "kind": "supporting",
@@ -739,6 +746,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "spireward-harvest-keeper-talk-script"
+    },
+    {
+      "id": "sunscar-vault-keeper",
+      "name": "Vault-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "hoopa-vault-keeper-script"
+    },
+    {
+      "id": "spireward-spring-keeper",
+      "name": "Spring-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "volcanion-spring-keeper-script"
     },
     {
       "id": "antique-shop-keeper",

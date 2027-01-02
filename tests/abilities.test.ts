@@ -537,6 +537,7 @@ describe('production abilities bundle and loader', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -590,14 +591,22 @@ describe('production abilities bundle and loader', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
       'mythical.pecharunt',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
+      'mythical.zeraora',
       'side.bathhouse-spring',
       'side.cold-joint',
       'side.counting-posts',
@@ -629,7 +638,7 @@ describe('production abilities bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-]);
+    ]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
     }

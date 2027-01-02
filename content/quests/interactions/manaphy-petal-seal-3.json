@@ -1,0 +1,18 @@
+{
+  "id": "manaphy-petal-seal-3",
+  "target": {
+    "kind": "object",
+    "objectId": "manaphy-petal-seal-3",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "interact",
+  "scriptId": "manaphy-petal-seal-script",
+  "effects": [
+    {
+      "setFlag": "world.manaphy.petal-3-sealed"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "volcanion-survey-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three old survey-marks are cut into the pass wall. Their first line reads: steer the vent, or the mountain keeps the road."
+        },
+        {
+          "kind": "line",
+          "text": "Each mark names a socket: the South Foot spring, the pass high marker, and the cave rim."
+        }
+      ]
+    }
+  ]
+}

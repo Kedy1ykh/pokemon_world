@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-anchor-sinkhole-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.anchor-sinkhole-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rim anchor warms. Its ring shows the oasis vault, the first seal-piece hiding place."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The anchor waits for the first ring-mark of the riddle."
+        }
+      ]
+    }
+  ]
+}

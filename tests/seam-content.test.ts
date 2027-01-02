@@ -49,9 +49,9 @@ const POD_INTERACTION_ID = 'seam-warp-deep-sea-pod-gate';
 /**
  * Wave-3 Legendary/Mythical quests author their trials on the Seam layers.
  * These interactions belong to `legendary.palkia`, `legendary.giratina`,
- * `mythical.deoxys`, `legendary.dialga`, `legendary.necrozma`,
- * `legendary.koraidon`, and `legendary.miraidon`; the Seam's own field content
- * still adds no other interaction.
+ * `mythical.deoxys`, `mythical.hoopa`, `legendary.dialga`, and
+ * `legendary.necrozma`; the Seam's own field content still adds no other
+ * interaction.
  */
 const SEAM_QUEST_INTERACTION_IDS = [
   'deoxys-face-attack',
@@ -72,6 +72,12 @@ const SEAM_QUEST_INTERACTION_IDS = [
   'giratina-crack-1',
   'giratina-crack-2',
   'giratina-crack-3',
+  'hoopa-ring-gate-oasis',
+  'hoopa-ring-gate-port',
+  'hoopa-ring-gate-works',
+  'hoopa-ring-return-oasis',
+  'hoopa-ring-return-port',
+  'hoopa-ring-return-works',
   'koraidon-claw-marks',
   'koraidon-era-stone-first',
   'koraidon-era-stone-second',

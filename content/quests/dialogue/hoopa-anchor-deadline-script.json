@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-anchor-deadline-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.anchor-deadline-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spur anchor turns. Its ring shows the Harborline port and the last seal-piece."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spur anchor resets; the riddle order has not reached its last ring-mark."
+        }
+      ]
+    }
+  ]
+}

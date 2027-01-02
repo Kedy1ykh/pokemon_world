@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-survey-high-marker-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.survey-high-marker-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The high-marker socket takes its peg. The second survey-mark wakes and shows its line of the vent-order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The peg sits wrong in the high-marker socket; the survey-mark dims."
+        }
+      ]
+    }
+  ]
+}

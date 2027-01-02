@@ -1,0 +1,19 @@
+{
+  "id": "volcanion-vent-channel-high-marker",
+  "target": {
+    "kind": "object",
+    "objectId": "volcanion-vent-channel-high-marker",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.volcanion",
+    "status": "active",
+    "beatId": "level-ground-vent"
+  },
+  "handlerId": "mythical.volcanion.level-ground-vent",
+  "scriptId": "volcanion-vent-channel-high-marker-script"
+}

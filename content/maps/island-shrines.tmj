@@ -10038,6 +10038,652 @@
      "x": 192,
      "y": 240,
      "id": 145
+    },
+    {
+     "height": 16,
+     "id": 146,
+     "name": "phione-cold-tidepool",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The cold tidepool"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-cold-tidepool"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.warm-current-restored"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "well"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 32
+    },
+    {
+     "height": 16,
+     "id": 147,
+     "name": "phione-warm-tidepool",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The returning warm current"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.warm-current-restored"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "flower-clump-rose"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 32
+    },
+    {
+     "height": 16,
+     "id": 148,
+     "name": "phione-tablet-return",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The returning-tide tablet"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-tablet-return"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 32
+    },
+    {
+     "height": 16,
+     "id": 149,
+     "name": "phione-tablet-warmth",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The warm-current tablet"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-tablet-warmth"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 32
+    },
+    {
+     "height": 16,
+     "id": 150,
+     "name": "phione-tablet-salt",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The salt-mark tablet"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-tablet-salt"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 32
+    },
+    {
+     "height": 16,
+     "id": 151,
+     "name": "phione-pink-shell",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A pink shell"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-pink-shell"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "basket"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 80
+    },
+    {
+     "height": 16,
+     "id": 152,
+     "name": "phione-warm-stone",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A warm stone"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-warm-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 153,
+     "name": "phione-sea-grass",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A sprig of sea-grass"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-sea-grass"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 192
+    },
+    {
+     "height": 16,
+     "id": 154,
+     "name": "phione-altar-shell",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The shell tide-altar"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-altar-shell"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 192
+    },
+    {
+     "height": 16,
+     "id": 155,
+     "name": "phione-altar-stone",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The stone tide-altar"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-altar-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 192
+    },
+    {
+     "height": 16,
+     "id": 156,
+     "name": "phione-altar-grass",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The sea-grass tide-altar"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "phione-altar-grass"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 192
+    },
+    {
+     "height": 16,
+     "id": 157,
+     "name": "phione-current-marker-shell",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The shell current-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.offering-shell"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 158,
+     "name": "phione-current-marker-stone",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The stone current-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.offering-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 159,
+     "name": "phione-current-marker-grass",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The sea-grass current-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.offering-grass"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 160,
+     "name": "phione-shallows-bloom",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The shallows bloom"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.shallows-bloom"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "flower-clump-rose"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 208
+    },
+    {
+     "height": 16,
+     "id": 161,
+     "name": "island-shrines-warm-current-hollow-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "tideglass"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "island-shrines-warm-current-hollow"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "warm-current-hollow-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Warm-Current Hollow"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.phione.warm-current-hollow-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 176
+    },
+    {
+     "height": 16,
+     "id": 162,
+     "name": "island-shrines-warm-current-hollow-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "island-shrines-warm-current-hollow-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 192
     }
    ],
    "opacity": 1,
@@ -10048,7 +10694,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 132,
+ "nextobjectid": 163,
  "orientation": "orthogonal",
  "properties": [
   {

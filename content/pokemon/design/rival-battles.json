@@ -25,6 +25,194 @@
           "moves": ["tackle", "sand-attack"]
         }
       ]
+    },
+    {
+      "id": "rival-wren-2",
+      "castId": "wren",
+      "trainerName": "Wren",
+      "badgeCount": 2,
+      "level": 16,
+      "zoneId": "harborline",
+      "subAreaId": "market-port",
+      "objectId": "wren",
+      "winFlag": "world.rival.wren-2.won",
+      "ai": {
+        "tier": "trainer"
+      },
+      "partners": [
+        {
+          "speciesId": "pidgey",
+          "formKey": "pidgey",
+          "level": 16,
+          "abilityId": "keen-eye",
+          "natureId": "jolly",
+          "moves": ["gust", "quick-attack", "sand-attack", "tackle"]
+        },
+        {
+          "speciesId": "herdier",
+          "formKey": "herdier",
+          "level": 16,
+          "abilityId": "intimidate",
+          "natureId": "adamant",
+          "moves": ["retaliate", "bite", "leer", "tackle"]
+        }
+      ]
+    },
+    {
+      "id": "rival-wren-4",
+      "castId": "wren",
+      "trainerName": "Wren",
+      "badgeCount": 4,
+      "level": 27,
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town",
+      "objectId": "wren",
+      "winFlag": "world.rival.wren-4.won",
+      "ai": {
+        "tier": "trainer"
+      },
+      "partners": [
+        {
+          "speciesId": "pidgeotto",
+          "formKey": "pidgeotto",
+          "level": 27,
+          "abilityId": "keen-eye",
+          "natureId": "jolly",
+          "heldItemId": "eviolite",
+          "moves": ["wing-attack", "quick-attack", "whirlwind", "u-turn"]
+        },
+        {
+          "speciesId": "herdier",
+          "formKey": "herdier",
+          "level": 27,
+          "abilityId": "intimidate",
+          "natureId": "adamant",
+          "heldItemId": "eviolite",
+          "moves": ["retaliate", "play-rough", "bite", "baby-doll-eyes"]
+        },
+        {
+          "speciesId": "dubwool",
+          "formKey": "dubwool",
+          "level": 27,
+          "abilityId": "fluffy",
+          "natureId": "impish",
+          "heldItemId": "sitrus-berry",
+          "moves": ["headbutt", "double-kick", "take-down", "guard-split"]
+        }
+      ]
+    },
+    {
+      "id": "rival-wren-6",
+      "castId": "wren",
+      "trainerName": "Wren",
+      "badgeCount": 6,
+      "level": 39,
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town",
+      "objectId": "wren",
+      "winFlag": "world.rival.wren-6.won",
+      "ai": {
+        "tier": "trainer"
+      },
+      "partners": [
+        {
+          "speciesId": "pidgeot",
+          "formKey": "pidgeot",
+          "level": 39,
+          "abilityId": "keen-eye",
+          "natureId": "jolly",
+          "heldItemId": "sharp-beak",
+          "moves": ["air-slash", "wing-attack", "u-turn", "roost"]
+        },
+        {
+          "speciesId": "stoutland",
+          "formKey": "stoutland",
+          "level": 39,
+          "abilityId": "intimidate",
+          "natureId": "adamant",
+          "heldItemId": "silk-scarf",
+          "moves": ["retaliate", "play-rough", "crunch", "thunder-fang"]
+        },
+        {
+          "speciesId": "dubwool",
+          "formKey": "dubwool",
+          "level": 39,
+          "abilityId": "fluffy",
+          "natureId": "impish",
+          "heldItemId": "sitrus-berry",
+          "moves": ["headbutt", "double-kick", "take-down", "reversal"]
+        },
+        {
+          "speciesId": "talonflame",
+          "formKey": "talonflame",
+          "level": 39,
+          "abilityId": "flame-body",
+          "natureId": "jolly",
+          "heldItemId": "sharp-beak",
+          "moves": ["aerial-ace", "flame-charge", "acrobatics", "agility"]
+        }
+      ]
+    },
+    {
+      "id": "rival-wren-8",
+      "castId": "wren",
+      "trainerName": "Wren",
+      "badgeCount": 8,
+      "level": 55,
+      "zoneId": "spireward",
+      "subAreaId": "crown",
+      "objectId": "wren",
+      "winFlag": "world.rival.wren-8.won",
+      "ai": {
+        "tier": "trainer"
+      },
+      "partners": [
+        {
+          "speciesId": "pidgeot",
+          "formKey": "pidgeot",
+          "level": 55,
+          "abilityId": "keen-eye",
+          "natureId": "jolly",
+          "heldItemId": "sharp-beak",
+          "moves": ["air-slash", "heat-wave", "u-turn", "roost"]
+        },
+        {
+          "speciesId": "stoutland",
+          "formKey": "stoutland",
+          "level": 55,
+          "abilityId": "intimidate",
+          "natureId": "adamant",
+          "heldItemId": "silk-scarf",
+          "moves": ["retaliate", "play-rough", "crunch", "thunder-fang"]
+        },
+        {
+          "speciesId": "dubwool",
+          "formKey": "dubwool",
+          "level": 55,
+          "abilityId": "fluffy",
+          "natureId": "impish",
+          "heldItemId": "leftovers",
+          "moves": ["double-edge", "headbutt", "double-kick", "cotton-guard"]
+        },
+        {
+          "speciesId": "talonflame",
+          "formKey": "talonflame",
+          "level": 55,
+          "abilityId": "flame-body",
+          "natureId": "jolly",
+          "heldItemId": "sharp-beak",
+          "moves": ["brave-bird", "flare-blitz", "u-turn", "roost"]
+        },
+        {
+          "speciesId": "diggersby",
+          "formKey": "diggersby",
+          "level": 55,
+          "abilityId": "huge-power",
+          "natureId": "adamant",
+          "heldItemId": "life-orb",
+          "moves": ["earthquake", "facade", "swords-dance", "quick-attack"]
+        }
+      ]
     }
   ]
 }

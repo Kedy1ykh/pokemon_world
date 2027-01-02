@@ -1,0 +1,30 @@
+{
+  "id": "cresselia-bloom-net-script",
+  "variants": [
+    {
+      "id": "bloomed",
+      "condition": {
+        "flag": "legendary.cresselia.bloom-net"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fisher's hope-bloom settles into its moon-bud. The bud opens fully, and the dream-pool brightens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third moon-bud waits for the hope-bloom that belongs to it."
+        }
+      ]
+    }
+  ]
+}

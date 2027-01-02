@@ -57,7 +57,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
-        actual: 66,
+        actual: 75,
       }),
     );
     const categoryIds = Object.keys(report.m3Corpus.categories);
@@ -91,18 +91,18 @@ describe('M3 content-complete gate', () => {
           'glasshouse-exhibits': 8,
           gyms: 8,
           league: 6,
-          'rival-battles': 1,
+          'rival-battles': 5,
           'trainer-classes': 12,
           'trainer-rosters': 96,
           'wild-entries': 487,
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 57, confrontationRooms: 66 },
+        maps: { subAreas: 57, confrontationRooms: 75 },
         lairs: 42,
         seamLayers: 3,
         waypoints: 60,
-        quests: { legendaryMythical: 66, side: 31, main: 1, mainBeats: 6, miniBosses: 3 },
+        quests: { legendaryMythical: 75, side: 31, main: 1, mainBeats: 6, miniBosses: 3 },
         cast: { supporting: 30, supportingStates: 94, battle: 13 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
@@ -133,10 +133,10 @@ describe('M3 content-complete gate', () => {
     // The merged wave-1/2 field zones close the maps, lairs, and waypoint
     // categories, the merged zone story families close their side-quest gaps,
     // the arc roles close the remaining supporting-cast gaps, the League
-    // closes the League-opponent and battle-cast gaps, and the Seam layers
-    // close their layer count. Rivals, the main quest, the Legendary/Mythical
-    // corpus, and confrontation rooms remain open.
-    expect(report.gaps.length).toBe(3);
+    // closes the League-opponent and battle-cast gaps, the Seam layers close
+    // their layer count, and Wren's five rival battles close the rival gap.
+    // The Legendary/Mythical corpus and confrontation rooms remain open.
+    expect(report.gaps.length).toBe(2);
   });
 
   it('rejects every pair of gate modes', () => {

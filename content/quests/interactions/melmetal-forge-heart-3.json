@@ -1,0 +1,19 @@
+{
+  "id": "melmetal-forge-heart-3",
+  "target": {
+    "kind": "object",
+    "objectId": "melmetal-forge-heart-3",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.melmetal",
+    "status": "active",
+    "beatId": "living-forge"
+  },
+  "handlerId": "mythical.melmetal.living-forge",
+  "scriptId": "melmetal-forge-script"
+}

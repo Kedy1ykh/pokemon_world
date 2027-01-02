@@ -1,0 +1,30 @@
+{
+  "id": "cresselia-dream-notes-script",
+  "variants": [
+    {
+      "id": "read-kindly",
+      "condition": {
+        "flag": "legendary.cresselia.dream-notes"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You read the researcher's failed notes with kindness. The pages warm, and a moon-bud opens one petal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A researcher's failed notes lie scattered across the dream-floor, every page crossed out."
+        }
+      ]
+    }
+  ]
+}

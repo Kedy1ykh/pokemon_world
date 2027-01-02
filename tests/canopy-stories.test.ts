@@ -931,7 +931,7 @@ describe('The Planters’ Promise content', () => {
 });
 
 describe('Canopy Reach story boundaries', () => {
-  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or rival content', async () => {
+  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or zone-local rival content', async () => {
     const canopyQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'canopy',
     );
@@ -956,6 +956,7 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -1008,14 +1009,22 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
       'mythical.pecharunt',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
@@ -1039,7 +1048,12 @@ describe('Canopy Reach story boundaries', () => {
       'gym-hearthplain',
       'gym-sunscar',
     ]);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'canopy',
+      ),
+    ).toEqual([]);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(
       12,
     );

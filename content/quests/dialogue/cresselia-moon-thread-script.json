@@ -1,0 +1,13 @@
+{
+  "id": "cresselia-moon-thread-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You wind the keeper's moon-thread around your wrist. It is cool and faintly bright, and the dream-pool's darkness seems to lean toward it."
+        }
+      ]
+    }
+  ]
+}

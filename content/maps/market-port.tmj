@@ -9649,7 +9649,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Trapped harbor Pok\u00e9mon"
+              "value": "Trapped harbor Pokémon"
             },
             {
               "name": "interactionId",
@@ -9709,6 +9709,39 @@
           "id": 161
         },
         {
+          "height": 16,
+          "name": "wren",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wren"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wren-battle-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 320,
+          "id": 162
+        },
+        {
           "height": 64,
           "name": "market-antique-shop-building",
           "properties": [
@@ -9739,7 +9772,7 @@
           "width": 80,
           "x": 480,
           "y": 144,
-          "id": 162
+          "id": 163
         },
         {
           "height": 16,
@@ -9777,7 +9810,7 @@
           "width": 16,
           "x": 512,
           "y": 208,
-          "id": 163
+          "id": 164
         },
         {
           "height": 16,
@@ -9805,7 +9838,7 @@
           "width": 16,
           "x": 512,
           "y": 224,
-          "id": 164
+          "id": 165
         }
       ],
       "opacity": 1,
@@ -9816,7 +9849,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 165,
+  "nextobjectid": 166,
   "orientation": "orthogonal",
   "properties": [
     {

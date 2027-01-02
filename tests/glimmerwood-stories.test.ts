@@ -200,6 +200,10 @@ describe('The Moss-Clock (G1 Request)', () => {
         status: 'active',
         beatId: 'sparks-in-the-roots',
       },
+      'mythical.shaymin': {
+        status: 'active',
+        beatId: 'withered-garden',
+      },
     });
     expect(state.save?.quests['side.lantern-in-the-flower-glade']).toBeUndefined();
     const moneyBefore = state.save!.player.money;

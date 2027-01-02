@@ -1,0 +1,17 @@
+{
+  "id": "hoopa-vault-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "sunscar-vault-keeper"
+  },
+  "event": "interact",
+  "scriptId": "hoopa-vault-keeper-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.hoopa"
+    },
+    {
+      "setFlag": "world.hoopa.vault-keeper-heard"
+    }
+  ]
+}

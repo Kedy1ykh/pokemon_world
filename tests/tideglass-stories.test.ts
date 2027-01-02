@@ -226,6 +226,8 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'gather-offerings' },
+      'mythical.manaphy': { status: 'active', beatId: 'singing-egg' },
+      'mythical.phione': { status: 'active', beatId: 'cold-shallows' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(
@@ -245,6 +247,40 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
             done: false,
             current: 0,
             target: 3,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.manaphy',
+        category: 'legendary-mythical',
+        title: 'The Sea Crown',
+        status: 'active',
+        beatId: 'singing-egg',
+        objectives: [
+          expect.objectContaining({ id: 'hear-tide-priest', done: true }),
+          expect.objectContaining({
+            id: 'examine-the-outer-shrine',
+            done: false,
+            current: 0,
+            target: 5,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.phione',
+        category: 'legendary-mythical',
+        title: "The Sea's Legend",
+        status: 'active',
+        beatId: 'cold-shallows',
+        objectives: [
+          expect.objectContaining({ id: 'hear-tide-priest', done: true }),
+          expect.objectContaining({
+            id: 'examine-the-islets',
+            done: false,
+            current: 0,
+            target: 4,
           }),
         ],
       }),
@@ -336,6 +372,8 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = relit.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'restore-offerings' },
+      'mythical.manaphy': { status: 'active', beatId: 'singing-egg' },
+      'mythical.phione': { status: 'active', beatId: 'cold-shallows' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -807,7 +845,7 @@ describe('Tideglass Mystery content', () => {
 });
 
 describe('Tideglass ticket boundaries', () => {
-  it('adds only the zone Request and Mystery, with no Site trial, gym, badge, rival, or extra trainer class', async () => {
+  it('adds only the zone Request and Mystery, with no Site trial, gym, badge, zone-local rival, or extra trainer class', async () => {
     const tideglassQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'tideglass',
     );
@@ -840,6 +878,7 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -892,14 +931,22 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
       'mythical.pecharunt',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
@@ -911,7 +958,12 @@ describe('Tideglass ticket boundaries', () => {
         (gym) => gym.zoneId === 'tideglass',
       ),
     ).toEqual([]);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'tideglass',
+      ),
+    ).toEqual([]);
     expect(
       await content.session.listRecordIds('trainer-classes'),
     ).toHaveLength(12);

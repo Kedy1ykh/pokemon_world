@@ -1,0 +1,19 @@
+{
+  "id": "volcanion-spring-gate-high-marker",
+  "target": {
+    "kind": "object",
+    "objectId": "volcanion-spring-gate-high-marker",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.volcanion",
+    "status": "active",
+    "beatId": "springs-return"
+  },
+  "handlerId": "mythical.volcanion.springs-return",
+  "scriptId": "volcanion-spring-gate-high-marker-script"
+}

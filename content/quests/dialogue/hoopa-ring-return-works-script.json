@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-ring-return-works-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.treasure-works-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The works-hall treasure sails through its ring, and the ring closes for good."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The works ring refuses; the stolen treasures must go back in the riddle reverse order."
+        }
+      ]
+    }
+  ]
+}

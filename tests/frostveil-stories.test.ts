@@ -866,7 +866,7 @@ describe('Frostveil Mystery content', () => {
 });
 
 describe('Frostveil ticket boundaries', () => {
-  it('adds no Site trial, Legendary/Mythical, League, or rival content', async () => {
+  it('adds no Site trial, Legendary/Mythical, League, or zone-local rival content', async () => {
     const frostveilQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'frostveil',
     );
@@ -891,6 +891,7 @@ describe('Frostveil ticket boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -943,14 +944,22 @@ describe('Frostveil ticket boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
       'mythical.pecharunt',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
@@ -962,7 +971,12 @@ describe('Frostveil ticket boundaries', () => {
         .filter((gym) => gym.zoneId === 'frostveil')
         .map((gym) => gym.id),
     ).toEqual(['gym-frostveil']);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'frostveil',
+      ),
+    ).toEqual([]);
     expect(
       await content.session.listRecordIds('trainer-classes'),
     ).toHaveLength(12);
