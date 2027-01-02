@@ -34,6 +34,8 @@ import {
   isGimmighoulChest,
   loadBattleContent,
   loadGameplayContent,
+  loadTrainerCatalog,
+  selectOrdinaryTrainerRoster,
   type ContentSession,
 } from '@pokeworld/application';
 import { constantRng } from './support/battle-fixtures';
@@ -504,33 +506,84 @@ describe('accepted Own Tempo Rockruff route', () => {
 });
 
 describe('accepted Kingambit opponents', () => {
-  it('fields three Bisharp in the Steel Keeper team and meets the Kingambit condition', async () => {
-    const rook = await session.getLeagueRecord('rook');
-    expect(rook.roster.map((member) => member.speciesId)).toEqual([
-      'corviknight',
-      'bisharp',
-      'bisharp',
-      'bisharp',
-      'metagross',
-    ]);
-    const bisharpMembers = rook.roster.filter(
-      (member) => member.speciesId === 'bisharp',
+  it('fields three Bisharp on the unconditional Deepreach Duelist and meets the Kingambit condition', async () => {
+    const trainers = await loadTrainerCatalog(session);
+    expect(
+      trainers.rosters['duelist/T4/base']?.rows.map((row) => row.speciesId),
+    ).toEqual(['bisharp', 'bisharp', 'bisharp']);
+    expect(
+      trainers.rosters['duelist/T4/rematch']?.rows.map((row) => row.speciesId),
+    ).toEqual(['bisharp', 'bisharp', 'bisharp', 'hawlucha']);
+    expect(trainers.placements['deepreach-duelist-1']).toMatchObject({
+      zoneId: 'deepreach',
+      subAreaId: 'sealed-ruin',
+      objectId: 'deepreach-duelist-1',
+      trainerClassId: 'duelist',
+      tier: 'T4',
+    });
+
+    const map = await session.getMap('sealed-ruin');
+    expect(map.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'npc',
+        id: 'deepreach-duelist-1',
+        interactionId: 'deepreach-duelist-1-battle',
+      }),
     );
-    expect(bisharpMembers).toHaveLength(3);
+    expect(map.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'site',
+        id: 'sealed-ruin-waypoint',
+        siteKind: 'waypoint',
+      }),
+    );
+    const interaction = await session.getRecord(
+      QUEST_FAMILY_IDS.interactions,
+      'deepreach-duelist-1-battle',
+      interactionSchema,
+    );
+    expect(interaction).toMatchObject({
+      target: {
+        kind: 'object',
+        objectId: 'deepreach-duelist-1',
+        site: { zoneId: 'deepreach', subAreaId: 'sealed-ruin' },
+      },
+      event: 'interact',
+      handlerId: 'world.trainer',
+    });
+    expect(interaction.condition).toBeUndefined();
 
     const base = buildSaveFixture(production);
+    const selection = selectOrdinaryTrainerRoster({
+      catalog: trainers,
+      snapshot: base,
+      placementId: 'deepreach-duelist-1',
+      classId: 'duelist',
+      tier: 'T4',
+      zoneBandHigh: 64,
+    });
+    expect(selection).not.toBeNull();
+    if (selection === null) return;
+    expect(selection.variant).toBe('base');
+    expect(selection.level).toBe(62);
+    expect(selection.roster.rows.map((row) => row.speciesId)).toEqual([
+      'bisharp',
+      'bisharp',
+      'bisharp',
+    ]);
+
     const bisharp = instanceFor(game, 'bisharp-lead', 'bisharp', 52);
     const snapshot = caught(
       replaceSaveBody(base, { party: { instances: [bisharp] } }),
       'bisharp',
     );
     const outcome = victoryOutcome({
-      highestOpponentLevel: 59,
-      defeatedOpponents: bisharpMembers.map((member, index) => ({
-        instanceId: `rook-bisharp-${index}`,
-        speciesId: member.speciesId,
-        formKey: member.formKey,
-        level: member.level,
+      highestOpponentLevel: selection.level,
+      defeatedOpponents: selection.roster.rows.map((row, index) => ({
+        instanceId: `duelist-bisharp-${index}`,
+        speciesId: row.speciesId,
+        formKey: row.speciesId,
+        level: selection.level,
         baseExperience: 0,
       })),
     });
@@ -539,7 +592,7 @@ describe('accepted Kingambit opponents', () => {
       outcome,
       content: game,
       context: {
-        zoneId: 'spireward',
+        zoneId: 'deepreach',
         battle: { defeatedSpeciesCounts: { bisharp: 3 } },
       },
     });
