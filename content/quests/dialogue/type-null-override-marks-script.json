@@ -1,0 +1,17 @@
+{
+  "id": "type-null-override-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three override marks are stamped on the sealed door, each cut deeper than the last."
+        },
+        {
+          "kind": "line",
+          "text": "The line's signal posts are said to answer to the same marks."
+        }
+      ]
+    }
+  ]
+}

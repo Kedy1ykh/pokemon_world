@@ -1,0 +1,21 @@
+{
+  "id": "tapu-koko-statue-plinth",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-koko-statue-plinth",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "scriptId": "tapu-koko-statue-plinth-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tapu-koko"
+    },
+    {
+      "setFlag": "world.tapu-koko.plinth-read"
+    }
+  ]
+}

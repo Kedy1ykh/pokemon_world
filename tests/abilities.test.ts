@@ -562,11 +562,15 @@ describe('production abilities bundle and loader', () => {
       'legendary.regirock',
       'legendary.registeel',
       'legendary.reshiram',
+      'legendary.silvally',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-koko',
+      'legendary.tapu-lele',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.type-null',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zacian',
@@ -617,6 +621,62 @@ describe('production abilities bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
+]);
+    for (const chunkId of Object.values(family('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = family(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
+    }
+    const referenced = new Set(manifest.bootChunks);
+    for (const entry of manifest.families) {
+      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referenced.has(chunk.id), chunk.id).toBe(true);
+    }
+
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    expect(session.listRecordIds(ABILITY_FAMILY_ID)).toHaveLength(295);
+    const abilities = await session.listAbilities();
+    expect(abilities).toHaveLength(295);
+    expect(abilities.map((ability) => ability.id)).toEqual(
+      expect.arrayContaining(['battery', 'dragons-maw', 'levitate', 'minds-eye']),
+    );
+    await expect(session.getAbility('levitate')).resolves.toEqual({
+      id: 'levitate',
+      name: 'Levitate',
+      handlerId: 'levitate',
+    });
+    await expect(session.getAbility('battery')).resolves.toEqual({
+      id: 'battery',
+      name: 'Battery',
+      inertInSingles: true,
+    });
+    await expect(session.getAbility('aerilate')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    await expect(session.getAbility('missing')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
+  }, 420_000);
+
+  it('builds byte-identical ability bundles with the same content version on repeat', () => {
+    const firstOut = makeTempDir();
+    const secondOut = makeTempDir();
+    const first = runCli('build-content', [
+      '--content-dir',
+      productionContent,
+      '--out',
+      firstOut,
     ]);
     const second = runCli('build-content', [
       '--content-dir',

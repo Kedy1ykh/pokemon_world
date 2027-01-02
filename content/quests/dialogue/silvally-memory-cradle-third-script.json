@@ -1,0 +1,50 @@
+{
+  "id": "silvally-memory-cradle-third-script",
+  "variants": [
+    {
+      "id": "owned",
+      "condition": {
+        "uniqueSlot": {
+          "speciesId": "silvally",
+          "state": "acquired"
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third Memory-shard seats and RKS System wakes. Silvally steps from the station's shadow and lowers its crest to you — the partner you already raised answers the cradle, and no second battle is needed."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.silvally.crest-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third Memory-shard seats. RKS System wakes; every face of Silvally's crest blazes and the station opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third shard slips out of the cradle out of turn. RKS System stays dark and the cradle resets."
+        }
+      ]
+    }
+  ]
+}

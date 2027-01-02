@@ -1,0 +1,21 @@
+{
+  "id": "type-null-stasis-lamp",
+  "target": {
+    "kind": "object",
+    "objectId": "type-null-stasis-lamp",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "scriptId": "type-null-stasis-lamp-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.type-null"
+    },
+    {
+      "setFlag": "world.type-null.stasis-lamp-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-graft-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.graft-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cutting takes root. The Life-Bell rings and the spring chamber opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cutting withers out of order. The stem resets."
+        }
+      ]
+    }
+  ]
+}

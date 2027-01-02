@@ -1,0 +1,30 @@
+{
+  "id": "tapu-koko-hold-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-koko.tide-mark-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-koko"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second hold yields a shell-statue piece. Its tide-mark names the second step of the trial order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second hold refuses your hand out of turn. The piece settles back and its tide-mark fades."
+        }
+      ]
+    }
+  ]
+}

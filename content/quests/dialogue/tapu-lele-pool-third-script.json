@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-pool-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.cutting-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the third living bell-blossom cutting. The grafting order is now in your hands."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third pool's cutting tears loose out of order. It wilts, and the ring resets."
+        }
+      ]
+    }
+  ]
+}

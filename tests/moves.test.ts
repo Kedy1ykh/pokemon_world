@@ -511,11 +511,15 @@ describe('production moves bundle and loader', () => {
       'legendary.regirock',
       'legendary.registeel',
       'legendary.reshiram',
+      'legendary.silvally',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-koko',
+      'legendary.tapu-lele',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.type-null',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zacian',
@@ -566,6 +570,62 @@ describe('production moves bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
+]);
+    for (const chunkId of Object.values(family('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = family(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
+    }
+    const referenced = new Set(manifest.bootChunks);
+    for (const entry of manifest.families) {
+      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referenced.has(chunk.id), chunk.id).toBe(true);
+    }
+
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    expect(session.listRecordIds(MOVE_FAMILY_ID)).toHaveLength(778);
+    const moves = await session.listMoves();
+    expect(moves).toHaveLength(778);
+    expect(moves.map((move) => move.id)).toEqual(
+      expect.arrayContaining(['absorb', 'pound', 'vice-grip']),
+    );
+    await expect(session.getMove('vice-grip')).resolves.toMatchObject({
+      id: 'vice-grip',
+      name: 'Vise Grip',
+      type: 'normal',
+      category: 'physical',
+      target: 'normal',
+    });
+    await expect(session.getMove('protect')).resolves.toMatchObject({
+      effect: { kind: 'bespoke', handlerId: 'protect' },
+    });
+    await expect(session.getMove('hail')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    await expect(session.getMove('missing')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
+  }, 420_000);
+
+  it('builds byte-identical move bundles with the same content version on repeat', () => {
+    const firstOut = makeTempDir();
+    const secondOut = makeTempDir();
+    const first = runCli('build-content', [
+      '--content-dir',
+      productionContent,
+      '--out',
+      firstOut,
     ]);
     const second = runCli('build-content', [
       '--content-dir',

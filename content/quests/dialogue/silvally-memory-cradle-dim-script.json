@@ -1,0 +1,13 @@
+{
+  "id": "silvally-memory-cradle-dim-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Memory Cradle sits dark beneath a crest that has not lit in years. Three sockets wait at its base."
+        }
+      ]
+    }
+  ]
+}

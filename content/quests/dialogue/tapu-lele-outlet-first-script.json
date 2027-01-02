@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-outlet-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.outlet-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You clear the first spring outlet. The water runs clear and the spring steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first outlet clouds again out of order. The blight settles back."
+        }
+      ]
+    }
+  ]
+}

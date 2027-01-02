@@ -791,11 +791,15 @@ describe('production items bundle and loader', () => {
       'legendary.regirock',
       'legendary.registeel',
       'legendary.reshiram',
+      'legendary.silvally',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-koko',
+      'legendary.tapu-lele',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.type-null',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zacian',
@@ -846,6 +850,84 @@ describe('production items bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
+]);
+    for (const chunkId of Object.values(family('quests'))) {
+      expect(bootChunks.has(chunkId), chunkId).toBe(false);
+    }
+    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
+      const records = family(familyId);
+      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
+      for (const [recordId, chunkId] of Object.entries(records)) {
+        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
+      }
+    }
+    const referenced = new Set(manifest.bootChunks);
+    for (const entry of manifest.families) {
+      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
+    }
+    for (const chunk of manifest.chunks) {
+      expect(referenced.has(chunk.id), chunk.id).toBe(true);
+    }
+
+    const session = await openContent(
+      manifest,
+      new DirectoryChunkSource(path.join(outDir, 'chunks')),
+    );
+    expect(session.listRecordIds('items')).toHaveLength(600);
+    expect(session.listRecordIds('item-economy')).toHaveLength(600);
+    const items = await session.listItems();
+    expect(items).toHaveLength(600);
+    await expect(session.getItem('leftovers')).resolves.toEqual({
+      id: 'leftovers',
+      name: 'Leftovers',
+      holdable: true,
+      consumable: false,
+      behavior: { kind: 'handler', handlerId: 'leftovers' },
+    });
+    await expect(session.getItem('beast-ball')).resolves.toMatchObject({
+      id: 'beast-ball',
+      ball: { baseMultiplier: { kind: 'fixed', value: 5 } },
+    });
+    await expect(session.getItem('tm-acid-spray')).resolves.toMatchObject({
+      tm: { moveId: 'acid-spray' },
+    });
+    await expect(session.getItem('pomeg-berry')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+    await expect(session.getItem('missing')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+
+    const economy = await session.listItemEconomy();
+    expect(economy).toHaveLength(600);
+    await expect(session.getItemEconomyRow('leftovers')).resolves.toMatchObject({
+      itemId: 'leftovers',
+      buyPrice: 4000,
+      sellPrice: 2000,
+      shopTier: 'T2',
+      sold: true,
+      obtainable: true,
+      reusable: false,
+      perSaveLimit: null,
+    });
+    await expect(session.getItemEconomyRow('master-ball')).resolves.toMatchObject({
+      sold: false,
+      obtainable: true,
+      perSaveLimit: 1,
+    });
+    await expect(session.getItemEconomyRow('missing')).rejects.toMatchObject({
+      code: 'CONTENT-UNKNOWN-RECORD',
+    });
+  }, 420_000);
+
+  it('builds byte-identical item bundles with the same content version on repeat', () => {
+    const firstOut = makeTempDir();
+    const secondOut = makeTempDir();
+    const first = runCli('build-content', [
+      '--content-dir',
+      productionContent,
+      '--out',
+      firstOut,
     ]);
     const second = runCli('build-content', [
       '--content-dir',

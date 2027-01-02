@@ -1,0 +1,24 @@
+{
+  "id": "tapu-koko-hold-second",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-koko-hold-second",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-koko",
+    "status": "active",
+    "beatId": "three-tide-marks"
+  },
+  "handlerId": "legendary.tapu-koko.storm-duel",
+  "scriptId": "tapu-koko-hold-second-script",
+  "effects": [
+    {
+      "setFlag": "world.tapu-koko.piece-two-taken"
+    }
+  ]
+}
