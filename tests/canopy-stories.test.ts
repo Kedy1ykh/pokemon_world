@@ -988,7 +988,9 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -996,6 +998,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
 ]);
     expect(

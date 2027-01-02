@@ -554,6 +554,10 @@ describe('The Fair Copy (Request)', () => {
         status: 'active',
         beatId: 'court-forgot-verdict',
       },
+      'mythical.arceus': {
+        status: 'active',
+        beatId: 'unwritten-stanza',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain('world.wayfarer.fair-copy-fitted');
@@ -633,6 +637,21 @@ describe('The Fair Copy (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-epigrapher', done: true }),
           expect.objectContaining({ id: 'read-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.arceus',
+        category: 'legendary-mythical',
+        title: 'The Seventeen Judgments',
+        status: 'active',
+        beatId: 'unwritten-stanza',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({
+            id: 'examine-stanza-and-reliefs',
+            done: false,
+          }),
         ],
       }),
     ]);
@@ -1027,7 +1046,9 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -1035,6 +1056,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
 ]);
     expect(
