@@ -1,0 +1,191 @@
+{
+  "id": "legendary.solgaleo",
+  "kind": "legendary-mythical",
+  "speciesId": "solgaleo",
+  "title": "The Sun-Reed Dawn",
+  "journal": {
+    "lead": "The hot-springs keeper says the caldera has not seen a proper dawn since the eclipse settled, and the three dawn-stones on the rim have gone cold. An empty niche beside them is shaped for a reed, and the old marks say the sun waits below."
+  },
+  "leads": [
+    {
+      "id": "hot-springs-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "rhea-talk"
+      }
+    },
+    {
+      "id": "rim-dawn-stones-niche",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "solgaleo-sun-reed-niche"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "long-eclipse",
+      "role": "lead",
+      "title": "The Long Eclipse",
+      "goal": "Learn why the Boiling Crown's dawn-stones have gone dark and the caldera's springs are cooling.",
+      "objectives": [
+        {
+          "id": "hear-hot-springs-keeper",
+          "text": "Hear the hot-springs keeper's account",
+          "doneWhen": {
+            "flag": "world.solgaleo.hot-springs-keeper-heard"
+          }
+        },
+        {
+          "id": "read-dawn-stones-and-niche",
+          "text": "Examine the three dark dawn-stones on the rim and the empty Sun-Reed niche",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.solgaleo.dawn-stone-one-read",
+                "world.solgaleo.dawn-stone-two-read",
+                "world.solgaleo.dawn-stone-three-read",
+                "world.solgaleo.sun-reed-niche-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.solgaleo.dawn-stone-one-read",
+              "world.solgaleo.dawn-stone-two-read",
+              "world.solgaleo.dawn-stone-three-read",
+              "world.solgaleo.sun-reed-niche-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-sun-segments",
+      "role": "trial",
+      "title": "The Three Sun-Segments",
+      "goal": "Recover the Sun-Reed segments and learn the dawn order at the rim's three sun-mirrors.",
+      "objectives": [
+        {
+          "id": "recover-sun-segments",
+          "text": "Recover the three Sun-Reed segments in the dawn order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.solgaleo.segment-sunset-held",
+                "legendary.solgaleo.segment-eclipse-held",
+                "legendary.solgaleo.segment-sunrise-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.solgaleo.segment-sunset-held",
+              "legendary.solgaleo.segment-eclipse-held",
+              "legendary.solgaleo.segment-sunrise-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "dawn-stones",
+      "role": "trial",
+      "title": "The Dawn-Stones",
+      "goal": "Relight the three dawn-stones in the dawn order.",
+      "objectives": [
+        {
+          "id": "relight-dawn-stones",
+          "text": "Set the Sun-Reed segments in the dawn order at the rim's three dawn-stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.solgaleo.stone-sunset-held",
+                "legendary.solgaleo.stone-eclipse-held",
+                "legendary.solgaleo.stone-sunrise-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.solgaleo.stone-sunset-held",
+              "legendary.solgaleo.stone-eclipse-held",
+              "legendary.solgaleo.stone-sunrise-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.solgaleo.eclipse-receding"
+        }
+      ]
+    },
+    {
+      "id": "sun-reed-dawn",
+      "role": "trial",
+      "title": "The Sun-Reed Dawn",
+      "goal": "Sound the restored Sun-Reed at the sun-altar while the three dawn-stones burn in order.",
+      "signatureId": "legendary.solgaleo.sun-reed-dawn",
+      "objectives": [
+        {
+          "id": "sound-the-sun-reed",
+          "text": "Sound the restored Sun-Reed at the sun-altar",
+          "doneWhen": {
+            "flag": "legendary.solgaleo.sun-reed-restored"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.solgaleo.eclipse-lifted"
+        },
+        {
+          "setFlag": "legendary.solgaleo.sun-heart-open"
+        }
+      ]
+    },
+    {
+      "id": "sun-heart",
+      "role": "confrontation",
+      "title": "The Sun-Heart",
+      "goal": "Meet and capture Solgaleo in the Sun-Heart.",
+      "objectives": [
+        {
+          "id": "capture-solgaleo",
+          "text": "Capture Solgaleo",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "solgaleo",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "solgaleo"
+          }
+        },
+        {
+          "setFlag": "legendary.solgaleo.caldera-warm"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "solgaleo",
+    "site": {
+      "lairId": "boiling-crown-lair"
+    },
+    "level": 28,
+    "acquisition": "capture"
+  }
+}

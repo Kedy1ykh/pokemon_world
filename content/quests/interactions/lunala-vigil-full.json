@@ -1,0 +1,19 @@
+{
+  "id": "lunala-vigil-full",
+  "target": {
+    "kind": "object",
+    "objectId": "lunala-vigil-full",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.lunala",
+    "status": "active",
+    "beatId": "moon-phase-vigil"
+  },
+  "handlerId": "legendary.lunala.moon-phase-vigil",
+  "scriptId": "lunala-vigil-full-script"
+}

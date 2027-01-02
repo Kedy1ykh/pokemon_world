@@ -1,0 +1,17 @@
+{
+  "id": "solgaleo-sun-reed-niche-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An empty niche beside the stones is cut to a reed's shape. The old marks read: sunset, eclipse, sunrise."
+        },
+        {
+          "kind": "line",
+          "text": "The sun waits below, and the reed that wakes it is missing."
+        }
+      ]
+    }
+  ]
+}

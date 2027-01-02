@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-ward-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.ward-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third ward locks into place. The stirred meteor shower passes harmlessly over the field."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third ward fails. It waits for the first two."
+        }
+      ]
+    }
+  ]
+}

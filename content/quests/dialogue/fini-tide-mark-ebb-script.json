@@ -1,0 +1,30 @@
+{
+  "id": "fini-tide-mark-ebb-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.tapu-fini.tide-ebb"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first standing stone shows the ebb-mark: the water drawing back. It is the first step of the tide order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone's tide-mark is worn past reading."
+        }
+      ]
+    }
+  ]
+}

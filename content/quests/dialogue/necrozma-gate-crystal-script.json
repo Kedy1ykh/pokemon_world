@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-gate-crystal-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.gate-crystal-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first light-shard seats in the light-gate; the first pod-path opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The light-gate rejects the first shard out of turn and its path closes."
+        }
+      ]
+    }
+  ]
+}

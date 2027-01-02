@@ -1,0 +1,19 @@
+{
+  "id": "cosmog-star-sign-warmth",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-star-sign-warmth",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmog",
+    "status": "active",
+    "beatId": "three-star-signs"
+  },
+  "handlerId": "legendary.cosmog.star-signs",
+  "scriptId": "cosmog-star-sign-warmth-script"
+}

@@ -10887,7 +10887,83 @@
           "id": 151
         },
         {
-          "id": 152,
+          "height": 16,
+          "name": "necrozma-prism-shelf",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The prism shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-prism-shelf"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 192,
+          "id": 152
+        },
+        {
+          "height": 16,
+          "name": "necrozma-crystal-light-returned",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The prism-shelf light returns"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.necrozma.wound-crystal-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 192,
+          "id": 153
+        },
+        {
+          "id": 154,
           "name": "crystal-gallery-cell-cache",
           "type": "prop",
           "visible": true,
@@ -10933,7 +11009,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 153,
+  "nextobjectid": 155,
   "orientation": "orthogonal",
   "properties": [
     {

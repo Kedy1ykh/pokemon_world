@@ -1,0 +1,30 @@
+{
+  "id": "solgaleo-sun-mirror-sunrise-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.segment-sunrise-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunrise mirror yields the third Sun-Reed segment; its dawn-mark closes the order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunrise mirror slips out of turn. Its segment sinks back into the glass."
+        }
+      ]
+    }
+  ]
+}

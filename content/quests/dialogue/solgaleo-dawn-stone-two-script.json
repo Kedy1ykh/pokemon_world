@@ -1,0 +1,13 @@
+{
+  "id": "solgaleo-dawn-stone-two-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second dawn-stone is dark too; no warmth rises from its carved sun."
+        }
+      ]
+    }
+  ]
+}

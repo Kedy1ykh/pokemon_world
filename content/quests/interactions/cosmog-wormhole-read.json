@@ -1,0 +1,18 @@
+{
+  "id": "cosmog-wormhole-read",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-wormhole",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cosmog-wormhole-read-script",
+  "effects": [
+    {
+      "setFlag": "world.cosmog.wormhole-read"
+    }
+  ]
+}

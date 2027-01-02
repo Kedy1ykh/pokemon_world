@@ -1,0 +1,30 @@
+{
+  "id": "magearna-chamber-spring-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.magearna.heart-spring-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.magearna"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spring-heart chamber yields its heart; its mark is the second step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spring-heart chamber snaps shut out of turn and the heart resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-sun-lamp-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.shard-sun-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun-lamp yields the second light-shard; the lamp dims as its light is freed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun-lamp flickers out of turn and the shard returns to the flame."
+        }
+      ]
+    }
+  ]
+}

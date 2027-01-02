@@ -1,0 +1,18 @@
+{
+  "id": "bulu-idle-blessing-stone-read",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-idle-blessing-stone",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "bulu-idle-blessing-stone-read-script",
+  "effects": [
+    {
+      "setFlag": "world.tapu-bulu.blessing-stone-read"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fini-tide-mark-flood",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-tide-mark-flood",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "three-tide-marks"
+  },
+  "handlerId": "legendary.tapu-fini.tide-marks",
+  "scriptId": "fini-tide-mark-flood-script"
+}

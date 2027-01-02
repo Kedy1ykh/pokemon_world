@@ -1,0 +1,19 @@
+{
+  "id": "bulu-fire-grain",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-fire-grain",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-bulu",
+    "status": "active",
+    "beatId": "festival-kindling"
+  },
+  "handlerId": "legendary.tapu-bulu.festival-kindling",
+  "scriptId": "bulu-fire-grain-script"
+}

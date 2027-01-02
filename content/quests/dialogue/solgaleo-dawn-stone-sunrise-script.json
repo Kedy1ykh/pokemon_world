@@ -1,0 +1,30 @@
+{
+  "id": "solgaleo-dawn-stone-sunrise-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.stone-sunrise-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunrise dawn-stone takes the third segment; all three burn in order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunrise stone will not take the segment early and resets."
+        }
+      ]
+    }
+  ]
+}
