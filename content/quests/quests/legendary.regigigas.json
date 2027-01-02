@@ -1,0 +1,189 @@
+{
+  "id": "legendary.regigigas",
+  "kind": "legendary-mythical",
+  "speciesId": "regigigas",
+  "title": "The Seven-Eyed Pattern",
+  "journal": {
+    "lead": "The epigrapher says the Giant Testament's Maker stanza is complete, but the titan's seven eyes are dark. The stanza points to a seven-eye seal in the Snowbound Ruins; Slow Start is not a curse here, but a heartbeat."
+  },
+  "leads": [
+    {
+      "id": "epigrapher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "maker-stanza",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "regigigas-maker-stanza"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "makers-stanza",
+      "role": "lead",
+      "title": "The Maker's Stanza",
+      "goal": "Learn why the Maker will not wake.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the Wayfarer Ruins dig-camp epigrapher",
+          "doneWhen": {
+            "flag": "world.regigigas.epigrapher-heard"
+          }
+        },
+        {
+          "id": "read-maker-stanza",
+          "text": "Read the Maker stanza in the Testament Chamber beneath the Written Stair",
+          "doneWhen": {
+            "flag": "world.regigigas.maker-stanza-read"
+          }
+        },
+        {
+          "id": "read-seven-eye-seal",
+          "text": "Identify the dark seven-eye seal at Snowbound Ruins",
+          "doneWhen": {
+            "flag": "world.regigigas.seal-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seven-sleepers",
+      "role": "trial",
+      "title": "The Seven Sleepers",
+      "goal": "Light the seven eye-lamps at Snowbound Ruins.",
+      "objectives": [
+        {
+          "id": "light-seven-lamps",
+          "text": "Find the stone, ice, and iron maker-tokens and set them in the base sockets to wake the seven eye-lamps",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regigigas.token-stone",
+                "legendary.regigigas.token-ice",
+                "legendary.regigigas.token-iron",
+                "legendary.regigigas.eye-lamp-1",
+                "legendary.regigigas.eye-lamp-2",
+                "legendary.regigigas.eye-lamp-3",
+                "legendary.regigigas.eye-lamp-4",
+                "legendary.regigigas.eye-lamp-5",
+                "legendary.regigigas.eye-lamp-6",
+                "legendary.regigigas.eye-lamp-7"
+              ],
+              "n": 10
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regigigas.token-stone",
+              "legendary.regigigas.token-ice",
+              "legendary.regigigas.token-iron",
+              "legendary.regigigas.eye-lamp-1",
+              "legendary.regigigas.eye-lamp-2",
+              "legendary.regigigas.eye-lamp-3",
+              "legendary.regigigas.eye-lamp-4",
+              "legendary.regigigas.eye-lamp-5",
+              "legendary.regigigas.eye-lamp-6",
+              "legendary.regigigas.eye-lamp-7"
+            ],
+            "target": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "seven-eyed-pattern",
+      "role": "trial",
+      "signatureId": "legendary.regigigas.seven-eyed-pattern",
+      "title": "The Seven-Eyed Pattern",
+      "goal": "Echo the titan's seven-eye pattern on the floor plates to wake its heart.",
+      "objectives": [
+        {
+          "id": "echo-pattern",
+          "text": "Echo the growing pattern on the seven floor plates, stepping in time with the slow lamps",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regigigas.pattern-1-held",
+                "legendary.regigigas.pattern-2-held",
+                "legendary.regigigas.pattern-3-held",
+                "legendary.regigigas.pattern-4-held",
+                "legendary.regigigas.pattern-5-held",
+                "legendary.regigigas.pattern-6-held",
+                "legendary.regigigas.pattern-7-held"
+              ],
+              "n": 7
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regigigas.pattern-1-held",
+              "legendary.regigigas.pattern-2-held",
+              "legendary.regigigas.pattern-3-held",
+              "legendary.regigigas.pattern-4-held",
+              "legendary.regigigas.pattern-5-held",
+              "legendary.regigigas.pattern-6-held",
+              "legendary.regigigas.pattern-7-held"
+            ],
+            "target": 7
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regigigas.pattern-completed"
+        },
+        {
+          "setFlag": "legendary.regigigas.heart-awake"
+        },
+        {
+          "setFlag": "legendary.regigigas.kneeling-hall-open"
+        }
+      ]
+    },
+    {
+      "id": "kneeling-hall",
+      "role": "confrontation",
+      "title": "The Kneeling Hall",
+      "goal": "Enter the Kneeling Hall and capture Regigigas.",
+      "objectives": [
+        {
+          "id": "capture-regigigas",
+          "text": "Capture Regigigas",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "regigigas",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "regigigas"
+          }
+        },
+        {
+          "setFlag": "legendary.regigigas.maker-stanza-complete"
+        },
+        {
+          "setFlag": "legendary.regigigas.ruin-heart-warmed"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "regigigas",
+    "site": {
+      "lairId": "snowbound-ruins-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}

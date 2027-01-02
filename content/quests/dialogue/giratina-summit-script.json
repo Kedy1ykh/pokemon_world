@@ -1,0 +1,31 @@
+{
+  "id": "giratina-summit-script",
+  "variants": [
+    {
+      "id": "inverse-entered",
+      "condition": {
+        "flag": "legendary.giratina.inverse-entered"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.giratina"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You hold the mirror-shard to the altar's reflection. The reflection opens, and the inverse stair waits beyond."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The altar's reflection takes the summit's shape, but without the mirror-shard it will not open."
+        }
+      ]
+    }
+  ]
+}

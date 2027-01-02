@@ -1,0 +1,19 @@
+{
+  "id": "palkia-fold-street",
+  "target": {
+    "kind": "object",
+    "objectId": "palkia-fold-street",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.palkia",
+    "status": "active",
+    "beatId": "folded-districts"
+  },
+  "handlerId": "legendary.palkia.folded-districts",
+  "scriptId": "palkia-folds-script"
+}

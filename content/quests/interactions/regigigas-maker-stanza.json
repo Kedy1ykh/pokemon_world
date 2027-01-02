@@ -1,0 +1,24 @@
+{
+  "id": "regigigas-maker-stanza",
+  "target": {
+    "kind": "object",
+    "objectId": "regigigas-maker-stanza",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regigigas-maker-stanza-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regigigas"
+    },
+    {
+      "setFlag": "world.regigigas.maker-stanza-read"
+    },
+    {
+      "recordDiscovery": "regigigas-maker-stanza"
+    }
+  ]
+}
