@@ -1,0 +1,65 @@
+{
+  "id": "zeraora-rod-key-script",
+  "variants": [
+    {
+      "id": "rod-key-3-held",
+      "condition": {
+        "flag": "mythical.zeraora.rod-key-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third rod-key turns. The rod hums in answer, and the redirection order is ready."
+        }
+      ]
+    },
+    {
+      "id": "rod-key-2-held",
+      "condition": {
+        "flag": "mythical.zeraora.rod-key-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second rod-key turns. Its rod hums and settles into line."
+        }
+      ]
+    },
+    {
+      "id": "rod-key-1-held",
+      "condition": {
+        "flag": "mythical.zeraora.rod-key-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first rod-key turns. A low hum runs up the rod and into the wall."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rod-key will not turn. That rod resets with a dull click."
+        }
+      ]
+    }
+  ]
+}

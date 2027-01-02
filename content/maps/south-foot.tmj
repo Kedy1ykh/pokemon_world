@@ -9936,6 +9936,452 @@
           "width": 16,
           "x": 192,
           "y": 416
+        },
+        {
+          "height": 16,
+          "name": "zeraora-storm-rod-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dark storm-rod"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-storm-rod-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 224,
+          "id": 142
+        },
+        {
+          "height": 16,
+          "name": "zeraora-storm-rod-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dark storm-rod"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-storm-rod-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 224,
+          "id": 143
+        },
+        {
+          "height": 16,
+          "name": "zeraora-storm-rod-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dark storm-rod"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-storm-rod-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 224,
+          "id": 144
+        },
+        {
+          "height": 16,
+          "name": "zeraora-rod-key-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First storm-rod key"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-rod-key-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 256,
+          "id": 145
+        },
+        {
+          "height": 16,
+          "name": "zeraora-rod-key-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second storm-rod key"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-rod-key-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 256,
+          "id": 146
+        },
+        {
+          "height": 16,
+          "name": "zeraora-rod-key-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third storm-rod key"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-rod-key-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 256,
+          "id": 147
+        },
+        {
+          "height": 16,
+          "name": "zeraora-lightning-post",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The lightning-post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 272,
+          "id": 148
+        },
+        {
+          "height": 16,
+          "name": "zeraora-raise-rod-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First lightning-post rod"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-raise-rod-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 288,
+          "id": 149
+        },
+        {
+          "height": 16,
+          "name": "zeraora-raise-rod-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second lightning-post rod"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-raise-rod-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 288,
+          "id": 150
+        },
+        {
+          "height": 16,
+          "name": "zeraora-raise-rod-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third lightning-post rod"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zeraora-raise-rod-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 288,
+          "id": 151
+        },
+        {
+          "height": 16,
+          "name": "south-foot-lightning-post-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "south-foot-lightning-post"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "lightning-post-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Lightning Post"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.zeraora.lightning-post-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 224,
+          "id": 152
+        },
+        {
+          "height": 16,
+          "name": "south-foot-lightning-post-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "south-foot-lightning-post-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 240,
+          "id": 153
         }
       ],
       "opacity": 1,
@@ -9946,7 +10392,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 142,
+  "nextobjectid": 154,
   "orientation": "orthogonal",
   "properties": [
     {

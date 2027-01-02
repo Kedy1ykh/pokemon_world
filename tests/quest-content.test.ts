@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 71,
-        cast: 100,
-        flags: 1193,
-        dialogue: 639,
+        quests: 75,
+        cast: 101,
+        flags: 1269,
+        dialogue: 653,
         discoveries: 36,
-        interactions: 813,
+        interactions: 853,
       },
     });
   });
@@ -1234,6 +1234,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'M3',
       ],
       ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
+      ['mythical.marshadow.shadow-trace', 'mythical.marshadow', 'M3'],
+      ['mythical.zeraora.lightning-redirection', 'mythical.zeraora', 'M3'],
+      ['mythical.meltan.sluice-box', 'mythical.meltan', 'M3'],
+      ['mythical.melmetal.living-forge', 'mythical.melmetal', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

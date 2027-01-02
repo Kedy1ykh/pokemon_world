@@ -1,0 +1,168 @@
+{
+  "id": "mythical.melmetal",
+  "kind": "legendary-mythical",
+  "speciesId": "melmetal",
+  "title": "The Living Forge",
+  "journal": {
+    "lead": "The forge-master says the old forge-shrine above the Spoil Mines has not burned in three thousand years, and the spoil heaps have stopped giving iron. Three empty hearts ring the cold crucible, and something huge lies rusted in the slag."
+  },
+  "leads": [
+    {
+      "id": "cold-forge-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "gorse-talk"
+      }
+    },
+    {
+      "id": "cold-forge-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "melmetal-cold-forge"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "cold-forge",
+      "role": "lead",
+      "title": "The Cold Forge",
+      "goal": "Learn why the Spoil Mines' forge-shrine has gone cold and the iron spoil has gone quiet.",
+      "objectives": [
+        {
+          "id": "hear-forge-master",
+          "text": "Hear Cinderworks' forge-master",
+          "doneWhen": {
+            "flag": "world.melmetal.forge-master-heard"
+          }
+        },
+        {
+          "id": "read-the-forge",
+          "text": "Examine the cold forge-shrine and the three empty forge-hearts",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.melmetal.cold-forge-read",
+                "world.melmetal.empty-heart-1-read",
+                "world.melmetal.empty-heart-2-read",
+                "world.melmetal.empty-heart-3-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.melmetal.cold-forge-read",
+              "world.melmetal.empty-heart-1-read",
+              "world.melmetal.empty-heart-2-read",
+              "world.melmetal.empty-heart-3-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-forge-hearts",
+      "role": "trial",
+      "title": "The Three Forge-Hearts",
+      "goal": "Recover the three forge-hearts from the mine's seams and learn the forge order.",
+      "objectives": [
+        {
+          "id": "take-hearts",
+          "text": "Take each forge-heart and read its forge-mark at the mine's seams",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.melmetal.heart-1-held",
+                "mythical.melmetal.heart-2-held",
+                "mythical.melmetal.heart-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.melmetal.heart-1-held",
+              "mythical.melmetal.heart-2-held",
+              "mythical.melmetal.heart-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "living-forge",
+      "role": "trial",
+      "signatureId": "mythical.melmetal.living-forge",
+      "title": "The Living Forge",
+      "goal": "Set the three forge-hearts at the forge-shrine in the forge order and wake Melmetal.",
+      "objectives": [
+        {
+          "id": "set-forge-hearts",
+          "text": "Set the three forge-hearts in the forge order at the forge-shrine",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.melmetal.forge-1-held",
+                "mythical.melmetal.forge-2-held",
+                "mythical.melmetal.forge-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.melmetal.forge-1-held",
+              "mythical.melmetal.forge-2-held",
+              "mythical.melmetal.forge-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.melmetal.living-forge-open"
+        }
+      ]
+    },
+    {
+      "id": "living-forge-chamber",
+      "role": "confrontation",
+      "title": "The Living Forge",
+      "goal": "Meet and capture Melmetal at the forge-shrine.",
+      "objectives": [
+        {
+          "id": "capture-melmetal",
+          "text": "Capture Melmetal",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "melmetal",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "melmetal"
+          }
+        },
+        {
+          "setFlag": "mythical.melmetal.forge-relit"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "melmetal",
+    "site": {
+      "lairId": "spoil-mines-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

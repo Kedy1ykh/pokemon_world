@@ -1,0 +1,65 @@
+{
+  "id": "meltan-seal-keys-script",
+  "variants": [
+    {
+      "id": "seal-3-held",
+      "condition": {
+        "flag": "mythical.meltan.seal-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third seal-key turns. The last layer of the Sluice-Box opens, and something small and bright rises out of the metal dust."
+        }
+      ]
+    },
+    {
+      "id": "seal-2-held",
+      "condition": {
+        "flag": "mythical.meltan.seal-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second seal-key turns. Another layer of iron slides back, and the hum deepens."
+        }
+      ]
+    },
+    {
+      "id": "seal-1-held",
+      "condition": {
+        "flag": "mythical.meltan.seal-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first seal-key turns. The Sluice-Box shifts, venting a little metal-trace into the air."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seal-key jams. The Sluice-Box closes that layer again."
+        }
+      ]
+    }
+  ]
+}

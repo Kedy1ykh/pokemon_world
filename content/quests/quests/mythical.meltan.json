@@ -1,0 +1,170 @@
+{
+  "id": "mythical.meltan",
+  "kind": "legendary-mythical",
+  "speciesId": "meltan",
+  "title": "The Sluice-Box",
+  "journal": {
+    "lead": "The miller says tools and bolt-heads have been disappearing from the millrace since the river rose, and the old Sluice-Box in the cave hums at night. Three seal-marks ring the box, and a trail of tiny metal bites leads into the dark."
+  },
+  "leads": [
+    {
+      "id": "vanishing-iron-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "marlow-talk"
+      }
+    },
+    {
+      "id": "vanishing-iron-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "meltan-gnawed-iron"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "vanishing-iron",
+      "role": "lead",
+      "title": "The Vanishing Iron",
+      "goal": "Learn why the Millrace's iron machinery is vanishing and the Sluice-Box is humming.",
+      "objectives": [
+        {
+          "id": "hear-miller",
+          "text": "Hear the Hearthplain millrace's miller",
+          "doneWhen": {
+            "flag": "world.meltan.miller-heard"
+          }
+        },
+        {
+          "id": "read-the-millrace",
+          "text": "Examine the gnawed millrace iron and the humming old Sluice-Box",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.meltan.gnawed-iron-read",
+                "world.meltan.sluice-box-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.meltan.gnawed-iron-read",
+              "world.meltan.sluice-box-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-seals",
+      "role": "trial",
+      "title": "The Three Seals",
+      "goal": "Learn the turning order and set the three seal-keys at the millrace's tide-screws.",
+      "objectives": [
+        {
+          "id": "set-seal-keys",
+          "text": "Read each seal-mark and set its seal-key in the turning order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.meltan.tide-screw-1-held",
+                "mythical.meltan.tide-screw-2-held",
+                "mythical.meltan.tide-screw-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.meltan.tide-screw-1-held",
+              "mythical.meltan.tide-screw-2-held",
+              "mythical.meltan.tide-screw-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "sluice-box",
+      "role": "trial",
+      "signatureId": "mythical.meltan.sluice-box",
+      "title": "The Sluice-Box",
+      "goal": "Set the three seal-keys at the Sluice-Box in the turning order and open it.",
+      "objectives": [
+        {
+          "id": "open-sluice-box",
+          "text": "Set the three seal-keys in the turning order at the Sluice-Box",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.meltan.seal-1-held",
+                "mythical.meltan.seal-2-held",
+                "mythical.meltan.seal-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.meltan.seal-1-held",
+              "mythical.meltan.seal-2-held",
+              "mythical.meltan.seal-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.meltan.sluice-box-open"
+        }
+      ]
+    },
+    {
+      "id": "sluice-box-chamber",
+      "role": "confrontation",
+      "title": "The Sluice-Box",
+      "goal": "Meet and capture Meltan at the opened Sluice-Box.",
+      "objectives": [
+        {
+          "id": "capture-meltan",
+          "text": "Capture Meltan",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "meltan",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "meltan"
+          }
+        },
+        {
+          "grantItem": {
+            "itemId": "meltan-candy",
+            "quantity": 1
+          }
+        },
+        {
+          "setFlag": "mythical.meltan.iron-returns"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "meltan",
+    "site": {
+      "lairId": "millrace-cave-lair"
+    },
+    "level": 10,
+    "acquisition": "capture"
+  }
+}

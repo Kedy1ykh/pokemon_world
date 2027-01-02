@@ -1,0 +1,48 @@
+{
+  "id": "meltan-millrace-marks-script",
+  "variants": [
+    {
+      "id": "gnawed-iron-read",
+      "condition": {
+        "flag": "world.meltan.gnawed-iron-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A millrace bracket has been gnawed thin, its iron bitten into clean, soft-edged holes."
+        }
+      ]
+    },
+    {
+      "id": "sluice-box-read",
+      "condition": {
+        "flag": "world.meltan.sluice-box-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old Sluice-Box hums at night. Three seal-marks ring its lid, and metal dust trails off toward the cave."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gnawed iron and the humming box are the millrace's only clues."
+        }
+      ]
+    }
+  ]
+}

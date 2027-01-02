@@ -1,7 +1,18 @@
 {
   "id": "marlow-talk",
-  "target": { "kind": "npc", "castId": "marlow" },
+  "target": {
+    "kind": "npc",
+    "castId": "marlow"
+  },
   "event": "interact",
   "handlerId": "world.gym",
-  "scriptId": "marlow-talk-script"
+  "scriptId": "marlow-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.meltan"
+    },
+    {
+      "setFlag": "world.meltan.miller-heard"
+    }
+  ]
 }

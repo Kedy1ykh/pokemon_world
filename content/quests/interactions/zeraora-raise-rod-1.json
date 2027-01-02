@@ -1,0 +1,19 @@
+{
+  "id": "zeraora-raise-rod-1",
+  "target": {
+    "kind": "object",
+    "objectId": "zeraora-raise-rod-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.zeraora",
+    "status": "active",
+    "beatId": "lightning-redirection"
+  },
+  "handlerId": "mythical.zeraora.lightning-redirection",
+  "scriptId": "zeraora-redirection-script"
+}
