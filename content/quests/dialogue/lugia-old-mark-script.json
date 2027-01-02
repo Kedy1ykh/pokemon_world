@@ -1,0 +1,13 @@
+{
+  "id": "lugia-old-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old mark is worn into the shrine stone: no one calms the sea alone."
+        }
+      ]
+    }
+  ]
+}

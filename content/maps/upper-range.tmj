@@ -11195,6 +11195,490 @@
           "width": 16,
           "x": 624,
           "y": 48
+        },
+        {
+          "id": 176,
+          "name": "crown-shrine-keeper",
+          "type": "npc",
+          "x": 448,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crown Shrine keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "crown-shrine-keeper-talk"
+            }
+          ]
+        },
+        {
+          "id": 177,
+          "name": "ho-oh-chime-stand",
+          "type": "prop",
+          "x": 464,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Chime-stand"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-chime-stand"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 178,
+          "name": "ho-oh-quill-dais",
+          "type": "prop",
+          "x": 560,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Rainbow dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-quill-dais"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 179,
+          "name": "crown-shrine-inner-court",
+          "type": "prop",
+          "x": 576,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The opened inner court"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.ho-oh.inner-court-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 180,
+          "name": "ho-oh-dais-red",
+          "type": "prop",
+          "x": 496,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Red dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-red"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 181,
+          "name": "ho-oh-dais-orange",
+          "type": "prop",
+          "x": 512,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Orange dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-orange"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 182,
+          "name": "ho-oh-dais-yellow",
+          "type": "prop",
+          "x": 528,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Yellow dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-yellow"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 183,
+          "name": "ho-oh-dais-green",
+          "type": "prop",
+          "x": 544,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Green dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-green"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 184,
+          "name": "ho-oh-dais-blue",
+          "type": "prop",
+          "x": 560,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Blue dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-blue"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 185,
+          "name": "ho-oh-dais-indigo",
+          "type": "prop",
+          "x": 576,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Indigo dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-indigo"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "name": "ho-oh-dais-violet",
+          "type": "prop",
+          "x": 592,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Violet dais"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ho-oh-dais-violet"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ]
+        },
+        {
+          "id": 187,
+          "name": "upper-range-rainbow-nave-entrance",
+          "type": "transition",
+          "x": 480,
+          "y": 160,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "upper-range-rainbow-nave"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "rainbow-nave-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Rainbow Nave"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.ho-oh.rainbow-nave-open"
+            }
+          ]
+        },
+        {
+          "id": 188,
+          "name": "upper-range-rainbow-nave-exit",
+          "type": "spawn",
+          "x": 496,
+          "y": 160,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "upper-range-rainbow-nave-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -11205,7 +11689,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 173,
+  "nextobjectid": 189,
   "orientation": "orthogonal",
   "properties": [
     {

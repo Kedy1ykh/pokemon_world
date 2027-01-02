@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 53,
-        cast: 90,
-        flags: 847,
-        dialogue: 490,
-        discoveries: 24,
-        interactions: 635,
+        quests: 60,
+        cast: 94,
+        flags: 990,
+        dialogue: 564,
+        discoveries: 26,
+        interactions: 712,
       },
     });
   });
@@ -1060,6 +1060,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.tornadus.turning-gale',
+      'legendary.tornadus.reveal-glass',
+      'legendary.thundurus.enriching-bolt',
+      'legendary.thundurus.reveal-glass',
+      'legendary.reshiram.three-testimonies',
+      'legendary.reshiram.ringing-testimony',
+      'legendary.zekrom.three-substations',
+      'legendary.zekrom.unlit-district',
       'legendary.raikou.earthing-circuit',
       'legendary.raikou.crown-unmade',
       'legendary.entei.mountains-throat',
@@ -1069,6 +1077,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.meloetta.three-part-round',
       'mythical.genesect.survey-notes',
       'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
       'legendary.latios.search-below-the-falls',
       'legendary.latios.sight-sharing-rite',
       'legendary.kyogre.three-tide-valves',
@@ -1138,6 +1150,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
       ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
       ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.tornadus.turning-gale', 'legendary.tornadus', 'M3'],
+      ['legendary.tornadus.reveal-glass', 'legendary.tornadus', 'M3'],
+      ['legendary.thundurus.enriching-bolt', 'legendary.thundurus', 'M3'],
+      ['legendary.thundurus.reveal-glass', 'legendary.thundurus', 'M3'],
+      ['legendary.reshiram.three-testimonies', 'legendary.reshiram', 'M3'],
+      ['legendary.reshiram.ringing-testimony', 'legendary.reshiram', 'M3'],
+      ['legendary.zekrom.three-substations', 'legendary.zekrom', 'M3'],
+      ['legendary.zekrom.unlit-district', 'legendary.zekrom', 'M3'],
       ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
       ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
       ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
@@ -1147,6 +1167,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
       ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
       ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
       ['legendary.latios.search-below-the-falls', 'legendary.latios', 'M3'],
       ['legendary.latios.sight-sharing-rite', 'legendary.latios', 'M3'],
       ['legendary.kyogre.three-tide-valves', 'legendary.kyogre', 'M3'],
@@ -1176,7 +1200,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 34)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 37)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.tornadus',
+        'legendary.thundurus',
+        'legendary.reshiram',
+        'legendary.zekrom',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(37, 42)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
@@ -1184,13 +1217,35 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(34, 38)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42, 46)) {
       expect(declaration.milestone).toBe('M3');
       expect(['mythical.meloetta', 'mythical.genesect']).toContain(
         declaration.scope,
       );
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(38)) {
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46, 50)).toMatchObject([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(50)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.latios',

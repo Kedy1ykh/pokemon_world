@@ -8518,6 +8518,82 @@
               "value": "right"
             }
           ]
+        },
+        {
+          "id": 108,
+          "name": "lugia-bell-frame",
+          "type": "prop",
+          "x": 176,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Broken bell-frame"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-bell-frame"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "log"
+            }
+          ]
+        },
+        {
+          "id": 109,
+          "name": "lugia-storm-shrine-3",
+          "type": "prop",
+          "x": 192,
+          "y": 192,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-shrine"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lugia-storm-shrine-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -8528,7 +8604,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 108,
+  "nextobjectid": 110,
   "orientation": "orthogonal",
   "properties": [
     {

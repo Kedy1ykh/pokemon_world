@@ -541,6 +541,27 @@
       "scriptId": "kett-talk-script"
     },
     {
+      "id": "winter-guide",
+      "name": "Winter guide",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "articuno-winter-guide-script"
+    },
+    {
+      "id": "storm-watch-researcher",
+      "name": "Storm-watch researcher",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "zapdos-storm-watch-script"
+    },
+    {
+      "id": "hot-springs-keeper-moltres",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "moltres-hot-springs-keeper-script"
+    },
+    {
       "id": "hale",
       "name": "Hale",
       "kind": "battle",
@@ -597,27 +618,6 @@
       "scriptId": "mirewood-fen-warden-talk-script"
     },
     {
-      "id": "winter-guide",
-      "name": "Winter guide",
-      "kind": "one-off",
-      "overworldSpriteRow": 5,
-      "scriptId": "articuno-winter-guide-script"
-    },
-    {
-      "id": "storm-watch-researcher",
-      "name": "Storm-watch researcher",
-      "kind": "one-off",
-      "overworldSpriteRow": 5,
-      "scriptId": "zapdos-storm-watch-script"
-    },
-    {
-      "id": "hot-springs-keeper-moltres",
-      "name": "Hot-springs keeper",
-      "kind": "one-off",
-      "overworldSpriteRow": 5,
-      "scriptId": "moltres-hot-springs-keeper-script"
-    },
-    {
       "id": "meloetta-boat-song-singer",
       "name": "Retired boat-song singer",
       "kind": "one-off",
@@ -630,6 +630,34 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "meloetta-tune-keeper-script"
+    },
+    {
+      "id": "tideglass-boatwright",
+      "name": "Tideglass boatwright",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "tideglass-boatwright-talk-script"
+    },
+    {
+      "id": "hollowheart-forest-keeper",
+      "name": "Hollowheart forest-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hollowheart-forest-keeper-talk-script"
+    },
+    {
+      "id": "crown-shrine-keeper",
+      "name": "Crown Shrine keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-shrine-keeper-talk-script"
+    },
+    {
+      "id": "canopy-grove-keeper",
+      "name": "Canopy Reach grove-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "canopy-grove-keeper-talk-script"
     },
     {
       "id": "canopy-ranger",

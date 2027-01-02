@@ -11529,6 +11529,39 @@
               "value": "kyogre-tide-priest-talk"
             }
           ]
+        },
+        {
+          "id": 188,
+          "name": "tideglass-boatwright",
+          "type": "npc",
+          "x": 320,
+          "y": 224,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tideglass boatwright"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tideglass-boatwright-talk"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -11539,7 +11572,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 188,
+  "nextobjectid": 189,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,19 @@
+{
+  "id": "zekrom-route-1",
+  "target": {
+    "kind": "object",
+    "objectId": "zekrom-route-1",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zekrom",
+    "status": "active",
+    "beatId": "unlit-district"
+  },
+  "handlerId": "legendary.zekrom.unlit-district",
+  "scriptId": "zekrom-route-1-script"
+}

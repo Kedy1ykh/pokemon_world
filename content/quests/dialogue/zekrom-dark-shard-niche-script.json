@@ -1,0 +1,13 @@
+{
+  "id": "zekrom-dark-shard-niche-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Dark Shard sits in a niche in the Works Tunnels' outer gallery, its facets dark. The mark above it reads: an ideal that darkens the field is not yet an ideal."
+        }
+      ]
+    }
+  ]
+}

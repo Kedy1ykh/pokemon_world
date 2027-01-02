@@ -1,0 +1,19 @@
+{
+  "id": "thundurus-mark-1",
+  "target": {
+    "kind": "object",
+    "objectId": "thundurus-mark-1",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.thundurus",
+    "status": "active",
+    "beatId": "scorch-rings"
+  },
+  "handlerId": "legendary.thundurus.enriching-bolt",
+  "scriptId": "thundurus-mark-1-script"
+}

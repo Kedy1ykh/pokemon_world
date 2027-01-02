@@ -1,0 +1,97 @@
+{
+  "id": "canopy-grove-keeper-talk-script",
+  "variants": [
+    {
+      "id": "celebi-lead",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "mythical.celebi",
+            "status": "active",
+            "beatId": "withering-hour"
+          },
+          {
+            "not": {
+              "flag": "mythical.celebi.lead-complete"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.celebi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "canopy-grove-keeper",
+          "text": "The Overgrown Temple's flower grove has withered out of season, and its remembering stones have gone dark."
+        },
+        {
+          "kind": "line",
+          "speakerId": "canopy-grove-keeper",
+          "text": "One time-worn seed remains at the grove's heart. The old mark says: what the forest remembers, the forest becomes."
+        }
+      ]
+    },
+    {
+      "id": "celebi-trial",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "mythical.celebi",
+            "status": "active",
+            "beatId": "threefold-grove"
+          },
+          {
+            "not": {
+              "flag": "mythical.celebi.grove-restored"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.celebi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "canopy-grove-keeper",
+          "text": "The remembering stone shifts the grove. Plant the seed in the past, clear the roots in the present, and return the new seed in the future."
+        }
+      ]
+    },
+    {
+      "id": "celebi-world",
+      "condition": {
+        "questStatus": "mythical.celebi",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.celebi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "canopy-grove-keeper",
+          "text": "The grove is blooming. Whatever the forest remembers, it has become."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "canopy-grove-keeper",
+          "text": "The temple grove keeps its own seasons. Walk softly."
+        }
+      ],
+      "id": "base"
+    }
+  ]
+}

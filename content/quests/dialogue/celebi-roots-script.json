@@ -1,0 +1,30 @@
+{
+  "id": "celebi-roots-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.celebi.roots-cleared"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.celebi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You clear the vine-choked stones at the tree's roots. The roots lead on toward the future-stone."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The roots have not broken through the court yet. The present has not arrived."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "tornadus-gale-sun",
+  "target": {
+    "kind": "object",
+    "objectId": "tornadus-gale-sun",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tornadus",
+    "status": "active",
+    "beatId": "turning-gale"
+  },
+  "handlerId": "legendary.tornadus.turning-gale",
+  "scriptId": "tornadus-gale-sun-script"
+}

@@ -13744,6 +13744,39 @@
               "value": "latios-canopy-ranger-talk"
             }
           ]
+        },
+        {
+          "id": 234,
+          "name": "canopy-grove-keeper",
+          "type": "npc",
+          "x": 384,
+          "y": 464,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Canopy Reach grove-keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "canopy-grove-keeper-talk"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -13754,7 +13787,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 234,
+  "nextobjectid": 235,
   "orientation": "orthogonal",
   "properties": [
     {
