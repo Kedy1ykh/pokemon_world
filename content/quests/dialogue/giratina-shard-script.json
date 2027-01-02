@@ -1,0 +1,13 @@
+{
+  "id": "giratina-shard-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the mirror-shard. Its surface shows the Written Stair the wrong way round, and the three cracks brighten as it turns."
+        }
+      ]
+    }
+  ]
+}

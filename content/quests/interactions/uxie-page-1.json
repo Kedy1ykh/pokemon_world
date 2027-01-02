@@ -1,0 +1,19 @@
+{
+  "id": "uxie-page-1",
+  "target": {
+    "kind": "object",
+    "objectId": "uxie-page-1",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.uxie",
+    "status": "active",
+    "beatId": "three-forbidden-pages"
+  },
+  "scriptId": "uxie-page-1-script",
+  "handlerId": "legendary.uxie.forbidden-index"
+}

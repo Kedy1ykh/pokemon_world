@@ -839,7 +839,11 @@ describe('Cinder Caldera supporting cast', () => {
       });
     }
     expect(await interaction('yarrow-talk')).toMatchObject({
-      effects: [{ discoverQuest: 'side.bathhouse-spring' }],
+      effects: [
+        { discoverQuest: 'side.bathhouse-spring' },
+        { discoverQuest: 'legendary.azelf' },
+        { setFlag: 'world.azelf.hot-springs-keeper-heard' },
+      ],
     });
     for (const id of ['hot-springs-town-shopkeeper', 'hot-springs-town-healer']) {
       expect(await session.getRecord(QUEST_FAMILY_IDS.cast, id, castEntrySchema)).toMatchObject({

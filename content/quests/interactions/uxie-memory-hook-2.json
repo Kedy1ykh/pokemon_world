@@ -1,0 +1,18 @@
+{
+  "id": "uxie-memory-hook-2",
+  "target": {
+    "kind": "object",
+    "objectId": "uxie-memory-hook-2",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "uxie-memory-hook-script",
+  "effects": [
+    {
+      "setFlag": "world.uxie.memory-hook.2"
+    }
+  ]
+}

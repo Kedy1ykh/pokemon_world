@@ -1,0 +1,17 @@
+{
+  "id": "palkia-fragments-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "One of the Rift's borrowed pieces stands bent out of its own world: a street corner, a stair step, a rail tie. Each keeps one edge and has lost the other."
+        },
+        {
+          "kind": "line",
+          "text": "Its shadow falls toward the folded quarter, where the missing edges must meet."
+        }
+      ]
+    }
+  ]
+}

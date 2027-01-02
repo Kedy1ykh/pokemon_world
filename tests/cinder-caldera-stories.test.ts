@@ -410,7 +410,11 @@ describe('Cinder Caldera stories content', () => {
       target: { kind: 'npc', castId: 'yarrow' },
       event: 'interact',
       scriptId: 'yarrow-talk-script',
-      effects: [{ discoverQuest: REQUEST }],
+      effects: [
+        { discoverQuest: REQUEST },
+        { discoverQuest: 'legendary.azelf' },
+        { setFlag: 'world.azelf.hot-springs-keeper-heard' },
+      ],
     });
     expect(await interaction('bathhouse-token-board')).toMatchObject({
       target: {

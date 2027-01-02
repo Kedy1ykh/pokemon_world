@@ -1,0 +1,19 @@
+{
+  "id": "mesprit-joy-act",
+  "target": {
+    "kind": "object",
+    "objectId": "mesprit-joy-act",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "stilt-hamlet"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.mesprit",
+    "status": "active",
+    "beatId": "three-feelings"
+  },
+  "scriptId": "mesprit-joy-act-script",
+  "handlerId": "legendary.mesprit.roaming-heart"
+}

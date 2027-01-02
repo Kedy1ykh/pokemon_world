@@ -1,0 +1,13 @@
+{
+  "id": "uxie-blank-memory-tag-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A blank memory-tag waits in the rack's cradle, clean and cold. It will hang on a hook only when a stolen memory is returned."
+        }
+      ]
+    }
+  ]
+}

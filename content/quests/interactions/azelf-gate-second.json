@@ -1,0 +1,18 @@
+{
+  "id": "azelf-gate-second",
+  "target": {
+    "kind": "object",
+    "objectId": "azelf-gate-second",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.azelf",
+    "status": "active",
+    "beatId": "three-refusals"
+  },
+  "scriptId": "azelf-gate-second-script"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "palkia-hinge-rail",
+  "target": {
+    "kind": "object",
+    "objectId": "palkia-hinge-rail",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.palkia",
+    "status": "active",
+    "beatId": "three-fold-points"
+  },
+  "handlerId": "legendary.palkia.folded-districts",
+  "scriptId": "palkia-hinges-script"
+}

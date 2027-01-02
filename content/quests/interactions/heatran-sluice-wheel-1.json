@@ -1,0 +1,19 @@
+{
+  "id": "heatran-sluice-wheel-1",
+  "target": {
+    "kind": "object",
+    "objectId": "heatran-sluice-wheel-1",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.heatran",
+    "status": "active",
+    "beatId": "magma-tide"
+  },
+  "handlerId": "legendary.heatran.magma-tide",
+  "scriptId": "heatran-tide-script"
+}

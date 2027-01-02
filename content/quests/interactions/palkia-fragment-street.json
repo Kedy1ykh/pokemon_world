@@ -1,0 +1,21 @@
+{
+  "id": "palkia-fragment-street",
+  "target": {
+    "kind": "object",
+    "objectId": "palkia-fragment-street",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "scriptId": "palkia-fragments-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.palkia"
+    },
+    {
+      "setFlag": "world.palkia.fragment-street-read"
+    }
+  ]
+}

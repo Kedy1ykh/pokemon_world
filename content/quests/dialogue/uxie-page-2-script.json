@@ -1,0 +1,36 @@
+{
+  "id": "uxie-page-2-script",
+  "variants": [
+    {
+      "id": "no-tag",
+      "condition": {
+        "not": {
+          "flag": "world.uxie.blank-tag-taken"
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The page's riddle waits, but you carry no memory-tag."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second forbidden page asks: what bends without breaking?"
+        },
+        {
+          "kind": "line",
+          "text": "You answer: the reed, and the memory that learns a new shape. The second hook takes its filled tag."
+        }
+      ]
+    }
+  ]
+}

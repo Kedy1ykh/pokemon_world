@@ -1,0 +1,218 @@
+{
+  "id": "legendary.uxie",
+  "kind": "legendary-mythical",
+  "speciesId": "uxie",
+  "title": "The Forbidden Index",
+  "journal": {
+    "lead": "The memory-keeper says travelers have been leaving the Ice Caves with names that are not theirs, and the town's own stories are thinning. Three memory-crystals hang on a rack at the cave mouth, and three hooks stand empty."
+  },
+  "leads": [
+    {
+      "id": "borrowed-memories-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "hedda-talk"
+      }
+    },
+    {
+      "id": "borrowed-memories-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "uxie-memory-rack"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "borrowed-memories",
+      "role": "lead",
+      "title": "The Borrowed Memories",
+      "goal": "Learn why the Ice Caves are returning foreign memories.",
+      "objectives": [
+        {
+          "id": "hear-memory-keeper",
+          "text": "Hear Frostveil's memory-keeper",
+          "doneWhen": {
+            "flag": "world.uxie.memory-keeper-heard"
+          }
+        },
+        {
+          "id": "examine-the-rack",
+          "text": "Examine the memory-crystal rack and its three empty hooks, and take a blank memory-tag",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.uxie.memory-rack-read",
+                "world.uxie.memory-hook.1",
+                "world.uxie.memory-hook.2",
+                "world.uxie.memory-hook.3",
+                "world.uxie.blank-tag-taken"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.uxie.memory-rack-read",
+              "world.uxie.memory-hook.1",
+              "world.uxie.memory-hook.2",
+              "world.uxie.memory-hook.3",
+              "world.uxie.blank-tag-taken"
+            ],
+            "target": 5
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.uxie.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "three-forbidden-pages",
+      "role": "trial",
+      "title": "The Three Forbidden Pages",
+      "goal": "Answer the three forbidden pages and recover the stolen memories.",
+      "objectives": [
+        {
+          "id": "answer-three-pages",
+          "text": "Answer the three forbidden pages in the Ice Caves' reading-rooms",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.uxie.page-1",
+                "legendary.uxie.page-2",
+                "legendary.uxie.page-3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.uxie.page-1",
+              "legendary.uxie.page-2",
+              "legendary.uxie.page-3"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "forbidden-index",
+      "role": "trial",
+      "signatureId": "legendary.uxie.forbidden-index",
+      "title": "The Forbidden Index",
+      "goal": "Read the three tags back to the frozen lake in the page-margin order and reveal the Remembering Pool.",
+      "objectives": [
+        {
+          "id": "read-the-index",
+          "text": "Read the three memory-tags back to the frozen lake in the order the page margins show",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.uxie.index-1-held",
+                "legendary.uxie.index-2-held",
+                "legendary.uxie.index-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.uxie.index-1-held",
+              "legendary.uxie.index-2-held",
+              "legendary.uxie.index-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.uxie.index-solved"
+        },
+        {
+          "setFlag": "legendary.uxie.pool-revealed"
+        }
+      ]
+    },
+    {
+      "id": "closed-eyes",
+      "role": "trial",
+      "title": "The Closed Eyes",
+      "goal": "Open the pool's inner door without looking at Uxie.",
+      "objectives": [
+        {
+          "id": "set-three-niches",
+          "text": "Set the three memory-tags in the pool's eye-niches with your eyes closed",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.uxie.niche-1-held",
+                "legendary.uxie.niche-2-held",
+                "legendary.uxie.niche-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.uxie.niche-1-held",
+              "legendary.uxie.niche-2-held",
+              "legendary.uxie.niche-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.uxie.lair-open"
+        }
+      ]
+    },
+    {
+      "id": "remembering-pool",
+      "role": "confrontation",
+      "title": "The Remembering Pool",
+      "goal": "Meet and capture Uxie in the Remembering Pool.",
+      "objectives": [
+        {
+          "id": "capture-uxie",
+          "text": "Capture Uxie",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "uxie",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "uxie"
+          }
+        },
+        {
+          "setFlag": "legendary.uxie.lake-settled"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "recordDiscovery": "first-egg-knowledge"
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "uxie",
+    "site": {
+      "lairId": "ice-caves-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}
