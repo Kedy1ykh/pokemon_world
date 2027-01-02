@@ -1,0 +1,13 @@
+{
+  "id": "tornadus-season-wheels-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three season-wheels stand at the field-shrine, every notch turned against the growing year. Frost has killed the blossoms beneath them."
+        }
+      ]
+    }
+  ]
+}

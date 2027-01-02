@@ -1,0 +1,30 @@
+{
+  "id": "tornadus-wheel-frost-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tornadus.wheel-frost-turned"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tornadus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first-frost wheel catches its notch as the gale pauses."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first-frost wheel will not turn while the gale is blowing. Wait for the pause between gusts."
+        }
+      ]
+    }
+  ]
+}

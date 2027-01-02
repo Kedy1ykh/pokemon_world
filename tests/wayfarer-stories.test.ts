@@ -534,6 +534,10 @@ describe('The Fair Copy (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'take-rubbings' },
+      'legendary.reshiram': {
+        status: 'active',
+        beatId: 'court-forgot-verdict',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain('world.wayfarer.fair-copy-fitted');
@@ -552,6 +556,18 @@ describe('The Fair Copy (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.reshiram',
+        category: 'legendary-mythical',
+        title: 'The Ringing Testimony',
+        status: 'active',
+        beatId: 'court-forgot-verdict',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-court', done: false }),
         ],
       }),
     ]);
@@ -919,11 +935,15 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.reshiram',
       'legendary.spectrier',
       'legendary.suicune',
       'legendary.terrakion',
+      'legendary.thundurus',
+      'legendary.tornadus',
       'legendary.virizion',
       'legendary.zapdos',
+      'legendary.zekrom',
       'mythical.diancie',
       'mythical.genesect',
       'mythical.keldeo',

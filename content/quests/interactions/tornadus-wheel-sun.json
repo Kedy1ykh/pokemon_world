@@ -1,0 +1,19 @@
+{
+  "id": "tornadus-wheel-sun",
+  "target": {
+    "kind": "object",
+    "objectId": "tornadus-wheel-sun",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tornadus",
+    "status": "active",
+    "beatId": "three-season-wheels"
+  },
+  "handlerId": "legendary.tornadus.turning-gale",
+  "scriptId": "tornadus-wheel-sun-script"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "reshiram-light-shard-niche-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Light Shard's niche is dark. The Shard lies dull in its setting, and the carvings around it wait on a verdict."
+        }
+      ]
+    }
+  ]
+}

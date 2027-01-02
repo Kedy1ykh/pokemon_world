@@ -24,6 +24,12 @@
     },
     {
       "setFlag": "world.landorus.warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.tornadus"
+    },
+    {
+      "setFlag": "world.tornadus.warden-heard"
     }
   ]
 }

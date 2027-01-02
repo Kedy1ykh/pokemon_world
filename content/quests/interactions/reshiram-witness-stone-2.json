@@ -1,0 +1,19 @@
+{
+  "id": "reshiram-witness-stone-2",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-witness-stone-2",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.reshiram",
+    "status": "active",
+    "beatId": "three-testimonies"
+  },
+  "handlerId": "legendary.reshiram.three-testimonies",
+  "scriptId": "reshiram-witness-stone-2-script"
+}

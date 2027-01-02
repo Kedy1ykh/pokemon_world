@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 53,
+        quests: 57,
         cast: 88,
-        flags: 863,
-        dialogue: 495,
-        discoveries: 20,
-        interactions: 640,
+        flags: 947,
+        dialogue: 542,
+        discoveries: 22,
+        interactions: 687,
       },
     });
   });
@@ -1060,6 +1060,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.tornadus.turning-gale',
+      'legendary.tornadus.reveal-glass',
+      'legendary.thundurus.enriching-bolt',
+      'legendary.thundurus.reveal-glass',
+      'legendary.reshiram.three-testimonies',
+      'legendary.reshiram.ringing-testimony',
+      'legendary.zekrom.three-substations',
+      'legendary.zekrom.unlit-district',
       'legendary.raikou.earthing-circuit',
       'legendary.raikou.crown-unmade',
       'legendary.entei.mountains-throat',
@@ -1140,6 +1148,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
       ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
       ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.tornadus.turning-gale', 'legendary.tornadus', 'M3'],
+      ['legendary.tornadus.reveal-glass', 'legendary.tornadus', 'M3'],
+      ['legendary.thundurus.enriching-bolt', 'legendary.thundurus', 'M3'],
+      ['legendary.thundurus.reveal-glass', 'legendary.thundurus', 'M3'],
+      ['legendary.reshiram.three-testimonies', 'legendary.reshiram', 'M3'],
+      ['legendary.reshiram.ringing-testimony', 'legendary.reshiram', 'M3'],
+      ['legendary.zekrom.three-substations', 'legendary.zekrom', 'M3'],
+      ['legendary.zekrom.unlit-district', 'legendary.zekrom', 'M3'],
       ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
       ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
       ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
@@ -1180,7 +1196,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 34)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 37)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.tornadus',
+        'legendary.thundurus',
+        'legendary.reshiram',
+        'legendary.zekrom',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(37, 42)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
@@ -1188,7 +1213,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(34)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.meloetta',

@@ -1,0 +1,19 @@
+{
+  "id": "zekrom-dynamo-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "zekrom-dynamo-niche",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zekrom",
+    "status": "active",
+    "beatId": "dark-shard"
+  },
+  "handlerId": "legendary.zekrom.unlit-district",
+  "scriptId": "zekrom-dynamo-niche-script"
+}

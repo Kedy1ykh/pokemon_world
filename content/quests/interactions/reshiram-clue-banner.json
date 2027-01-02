@@ -1,0 +1,18 @@
+{
+  "id": "reshiram-clue-banner",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-clue-banner",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "reshiram-clue-banner-script",
+  "effects": [
+    {
+      "setFlag": "world.reshiram.clue-banner-read"
+    }
+  ]
+}

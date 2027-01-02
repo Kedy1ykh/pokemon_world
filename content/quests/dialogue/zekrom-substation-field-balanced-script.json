@@ -1,0 +1,30 @@
+{
+  "id": "zekrom-substation-field-balanced-script",
+  "variants": [
+    {
+      "id": "balanced",
+      "condition": {
+        "flag": "legendary.zekrom.substation-field-balanced"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zekrom"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the field substation's feed-switch to the balanced notch. A street lamp lights, and a facet of the Dark Shard brightens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The field substation's feed-switch waits for the balanced notch."
+        }
+      ]
+    }
+  ]
+}
