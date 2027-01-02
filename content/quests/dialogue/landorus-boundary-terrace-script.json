@@ -1,0 +1,30 @@
+{
+  "id": "landorus-boundary-terrace-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.boundary-terrace-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the terrace stone back to the almanac's old pitch. The terraced furrows settle into their old line."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The terrace stone turns to the wrong pitch. It scrapes back to the shifted line; the quarrel goes on."
+        }
+      ]
+    }
+  ]
+}

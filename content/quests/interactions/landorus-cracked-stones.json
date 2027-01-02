@@ -1,0 +1,21 @@
+{
+  "id": "landorus-cracked-stones",
+  "target": {
+    "kind": "object",
+    "objectId": "landorus-cracked-stones",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "landorus-cracked-stones-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.landorus"
+    },
+    {
+      "setFlag": "world.landorus.boundaries-read"
+    }
+  ]
+}

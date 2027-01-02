@@ -1,0 +1,16 @@
+{
+  "id": "meloetta-round-two",
+  "target": {
+    "kind": "object",
+    "objectId": "meloetta-tide-mark-2",
+    "site": { "zoneId": "tideglass", "subAreaId": "island-shrines" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.meloetta",
+    "status": "active",
+    "beatId": "three-part-round"
+  },
+  "handlerId": "mythical.meloetta.three-part-round",
+  "scriptId": "meloetta-round-two-script"
+}

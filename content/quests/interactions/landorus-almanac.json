@@ -1,0 +1,21 @@
+{
+  "id": "landorus-almanac",
+  "target": {
+    "kind": "object",
+    "objectId": "landorus-almanac",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "landorus-almanac-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.landorus"
+    },
+    {
+      "setFlag": "world.landorus.almanac-read"
+    }
+  ]
+}

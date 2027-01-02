@@ -1,0 +1,13 @@
+{
+  "id": "landorus-almanac-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The field-shrine almanac reads: wind and bolt, laid together, feed. Its margin marks three boundary pitches and three furrow turns."
+        }
+      ]
+    }
+  ]
+}

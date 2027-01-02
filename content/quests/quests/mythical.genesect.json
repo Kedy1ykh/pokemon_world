@@ -1,0 +1,142 @@
+{
+  "id": "mythical.genesect",
+  "kind": "legendary-mythical",
+  "speciesId": "genesect",
+  "title": "The Deep Cradle",
+  "journal": {
+    "lead": "The Fossil Lab's apprentice says the Bone Quarry dig has broken into an amber seam older than any fossil in the lab, and a sealed lift beneath the quarry has begun to hum. The faded warning on the lift reads: the strongest hunter was never the point."
+  },
+  "leads": [
+    {
+      "id": "genesect-fossil-apprentice-social",
+      "kind": "social",
+      "source": { "interactionId": "tobin-talk" }
+    },
+    {
+      "id": "genesect-amber-seam-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "genesect-amber-seam" }
+    },
+    {
+      "id": "genesect-sealed-lift-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "genesect-sealed-lift" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "amber-seam",
+      "role": "lead",
+      "title": "The Amber Seam",
+      "goal": "Find why the sealed lift beneath the Bone Quarry has begun to hum.",
+      "objectives": [
+        {
+          "id": "hear-fossil-apprentice",
+          "text": "Hear the Sunscar Fossil Lab's apprentice",
+          "doneWhen": { "flag": "world.genesect.fossil-apprentice-heard" }
+        },
+        {
+          "id": "examine-amber-seam",
+          "text": "Examine the ancient amber seam at the quarry's floor",
+          "doneWhen": { "flag": "world.genesect.amber-seam-read" }
+        },
+        {
+          "id": "examine-sealed-lift",
+          "text": "Examine the old sealed lift and read its faded warning",
+          "doneWhen": { "flag": "world.genesect.sealed-lift-read" }
+        }
+      ]
+    },
+    {
+      "id": "survey-notes",
+      "role": "trial",
+      "title": "The Survey Notes",
+      "goal": "Read the lab's three torn survey notes in the quarry's three survey cuts.",
+      "objectives": [
+        {
+          "id": "read-three-notes",
+          "text": "Read the three torn survey notes",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.genesect.note-one-held",
+                "mythical.genesect.note-two-held",
+                "mythical.genesect.note-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.genesect.note-one-held",
+              "mythical.genesect.note-two-held",
+              "mythical.genesect.note-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "four-hunter-molts",
+      "role": "trial",
+      "signatureId": "mythical.genesect.four-hunter-molts",
+      "title": "The Four Hunter-Molts",
+      "goal": "Free the four ancient hunter-molts from the amber seam with the matching elemental cutters in the notes' order.",
+      "objectives": [
+        {
+          "id": "free-four-molts",
+          "text": "Free the four hunter-molts in the notes' order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.genesect.molt-douse-held",
+                "mythical.genesect.molt-burn-held",
+                "mythical.genesect.molt-shock-held",
+                "mythical.genesect.molt-chill-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.genesect.molt-douse-held",
+              "mythical.genesect.molt-burn-held",
+              "mythical.genesect.molt-shock-held",
+              "mythical.genesect.molt-chill-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "mythical.genesect.lift-open" }
+      ]
+    },
+    {
+      "id": "deep-cradle",
+      "role": "confrontation",
+      "title": "The Deep Cradle",
+      "goal": "Descend the lift and capture Genesect in the Deep Cradle.",
+      "objectives": [
+        {
+          "id": "capture-genesect",
+          "text": "Capture Genesect",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "genesect", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "genesect" } },
+        { "setFlag": "mythical.genesect.seam-sealed" }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "genesect",
+    "site": { "lairId": "bone-quarry-lair" },
+    "level": 26,
+    "acquisition": "capture"
+  }
+}

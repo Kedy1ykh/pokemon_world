@@ -1,0 +1,24 @@
+{
+  "id": "genesect-molt-shock-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.molt-shock-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shock cutter splits the amber. The third hunter-molt slides free and a third lift-plate lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong cutter cracks the amber. The third molt resets."
+        }
+      ]
+    }
+  ]
+}

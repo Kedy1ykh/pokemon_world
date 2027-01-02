@@ -18,6 +18,12 @@
     },
     {
       "setFlag": "world.enamorus.orchard-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.landorus"
+    },
+    {
+      "setFlag": "world.landorus.warden-heard"
     }
   ]
 }

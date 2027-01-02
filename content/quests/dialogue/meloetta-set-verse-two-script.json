@@ -1,0 +1,24 @@
+{
+  "id": "meloetta-set-verse-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.meloetta.verse-two-held" },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second verse settles into the tide-chime. The chime answers the first with a second note."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide-chime refuses the verse and resets. Hear the folk who remember it, then set the verses in order."
+        }
+      ]
+    }
+  ]
+}

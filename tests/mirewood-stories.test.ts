@@ -474,6 +474,8 @@ describe('Mirewood Basin stories content', () => {
       'legendary.enamorus',
       'legendary.entei',
       'legendary.glastrier',
+      'legendary.kyurem',
+      'legendary.landorus',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
@@ -483,6 +485,9 @@ describe('Mirewood Basin stories content', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.keldeo',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
     ]);

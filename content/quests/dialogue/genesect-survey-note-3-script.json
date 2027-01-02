@@ -1,0 +1,24 @@
+{
+  "id": "genesect-survey-note-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.note-three-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third note records the secret continuation and the last cutters: shock, then chill."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The survey note is incomplete here. Reading the cuts in order will recover its sequence."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "kyurem-rim-living-crystal",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-rim-living-crystal",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyurem",
+    "status": "active",
+    "beatId": "two-testaments"
+  },
+  "handlerId": "legendary.kyurem.unfilled-seat",
+  "scriptId": "kyurem-rim-testament-script"
+}

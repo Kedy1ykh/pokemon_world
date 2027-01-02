@@ -956,6 +956,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.enamorus',
       'legendary.entei',
       'legendary.glastrier',
+      'legendary.kyurem',
+      'legendary.landorus',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
@@ -965,6 +967,9 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.keldeo',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
     ]);
