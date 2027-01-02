@@ -32,8 +32,11 @@ import {
   type RawRecord,
 } from './familyRecords';
 import { targetMatchesSite } from './gyms';
-import { knownLeagueLearnsetMove } from './league';
-import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
+import {
+  isOrdinarySpecies,
+  knownLearnsetMove,
+  legalAtLevel,
+} from './rosterLegality';
 
 const RIVALS_DESIGN_FILE = 'design/rival-battles.json';
 
@@ -475,13 +478,13 @@ function validateRival(
       // form's latest canonical learnset by any admitted method, the same
       // rule the accepted League rosters use. The rolled starter ace keeps
       // its derived level-up-only moveset.
-      if (!knownLeagueLearnsetMove(forms, learnsets, partner, moveId)) {
+      if (!knownLearnsetMove(forms, learnsets, partner, moveId)) {
         issues.push(
           validationIssue(
             'RIVAL-MOVE-ILLEGAL',
             `${location}.moves[${moveIndex}]`,
-            `Move "${moveId}" is not in the latest learnset for form "${partner.formKey}".`,
-            'a latest-generation learnset move',
+            `Move "${moveId}" is not in the latest-generation learnset for form "${partner.formKey}".`,
+            'a move in the latest-generation learnset',
             moveId,
           ),
         );
