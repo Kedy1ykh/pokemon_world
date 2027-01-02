@@ -1,0 +1,18 @@
+{
+  "id": "azelf-still-lake",
+  "target": {
+    "kind": "object",
+    "objectId": "azelf-still-lake",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "scriptId": "azelf-still-lake-script",
+  "effects": [
+    {
+      "setFlag": "world.azelf.still-lake-read"
+    }
+  ]
+}

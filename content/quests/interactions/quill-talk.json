@@ -14,7 +14,13 @@
       "discoverQuest": "legendary.reshiram"
     },
     {
+      "discoverQuest": "legendary.dialga"
+    },
+    {
       "setFlag": "world.reshiram.epigrapher-heard"
+    },
+    {
+      "setFlag": "world.dialga.epigrapher-heard"
     }
   ]
 }

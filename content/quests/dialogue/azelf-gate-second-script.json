@@ -1,0 +1,57 @@
+{
+  "id": "azelf-gate-second-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.azelf.refusal-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second gate stands open. The voice falls silent."
+        }
+      ]
+    },
+    {
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the second gate, a voice offers a rope that would skip the climb's last stretch."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "How do you answer the voice?",
+          "options": [
+            {
+              "label": "Refuse the rope and walk the rim",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.refusal-second-held"
+                }
+              ]
+            },
+            {
+              "label": "Take the rope and skip the climb",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.refusal-second-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

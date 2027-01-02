@@ -1,0 +1,13 @@
+{
+  "id": "mesprit-empty-seat-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A hollow in the reeds marks where Mesprit slept. No warmth is left in it; the fen around it has gone flat and grey."
+        }
+      ]
+    }
+  ]
+}

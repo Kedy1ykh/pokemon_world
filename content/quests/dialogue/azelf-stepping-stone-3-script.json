@@ -1,0 +1,58 @@
+{
+  "id": "azelf-stepping-stone-3-script",
+  "variants": [
+    {
+      "id": "offered",
+      "condition": {
+        "countAtLeast": {
+          "flags": [
+            "legendary.azelf.crossing-1-held",
+            "legendary.azelf.crossing-2-held"
+          ],
+          "n": 2
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stepping-stone holds at the lake's far edge."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "The voice offers to hold this last stone in place. Accept its help, or refuse and finish the crossing.",
+          "options": [
+            {
+              "label": "Refuse the help and step ashore",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.crossing-3-held"
+                }
+              ]
+            },
+            {
+              "label": "Let the voice hold the stone",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.crossing-3-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stone waits beyond the second. The lake will not hold it yet."
+        }
+      ]
+    }
+  ]
+}

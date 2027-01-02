@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 56,
+        quests: 60,
         cast: 90,
-        flags: 902,
-        dialogue: 520,
-        discoveries: 22,
-        interactions: 668,
+        flags: 1006,
+        dialogue: 564,
+        discoveries: 26,
+        interactions: 718,
       },
     });
   });
@@ -1081,6 +1081,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
       'mythical.celebi.threefold-grove',
+      'legendary.uxie.forbidden-index',
+      'legendary.mesprit.roaming-heart',
+      'legendary.azelf.three-refusals',
+      'legendary.dialga.repeating-noon',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1160,6 +1164,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
       ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
       ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
+      ['legendary.uxie.forbidden-index', 'legendary.uxie', 'M3'],
+      ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
+      ['legendary.azelf.three-refusals', 'legendary.azelf', 'M3'],
+      ['legendary.dialga.repeating-noon', 'legendary.dialga', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
       expect(declaration.milestone).toBe('M3');
@@ -1201,7 +1209,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         declaration.scope,
       );
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46, 50)).toMatchObject([
       {
         id: 'legendary.lugia.partners-bell',
         scope: 'legendary.lugia',
@@ -1220,6 +1228,28 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       {
         id: 'mythical.celebi.threefold-grove',
         scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(50)).toMatchObject([
+      {
+        id: 'legendary.uxie.forbidden-index',
+        scope: 'legendary.uxie',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.mesprit.roaming-heart',
+        scope: 'legendary.mesprit',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.azelf.three-refusals',
+        scope: 'legendary.azelf',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.dialga.repeating-noon',
+        scope: 'legendary.dialga',
         milestone: 'M3',
       },
     ]);

@@ -1,0 +1,21 @@
+{
+  "id": "dialga-noon-shadow",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-noon-shadow",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "dialga-noon-shadow-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.dialga"
+    },
+    {
+      "setFlag": "world.dialga.noon-shadow-read"
+    }
+  ]
+}

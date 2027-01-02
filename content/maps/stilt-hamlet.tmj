@@ -4548,7 +4548,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Mirewood Basin \u2014 Stilt Hamlet"
+              "value": "Mirewood Basin — Stilt Hamlet"
             },
             {
               "name": "interactionId",
@@ -8725,6 +8725,44 @@
           "x": 256,
           "y": 288,
           "id": 135
+        },
+        {
+          "name": "mesprit-joy-act",
+          "type": "prop",
+          "x": 240,
+          "y": 192,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Kept festival ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mesprit-joy-act"
+            }
+          ],
+          "id": 136
         }
       ],
       "opacity": 1,
@@ -8735,7 +8773,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 136,
+  "nextobjectid": 137,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,21 @@
+{
+  "id": "uxie-memory-rack",
+  "target": {
+    "kind": "object",
+    "objectId": "uxie-memory-rack",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "uxie-memory-rack-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.uxie"
+    },
+    {
+      "setFlag": "world.uxie.memory-rack-read"
+    }
+  ]
+}

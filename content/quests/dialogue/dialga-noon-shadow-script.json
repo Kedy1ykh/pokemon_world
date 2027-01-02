@@ -1,0 +1,13 @@
+{
+  "id": "dialga-noon-shadow-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A noon shadow lies frozen across the Written Stair, sharp and unmoving though the sun has not been still for hours. Every mark scraped beside it ends at the same edge."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "mesprit-lock-3-script",
+  "variants": [
+    {
+      "id": "offered",
+      "condition": {
+        "countAtLeast": {
+          "flags": [
+            "legendary.mesprit.lock-1-held",
+            "legendary.mesprit.lock-2-held"
+          ],
+          "n": 2
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mesprit"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third feeling-bowl hovers at the last lock."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "The pool's voice offers to let you keep this feeling forever. Take it, or refuse and set the last lock.",
+          "options": [
+            {
+              "label": "Refuse the offer",
+              "effects": [
+                {
+                  "choose": "legendary.mesprit.lock-3-held"
+                }
+              ]
+            },
+            {
+              "label": "Keep this feeling forever",
+              "effects": [
+                {
+                  "choose": "legendary.mesprit.lock-3-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third lock refuses the bowl. The reeds point to the earlier locks first."
+        }
+      ]
+    }
+  ]
+}
