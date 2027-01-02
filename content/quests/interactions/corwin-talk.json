@@ -5,5 +5,31 @@
     "castId": "corwin"
   },
   "event": "interact",
-  "scriptId": "corwin-talk-script"
+  "scriptId": "corwin-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.okidogi"
+    },
+    {
+      "setFlag": "world.okidogi.heir-heard"
+    },
+    {
+      "discoverQuest": "legendary.munkidori"
+    },
+    {
+      "setFlag": "world.munkidori.heir-heard"
+    },
+    {
+      "discoverQuest": "legendary.fezandipiti"
+    },
+    {
+      "setFlag": "world.fezandipiti.heir-heard"
+    },
+    {
+      "discoverQuest": "legendary.ogerpon"
+    },
+    {
+      "setFlag": "world.ogerpon.heir-heard"
+    }
+  ]
 }

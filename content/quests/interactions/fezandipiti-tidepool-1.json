@@ -1,0 +1,19 @@
+{
+  "id": "fezandipiti-tidepool-1",
+  "target": {
+    "kind": "object",
+    "objectId": "fezandipiti-tidepool-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.fezandipiti",
+    "status": "active",
+    "beatId": "three-trinkets"
+  },
+  "handlerId": "legendary.fezandipiti.flattering-glass",
+  "scriptId": "fezandipiti-tidepool-1-script"
+}

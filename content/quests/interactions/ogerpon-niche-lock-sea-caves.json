@@ -1,0 +1,19 @@
+{
+  "id": "ogerpon-niche-lock-sea-caves",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-niche-lock-sea-caves",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ogerpon",
+    "status": "active",
+    "beatId": "three-stolen-masks"
+  },
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "scriptId": "ogerpon-niche-lock-sea-caves-script"
+}

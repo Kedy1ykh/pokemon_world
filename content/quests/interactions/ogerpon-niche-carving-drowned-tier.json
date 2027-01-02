@@ -1,0 +1,21 @@
+{
+  "id": "ogerpon-niche-carving-drowned-tier",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-niche-carving-drowned-tier",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ogerpon-niche-carving-drowned-tier-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ogerpon"
+    },
+    {
+      "setFlag": "world.ogerpon.niche-drowned-tier-read"
+    }
+  ]
+}

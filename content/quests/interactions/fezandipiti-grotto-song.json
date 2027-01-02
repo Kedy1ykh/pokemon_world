@@ -1,0 +1,21 @@
+{
+  "id": "fezandipiti-grotto-song",
+  "target": {
+    "kind": "object",
+    "objectId": "fezandipiti-grotto-song",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "scriptId": "fezandipiti-grotto-song-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.fezandipiti"
+    },
+    {
+      "setFlag": "world.fezandipiti.song-heard"
+    }
+  ]
+}

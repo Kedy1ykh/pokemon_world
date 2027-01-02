@@ -1,0 +1,17 @@
+{
+  "id": "harborline-robbed-contestant-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "harborline-robbed-contestant"
+  },
+  "event": "interact",
+  "scriptId": "harborline-robbed-contestant-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.fezandipiti"
+    },
+    {
+      "setFlag": "world.fezandipiti.contestant-heard"
+    }
+  ]
+}

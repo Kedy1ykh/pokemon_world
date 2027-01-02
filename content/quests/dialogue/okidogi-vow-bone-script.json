@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-vow-bone-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.vow-bone-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vow-strip reads as a gift: a bone, honestly given."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vow-post's strips blur together. The vows must be read from the first; the post re-reads itself."
+        }
+      ]
+    }
+  ]
+}

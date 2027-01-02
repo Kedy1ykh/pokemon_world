@@ -1,0 +1,19 @@
+{
+  "id": "munkidori-mouth-3",
+  "target": {
+    "kind": "object",
+    "objectId": "munkidori-mouth-3",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works-fortune-well"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.munkidori",
+    "status": "active",
+    "beatId": "whisper-gallery"
+  },
+  "handlerId": "legendary.munkidori.whispering-well",
+  "scriptId": "munkidori-mouth-3-script"
+}

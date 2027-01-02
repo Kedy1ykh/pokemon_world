@@ -1,0 +1,19 @@
+{
+  "id": "okidogi-small-dog-echo",
+  "target": {
+    "kind": "object",
+    "objectId": "okidogi-small-dog-echo",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.okidogi",
+    "status": "active",
+    "beatId": "small-dogs-trail"
+  },
+  "handlerId": "legendary.okidogi.small-dogs-paw",
+  "scriptId": "okidogi-small-dog-echo-script"
+}

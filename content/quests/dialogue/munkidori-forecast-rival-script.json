@@ -1,0 +1,30 @@
+{
+  "id": "munkidori-forecast-rival-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.munkidori.forecast-rival-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.munkidori"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third prediction is matched to the wish it sells: a rival's fall. The last charm breaks and the well's water lowers to the stair."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The forecast-stone rejects the wish. The charm holds; re-read the predictions from the first."
+        }
+      ]
+    }
+  ]
+}

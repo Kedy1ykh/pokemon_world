@@ -1,0 +1,13 @@
+{
+  "id": "ogerpon-niche-carving-drowned-tier-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Drowned Tier's mask-niche carries the Wellspring carving and a lock-symbol."
+        }
+      ]
+    }
+  ]
+}

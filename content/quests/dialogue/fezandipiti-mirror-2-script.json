@@ -1,0 +1,30 @@
+{
+  "id": "fezandipiti-mirror-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.fezandipiti.mirror-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.fezandipiti"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second mirror turns; its chain-mark shows."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mirror shows the flattering face and resets."
+        }
+      ]
+    }
+  ]
+}

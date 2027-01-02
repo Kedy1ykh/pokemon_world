@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-stand-wellspring-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.stand-wellspring-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Wellspring Mask takes the first place on the Dreaded Den's stand; a mask-light kindles."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stand dims; the masks must be set in the Maskwright's ballad order."
+        }
+      ]
+    }
+  ]
+}

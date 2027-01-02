@@ -1,0 +1,13 @@
+{
+  "id": "ogerpon-mask-stand-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old workshop's mask-stand is empty save for the Teal Mask's outline."
+        }
+      ]
+    }
+  ]
+}

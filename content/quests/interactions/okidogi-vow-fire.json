@@ -1,0 +1,19 @@
+{
+  "id": "okidogi-vow-fire",
+  "target": {
+    "kind": "object",
+    "objectId": "okidogi-vow-fire",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.okidogi",
+    "status": "active",
+    "beatId": "three-vows"
+  },
+  "handlerId": "legendary.okidogi.small-dogs-paw",
+  "scriptId": "okidogi-vow-fire-script"
+}

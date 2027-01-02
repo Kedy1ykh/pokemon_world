@@ -1,0 +1,19 @@
+{
+  "id": "ogerpon-stand-wellspring",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-stand-wellspring",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves-dreaded-den"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ogerpon",
+    "status": "active",
+    "beatId": "four-mask-ballad"
+  },
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "scriptId": "ogerpon-stand-wellspring-script"
+}

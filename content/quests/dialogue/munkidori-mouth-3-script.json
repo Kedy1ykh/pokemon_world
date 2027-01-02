@@ -1,0 +1,30 @@
+{
+  "id": "munkidori-mouth-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.munkidori.mouth-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.munkidori"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third mouth carries the chain's true rattle. The inner chamber opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A flattering voice floods the gallery; the whisper-gallery re-floods. Listen again from the first mouth."
+        }
+      ]
+    }
+  ]
+}

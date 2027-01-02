@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-vow-ribbon-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.vow-ribbon-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second vow-strip reads as a gift: a ribbon, honestly given."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vow-post's strips blur together. The vows must be read from the first; the post re-reads itself."
+        }
+      ]
+    }
+  ]
+}

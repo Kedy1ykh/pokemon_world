@@ -1,0 +1,19 @@
+{
+  "id": "harborline-fortune-tellers-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "harborline-fortune-tellers",
+          "text": "The three fortune-tellers of Harborline have begun telling the same future, each for a different fee."
+        },
+        {
+          "kind": "line",
+          "speakerId": "harborline-fortune-tellers",
+          "text": "Every prediction points down to the old Fortune-Well under the Drowned Tier."
+        }
+      ]
+    }
+  ]
+}

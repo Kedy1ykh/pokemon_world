@@ -748,6 +748,20 @@
       "scriptId": "spireward-harvest-keeper-talk-script"
     },
     {
+      "id": "harborline-fortune-tellers",
+      "name": "Harborline fortune-tellers",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harborline-fortune-tellers-script"
+    },
+    {
+      "id": "harborline-robbed-contestant",
+      "name": "Robbed beauty contestant",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harborline-robbed-contestant-script"
+    },
+    {
       "id": "sunscar-vault-keeper",
       "name": "Vault-keeper",
       "kind": "one-off",

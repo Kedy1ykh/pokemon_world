@@ -1,0 +1,19 @@
+{
+  "id": "okidogi-paw-print",
+  "target": {
+    "kind": "object",
+    "objectId": "okidogi-paw-print",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library-champion-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.okidogi",
+    "status": "active",
+    "beatId": "small-dogs-paw"
+  },
+  "handlerId": "legendary.okidogi.small-dogs-paw",
+  "scriptId": "okidogi-paw-print-script"
+}

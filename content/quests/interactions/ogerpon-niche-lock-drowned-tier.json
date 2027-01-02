@@ -1,0 +1,19 @@
+{
+  "id": "ogerpon-niche-lock-drowned-tier",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-niche-lock-drowned-tier",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ogerpon",
+    "status": "active",
+    "beatId": "three-stolen-masks"
+  },
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "scriptId": "ogerpon-niche-lock-drowned-tier-script"
+}

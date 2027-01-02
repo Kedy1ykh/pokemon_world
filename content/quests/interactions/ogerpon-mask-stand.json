@@ -1,0 +1,21 @@
+{
+  "id": "ogerpon-mask-stand",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-mask-stand",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ogerpon-mask-stand-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ogerpon"
+    },
+    {
+      "setFlag": "world.ogerpon.mask-stand-seen"
+    }
+  ]
+}

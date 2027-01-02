@@ -1,0 +1,19 @@
+{
+  "id": "ogerpon-stand-hearthflame",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-stand-hearthflame",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves-dreaded-den"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ogerpon",
+    "status": "active",
+    "beatId": "four-mask-ballad"
+  },
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "scriptId": "ogerpon-stand-hearthflame-script"
+}

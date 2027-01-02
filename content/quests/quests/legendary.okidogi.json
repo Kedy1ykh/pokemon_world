@@ -1,0 +1,214 @@
+{
+  "id": "legendary.okidogi",
+  "kind": "legendary-mythical",
+  "speciesId": "okidogi",
+  "title": "The Small Dog's Paw",
+  "journal": {
+    "lead": "Harborline's Loyalty Festival swears by three heroes, but the Maskwright's heir says the 'kind' hero was only ever a small, weak dog. Okidogi's statue has shifted on its plinth, the town's smallest dogs will not go near the old cemetery, and one of the festival's kind vows is not kind at all."
+  },
+  "leads": [
+    {
+      "id": "okidogi-heir-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "corwin-talk"
+      }
+    },
+    {
+      "id": "okidogi-vow-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "tilda-talk"
+      }
+    },
+    {
+      "id": "okidogi-statue-plinth",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "okidogi-statue-plinth"
+      }
+    },
+    {
+      "id": "okidogi-kindness-vow-post",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "okidogi-kindness-vow-post"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hero-statue",
+      "role": "lead",
+      "title": "The Hero's Statue",
+      "goal": "Learn why the festival's hero statues are stirring.",
+      "objectives": [
+        {
+          "id": "hear-witnesses",
+          "text": "Hear the Maskwright's heir and the vow-post keeper",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.okidogi.heir-heard",
+                "world.okidogi.vow-keeper-heard"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.okidogi.heir-heard",
+              "world.okidogi.vow-keeper-heard"
+            ],
+            "target": 2
+          }
+        },
+        {
+          "id": "read-festival",
+          "text": "Examine the shifted Okidogi statue and the festival's kindness vow-post",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.okidogi.statue-seam-read",
+                "world.okidogi.kind-vow-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.okidogi.statue-seam-read",
+              "world.okidogi.kind-vow-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-vows",
+      "role": "trial",
+      "title": "The Three Vows",
+      "goal": "Test the 'kindness' claim at the festival's vow-post.",
+      "objectives": [
+        {
+          "id": "read-vows",
+          "text": "Read the three vow-strips to the 'kind' hero in order and find the false vow",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.okidogi.vow-bone-held",
+                "legendary.okidogi.vow-ribbon-held",
+                "legendary.okidogi.vow-fire-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.okidogi.vow-bone-held",
+              "legendary.okidogi.vow-ribbon-held",
+              "legendary.okidogi.vow-fire-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.okidogi.heroes-yard-open"
+        }
+      ]
+    },
+    {
+      "id": "small-dogs-trail",
+      "role": "trial",
+      "title": "The Small Dog's Trail",
+      "goal": "Follow the limping echo and leave the festival's mochi in the dog's bowl.",
+      "objectives": [
+        {
+          "id": "follow-echo",
+          "text": "Follow the limping small-dog echo to the heroes' yard",
+          "doneWhen": {
+            "flag": "legendary.okidogi.trail-followed"
+          }
+        },
+        {
+          "id": "feed-dog",
+          "text": "Leave the festival's mochi in the dog's bowl",
+          "doneWhen": {
+            "flag": "legendary.okidogi.dog-fed"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.okidogi.barrow-open"
+        }
+      ]
+    },
+    {
+      "id": "small-dogs-paw",
+      "role": "trial",
+      "title": "The Small Dog's Paw",
+      "goal": "Open the champion-stone and see the truth of the 'kind' hero.",
+      "signatureId": "legendary.okidogi.small-dogs-paw",
+      "objectives": [
+        {
+          "id": "press-paw",
+          "text": "Press the small dog's paw-print at the champion-stone's base",
+          "doneWhen": {
+            "flag": "legendary.okidogi.paw-held"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.okidogi.inner-barrow-open"
+        },
+        {
+          "setFlag": "legendary.okidogi.chain-marks-seen"
+        }
+      ]
+    },
+    {
+      "id": "champions-barrow",
+      "role": "confrontation",
+      "title": "The Champion's Barrow",
+      "goal": "Enter the Champion's Barrow and capture Okidogi.",
+      "objectives": [
+        {
+          "id": "capture-okidogi",
+          "text": "Capture Okidogi",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "okidogi",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "okidogi"
+          }
+        },
+        {
+          "setFlag": "legendary.okidogi.true-record-set"
+        },
+        {
+          "setFlag": "legendary.okidogi.small-dogs-return"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "okidogi",
+    "site": {
+      "lairId": "old-cemetery-lair"
+    },
+    "level": 18,
+    "acquisition": "capture"
+  }
+}

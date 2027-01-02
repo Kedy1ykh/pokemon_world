@@ -1,0 +1,19 @@
+{
+  "id": "munkidori-forecast-success",
+  "target": {
+    "kind": "object",
+    "objectId": "munkidori-forecast-success",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.munkidori",
+    "status": "active",
+    "beatId": "three-predictions"
+  },
+  "handlerId": "legendary.munkidori.whispering-well",
+  "scriptId": "munkidori-forecast-success-script"
+}

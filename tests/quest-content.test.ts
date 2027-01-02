@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 114,
-        cast: 108,
-        flags: 2285,
-        dialogue: 1096,
+        quests: 118,
+        cast: 110,
+        flags: 2394,
+        dialogue: 1145,
         discoveries: 42,
-        interactions: 1314,
+        interactions: 1363,
       },
     });
   });
@@ -1199,6 +1199,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.zygarde.three-cell-caches',
       'legendary.zygarde.ordering-count',
       'legendary.zygarde.flooded-verdict',
+      'legendary.okidogi.small-dogs-paw',
+      'legendary.munkidori.whispering-well',
+      'legendary.fezandipiti.flattering-glass',
+      'legendary.ogerpon.four-mask-ballad',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1402,6 +1406,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.zygarde.three-cell-caches', 'legendary.zygarde', 'M3'],
       ['legendary.zygarde.ordering-count', 'legendary.zygarde', 'M3'],
       ['legendary.zygarde.flooded-verdict', 'legendary.zygarde', 'M3'],
+      ['legendary.okidogi.small-dogs-paw', 'legendary.okidogi', 'M3'],
+      ['legendary.munkidori.whispering-well', 'legendary.munkidori', 'M3'],
+      ['legendary.fezandipiti.flattering-glass', 'legendary.fezandipiti', 'M3'],
+      ['legendary.ogerpon.four-mask-ballad', 'legendary.ogerpon', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

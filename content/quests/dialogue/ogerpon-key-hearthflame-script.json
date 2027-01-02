@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-key-hearthflame-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.key-hearthflame-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second face matches the Hearthflame lock-symbol; the Sea Caves shrine is marked."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The niche-key's faces slip; the mask-bench resets. Set them in the ballad's order."
+        }
+      ]
+    }
+  ]
+}

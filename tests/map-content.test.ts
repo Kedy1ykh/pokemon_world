@@ -66,6 +66,7 @@ describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
       'academy-library',
+      'academy-library-champion-barrow',
       'academy-library-cocoon',
       'academy-library-sealed-annex',
       'ash-shrine',
@@ -118,6 +119,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'fishing-hamlet-shop',
       'glasshouse',
       'harborlight',
+      'harborlight-reflecting-grotto',
       'haunted-grove',
       'haunted-grove-charred-heart',
       'haunted-grove-shadow-ring',
@@ -181,6 +183,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'quarry-stair-heart-cut',
       'rhea-gym',
       'root-caves',
+      'root-caves-dreaded-den',
       'root-caves-gale-gallery',
       'sea-caves-liberty-grotto',
       'sealed-ruin',
@@ -195,6 +198,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'seam-warp-prism-core',
       'sewers-works',
       'sewers-works-drowned-roost',
+      'sewers-works-fortune-well',
       'sky-ruins',
       'sky-ruins-ozone-nave',
       'snowbound-ruins',

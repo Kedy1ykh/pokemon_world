@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-small-dog-echo-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.trail-followed"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The limping small-dog echo pauses at the heroes' yard and waits by a brass bowl."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The echo will not come closer; it only watches the old cemetery."
+        }
+      ]
+    }
+  ]
+}
