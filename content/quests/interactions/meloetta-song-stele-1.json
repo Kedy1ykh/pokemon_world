@@ -1,0 +1,14 @@
+{
+  "id": "meloetta-song-stele-1",
+  "target": {
+    "kind": "object",
+    "objectId": "meloetta-song-stele-1",
+    "site": { "zoneId": "harborline", "subAreaId": "market-port" }
+  },
+  "event": "interact",
+  "scriptId": "meloetta-oldest-song-stele-script",
+  "effects": [
+    { "discoverQuest": "mythical.meloetta" },
+    { "setFlag": "world.meloetta.song-stele.1" }
+  ]
+}

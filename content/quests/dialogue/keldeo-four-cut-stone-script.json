@@ -1,0 +1,13 @@
+{
+  "id": "keldeo-four-cut-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A four-cut stone at the falls' foot is cut with a line: three teach, the fourth cuts."
+        }
+      ]
+    }
+  ]
+}

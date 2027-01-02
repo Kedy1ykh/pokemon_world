@@ -1,0 +1,17 @@
+{
+  "id": "genesect-amber-seam-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The quarry wall has broken open on a seam of ancient amber, older than any fossil in the lab."
+        },
+        {
+          "kind": "line",
+          "text": "Something dark is sealed inside it."
+        }
+      ]
+    }
+  ]
+}

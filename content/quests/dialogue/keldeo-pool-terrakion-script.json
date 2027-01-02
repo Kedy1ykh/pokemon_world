@@ -1,0 +1,30 @@
+{
+  "id": "keldeo-pool-terrakion-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.keldeo.pool-terrakion"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.keldeo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You draw Terrakion's stone water into the second gourd. The lesson is strength held steady under weight."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone pool waits at the foot of its ledge."
+        }
+      ]
+    }
+  ]
+}

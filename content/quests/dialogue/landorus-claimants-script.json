@@ -1,0 +1,19 @@
+{
+  "id": "landorus-claimants-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The orchard line has not moved in my grandmother's time. The terraces took their ditches from it, and the storm kami have been tugging at both ever since.",
+          "speakerId": "orris"
+        },
+        {
+          "kind": "line",
+          "text": "From the terraced side the account is the same: the boundary was cut once, at the almanac's pitch, and the quarrel began when the stones were shifted.",
+          "speakerId": "merrin"
+        }
+      ]
+    }
+  ]
+}

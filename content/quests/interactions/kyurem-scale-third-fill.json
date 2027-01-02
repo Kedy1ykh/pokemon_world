@@ -1,0 +1,19 @@
+{
+  "id": "kyurem-scale-third-fill",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-scale-third-fill",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyurem",
+    "status": "active",
+    "beatId": "unfilled-seat"
+  },
+  "handlerId": "legendary.kyurem.unfilled-seat",
+  "scriptId": "kyurem-scale-third-script"
+}

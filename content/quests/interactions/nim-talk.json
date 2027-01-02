@@ -6,5 +6,15 @@
   },
   "event": "interact",
   "scriptId": "nim-talk-script",
-  "effects": [{ "discoverQuest": "side.the-standing-stars" }]
+  "effects": [
+    {
+      "discoverQuest": "side.the-standing-stars"
+    },
+    {
+      "discoverQuest": "legendary.kyurem"
+    },
+    {
+      "setFlag": "world.kyurem.star-reader-heard"
+    }
+  ]
 }

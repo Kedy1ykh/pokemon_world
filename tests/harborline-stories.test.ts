@@ -257,6 +257,10 @@ describe('The Vow-Post\'s Ribbons (Harborline Request)', () => {
         status: 'active',
         beatId: 'gather-ribbons',
       },
+      'mythical.meloetta': {
+        status: 'active',
+        beatId: 'forgotten-verse',
+      },
     });
     expect(
       state.save?.quests['side.harborline-low-water-ledger'],
@@ -354,6 +358,10 @@ describe('The Vow-Post\'s Ribbons (Harborline Request)', () => {
       'side.harborline-vow-post': {
         status: 'complete',
         beatId: 'rehang-ribbons',
+      },
+      'mythical.meloetta': {
+        status: 'active',
+        beatId: 'forgotten-verse',
       },
     });
     expect(state.save?.flags).toEqual(

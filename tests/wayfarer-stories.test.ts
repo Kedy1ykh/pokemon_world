@@ -911,6 +911,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.kyurem',
+      'legendary.landorus',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
@@ -919,6 +921,9 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.keldeo',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
     ]);

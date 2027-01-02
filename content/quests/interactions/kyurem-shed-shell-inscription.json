@@ -1,0 +1,21 @@
+{
+  "id": "kyurem-shed-shell-inscription",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-shed-shell-inscription",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kyurem-shed-shell-inscription-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kyurem"
+    },
+    {
+      "setFlag": "world.kyurem.shed-shell-inscription-read"
+    }
+  ]
+}

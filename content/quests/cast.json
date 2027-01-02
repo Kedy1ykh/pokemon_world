@@ -618,6 +618,20 @@
       "scriptId": "mirewood-fen-warden-talk-script"
     },
     {
+      "id": "meloetta-boat-song-singer",
+      "name": "Retired boat-song singer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-boat-song-singer-script"
+    },
+    {
+      "id": "meloetta-tune-keeper",
+      "name": "Dockside tune-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-tune-keeper-script"
+    },
+    {
       "id": "director",
       "name": "The Concord Director",
       "kind": "core"

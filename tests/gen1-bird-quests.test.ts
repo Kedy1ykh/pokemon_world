@@ -708,7 +708,7 @@ describe('real Generation I bird corpus through the QST rules', () => {
       ok: true,
       scope: 'production',
       issues: [],
-      counts: { quests: 45 },
+      counts: { quests: 50 },
     });
   });
 

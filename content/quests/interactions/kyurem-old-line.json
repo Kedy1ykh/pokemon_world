@@ -1,0 +1,21 @@
+{
+  "id": "kyurem-old-line",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-old-line",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kyurem-old-line-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kyurem"
+    },
+    {
+      "setFlag": "world.kyurem.old-line-read"
+    }
+  ]
+}

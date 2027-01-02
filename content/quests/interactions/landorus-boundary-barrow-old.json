@@ -1,0 +1,19 @@
+{
+  "id": "landorus-boundary-barrow-old",
+  "target": {
+    "kind": "object",
+    "objectId": "landorus-boundary-barrow-old",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.landorus",
+    "status": "active",
+    "beatId": "cracked-boundaries"
+  },
+  "handlerId": "legendary.landorus.tails-furrow",
+  "scriptId": "landorus-boundary-barrow-script"
+}

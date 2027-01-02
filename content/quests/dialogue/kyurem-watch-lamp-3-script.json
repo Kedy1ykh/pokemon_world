@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-watch-lamp-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.watch-lamp-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third watch-lamp burns white. The lair's inner door unseals."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third lamp is out of the passage's order. The flame dies and the lamps reset."
+        }
+      ]
+    }
+  ]
+}
