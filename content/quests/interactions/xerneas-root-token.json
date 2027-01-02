@@ -1,0 +1,18 @@
+{
+  "id": "xerneas-root-token",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-cave-root-garden-bowl",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "three-grove-tokens"
+  },
+  "scriptId": "xerneas-root-token-script"
+}

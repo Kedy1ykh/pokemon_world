@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-drain-ebb-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.yveltal.drain-ebb-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ebb plug seats in the first sea-wall drain. The drain returns to the bay and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The drain backs up out of tide order and the plug resets."
+        }
+      ]
+    }
+  ]
+}

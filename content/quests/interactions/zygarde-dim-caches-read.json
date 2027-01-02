@@ -1,0 +1,21 @@
+{
+  "id": "zygarde-dim-caches-read",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-dim-cell-caches",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zygarde-dim-caches-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zygarde"
+    },
+    {
+      "setFlag": "world.zygarde.dim-caches-read"
+    }
+  ]
+}

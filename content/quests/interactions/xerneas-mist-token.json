@@ -1,0 +1,18 @@
+{
+  "id": "xerneas-mist-token",
+  "target": {
+    "kind": "object",
+    "objectId": "tanglefall-mist-tree-root-bowl",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "three-grove-tokens"
+  },
+  "scriptId": "xerneas-mist-token-script"
+}

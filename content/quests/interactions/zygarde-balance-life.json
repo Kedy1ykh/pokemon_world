@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-balance-life",
+  "target": {
+    "kind": "object",
+    "objectId": "underground-lake-balance-life",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "ordering-count"
+  },
+  "handlerId": "legendary.zygarde.ordering-count",
+  "scriptId": "zygarde-balance-life-script"
+}

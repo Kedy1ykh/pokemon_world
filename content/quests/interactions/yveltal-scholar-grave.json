@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-scholar-grave",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-grave-scholar",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "three-borrowed-years"
+  },
+  "handlerId": "legendary.yveltal.three-borrowed-years",
+  "scriptId": "yveltal-scholar-grave-script"
+}

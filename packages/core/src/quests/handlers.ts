@@ -12,6 +12,7 @@ import { GEN5A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5a-handlers';
 import { GEN8C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen8c-handlers';
 import { GEN8B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen8b-handlers';
 import { GEN8A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen8a-handlers';
+import { GEN6A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen6a-handlers';
 import { GEN5B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5b-handlers';
 import { GEN5C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5c-handlers';
 import { MEW_QUEST_HANDLER_IMPLEMENTATIONS } from './mew-handlers';
@@ -94,6 +95,7 @@ export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementatio
     ...GEN7C_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN7B_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN4C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN6A_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

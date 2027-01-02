@@ -1,0 +1,21 @@
+{
+  "id": "xerneas-saplings",
+  "target": {
+    "kind": "object",
+    "objectId": "terraced-camp-withered-saplings",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp"
+    }
+  },
+  "event": "interact",
+  "scriptId": "xerneas-saplings-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.xerneas"
+    },
+    {
+      "setFlag": "world.xerneas.saplings-read"
+    }
+  ]
+}

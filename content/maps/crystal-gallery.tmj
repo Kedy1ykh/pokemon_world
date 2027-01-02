@@ -10961,6 +10961,44 @@
           "x": 272,
           "y": 192,
           "id": 153
+        },
+        {
+          "id": 154,
+          "name": "crystal-gallery-cell-cache",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 288,
+          "y": 192,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Crystal Gallery shelf cache"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-crystal-gallery-cache"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -10971,7 +11009,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 154,
+  "nextobjectid": 155,
   "orientation": "orthogonal",
   "properties": [
     {

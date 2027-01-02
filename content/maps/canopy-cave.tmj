@@ -8086,6 +8086,191 @@
           "width": 16,
           "x": 688,
           "y": 16
+        },
+        {
+          "id": 75,
+          "name": "canopy-cave-root-garden-bowl",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 160,
+          "y": 160,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Root-garden root-bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "xerneas-root-token"
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "name": "canopy-cave-root-garden-bloomed",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 176,
+          "y": 160,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The root-garden blooms"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.xerneas.root-bloomed"
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "name": "canopy-cave-rootheart-entrance",
+          "type": "transition",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 192,
+          "y": 160,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "canopy-cave-rootheart"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "rootheart-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Rootheart"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.xerneas.rootheart-open"
+            }
+          ]
+        },
+        {
+          "id": 78,
+          "name": "canopy-cave-rootheart-exit",
+          "type": "spawn",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 208,
+          "y": 160,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "canopy-cave-rootheart-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 79,
+          "name": "canopy-cave-turned-steadied",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 192,
+          "y": 176,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The groves and terraces bloom"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.xerneas.turning-steadied"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -8096,7 +8281,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 75,
+  "nextobjectid": 80,
   "orientation": "orthogonal",
   "properties": [
     {

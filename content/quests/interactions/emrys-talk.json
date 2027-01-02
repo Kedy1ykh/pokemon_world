@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.silvally.beast-watcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.zygarde"
+    },
+    {
+      "setFlag": "world.zygarde.cell-watcher-heard"
     }
   ]
 }

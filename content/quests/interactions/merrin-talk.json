@@ -27,6 +27,12 @@
     },
     {
       "setFlag": "world.zarude.orchard-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.xerneas"
+    },
+    {
+      "setFlag": "world.xerneas.grove-keeper-heard"
     }
   ]
 }

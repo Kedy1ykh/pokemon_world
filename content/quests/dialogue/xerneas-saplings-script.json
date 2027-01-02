@@ -1,0 +1,17 @@
+{
+  "id": "xerneas-saplings-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three saplings wither in a ring at the terrace edge, their leaves browned from the top down."
+        },
+        {
+          "kind": "line",
+          "text": "The Turning-stone beside them reads: a life withheld is a life unmade."
+        }
+      ]
+    }
+  ]
+}

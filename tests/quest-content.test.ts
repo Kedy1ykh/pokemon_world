@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 111,
-        cast: 107,
-        flags: 2206,
-        dialogue: 1062,
+        quests: 114,
+        cast: 108,
+        flags: 2285,
+        dialogue: 1096,
         discoveries: 42,
-        interactions: 1280,
+        interactions: 1314,
       },
     });
   });
@@ -1191,6 +1191,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.kubfu.three-breaths',
       'legendary.kubfu.cubs-trail',
       'legendary.kubfu.deliver-scroll',
+      'legendary.xerneas.rootheart-planting',
+      'legendary.xerneas.turning-read',
+      'legendary.yveltal.three-borrowed-years',
+      'legendary.yveltal.last-lantern-wake',
+      'legendary.yveltal.sea-wall-drains',
+      'legendary.zygarde.three-cell-caches',
+      'legendary.zygarde.ordering-count',
+      'legendary.zygarde.flooded-verdict',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1386,6 +1394,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.kubfu.three-breaths', 'legendary.kubfu', 'M3'],
       ['legendary.kubfu.cubs-trail', 'legendary.kubfu', 'M3'],
       ['legendary.kubfu.deliver-scroll', 'legendary.kubfu', 'M3'],
+      ['legendary.xerneas.rootheart-planting', 'legendary.xerneas', 'M3'],
+      ['legendary.xerneas.turning-read', 'legendary.xerneas', 'M3'],
+      ['legendary.yveltal.three-borrowed-years', 'legendary.yveltal', 'M3'],
+      ['legendary.yveltal.last-lantern-wake', 'legendary.yveltal', 'M3'],
+      ['legendary.yveltal.sea-wall-drains', 'legendary.yveltal', 'M3'],
+      ['legendary.zygarde.three-cell-caches', 'legendary.zygarde', 'M3'],
+      ['legendary.zygarde.ordering-count', 'legendary.zygarde', 'M3'],
+      ['legendary.zygarde.flooded-verdict', 'legendary.zygarde', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

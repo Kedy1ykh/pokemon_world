@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-wake-ebb-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.yveltal.wake-ebb-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ebb Year-Reed sinks into the cocoon. One grief-lamp goes dark and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cocoon rejects the wake out of tide order. All three lamps relight and the wake resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-vent-order",
+  "target": {
+    "kind": "object",
+    "objectId": "underground-lake-vent-order",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "flooded-verdict"
+  },
+  "handlerId": "legendary.zygarde.flooded-verdict",
+  "scriptId": "zygarde-vent-order-script"
+}

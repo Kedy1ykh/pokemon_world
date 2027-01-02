@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-balance-loss",
+  "target": {
+    "kind": "object",
+    "objectId": "underground-lake-balance-loss",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "ordering-count"
+  },
+  "handlerId": "legendary.zygarde.ordering-count",
+  "scriptId": "zygarde-balance-loss-script"
+}

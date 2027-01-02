@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-wake-ebb",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-grief-lamp-ebb",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "last-lantern-wake"
+  },
+  "handlerId": "legendary.yveltal.last-lantern-wake",
+  "scriptId": "yveltal-wake-ebb-script"
+}

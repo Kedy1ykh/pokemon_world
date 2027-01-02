@@ -1,0 +1,21 @@
+{
+  "id": "xerneas-turning-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "terraced-camp-turning-stone",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp"
+    }
+  },
+  "event": "interact",
+  "scriptId": "xerneas-turning-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.xerneas"
+    },
+    {
+      "setFlag": "world.xerneas.turning-stone-read"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-drain-slack",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-drain-slack",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "sea-wall-drains"
+  },
+  "handlerId": "legendary.yveltal.sea-wall-drains",
+  "scriptId": "yveltal-drain-slack-script"
+}

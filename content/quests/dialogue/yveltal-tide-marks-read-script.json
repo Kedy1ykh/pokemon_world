@@ -1,0 +1,17 @@
+{
+  "id": "yveltal-tide-marks-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Tide-marks are cut into the sea-wall stones: ebb, then slack, then flood."
+        },
+        {
+          "kind": "line",
+          "text": "The old wake custom follows the water out and back."
+        }
+      ]
+    }
+  ]
+}

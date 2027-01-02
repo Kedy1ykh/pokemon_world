@@ -1,0 +1,30 @@
+{
+  "id": "xerneas-dial-life-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.xerneas.dial-life-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.xerneas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The life hand settles where the grove marks showed. The dial hums and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The life hand slips and the dial resets. All three hands fall back."
+        }
+      ]
+    }
+  ]
+}

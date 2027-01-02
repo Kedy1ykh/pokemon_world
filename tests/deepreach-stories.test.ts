@@ -355,6 +355,10 @@ describe('The Tremor Log (Deepreach Request)', () => {
         status: 'active',
         beatId: 'beast-killer-station',
       },
+      'legendary.zygarde': {
+        status: 'active',
+        beatId: 'quiet-cells',
+      },
     });
     expect(state.save?.flags).not.toContain(
       'world.deepreach.tremor-log-filed',

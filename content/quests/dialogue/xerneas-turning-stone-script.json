@@ -1,0 +1,17 @@
+{
+  "id": "xerneas-turning-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Turning-stone is warm on one face and cold on the other."
+        },
+        {
+          "kind": "line",
+          "text": "Its worn marks name three dormant groves: the terraced orchard, the mist-grove, and the root-garden."
+        }
+      ]
+    }
+  ]
+}
