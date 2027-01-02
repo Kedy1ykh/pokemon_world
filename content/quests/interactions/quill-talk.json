@@ -45,6 +45,12 @@
     },
     {
       "setFlag": "world.arceus.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.necrozma"
+    },
+    {
+      "setFlag": "world.necrozma.epigrapher-heard"
     }
   ]
 }

@@ -1,0 +1,176 @@
+{
+  "id": "mythical.magearna",
+  "kind": "legendary-mythical",
+  "speciesId": "magearna",
+  "title": "The Soul-Heart Winding",
+  "journal": {
+    "lead": "The lock-keeper says the old gate has never opened in living memory, though the lock-works still tick now and then. Three empty mounts stand around a strange automaton, and a winding key hangs beside them."
+  },
+  "leads": [
+    {
+      "id": "lock-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "fenwick-talk"
+      }
+    },
+    {
+      "id": "lock-gate-and-empty-mounts",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "magearna-sunken-lock-gate"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "locks-sleeping-keeper",
+      "role": "lead",
+      "title": "The Lock's Sleeping Keeper",
+      "goal": "Learn why the Sunken Lock's gate has held shut and the automaton has gone silent.",
+      "objectives": [
+        {
+          "id": "hear-lock-keeper",
+          "text": "Hear the lock-keeper's account",
+          "doneWhen": {
+            "flag": "world.magearna.lock-keeper-heard"
+          }
+        },
+        {
+          "id": "read-gate-and-empty-mounts",
+          "text": "Examine the sunken lock gate and the three empty clockwork mounts",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.magearna.lock-gate-read",
+                "world.magearna.mount-gear-read",
+                "world.magearna.mount-spring-read",
+                "world.magearna.mount-core-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.magearna.lock-gate-read",
+              "world.magearna.mount-gear-read",
+              "world.magearna.mount-spring-read",
+              "world.magearna.mount-core-read"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.magearna.lock-works-open"
+        }
+      ]
+    },
+    {
+      "id": "three-clockwork-hearts",
+      "role": "trial",
+      "title": "The Three Clockwork Hearts",
+      "goal": "Recover the three clockwork hearts and learn the winding order.",
+      "objectives": [
+        {
+          "id": "recover-clockwork-hearts",
+          "text": "Take the gear-heart, spring-heart, and core-heart in the winding order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.magearna.heart-gear-held",
+                "mythical.magearna.heart-spring-held",
+                "mythical.magearna.heart-core-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.magearna.heart-gear-held",
+              "mythical.magearna.heart-spring-held",
+              "mythical.magearna.heart-core-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "soul-heart-winding",
+      "role": "trial",
+      "title": "The Soul-Heart Winding",
+      "goal": "Wind the three clockwork hearts into Magearna's chest in the winding order.",
+      "signatureId": "mythical.magearna.soul-heart-winding",
+      "objectives": [
+        {
+          "id": "wind-the-clockwork-hearts",
+          "text": "Wind the three clockwork hearts into the chest in the winding order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.magearna.wind-gear-held",
+                "mythical.magearna.wind-spring-held",
+                "mythical.magearna.wind-core-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.magearna.wind-gear-held",
+              "mythical.magearna.wind-spring-held",
+              "mythical.magearna.wind-core-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.magearna.soul-heart-restored"
+        },
+        {
+          "setFlag": "mythical.magearna.lock-gate-open"
+        }
+      ]
+    },
+    {
+      "id": "lock-works",
+      "role": "confrontation",
+      "title": "The Lock-Works",
+      "goal": "Meet and capture Magearna in the Lock-Works.",
+      "objectives": [
+        {
+          "id": "capture-magearna",
+          "text": "Capture Magearna",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "magearna",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "magearna"
+          }
+        },
+        {
+          "setFlag": "mythical.magearna.clocks-running"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "magearna",
+    "site": {
+      "lairId": "sunken-lock-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

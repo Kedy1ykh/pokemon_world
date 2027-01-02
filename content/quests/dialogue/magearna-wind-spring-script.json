@@ -1,0 +1,30 @@
+{
+  "id": "magearna-wind-spring-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.magearna.wind-spring-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.magearna"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spring-heart winds in; another memory returns and the gate lifts again."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spring-heart slips out of turn and the winding resets."
+        }
+      ]
+    }
+  ]
+}

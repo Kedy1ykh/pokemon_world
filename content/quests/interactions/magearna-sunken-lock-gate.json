@@ -1,0 +1,21 @@
+{
+  "id": "magearna-sunken-lock-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "magearna-sunken-lock-gate",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "interact",
+  "scriptId": "magearna-sunken-lock-gate-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.magearna"
+    },
+    {
+      "setFlag": "world.magearna.lock-gate-read"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "necrozma-prism-shelf",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-prism-shelf",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.necrozma",
+    "status": "active",
+    "beatId": "three-light-shards"
+  },
+  "handlerId": "legendary.necrozma.prism-wound",
+  "scriptId": "necrozma-prism-shelf-script"
+}

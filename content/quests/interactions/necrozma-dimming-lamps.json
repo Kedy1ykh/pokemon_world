@@ -1,0 +1,18 @@
+{
+  "id": "necrozma-dimming-lamps",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-dimming-lamps",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "necrozma-dimming-lamps-script",
+  "effects": [
+    {
+      "setFlag": "world.necrozma.dimming-lamps-read"
+    }
+  ]
+}

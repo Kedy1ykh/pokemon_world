@@ -1,0 +1,30 @@
+{
+  "id": "magearna-wind-gear-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.magearna.wind-gear-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.magearna"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gear-heart winds into Magearna's chest; a fragment of its remembered soul returns and the lock gate lifts a hand's width."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gear-heart slips out of turn and the winding resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "magearna-chamber-gear-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.magearna.heart-gear-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.magearna"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gear-heart chamber yields its heart. Its winding-mark is the first step of the order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gear-heart chamber refuses the hand out of turn and the heart settles back."
+        }
+      ]
+    }
+  ]
+}

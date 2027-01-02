@@ -1,0 +1,19 @@
+{
+  "id": "necrozma-sun-lamp",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-sun-lamp",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.necrozma",
+    "status": "active",
+    "beatId": "three-light-shards"
+  },
+  "handlerId": "legendary.necrozma.prism-wound",
+  "scriptId": "necrozma-sun-lamp-script"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-gate-sun-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.gate-sun-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second light-shard seats; a second pod-path opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The light-gate rejects the second shard out of turn and its path closes."
+        }
+      ]
+    }
+  ]
+}

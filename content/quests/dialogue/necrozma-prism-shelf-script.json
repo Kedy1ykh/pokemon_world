@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-prism-shelf-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.shard-crystal-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The prism shelf gives up the first light-shard. Its mark is the first debt in the Ledger's order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The prism shelf resists the hand out of turn and the shard sinks back."
+        }
+      ]
+    }
+  ]
+}
