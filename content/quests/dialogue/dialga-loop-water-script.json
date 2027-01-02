@@ -1,0 +1,30 @@
+{
+  "id": "dialga-loop-water-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.loop-water-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You catch the water drop at the hour-stone. The noon stutters, and the next loop carries the change forward."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You skip a step. The noon resets, the drop, the bell, and the shadow's edge waiting again."
+        }
+      ]
+    }
+  ]
+}

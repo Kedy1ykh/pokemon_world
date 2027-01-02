@@ -1,0 +1,13 @@
+{
+  "id": "regigigas-seal-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seven-eye seal at Snowbound Ruins is dark. Seven lamp-niches ring the chamber, and three empty base sockets wait beneath them."
+        }
+      ]
+    }
+  ]
+}

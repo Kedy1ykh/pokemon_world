@@ -1,0 +1,189 @@
+{
+  "id": "legendary.giratina",
+  "kind": "legendary-mythical",
+  "speciesId": "giratina",
+  "title": "The Mirror Step",
+  "journal": {
+    "lead": "The epigrapher says the Written Stair's shadows have been moving before the walkers, and the Brass Spire's shadow is upside down. Three mirror-cracks at the stair's foot reflect a stair that is not there."
+  },
+  "leads": [
+    {
+      "id": "epigrapher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "brass-shadow",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "giratina-brass-shadow"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "wrong-shadow",
+      "role": "lead",
+      "title": "The Wrong Shadow",
+      "goal": "Learn why the Written Stair's shadows move before their walkers.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the Wayfarer Ruins dig-camp epigrapher",
+          "doneWhen": {
+            "flag": "world.giratina.epigrapher-heard"
+          }
+        },
+        {
+          "id": "read-stair-foot",
+          "text": "Examine the Brass Spire's inverted shadow and the three mirror-cracks at the Written Stair's foot, and take the mirror-shard",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.giratina.brass-shadow-read",
+                "world.giratina.mirror-crack-1-read",
+                "world.giratina.mirror-crack-2-read",
+                "world.giratina.mirror-crack-3-read",
+                "world.giratina.mirror-shard"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.giratina.brass-shadow-read",
+              "world.giratina.mirror-crack-1-read",
+              "world.giratina.mirror-crack-2-read",
+              "world.giratina.mirror-crack-3-read",
+              "world.giratina.mirror-shard"
+            ],
+            "target": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "reverse-stair",
+      "role": "trial",
+      "title": "The Reverse Stair",
+      "goal": "Hold the mirror-shard to the summit altar's reflection.",
+      "objectives": [
+        {
+          "id": "open-reflection",
+          "text": "Hold the mirror-shard to the Written Stair's summit altar and step through the reflection",
+          "doneWhen": {
+            "flag": "legendary.giratina.inverse-entered"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.giratina.reverse-stair-mapped"
+        }
+      ]
+    },
+    {
+      "id": "mirror-step",
+      "role": "trial",
+      "signatureId": "legendary.giratina.mirror-step",
+      "title": "The Mirror Step",
+      "goal": "Climb the mirrored stair and repair the three cracks.",
+      "objectives": [
+        {
+          "id": "repair-cracks",
+          "text": "Cross the three cracks in the reflection's direction and repair each with the shard's light",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.giratina.crack-1-held",
+                "legendary.giratina.crack-2-held",
+                "legendary.giratina.crack-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.giratina.crack-1-held",
+              "legendary.giratina.crack-2-held",
+              "legendary.giratina.crack-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.giratina.mirror-stair-repaired"
+        }
+      ]
+    },
+    {
+      "id": "anti-altar",
+      "role": "trial",
+      "title": "The Anti-Altar",
+      "goal": "Set the mirror-shard in the anti-altar's socket to steady the reflection.",
+      "objectives": [
+        {
+          "id": "set-anti-altar",
+          "text": "Set the mirror-shard in the Reverse Side's anti-altar socket",
+          "doneWhen": {
+            "flag": "legendary.giratina.anti-altar-set"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.giratina.reverse-side-open"
+        }
+      ]
+    },
+    {
+      "id": "reverse-side",
+      "role": "confrontation",
+      "title": "The Reverse Side",
+      "goal": "Enter the Reverse Side and capture Giratina.",
+      "objectives": [
+        {
+          "id": "capture-giratina",
+          "text": "Capture Giratina",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "giratina",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "giratina"
+          }
+        },
+        {
+          "grantItem": {
+            "itemId": "griseous-core",
+            "quantity": 1
+          }
+        },
+        {
+          "recordDiscovery": "first-egg-antimatter-stanza"
+        },
+        {
+          "setFlag": "legendary.giratina.shadows-returned"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "giratina",
+    "site": {
+      "seamLayer": "inverse"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "legendary.mesprit",
+  "kind": "legendary-mythical",
+  "speciesId": "mesprit",
+  "title": "The Roaming Heart",
+  "journal": {
+    "lead": "The fen-warden says the hamlet has stopped feeling the rains, and Mesprit has not slept at the sinkhole since. Three feeling-bowls sit dry on the rim, and the reeds point into the bog."
+  },
+  "leads": [
+    {
+      "id": "flat-fen-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "sedge-talk"
+      }
+    },
+    {
+      "id": "flat-fen-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "mesprit-feeling-bowl-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "flat-fen",
+      "role": "lead",
+      "title": "The Flat Fen",
+      "goal": "Learn why the fen around the Bog Sinkhole has gone numb.",
+      "objectives": [
+        {
+          "id": "hear-fen-warden",
+          "text": "Hear the Stilt Hamlet fen-warden",
+          "doneWhen": {
+            "flag": "world.mesprit.fen-warden-heard"
+          }
+        },
+        {
+          "id": "read-the-rim",
+          "text": "Examine the three dried feeling-bowls and Mesprit's empty seat at the Bog Sinkhole rim",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.mesprit.feeling-bowl.1",
+                "world.mesprit.feeling-bowl.2",
+                "world.mesprit.feeling-bowl.3",
+                "world.mesprit.empty-seat-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.mesprit.feeling-bowl.1",
+              "world.mesprit.feeling-bowl.2",
+              "world.mesprit.feeling-bowl.3",
+              "world.mesprit.empty-seat-read"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.mesprit.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "three-feelings",
+      "role": "trial",
+      "title": "The Three Feelings",
+      "goal": "Restore joy, sorrow, and pain at the three feeling-sites.",
+      "objectives": [
+        {
+          "id": "restore-three-feelings",
+          "text": "Restore joy at the stilt hamlet, sorrow at the Sunken Lock's old ford, and pain at the Bog Sinkhole's reed-bed",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.mesprit.joy-feeling",
+                "legendary.mesprit.sorrow-feeling",
+                "legendary.mesprit.pain-feeling"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.mesprit.joy-feeling",
+              "legendary.mesprit.sorrow-feeling",
+              "legendary.mesprit.pain-feeling"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "roaming-heart",
+      "role": "trial",
+      "signatureId": "legendary.mesprit.roaming-heart",
+      "title": "The Roaming Heart",
+      "goal": "Follow the lit path through the bog without chasing Mesprit's trace.",
+      "objectives": [
+        {
+          "id": "walk-the-lit-path",
+          "text": "Walk the lit path to the sinkhole's heart",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.mesprit.path-1-held",
+                "legendary.mesprit.path-2-held",
+                "legendary.mesprit.path-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.mesprit.path-1-held",
+              "legendary.mesprit.path-2-held",
+              "legendary.mesprit.path-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.mesprit.path-walked"
+        },
+        {
+          "setFlag": "legendary.mesprit.feeling-pool-revealed"
+        }
+      ]
+    },
+    {
+      "id": "hearts-door",
+      "role": "trial",
+      "title": "The Heart's Door",
+      "goal": "Open the Feeling Pool's door without keeping a feeling.",
+      "objectives": [
+        {
+          "id": "set-three-locks",
+          "text": "Set the three feeling-bowls in the door's locks in the order the reeds show",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.mesprit.lock-1-held",
+                "legendary.mesprit.lock-2-held",
+                "legendary.mesprit.lock-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.mesprit.lock-1-held",
+              "legendary.mesprit.lock-2-held",
+              "legendary.mesprit.lock-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.mesprit.lair-open"
+        }
+      ]
+    },
+    {
+      "id": "feeling-pool",
+      "role": "confrontation",
+      "title": "The Feeling Pool",
+      "goal": "Meet and capture Mesprit in the Feeling Pool.",
+      "objectives": [
+        {
+          "id": "capture-mesprit",
+          "text": "Capture Mesprit",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "mesprit",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "mesprit"
+          }
+        },
+        {
+          "setFlag": "legendary.mesprit.fen-feels-again"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "recordDiscovery": "first-egg-emotion"
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "mesprit",
+    "site": {
+      "lairId": "bog-sinkhole-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

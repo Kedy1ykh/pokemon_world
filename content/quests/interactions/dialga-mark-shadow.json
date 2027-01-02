@@ -1,0 +1,19 @@
+{
+  "id": "dialga-mark-shadow",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-mark-shadow",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.dialga",
+    "status": "active",
+    "beatId": "three-changing-marks"
+  },
+  "scriptId": "dialga-mark-shadow-script",
+  "handlerId": "legendary.dialga.repeating-noon"
+}

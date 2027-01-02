@@ -1,0 +1,18 @@
+{
+  "id": "azelf-stepping-stone-3",
+  "target": {
+    "kind": "object",
+    "objectId": "azelf-stepping-stone-3",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.azelf",
+    "status": "active",
+    "beatId": "still-lake"
+  },
+  "scriptId": "azelf-stepping-stone-3-script"
+}

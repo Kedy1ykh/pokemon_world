@@ -1,0 +1,19 @@
+{
+  "id": "dialga-loop-water",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-loop-water",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.dialga",
+    "status": "active",
+    "beatId": "repeating-noon"
+  },
+  "scriptId": "dialga-loop-water-script",
+  "handlerId": "legendary.dialga.repeating-noon"
+}

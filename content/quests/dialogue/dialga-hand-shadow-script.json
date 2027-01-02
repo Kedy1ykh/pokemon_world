@@ -1,0 +1,30 @@
+{
+  "id": "dialga-hand-shadow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.hand-shadow-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shadow's hand settles first. The first second begins to turn."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hands spring back. The hour-stone reads: set them in reverse — the shadow, the bell, the drop."
+        }
+      ]
+    }
+  ]
+}

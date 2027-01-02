@@ -1,0 +1,30 @@
+{
+  "id": "dialga-loop-shadow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.loop-shadow-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step into the shadow's edge on the beat. The third loop closes, and the Hourglass stands open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You skip a step. The noon resets, the drop, the bell, and the shadow's edge waiting again."
+        }
+      ]
+    }
+  ]
+}

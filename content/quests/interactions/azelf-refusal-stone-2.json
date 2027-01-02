@@ -1,0 +1,18 @@
+{
+  "id": "azelf-refusal-stone-2",
+  "target": {
+    "kind": "object",
+    "objectId": "azelf-refusal-stone-2",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "scriptId": "azelf-refusal-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.azelf.refusal-stone.2"
+    }
+  ]
+}

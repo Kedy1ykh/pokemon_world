@@ -1,0 +1,19 @@
+{
+  "id": "dialga-hand-shadow",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-hand-shadow",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "seam-rift-hourglass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.dialga",
+    "status": "active",
+    "beatId": "first-second"
+  },
+  "scriptId": "dialga-hand-shadow-script",
+  "handlerId": "legendary.dialga.repeating-noon"
+}

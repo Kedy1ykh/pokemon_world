@@ -6,5 +6,9 @@
   },
   "event": "interact",
   "scriptId": "hedda-talk-script",
-  "effects": [{ "discoverQuest": "side.naming-the-winter" }]
+  "effects": [
+    { "discoverQuest": "side.naming-the-winter" },
+    { "discoverQuest": "legendary.uxie" },
+    { "setFlag": "world.uxie.memory-keeper-heard" }
+  ]
 }

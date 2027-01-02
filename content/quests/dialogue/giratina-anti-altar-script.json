@@ -1,0 +1,31 @@
+{
+  "id": "giratina-anti-altar-script",
+  "variants": [
+    {
+      "id": "anti-altar-set",
+      "condition": {
+        "flag": "legendary.giratina.anti-altar-set"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.giratina"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the mirror-shard in the anti-altar's socket. The reflection of the Written Stair steadies, and the Reverse Side's door opens."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The anti-altar's socket is empty."
+        }
+      ]
+    }
+  ]
+}
