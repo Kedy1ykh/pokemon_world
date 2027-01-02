@@ -1,0 +1,30 @@
+{
+  "id": "registeel-plate-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.registeel.plate-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third hammer-plate rings. The iron giant's figure wakes, and its metal settles into the walls and holds the shaft."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wrong strike rings through the shaft; the plates reset."
+        }
+      ]
+    }
+  ]
+}

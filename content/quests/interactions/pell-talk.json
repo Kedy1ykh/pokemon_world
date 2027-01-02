@@ -12,6 +12,12 @@
     },
     {
       "setFlag": "world.glastrier.ice-festival-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.regice"
+    },
+    {
+      "setFlag": "world.regice.keeper-heard"
     }
   ]
 }

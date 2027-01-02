@@ -10986,6 +10986,343 @@
         },
         {
           "height": 16,
+          "name": "ice-caves-melt-vein-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first melt-vein slab"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-melt-vein-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 128,
+          "id": 156
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-melt-vein-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second melt-vein slab"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-melt-vein-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 192,
+          "id": 157
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-melt-vein-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third melt-vein slab"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-melt-vein-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 208,
+          "id": 158
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-outflow-channel-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The high outflow channel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-outflow-channel-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 112,
+          "id": 159
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-outflow-channel-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The low outflow channel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-outflow-channel-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 128,
+          "id": 160
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-outflow-channel-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The deep outflow channel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-outflow-channel-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 144,
+          "id": 161
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-cold-socket",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The vent's cold-socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-cold-socket"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 112,
+          "id": 162
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-everlasting-heart-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "ice-caves-everlasting-heart"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "everlasting-heart-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Everlasting Heart"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.regice.seal-released"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 96,
+          "id": 163
+        },
+        {
+          "height": 16,
+          "name": "ice-caves-everlasting-heart-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "ice-caves-everlasting-heart-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 96,
+          "id": 164
+        },
+        {
+          "height": 16,
           "name": "glastrier-locked-lake",
           "properties": [
             {
@@ -11020,7 +11357,7 @@
           "width": 16,
           "x": 320,
           "y": 352,
-          "id": 156
+          "id": 165
         },
         {
           "height": 16,
@@ -11058,7 +11395,7 @@
           "width": 16,
           "x": 384,
           "y": 352,
-          "id": 157
+          "id": 166
         },
         {
           "height": 16,
@@ -11096,7 +11433,7 @@
           "width": 16,
           "x": 448,
           "y": 352,
-          "id": 158
+          "id": 167
         },
         {
           "height": 16,
@@ -11134,7 +11471,7 @@
           "width": 16,
           "x": 224,
           "y": 480,
-          "id": 159
+          "id": 168
         },
         {
           "height": 16,
@@ -11172,7 +11509,7 @@
           "width": 16,
           "x": 288,
           "y": 480,
-          "id": 160
+          "id": 169
         },
         {
           "height": 16,
@@ -11210,7 +11547,7 @@
           "width": 16,
           "x": 352,
           "y": 480,
-          "id": 161
+          "id": 170
         },
         {
           "height": 16,
@@ -11248,7 +11585,7 @@
           "width": 16,
           "x": 416,
           "y": 480,
-          "id": 162
+          "id": 171
         },
         {
           "height": 16,
@@ -11286,7 +11623,7 @@
           "width": 16,
           "x": 480,
           "y": 480,
-          "id": 163
+          "id": 172
         },
         {
           "height": 16,
@@ -11324,7 +11661,7 @@
           "width": 16,
           "x": 544,
           "y": 480,
-          "id": 164
+          "id": 173
         },
         {
           "height": 16,
@@ -11362,7 +11699,7 @@
           "width": 16,
           "x": 608,
           "y": 480,
-          "id": 165
+          "id": 174
         },
         {
           "height": 16,
@@ -11400,7 +11737,7 @@
           "width": 16,
           "x": 672,
           "y": 480,
-          "id": 166
+          "id": 175
         },
         {
           "height": 16,
@@ -11438,7 +11775,7 @@
           "width": 16,
           "x": 512,
           "y": 96,
-          "id": 167
+          "id": 176
         },
         {
           "height": 16,
@@ -11481,7 +11818,7 @@
           "width": 16,
           "x": 544,
           "y": 96,
-          "id": 168
+          "id": 177
         },
         {
           "height": 16,
@@ -11509,7 +11846,7 @@
           "width": 16,
           "x": 560,
           "y": 96,
-          "id": 169
+          "id": 178
         }
       ],
       "opacity": 1,
@@ -11520,7 +11857,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 170,
+  "nextobjectid": 179,
   "orientation": "orthogonal",
   "properties": [
     {

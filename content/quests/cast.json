@@ -671,6 +671,20 @@
       "overworldSpriteRow": 4
     },
     {
+      "id": "sunscar-tomb-keeper",
+      "name": "Sunscar tomb-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "sunscar-tomb-keeper-talk-script"
+    },
+    {
+      "id": "harbor-warden",
+      "name": "Harborline harbor-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harbor-warden-talk-script"
+    },
+    {
       "id": "frostveil-night-watch",
       "name": "Frostveil night-watch",
       "kind": "one-off",

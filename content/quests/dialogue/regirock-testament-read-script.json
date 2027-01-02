@@ -1,0 +1,36 @@
+{
+  "id": "regirock-testament-read-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.regirock.testament-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The rubbing matches the chamber wall. The Sun-Tombs' stanza reads: the borrowed stone returns to the borrower; the heartless body keeps the age."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Wayfarers keyed the seal to the giant's own body. The Sun-Tombs' door will open now."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone rubbing is blank to the chamber light; there is nothing to read yet."
+        }
+      ]
+    }
+  ]
+}

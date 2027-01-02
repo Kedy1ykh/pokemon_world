@@ -368,9 +368,13 @@ describe('Cinder Caldera maps and sites', () => {
         lairId,
       ).toEqual([]);
       for (const object of wild.objects) {
-        if (object.kind === 'transition') {
-          expect(object.visibleWhenFlag, object.id).toBeUndefined();
-        }
+        if (object.kind !== 'transition') continue;
+        if (object.visibleWhenFlag === undefined) continue;
+        // A legendary/mythical confrontation room may be sealed by its own
+        // quest; the zone's lairs are not gated by a field ability.
+        expect(object.visibleWhenFlag, object.id).toMatch(
+          /^(?:legendary|mythical)\./,
+        );
       }
     }
   });

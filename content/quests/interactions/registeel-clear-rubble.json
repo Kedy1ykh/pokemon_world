@@ -1,0 +1,19 @@
+{
+  "id": "registeel-clear-rubble",
+  "target": {
+    "kind": "object",
+    "objectId": "spoil-mines-clear-rubble",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.registeel",
+    "status": "active",
+    "beatId": "ringing-shaft"
+  },
+  "handlerId": "legendary.registeel.ringing-shaft",
+  "scriptId": "registeel-clear-rubble-script"
+}

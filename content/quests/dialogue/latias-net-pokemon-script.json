@@ -1,0 +1,34 @@
+{
+  "id": "latias-net-pokemon-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.latias.pokemon-freed"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trapped harbor Pokémon dart free of the net."
+        },
+        {
+          "kind": "line",
+          "text": "A masked girl presses a single glass-like down into your hand and vanishes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Harbor Pokémon are still tangled in the net."
+        }
+      ]
+    }
+  ]
+}

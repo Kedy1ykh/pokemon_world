@@ -1,0 +1,19 @@
+{
+  "id": "regirock-testament-read",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-regirock-stanza",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regirock",
+    "status": "active",
+    "beatId": "testament-read"
+  },
+  "handlerId": "legendary.regirock.testament-read",
+  "scriptId": "regirock-testament-read-script"
+}

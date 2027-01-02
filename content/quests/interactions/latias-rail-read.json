@@ -1,0 +1,21 @@
+{
+  "id": "latias-rail-read",
+  "target": {
+    "kind": "object",
+    "objectId": "market-port-torn-net",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "scriptId": "latias-rail-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.latias"
+    },
+    {
+      "setFlag": "world.latias.rail-read"
+    }
+  ]
+}

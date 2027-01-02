@@ -1,0 +1,30 @@
+{
+  "id": "registeel-free-miners-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.registeel.miners-freed"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trapped shift-gang climbs free, coughing dust. Behind them the sealed door shows three hammer-plates and the old forge rhythm carved beside them."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trapped miners call from behind the rubble; the way is not clear."
+        }
+      ]
+    }
+  ]
+}
