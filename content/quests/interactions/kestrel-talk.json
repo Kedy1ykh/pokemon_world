@@ -15,6 +15,18 @@
     },
     {
       "setFlag": "world.urshifu.dojo-master-heard"
+    },
+    {
+      "discoverQuest": "legendary.zamazenta"
+    },
+    {
+      "setFlag": "world.zamazenta.gate-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.kubfu"
+    },
+    {
+      "setFlag": "world.kubfu.dojo-master-heard"
     }
   ]
 }

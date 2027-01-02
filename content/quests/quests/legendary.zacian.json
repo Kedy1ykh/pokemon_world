@@ -1,0 +1,225 @@
+{
+  "id": "legendary.zacian",
+  "kind": "legendary-mythical",
+  "speciesId": "zacian",
+  "title": "The Empty Plinth",
+  "journal": {
+    "lead": "The weald-warden says the old sword-shrine at the Tanglefall has begun to whisper since the night-mist came back, and the wolf's statue no longer stands on its plinth. Three illusion-marks ring the weald's edge, and two heirs of the old Crown-wards each claim the right to wake it."
+  },
+  "leads": [
+    {
+      "id": "weald-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "thistle-talk"
+      }
+    },
+    {
+      "id": "empty-plinth",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "zacian-empty-plinth"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "empty-plinth",
+      "role": "lead",
+      "title": "The Empty Plinth",
+      "goal": "Learn why the Tanglefall's weald has woken and the night-mist returned.",
+      "objectives": [
+        {
+          "id": "hear-weald-warden",
+          "text": "Hear the Tanglefall weald-warden",
+          "doneWhen": {
+            "flag": "world.zacian.weald-warden-heard"
+          }
+        },
+        {
+          "id": "read-the-weald-signs",
+          "text": "Examine the empty sword-statue plinth, the sword-mark on the altar, and the three illusion-marks at the weald's edge",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zacian.empty-plinth-read",
+                "world.zacian.altar-mark-read",
+                "world.zacian.illusion-marks-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zacian.empty-plinth-read",
+              "world.zacian.altar-mark-read",
+              "world.zacian.illusion-marks-read"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "hear-the-heirs-claims",
+          "text": "Hear the Sword-heir's claim and the Shield-heir's counter-claim",
+          "doneWhen": {
+            "flag": "world.arc.crown-wards.claim-heard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-illusion-marks",
+      "role": "trial",
+      "title": "The Three Illusion-Marks",
+      "goal": "Learn the weald's threefold test and the order of the mist.",
+      "objectives": [
+        {
+          "id": "take-the-three-weald-tokens",
+          "text": "Read the three illusion-marks at the mist-veils and take each weald-token in the test order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zacian.illusion-mark-first-held",
+                "legendary.zacian.illusion-mark-second-held",
+                "legendary.zacian.illusion-mark-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zacian.illusion-mark-first-held",
+              "legendary.zacian.illusion-mark-second-held",
+              "legendary.zacian.illusion-mark-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zacian.test-order-learned"
+        }
+      ]
+    },
+    {
+      "id": "heirs-quarrel",
+      "role": "trial",
+      "title": "The Heirs' Quarrel",
+      "goal": "Bring both heirs to the weald before the mist closes.",
+      "objectives": [
+        {
+          "id": "bring-the-heirs-to-the-weald",
+          "text": "Bring the Sword-heir and the Shield-heir to the weald's edge, hear each claim, and show them the star-wind and the night-mist",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zacian.sword-heir-stands",
+                "world.zacian.shield-heir-stands",
+                "world.zacian.weald-threat-shown"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zacian.sword-heir-stands",
+              "world.zacian.shield-heir-stands",
+              "world.zacian.weald-threat-shown"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zacian.weald-path-open"
+        }
+      ]
+    },
+    {
+      "id": "weald-of-illusions",
+      "role": "trial",
+      "title": "The Weald of Illusions",
+      "goal": "Pass the weald's three illusions and reach the true altar.",
+      "objectives": [
+        {
+          "id": "pass-the-three-illusions",
+          "text": "Choose the selfless answer at each of the weald's three illusion-courts",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zacian.illusion-court-first-held",
+                "legendary.zacian.illusion-court-second-held",
+                "legendary.zacian.illusion-court-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zacian.illusion-court-first-held",
+              "legendary.zacian.illusion-court-second-held",
+              "legendary.zacian.illusion-court-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.zacian.weald-of-illusions",
+      "effects": [
+        {
+          "setFlag": "legendary.zacian.weald-of-illusions"
+        },
+        {
+          "setFlag": "legendary.zacian.mist-dispelled"
+        },
+        {
+          "setFlag": "legendary.zacian.true-altar-open"
+        }
+      ]
+    },
+    {
+      "id": "slumbering-sword",
+      "role": "confrontation",
+      "title": "The Slumbering Sword",
+      "goal": "Meet and capture Zacian at the true altar.",
+      "objectives": [
+        {
+          "id": "capture-zacian",
+          "text": "Capture Zacian",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "zacian",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "zacian"
+          }
+        },
+        {
+          "setFlag": "legendary.zacian.night-mist-breaks"
+        },
+        {
+          "grantItem": {
+            "itemId": "rusted-sword",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zacian",
+    "site": {
+      "lairId": "tanglefall-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

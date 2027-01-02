@@ -1,0 +1,21 @@
+{
+  "id": "eternatus-ring-wells",
+  "target": {
+    "kind": "object",
+    "objectId": "eternatus-ring-wells",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "eternatus-ring-wells-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.eternatus"
+    },
+    {
+      "setFlag": "world.eternatus.ring-wells-read"
+    }
+  ]
+}

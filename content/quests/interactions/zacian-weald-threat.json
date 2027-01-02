@@ -1,0 +1,23 @@
+{
+  "id": "zacian-weald-threat",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-weald-threat",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zacian",
+    "status": "active",
+    "beatId": "heirs-quarrel"
+  },
+  "scriptId": "zacian-weald-threat-script",
+  "effects": [
+    {
+      "setFlag": "world.zacian.weald-threat-shown"
+    }
+  ]
+}

@@ -767,6 +767,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "rival-school-master-talk-script"
+    },
+    {
+      "id": "meteor-field-star-prospector",
+      "name": "Meteor Field star-prospector",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meteor-field-star-prospector-talk-script"
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "id": "zacian-illusion-court-third",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-illusion-court-third",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zacian",
+    "status": "active",
+    "beatId": "weald-of-illusions"
+  },
+  "handlerId": "legendary.zacian.weald-of-illusions",
+  "scriptId": "zacian-illusion-court-third-script"
+}

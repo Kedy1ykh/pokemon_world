@@ -1,0 +1,21 @@
+{
+  "id": "zamazenta-star-wind",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-star-wind",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zamazenta-star-wind-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zamazenta"
+    },
+    {
+      "setFlag": "world.zamazenta.star-wind-read"
+    }
+  ]
+}

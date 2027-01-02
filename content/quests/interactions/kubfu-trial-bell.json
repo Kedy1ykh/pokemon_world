@@ -1,0 +1,21 @@
+{
+  "id": "kubfu-trial-bell",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-trial-bell",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kubfu-trial-bell-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kubfu"
+    },
+    {
+      "setFlag": "world.kubfu.trial-bell-read"
+    }
+  ]
+}

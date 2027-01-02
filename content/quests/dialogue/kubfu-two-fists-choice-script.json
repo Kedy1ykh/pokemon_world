@@ -1,0 +1,60 @@
+{
+  "id": "kubfu-two-fists-choice-script",
+  "variants": [
+    {
+      "id": "choose-scroll",
+      "condition": {
+        "questStatus": "legendary.kubfu",
+        "status": "active",
+        "beatId": "two-fists"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "Both Scrolls have been read. The Dojo-master waits by the two watchtowers."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "Only one Scroll may be taken, and the choice is permanent for this save."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which Scroll will you lock at the Two Fists?",
+          "options": [
+            {
+              "label": "Scroll of Darkness (Single Strike)",
+              "effects": [
+                {
+                  "choose": "legendary.kubfu.scroll-darkness"
+                }
+              ]
+            },
+            {
+              "label": "Scroll of Waters (Rapid Strike)",
+              "effects": [
+                {
+                  "choose": "legendary.kubfu.scroll-waters"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The two watchtowers wait. No Scroll has been chosen."
+        }
+      ]
+    }
+  ]
+}

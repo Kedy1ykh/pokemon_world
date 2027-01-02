@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 107,
-        cast: 106,
-        flags: 2091,
-        dialogue: 1011,
+        quests: 111,
+        cast: 107,
+        flags: 2206,
+        dialogue: 1062,
         discoveries: 42,
-        interactions: 1229,
+        interactions: 1280,
       },
     });
   });
@@ -1181,6 +1181,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.regidrago.three-crystal-seams',
       'legendary.regidrago.unfinished-head',
       'legendary.regidrago.later-stanza',
+      'legendary.zacian.three-illusion-marks',
+      'legendary.zacian.weald-of-illusions',
+      'legendary.zamazenta.three-gate-locks',
+      'legendary.zamazenta.held-gate',
+      'legendary.eternatus.three-star-wells',
+      'legendary.eternatus.star-wardens-seal',
+      'legendary.eternatus.star-rain-descent',
+      'legendary.kubfu.three-breaths',
+      'legendary.kubfu.cubs-trail',
+      'legendary.kubfu.deliver-scroll',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1366,6 +1376,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.regidrago.three-crystal-seams', 'legendary.regidrago', 'M3'],
       ['legendary.regidrago.unfinished-head', 'legendary.regidrago', 'M3'],
       ['legendary.regidrago.later-stanza', 'legendary.regidrago', 'M3'],
+      ['legendary.zacian.three-illusion-marks', 'legendary.zacian', 'M3'],
+      ['legendary.zacian.weald-of-illusions', 'legendary.zacian', 'M3'],
+      ['legendary.zamazenta.three-gate-locks', 'legendary.zamazenta', 'M3'],
+      ['legendary.zamazenta.held-gate', 'legendary.zamazenta', 'M3'],
+      ['legendary.eternatus.three-star-wells', 'legendary.eternatus', 'M3'],
+      ['legendary.eternatus.star-wardens-seal', 'legendary.eternatus', 'M3'],
+      ['legendary.eternatus.star-rain-descent', 'legendary.eternatus', 'M3'],
+      ['legendary.kubfu.three-breaths', 'legendary.kubfu', 'M3'],
+      ['legendary.kubfu.cubs-trail', 'legendary.kubfu', 'M3'],
+      ['legendary.kubfu.deliver-scroll', 'legendary.kubfu', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

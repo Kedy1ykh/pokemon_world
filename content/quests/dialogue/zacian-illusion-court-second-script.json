@@ -1,0 +1,30 @@
+{
+  "id": "zacian-illusion-court-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zacian.illusion-court-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zacian"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You shield the seeming weak. The second illusion-court fades."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The promise of power holds. The second illusion-court resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "zacian-altar-mark",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-altar-mark",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zacian-altar-mark-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zacian"
+    },
+    {
+      "setFlag": "world.zacian.altar-mark-read"
+    }
+  ]
+}

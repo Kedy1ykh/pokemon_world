@@ -1,0 +1,19 @@
+{
+  "id": "kubfu-trail-strike",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-trail-strike",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kubfu",
+    "status": "active",
+    "beatId": "cubs-trail"
+  },
+  "handlerId": "legendary.kubfu.cubs-trail",
+  "scriptId": "kubfu-trail-strike-script"
+}

@@ -1,0 +1,232 @@
+{
+  "id": "legendary.zamazenta",
+  "kind": "legendary-mythical",
+  "speciesId": "zamazenta",
+  "title": "The Gate That Would Not Yield",
+  "journal": {
+    "lead": "The gate-warden says the old shield-gate at the Pass has rung its bell since the star-wind returned, and the shield-wolf's statue is gone from its pedestal. The warden's tablet calls the shield a coward's relic, and the Shield-heir has begun to believe it."
+  },
+  "leads": [
+    {
+      "id": "gate-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "kestrel-talk"
+      }
+    },
+    {
+      "id": "empty-pedestal",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "zamazenta-empty-pedestal"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "gate-that-would-not-yield",
+      "role": "lead",
+      "title": "The Gate That Would Not Yield",
+      "goal": "Learn why the Pass's old shield-gate has woken and the star-storm has returned.",
+      "objectives": [
+        {
+          "id": "hear-gate-warden",
+          "text": "Hear the Spireward Pass gate-warden",
+          "doneWhen": {
+            "flag": "world.zamazenta.gate-warden-heard"
+          }
+        },
+        {
+          "id": "read-the-gate-signs",
+          "text": "Examine the shield-statue's empty pedestal, the shield-mark on the gate, and the star-fall wind over the Pass",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zamazenta.empty-pedestal-read",
+                "world.zamazenta.gate-mark-read",
+                "world.zamazenta.star-wind-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zamazenta.empty-pedestal-read",
+              "world.zamazenta.gate-mark-read",
+              "world.zamazenta.star-wind-read"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "hear-the-heirs-claims",
+          "text": "Hear the Shield-heir's doubt and the Sword-heir's counter-claim",
+          "doneWhen": {
+            "flag": "world.arc.crown-wards.claim-heard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-gate-locks",
+      "role": "trial",
+      "title": "The Three Gate-Locks",
+      "goal": "Learn the gate's lock order and set the three gate-posts.",
+      "objectives": [
+        {
+          "id": "set-the-three-gate-posts",
+          "text": "Read the three lock-marks and set each gate-band in the lock order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zamazenta.gate-lock-first-held",
+                "legendary.zamazenta.gate-lock-second-held",
+                "legendary.zamazenta.gate-lock-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zamazenta.gate-lock-first-held",
+              "legendary.zamazenta.gate-lock-second-held",
+              "legendary.zamazenta.gate-lock-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zamazenta.gate-armed"
+        }
+      ]
+    },
+    {
+      "id": "held-gate",
+      "role": "trial",
+      "title": "The Held Gate",
+      "goal": "Hold the gate through the storm's three waves without giving ground.",
+      "objectives": [
+        {
+          "id": "hold-the-three-waves",
+          "text": "Hold the gate-watch and protect the pass-folk through the storm's three waves",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zamazenta.wave-first-held",
+                "legendary.zamazenta.wave-second-held",
+                "legendary.zamazenta.wave-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zamazenta.wave-first-held",
+              "legendary.zamazenta.wave-second-held",
+              "legendary.zamazenta.wave-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.zamazenta.held-gate",
+      "effects": [
+        {
+          "setFlag": "legendary.zamazenta.held-gate"
+        },
+        {
+          "setFlag": "legendary.zamazenta.pass-folk-safe"
+        },
+        {
+          "setFlag": "legendary.zamazenta.shield-relic-woken"
+        }
+      ]
+    },
+    {
+      "id": "wardens-tale",
+      "role": "trial",
+      "title": "The Warden's Tale",
+      "goal": "Answer the old warden's tale and restore the Shield-heir's resolve.",
+      "objectives": [
+        {
+          "id": "read-the-tale-and-tell-the-heir",
+          "text": "Read the full tale at the gate-tablet and tell the Shield-heir the true ending",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zamazenta.tablet-read",
+                "world.zamazenta.heir-told"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zamazenta.tablet-read",
+              "world.zamazenta.heir-told"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zamazenta.tale-completed"
+        },
+        {
+          "setFlag": "legendary.zamazenta.heir-doubt-resolved"
+        },
+        {
+          "setFlag": "legendary.zamazenta.heirs-keep-watch"
+        },
+        {
+          "setFlag": "legendary.zamazenta.gate-open"
+        }
+      ]
+    },
+    {
+      "id": "shield-gate",
+      "role": "confrontation",
+      "title": "The Shield-Gate",
+      "goal": "Meet and capture Zamazenta at the opened gate.",
+      "objectives": [
+        {
+          "id": "capture-zamazenta",
+          "text": "Capture Zamazenta",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "zamazenta",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "zamazenta"
+          }
+        },
+        {
+          "setFlag": "legendary.zamazenta.storm-breaks"
+        },
+        {
+          "grantItem": {
+            "itemId": "rusted-shield",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zamazenta",
+    "site": {
+      "lairId": "pass-caves-lair"
+    },
+    "level": 50,
+    "acquisition": "capture"
+  }
+}

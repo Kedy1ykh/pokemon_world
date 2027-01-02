@@ -1,0 +1,21 @@
+{
+  "id": "zacian-illusion-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-illusion-marks",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zacian-illusion-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zacian"
+    },
+    {
+      "setFlag": "world.zacian.illusion-marks-read"
+    }
+  ]
+}

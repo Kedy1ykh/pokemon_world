@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-crater-stone-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.crater-stone-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third crater-stone yields its seal-stone. All three are in hand."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third seal-stone slips from the order and resets into the crater-stone."
+        }
+      ]
+    }
+  ]
+}

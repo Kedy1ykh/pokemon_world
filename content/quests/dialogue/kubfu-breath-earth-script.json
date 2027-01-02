@@ -1,0 +1,30 @@
+{
+  "id": "kubfu-breath-earth-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kubfu.breath-earth-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You match the earth-breath. The lower-abdomen focus fills."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong breath breaks the rhythm. The earth stage resets."
+        }
+      ]
+    }
+  ]
+}

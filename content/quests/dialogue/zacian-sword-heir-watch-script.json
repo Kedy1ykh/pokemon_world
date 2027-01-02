@@ -1,0 +1,14 @@
+{
+  "id": "zacian-sword-heir-watch-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Alaric plants his standard at the weald's edge. 'For this watch, the sword stands with the shield.'",
+          "speakerId": "alaric"
+        }
+      ]
+    }
+  ]
+}

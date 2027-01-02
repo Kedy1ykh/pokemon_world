@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-shaft-seal-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.shaft-seal-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first seal-stone caps the upper layer. The star-rain turns upward."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first seal-stone rejects the order, and the upper layer resets."
+        }
+      ]
+    }
+  ]
+}

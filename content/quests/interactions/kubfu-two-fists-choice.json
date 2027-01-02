@@ -1,0 +1,28 @@
+{
+  "id": "kubfu-two-fists-choice",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-two-fists-choice",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "legendary.kubfu",
+        "status": "active",
+        "beatId": "two-fists"
+      },
+      {
+        "flag": "world.kubfu.dark-scroll-read"
+      },
+      {
+        "flag": "world.kubfu.water-scroll-read"
+      }
+    ]
+  },
+  "scriptId": "kubfu-two-fists-choice-script"
+}

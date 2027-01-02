@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-shaft-seal-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.shaft-seal-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third seal-stone caps the last layer. The shaft opens, the star-rain stills, and Eternatus wakes below."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third seal-stone rejects the order, and the last layer resets."
+        }
+      ]
+    }
+  ]
+}

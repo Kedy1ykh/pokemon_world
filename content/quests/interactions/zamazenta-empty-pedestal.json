@@ -1,0 +1,21 @@
+{
+  "id": "zamazenta-empty-pedestal",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-empty-pedestal",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zamazenta-empty-pedestal-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zamazenta"
+    },
+    {
+      "setFlag": "world.zamazenta.empty-pedestal-read"
+    }
+  ]
+}
