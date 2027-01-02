@@ -9,13 +9,13 @@
     "uniqueness": 1592590339,
     "save-integrity": 1592590340
   },
-  "planHash": "sha256-d6cebaac0c0319f6e1e72c8ca2100dd01bc5ab0abb9436280c3c29896abf3392",
+  "planHash": "sha256-b312bbe8e117f79aa8703fc3b359c0c3fa2bd6c92a2c44771afe313e7d122b51",
   "plan": {
     "contentVersion": "sha256-0951a523168e386608cf975853c671ff7676d0dd6af50b7149db4704de854882",
     "counts": {
       "quests": 94,
       "species": 1025,
-      "steps": 1168,
+      "steps": 1166,
       "variantFlags": 99
     },
     "schemaVersion": 1,
@@ -135,9 +135,9 @@
       ]
     },
     "starter": {
-      "formKey": "gligar",
-      "speciesId": "gligar",
-      "stepId": "starter:gligar"
+      "formKey": "abra",
+      "speciesId": "abra",
+      "stepId": "starter:abra"
     },
     "steps": [
       {
@@ -148,20 +148,20 @@
         "consumes": [],
         "covers": [
           {
-            "id": "gligar",
+            "id": "abra",
             "kind": "species"
           }
         ],
         "dependsOn": [],
         "handlerIds": [],
-        "id": "starter:gligar",
+        "id": "starter:abra",
         "kind": "starter",
         "questId": null,
         "requires": [],
         "routeId": "new-game",
         "target": {
-          "formKey": "gligar",
-          "speciesId": "gligar",
+          "formKey": "abra",
+          "speciesId": "abra",
           "variantFlag": false
         }
       },
@@ -1780,32 +1780,6 @@
         "covers": [],
         "dependsOn": [],
         "handlerIds": [],
-        "id": "materialize:nincada:2",
-        "kind": "wild",
-        "questId": null,
-        "requires": [],
-        "routeId": "sp-0290",
-        "target": {
-          "formKey": "nincada",
-          "speciesId": "nincada",
-          "variantFlag": false
-        }
-      },
-      {
-        "acquisition": null,
-        "commandPath": [
-          "battle.start",
-          "battle.throwBall"
-        ],
-        "consumes": [
-          {
-            "itemId": "poke-ball",
-            "quantity": 1
-          }
-        ],
-        "covers": [],
-        "dependsOn": [],
-        "handlerIds": [],
         "id": "materialize:oddish:2",
         "kind": "wild",
         "questId": null,
@@ -2256,37 +2230,6 @@
         "target": {
           "formKey": "wurmple",
           "speciesId": "wurmple",
-          "variantFlag": false
-        }
-      },
-      {
-        "acquisition": null,
-        "commandPath": [
-          "battle.start",
-          "battle.throwBall"
-        ],
-        "consumes": [
-          {
-            "itemId": "poke-ball",
-            "quantity": 1
-          }
-        ],
-        "covers": [
-          {
-            "id": "abra",
-            "kind": "species"
-          }
-        ],
-        "dependsOn": [],
-        "handlerIds": [],
-        "id": "species:abra",
-        "kind": "wild",
-        "questId": null,
-        "requires": [],
-        "routeId": "sp-0063",
-        "target": {
-          "formKey": "abra",
-          "speciesId": "abra",
           "variantFlag": false
         }
       },
@@ -6689,6 +6632,37 @@
         "target": {
           "formKey": "glameow",
           "speciesId": "glameow",
+          "variantFlag": false
+        }
+      },
+      {
+        "acquisition": null,
+        "commandPath": [
+          "battle.start",
+          "battle.throwBall"
+        ],
+        "consumes": [
+          {
+            "itemId": "poke-ball",
+            "quantity": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "gligar",
+            "kind": "species"
+          }
+        ],
+        "dependsOn": [],
+        "handlerIds": [],
+        "id": "species:gligar",
+        "kind": "wild",
+        "questId": null,
+        "requires": [],
+        "routeId": "sp-0207",
+        "target": {
+          "formKey": "gligar",
+          "speciesId": "gligar",
           "variantFlag": false
         }
       },
@@ -25384,7 +25358,7 @@
           }
         ],
         "dependsOn": [
-          "starter:gligar"
+          "species:gligar"
         ],
         "handlerIds": [],
         "id": "species:gliscor",
@@ -26971,7 +26945,7 @@
           }
         ],
         "dependsOn": [
-          "species:abra"
+          "starter:abra"
         ],
         "handlerIds": [],
         "id": "species:kadabra",
@@ -29566,10 +29540,19 @@
           "evolution.select",
           "evolution.confirm"
         ],
-        "consumes": [],
+        "consumes": [
+          {
+            "itemId": "poke-ball",
+            "quantity": 1
+          }
+        ],
         "covers": [
           {
             "id": "ninjask",
+            "kind": "species"
+          },
+          {
+            "id": "shedinja",
             "kind": "species"
           }
         ],
@@ -31999,40 +31982,6 @@
         "target": {
           "formKey": "sharpedo",
           "speciesId": "sharpedo",
-          "variantFlag": false
-        }
-      },
-      {
-        "acquisition": null,
-        "commandPath": [
-          "evolution.request",
-          "evolution.select",
-          "evolution.confirm"
-        ],
-        "consumes": [
-          {
-            "itemId": "poke-ball",
-            "quantity": 1
-          }
-        ],
-        "covers": [
-          {
-            "id": "shedinja",
-            "kind": "species"
-          }
-        ],
-        "dependsOn": [
-          "materialize:nincada:2"
-        ],
-        "handlerIds": [],
-        "id": "species:shedinja",
-        "kind": "evolution",
-        "questId": null,
-        "requires": [],
-        "routeId": "evo-shedinja",
-        "target": {
-          "formKey": "shedinja",
-          "speciesId": "shedinja",
           "variantFlag": false
         }
       },

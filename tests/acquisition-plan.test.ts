@@ -47,6 +47,7 @@ function evolution(
     id,
     sourceFormKey,
     targetFormKey,
+    method: 'level-up',
     conditions: [{ kind: 'level', level: 16 }],
     ...overrides,
   };
@@ -78,6 +79,7 @@ function input(overrides: Partial<AcquisitionPlannerInput> = {}): AcquisitionPla
         id: 'evo-gamma',
         sourceFormKey: 'beta',
         targetFormKey: 'gamma',
+        method: 'level-up',
         conditions: [{ kind: 'level', level: 16 }],
       },
     ],
@@ -184,9 +186,11 @@ describe('synthetic acquisition plan', () => {
       ],
       evolutions: [
         evolution('evo-gamma', 'beta', 'gamma', {
+          method: 'use-item',
           itemUse: { itemId: 'scroll', consumed: true },
         }),
         evolution('evo-delta', 'beta', 'delta', {
+          method: 'use-item',
           itemUse: { itemId: 'scroll', consumed: true },
         }),
       ],
@@ -264,6 +268,7 @@ describe('synthetic acquisition plan', () => {
       scope: { ...base.scope, itemIds: ['poke-ball', 'coin'] },
       evolutions: [
         evolution('evo-gamma', 'beta', 'gamma', {
+          method: 'use-item',
           conditions: [
             { kind: 'level', level: 16 },
             { kind: 'coins', itemId: 'coin', minimum: 999 },
@@ -282,6 +287,58 @@ describe('synthetic acquisition plan', () => {
     )!;
     expect(evolutionStep.consumes).toEqual([{ itemId: 'coin', quantity: 999 }]);
     expect(evolutionStep.requires).toEqual([{ itemId: 'coin', quantity: 999 }]);
+  });
+
+  it('folds an add-on outcome into the main evolution step instead of planning a second source', () => {
+    const base = input();
+    const withAddOn = input({
+      scope: {
+        ...base.scope,
+        evolutionOutcomeIds: ['evo-gamma', 'evo-delta'],
+      },
+      species: [...base.species, species('delta')],
+      forms: [
+        ...base.forms,
+        form('delta', { acquisition: { kind: 'evolution' } }),
+      ],
+      evolutions: [
+        ...base.evolutions,
+        evolution('evo-delta', 'beta', 'delta', {
+          method: 'special',
+          conditions: [
+            { kind: 'level', level: 16 },
+            { kind: 'party', requirement: { kind: 'free-slot' } },
+          ],
+          itemUse: { itemId: 'poke-ball', consumed: true },
+        }),
+      ],
+    });
+    const result = deriveAcquisitionPlan(withAddOn);
+    expect(result.issues).toEqual([]);
+    const plan = result.plan!;
+    expect(plan.targets.speciesIds).toEqual([
+      'alpha',
+      'beta',
+      'delta',
+      'gamma',
+    ]);
+    expect(plan.steps.map((step) => [step.kind, step.target.speciesId])).toEqual([
+      ['starter', 'alpha'],
+      ['wild', 'beta'],
+      ['evolution', 'gamma'],
+    ]);
+    expect(plan.steps.some((step) => step.id === 'species:delta')).toBe(false);
+    expect(
+      plan.steps.some((step) => step.id.startsWith('materialize:beta')),
+    ).toBe(false);
+    const main = plan.steps.find((step) => step.id === 'species:gamma')!;
+    expect(main.routeId).toBe('evo-gamma');
+    expect(main.covers).toEqual([
+      { kind: 'species', id: 'gamma' },
+      { kind: 'species', id: 'delta' },
+    ]);
+    expect(main.consumes).toEqual([{ itemId: 'poke-ball', quantity: 1 }]);
+    expect(main.requires).toEqual([]);
   });
 
   it('chooses the declared per-save alternative branch and never the base form', () => {

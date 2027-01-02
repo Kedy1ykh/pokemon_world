@@ -83,6 +83,7 @@ describe('full-corpus acquisition plan from production content', () => {
     expect(report.planHash).toBe(manifest.planHash);
     expect(report.plan).toEqual(manifest.plan);
     expect(plan.counts.steps).toBe(plan.steps.length);
+    expect(plan.counts.steps).toBe(1166);
     expect(plan.starter).toEqual({
       speciesId: 'gligar',
       formKey: 'gligar',
@@ -220,6 +221,27 @@ describe('full-corpus acquisition plan from production content', () => {
       routeId: 'evo-gholdengo',
       consumes: [{ itemId: 'gimmighoul-coin', quantity: 999 }],
       requires: [{ itemId: 'gimmighoul-coin', quantity: 999 }],
+    });
+    // Shedinja is an add-on companion of the main Ninjask evolution, not a
+    // second Nincada evolution: the Ninjask step covers it and consumes the
+    // Poké Ball, and neither the standalone step nor its extra source is
+    // planned.
+    expect(
+      plan.steps.some((step: any) => step.id === 'species:shedinja'),
+    ).toBe(false);
+    expect(
+      plan.steps.some((step: any) => step.id === 'materialize:nincada:2'),
+    ).toBe(false);
+    expect(
+      plan.steps.find((step: any) => step.id === 'species:ninjask'),
+    ).toMatchObject({
+      kind: 'evolution',
+      routeId: 'evo-ninjask',
+      consumes: [{ itemId: 'poke-ball', quantity: 1 }],
+      covers: [
+        { kind: 'species', id: 'ninjask' },
+        { kind: 'species', id: 'shedinja' },
+      ],
     });
     for (const formKey of [
       'dartrix',

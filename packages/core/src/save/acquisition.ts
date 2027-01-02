@@ -89,6 +89,19 @@ export type AcquisitionFailure =
   | 'storage-failed'
   | 'snapshot-invalid';
 
+/**
+ * An extra instance that joined beside a main acquisition. The accepted
+ * add-on evolution (a Shedinja beside the Ninjask evolution) is an
+ * acquisition companion, not a second selected target.
+ */
+export interface AcquiredCompanion {
+  readonly instanceId: string;
+  readonly speciesId: string;
+  readonly formKey: string;
+  readonly placed: 'party' | 'storage';
+  readonly storageBoxId?: string;
+}
+
 export interface AcquiredSummary {
   readonly method: AcquisitionSource;
   readonly instanceId: string;
@@ -103,6 +116,8 @@ export interface AcquiredSummary {
   readonly uniqueSpeciesId: string | null;
   readonly placed: 'party' | 'storage' | 'in-place';
   readonly storageBoxId?: string;
+  /** Extra instances acquired beside the main one, in content order. */
+  readonly companions?: readonly AcquiredCompanion[];
 }
 
 export interface AcquisitionSuccess {
@@ -1054,6 +1069,7 @@ function acquireEvolution(
         content,
       }),
   );
+  const companions: AcquiredCompanion[] = [];
   for (const addOn of addOnOutcomes) {
     if (
       addOn.itemUse !== undefined &&
@@ -1065,6 +1081,15 @@ function acquireEvolution(
     const applied = applyAddOnOutcome(working, instance, addOn, content);
     if (!applied.ok) continue;
     working = applied.applied.snapshot;
+    companions.push({
+      instanceId: applied.applied.instance.id,
+      speciesId: applied.applied.targetForm.speciesId,
+      formKey: applied.applied.targetForm.key,
+      placed: applied.applied.placement,
+      ...(applied.applied.boxId === undefined
+        ? {}
+        : { storageBoxId: applied.applied.boxId }),
+    });
   }
   const metadata = mergeMetadata(working, request, working.dexRecords);
   const final = finishSnapshot(working, metadata, content.save);
@@ -1085,6 +1110,7 @@ function acquireEvolution(
       uniqueSlotFilled: fillsUniqueSlot,
       uniqueSpeciesId: targetUnique ? targetForm.speciesId : null,
       placed: 'in-place',
+      ...(companions.length === 0 ? {} : { companions }),
     },
   };
 }
