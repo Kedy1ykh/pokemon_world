@@ -632,6 +632,34 @@
       "scriptId": "meloetta-tune-keeper-script"
     },
     {
+      "id": "tideglass-boatwright",
+      "name": "Tideglass boatwright",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "tideglass-boatwright-talk-script"
+    },
+    {
+      "id": "hollowheart-forest-keeper",
+      "name": "Hollowheart forest-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hollowheart-forest-keeper-talk-script"
+    },
+    {
+      "id": "crown-shrine-keeper",
+      "name": "Crown Shrine keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-shrine-keeper-talk-script"
+    },
+    {
+      "id": "canopy-grove-keeper",
+      "name": "Canopy Reach grove-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "canopy-grove-keeper-talk-script"
+    },
+    {
       "id": "frostveil-night-watch",
       "name": "Frostveil night-watch",
       "kind": "one-off",

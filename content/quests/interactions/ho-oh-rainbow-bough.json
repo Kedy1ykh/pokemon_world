@@ -1,0 +1,21 @@
+{
+  "id": "ho-oh-rainbow-bough",
+  "target": {
+    "kind": "object",
+    "objectId": "ho-oh-rainbow-bough",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ho-oh-rainbow-bough-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ho-oh"
+    },
+    {
+      "setFlag": "world.ho-oh.rainbow-bough-read"
+    }
+  ]
+}

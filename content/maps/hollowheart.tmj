@@ -9288,6 +9288,158 @@
      ]
     },
     {
+     "id": 151,
+     "name": "hollowheart-forest-keeper",
+     "type": "npc",
+     "x": 448,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Hollowheart forest-keeper"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hollowheart-forest-keeper-talk"
+      }
+     ]
+    },
+    {
+     "id": 152,
+     "name": "ho-oh-rainbow-bough",
+     "type": "prop",
+     "x": 480,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The rainbow bough"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "ho-oh-rainbow-bough"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.ho-oh.hollowheart-blooms"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      }
+     ]
+    },
+    {
+     "id": 153,
+     "name": "ho-oh-rainbow-bough-blooms",
+     "type": "prop",
+     "x": 480,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The rainbow bough in bloom"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.ho-oh.hollowheart-blooms"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "flowers"
+      }
+     ]
+    },
+    {
+     "id": 154,
+     "name": "ho-oh-inscription",
+     "type": "prop",
+     "x": 512,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Old inscription"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "ho-oh-inscription"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ]
+    },
+    {
      "height": 16,
      "name": "enamorus-thaw-bloom",
      "properties": [
@@ -9323,7 +9475,7 @@
      "width": 16,
      "x": 544,
      "y": 448,
-     "id": 151
+     "id": 155
     }
    ],
    "opacity": 1,
@@ -9334,7 +9486,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 152,
+ "nextobjectid": 156,
  "orientation": "orthogonal",
  "properties": [
   {

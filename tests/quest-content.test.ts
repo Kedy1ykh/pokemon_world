@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 57,
-        cast: 88,
-        flags: 947,
-        dialogue: 542,
+        quests: 60,
+        cast: 92,
+        flags: 1006,
+        dialogue: 569,
         discoveries: 22,
-        interactions: 687,
+        interactions: 717,
       },
     });
   });
@@ -1077,6 +1077,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.meloetta.three-part-round',
       'mythical.genesect.survey-notes',
       'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
       'legendary.glastrier.frozen-lake',
       'legendary.glastrier.ice-root-beds',
       'legendary.glastrier.iceroot-harvest',
@@ -1165,6 +1169,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
       ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
       ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
       ['legendary.glastrier.frozen-lake', 'legendary.glastrier', 'M3'],
       ['legendary.glastrier.ice-root-beds', 'legendary.glastrier', 'M3'],
       ['legendary.glastrier.iceroot-harvest', 'legendary.glastrier', 'M3'],
@@ -1213,17 +1221,99 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42, 46)) {
       expect(declaration.milestone).toBe('M3');
-      expect([
-        'mythical.meloetta',
-        'mythical.genesect',
-        'legendary.glastrier',
-        'legendary.spectrier',
-        'legendary.calyrex',
-        'legendary.enamorus',
-      ]).toContain(declaration.scope);
+      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
+        declaration.scope,
+      );
     }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.glastrier.frozen-lake',
+        scope: 'legendary.glastrier',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.glastrier.ice-root-beds',
+        scope: 'legendary.glastrier',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.glastrier.iceroot-harvest',
+        scope: 'legendary.glastrier',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.spectrier.three-night-bells',
+        scope: 'legendary.spectrier',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.spectrier.shade-root-bed',
+        scope: 'legendary.spectrier',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.spectrier.midnight-ride',
+        scope: 'legendary.spectrier',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.calyrex.three-harvest-tokens',
+        scope: 'legendary.calyrex',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.calyrex.borrowed-vessel',
+        scope: 'legendary.calyrex',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.calyrex.steed-tellings',
+        scope: 'legendary.calyrex',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.enamorus.three-thaws',
+        scope: 'legendary.enamorus',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.enamorus.fourth-offering',
+        scope: 'legendary.enamorus',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.enamorus.thaw-rite',
+        scope: 'legendary.enamorus',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.enamorus.reveal-glass',
+        scope: 'legendary.enamorus',
+        milestone: 'M3',
+      },
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

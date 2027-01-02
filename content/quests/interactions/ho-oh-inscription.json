@@ -1,0 +1,21 @@
+{
+  "id": "ho-oh-inscription",
+  "target": {
+    "kind": "object",
+    "objectId": "ho-oh-inscription",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ho-oh-inscription-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ho-oh"
+    },
+    {
+      "setFlag": "world.ho-oh.inscription-read"
+    }
+  ]
+}

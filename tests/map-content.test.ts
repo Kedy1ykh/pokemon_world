@@ -146,6 +146,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'old-barrow-spring-court',
       'old-barrow-under-barrow',
       'overgrown-temple',
+      'overgrown-temple-grove-remembers',
       'overgrown-temple-standing-hall',
       'pass',
       'quarry-stair',
@@ -185,11 +186,13 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp-healing',
       'terraced-camp-shop',
       'tideglass-deep',
+      'tideglass-deep-drowned-bellows',
       'tombs',
       'tombs-hall-of-true-testimony',
       'underground-lake',
       'underthroat',
       'upper-range',
+      'upper-range-rainbow-nave',
       'works-tunnels-storm-vault',
       'written-stair'
     ];

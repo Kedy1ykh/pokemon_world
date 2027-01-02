@@ -1,0 +1,30 @@
+{
+  "id": "celebi-seed-altar-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.celebi.seed-planted"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.celebi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You press the time-worn seed into the altar. The grove shifts to its first bloom, and the seed takes root."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The altar waits for the seed, and the grove is not yet in its first bloom."
+        }
+      ]
+    }
+  ]
+}

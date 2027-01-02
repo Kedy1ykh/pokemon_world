@@ -1,0 +1,30 @@
+{
+  "id": "ho-oh-dais-indigo-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ho-oh.dais-indigo-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The indigo dais lights. One color of the rainbow settles into place."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dais flares and goes dark. The seven daises reset."
+        }
+      ]
+    }
+  ]
+}

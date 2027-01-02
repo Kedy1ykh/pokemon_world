@@ -110,6 +110,13 @@ export {
   LANDORUS_TAILS_FURROW_HANDLER_ID,
 } from './gen5c-handlers';
 export {
+  CELEBI_THREEFOLD_GROVE_HANDLER_ID,
+  GEN2B_QUEST_HANDLER_IMPLEMENTATIONS,
+  HO_OH_QUILL_HANDLER_ID,
+  HO_OH_RITE_HANDLER_ID,
+  LUGIA_PARTNERS_BELL_HANDLER_ID,
+} from './gen2b-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

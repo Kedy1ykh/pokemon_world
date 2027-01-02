@@ -4560,6 +4560,327 @@
       "initial": false
     },
     {
+      "id": "world.lugia.boatwright-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.partner-joined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.twin-tide-bells",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.tide-gauge.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.tide-gauge.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.bell-frame-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.old-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.front-island-1-held",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-1"
+    },
+    {
+      "id": "legendary.lugia.front-island-1-unheld",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-1"
+    },
+    {
+      "id": "legendary.lugia.front-island-2-held",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-2"
+    },
+    {
+      "id": "legendary.lugia.front-island-2-unheld",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-2"
+    },
+    {
+      "id": "legendary.lugia.front-storm-wreck-held",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-storm-wreck"
+    },
+    {
+      "id": "legendary.lugia.front-storm-wreck-unheld",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-storm-wreck"
+    },
+    {
+      "id": "legendary.lugia.lead-complete",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.still-eye-open",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.deep-gate-open",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.sea-settled",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.forest-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.rainbow-bough-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.inscription-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.prism-quill",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.clear-chime-rung",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.dais-red-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-red"
+    },
+    {
+      "id": "legendary.ho-oh.dais-red-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-red"
+    },
+    {
+      "id": "legendary.ho-oh.dais-orange-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-orange"
+    },
+    {
+      "id": "legendary.ho-oh.dais-orange-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-orange"
+    },
+    {
+      "id": "legendary.ho-oh.dais-yellow-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-yellow"
+    },
+    {
+      "id": "legendary.ho-oh.dais-yellow-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-yellow"
+    },
+    {
+      "id": "legendary.ho-oh.dais-green-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-green"
+    },
+    {
+      "id": "legendary.ho-oh.dais-green-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-green"
+    },
+    {
+      "id": "legendary.ho-oh.dais-blue-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-blue"
+    },
+    {
+      "id": "legendary.ho-oh.dais-blue-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-blue"
+    },
+    {
+      "id": "legendary.ho-oh.dais-indigo-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-indigo"
+    },
+    {
+      "id": "legendary.ho-oh.dais-indigo-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-indigo"
+    },
+    {
+      "id": "legendary.ho-oh.dais-violet-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-violet"
+    },
+    {
+      "id": "legendary.ho-oh.dais-violet-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-violet"
+    },
+    {
+      "id": "legendary.ho-oh.lead-complete",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.rite-complete",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.inner-court-open",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.quill-returned",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.purity-confirmed",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.rainbow-nave-open",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.hollowheart-blooms",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.grove-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.remembering-stone.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.remembering-stone.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.remembering-stone.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.grove-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.time-worn-seed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.seed-planted",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-past"
+    },
+    {
+      "id": "mythical.celebi.seed-unplanted",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-past"
+    },
+    {
+      "id": "mythical.celebi.roots-cleared",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-present"
+    },
+    {
+      "id": "mythical.celebi.roots-uncleared",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-present"
+    },
+    {
+      "id": "mythical.celebi.seed-returned",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-future"
+    },
+    {
+      "id": "mythical.celebi.seed-unreturned",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-future"
+    },
+    {
+      "id": "mythical.celebi.lead-complete",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.grove-restored",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.grove-open",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.temple-grove-blooms",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
       "id": "world.glastrier.ice-festival-keeper-heard",
       "owner": "world",
       "initial": false
