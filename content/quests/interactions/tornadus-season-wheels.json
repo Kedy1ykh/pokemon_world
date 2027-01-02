@@ -1,0 +1,21 @@
+{
+  "id": "tornadus-season-wheels",
+  "target": {
+    "kind": "object",
+    "objectId": "tornadus-season-wheels",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "tornadus-season-wheels-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tornadus"
+    },
+    {
+      "setFlag": "world.tornadus.wheels-read"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "legendary.thundurus",
+  "kind": "legendary-mythical",
+  "speciesId": "thundurus",
+  "title": "The Enriching Bolt",
+  "journal": {
+    "lead": "The grove-keeper says a storm has hung over the Haunted Grove since the dry-season fire, and the burnt ground grows greener while the living branches blacken. Three scorch-rings mark the grove's edge; the old mark says: the bolt that feeds must take only the dead."
+  },
+  "leads": [
+    {
+      "id": "grove-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "bracken-talk"
+      }
+    },
+    {
+      "id": "scorch-rings",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "thundurus-scorch-rings"
+      }
+    }
+  ],
+  "handlerId": "legendary.thundurus.reveal-glass",
+  "beats": [
+    {
+      "id": "storm-that-stays",
+      "role": "lead",
+      "title": "The Storm That Stays",
+      "goal": "Find why the storm has hung over the grove since the fire.",
+      "objectives": [
+        {
+          "id": "hear-grove-keeper",
+          "text": "Hear Hollowheart's grove-keeper's account",
+          "doneWhen": {
+            "flag": "world.thundurus.keeper-heard"
+          }
+        },
+        {
+          "id": "read-edge",
+          "text": "Examine the scorch-rings and the unnaturally green burn",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.thundurus.scorch-rings-read",
+                "world.thundurus.green-burn-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.thundurus.scorch-rings-read",
+              "world.thundurus.green-burn-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "scorch-rings",
+      "role": "trial",
+      "title": "The Scorch-Rings",
+      "goal": "Mark the dead heartwood the storm may take at the three scorch-rings.",
+      "objectives": [
+        {
+          "id": "mark-dead-heartwood",
+          "text": "Mark the dead heartwood at each of the three scorch-rings",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.thundurus.dead-target-1",
+                "legendary.thundurus.dead-target-2",
+                "legendary.thundurus.dead-target-3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.thundurus.dead-target-1",
+              "legendary.thundurus.dead-target-2",
+              "legendary.thundurus.dead-target-3"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "enriching-bolt",
+      "role": "trial",
+      "signatureId": "legendary.thundurus.enriching-bolt",
+      "title": "The Enriching Bolt",
+      "goal": "Draw the three bolts into the marked dead heartwood at the charge peak.",
+      "objectives": [
+        {
+          "id": "draw-bolts",
+          "text": "Draw the three bolts into the marked dead heartwood",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.thundurus.bolt-1-held",
+                "legendary.thundurus.bolt-2-held",
+                "legendary.thundurus.bolt-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.thundurus.bolt-1-held",
+              "legendary.thundurus.bolt-2-held",
+              "legendary.thundurus.bolt-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.thundurus.outer-seal-released"
+        }
+      ]
+    },
+    {
+      "id": "field-shrines-ash",
+      "role": "trial",
+      "title": "The Field-Shrine's Ash",
+      "goal": "Carry the enriched ash to the Old Barrow field-shrine and set it in the ash bowl.",
+      "objectives": [
+        {
+          "id": "set-ash",
+          "text": "Set the enriched ash in the field-shrine's ash bowl",
+          "doneWhen": {
+            "flag": "legendary.thundurus.ash-bowl-filled"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.thundurus.inner-seal-released"
+        },
+        {
+          "setFlag": "legendary.thundurus.charred-heart-open"
+        }
+      ]
+    },
+    {
+      "id": "charred-heart",
+      "role": "confrontation",
+      "title": "The Charred Heart",
+      "goal": "Enter the Charred Heart and capture Thundurus.",
+      "objectives": [
+        {
+          "id": "capture-thundurus",
+          "text": "Capture Thundurus",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "thundurus",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "thundurus"
+          }
+        },
+        {
+          "setFlag": "legendary.thundurus.storm-cleared"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "thundurus",
+    "site": {
+      "lairId": "haunted-grove-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

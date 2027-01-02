@@ -1,0 +1,19 @@
+{
+  "id": "reshiram-niche-truth",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-niche-truth",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.reshiram",
+    "status": "active",
+    "beatId": "light-shards-niche"
+  },
+  "handlerId": "legendary.reshiram.ringing-testimony",
+  "scriptId": "reshiram-niche-truth-script"
+}

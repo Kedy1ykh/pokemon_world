@@ -9,6 +9,12 @@
   "effects": [
     {
       "discoverQuest": "side.wayfarer-fair-copy"
+    },
+    {
+      "discoverQuest": "legendary.reshiram"
+    },
+    {
+      "setFlag": "world.reshiram.epigrapher-heard"
     }
   ]
 }

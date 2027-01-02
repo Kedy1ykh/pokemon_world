@@ -7226,6 +7226,196 @@
      "x": 640,
      "y": 464,
      "id": 80
+    },
+    {
+     "height": 16,
+     "id": 81,
+     "name": "tornadus-season-wheels",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Backward-turning season-wheels"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "tornadus-season-wheels"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 82,
+     "name": "tornadus-shrine-mark",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine mark"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "tornadus-shrine-mark"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 83,
+     "name": "tornadus-wind-vane-restored",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Restored wind-vane"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.tornadus.wind-vane-restored"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 84,
+     "name": "thundurus-ash-bowl",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine ash bowl"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "thundurus-ash-bowl"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 85,
+     "name": "thundurus-ash-bowl-filled",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Ash bowl filled with enriched ash"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.thundurus.ash-bowl-filled"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 144
     }
    ],
    "opacity": 1,
@@ -7236,7 +7426,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 81,
+ "nextobjectid": 86,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -1,0 +1,30 @@
+{
+  "id": "zekrom-route-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zekrom.route-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zekrom"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You route the first line from the dynamo's distribution board. A street lights; the field-lamp stays steady."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A route that darkens the field resets the board; the first line must follow the Dark Shard's facets."
+        }
+      ]
+    }
+  ]
+}

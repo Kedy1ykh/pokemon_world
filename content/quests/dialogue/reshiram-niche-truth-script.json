@@ -1,0 +1,30 @@
+{
+  "id": "reshiram-niche-truth-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.reshiram.niche-set"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.reshiram"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the relit Shard in the hall's undivided niche. The door opens, and the Shard's light shows the split truth of the chronicle."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The undivided niche will not take the Shard until the bell has rung true."
+        }
+      ]
+    }
+  ]
+}
