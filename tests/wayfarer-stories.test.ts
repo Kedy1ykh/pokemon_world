@@ -534,6 +534,10 @@ describe('The Fair Copy (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'take-rubbings' },
+      'legendary.dialga': {
+        status: 'active',
+        beatId: 'same-noon',
+      },
       'legendary.reshiram': {
         status: 'active',
         beatId: 'court-forgot-verdict',
@@ -556,6 +560,18 @@ describe('The Fair Copy (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.dialga',
+        category: 'legendary-mythical',
+        title: 'The Repeating Noon',
+        status: 'active',
+        beatId: 'same-noon',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-the-stair', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -905,7 +921,7 @@ describe('The Crooked Star (Mystery)', () => {
 });
 
 describe('Wayfarer ticket boundaries', () => {
-  it('adds no Site trial, gym, Legendary/Mythical, main, League, rival, or field-task content', async () => {
+  it('adds no Site trial, gym, Legendary/Mythical, League, rival, or field-task content', async () => {
     const wayfarerQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'wayfarer',
     );
@@ -925,20 +941,28 @@ describe('Wayfarer ticket boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
       'legendary.landorus',
+      'legendary.latias',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.regice',
+      'legendary.regirock',
+      'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
@@ -951,8 +975,10 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       (await content.session.listGyms()).every((gym) => gym.zoneId !== 'wayfarer'),
     ).toBe(true);

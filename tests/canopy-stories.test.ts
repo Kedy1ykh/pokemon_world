@@ -931,7 +931,7 @@ describe('The Planters’ Promise content', () => {
 });
 
 describe('Canopy Reach story boundaries', () => {
-  it('adds no Site trial, gym, field task, Legendary/Mythical, main, League, or rival content', async () => {
+  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or rival content', async () => {
     const canopyQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'canopy',
     );
@@ -951,20 +951,28 @@ describe('Canopy Reach story boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
       'legendary.landorus',
+      'legendary.latias',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.regice',
+      'legendary.regirock',
+      'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
@@ -977,8 +985,10 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       Object.values(services.fieldTasks).filter(
         (task) => task.zoneId === 'canopy',

@@ -368,9 +368,13 @@ describe('Cinder Caldera maps and sites', () => {
         lairId,
       ).toEqual([]);
       for (const object of wild.objects) {
-        if (object.kind === 'transition') {
-          expect(object.visibleWhenFlag, object.id).toBeUndefined();
-        }
+        if (object.kind !== 'transition') continue;
+        if (object.visibleWhenFlag === undefined) continue;
+        // A legendary/mythical confrontation room may be sealed by its own
+        // quest; the zone's lairs are not gated by a field ability.
+        expect(object.visibleWhenFlag, object.id).toMatch(
+          /^(?:legendary|mythical)\./,
+        );
       }
     }
   });
@@ -835,7 +839,11 @@ describe('Cinder Caldera supporting cast', () => {
       });
     }
     expect(await interaction('yarrow-talk')).toMatchObject({
-      effects: [{ discoverQuest: 'side.bathhouse-spring' }],
+      effects: [
+        { discoverQuest: 'side.bathhouse-spring' },
+        { discoverQuest: 'legendary.azelf' },
+        { setFlag: 'world.azelf.hot-springs-keeper-heard' },
+      ],
     });
     for (const id of ['hot-springs-town-shopkeeper', 'hot-springs-town-healer']) {
       expect(await session.getRecord(QUEST_FAMILY_IDS.cast, id, castEntrySchema)).toMatchObject({

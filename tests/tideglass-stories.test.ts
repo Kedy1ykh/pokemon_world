@@ -835,20 +835,28 @@ describe('Tideglass ticket boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
       'legendary.landorus',
+      'legendary.latias',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.regice',
+      'legendary.regirock',
+      'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
@@ -861,8 +869,10 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       (await content.session.listGyms()).filter(
         (gym) => gym.zoneId === 'tideglass',

@@ -107,7 +107,7 @@ content/pokemon/
   design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
   design/trainer-placements.json             # placed ordinary trainers: class/tier + map NPC binding
   design/rival-battles.json                  # rival battles: cast, fixed partners, milestone, site, win flag
-  design/league.json                         # League gauntlet: Elite Four/Champion (plus reserved field-lead category)
+  design/league.json                         # League gauntlet: Elite Four/Champion plus the main quest field lead
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
   design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
@@ -160,15 +160,18 @@ and the archive handoff Wren keeps its M2 talk interaction with
 preserved and the battle appears only after the starter handoff.
 
 The League family is `league` (`design/league.json`): one record per Elite Four
-Keeper or Champion, plus a reserved `field-lead` category for the main quest's
-fixed Boss battle. Each record carries its category, gauntlet order, cast,
-site binding, fixed Boss team/plan, and persistent win flag. The accepted
+Keeper or Champion, plus the main quest's `field-lead` fixed Boss story
+battle. Each record carries its category, gauntlet order, cast, site binding,
+fixed Boss team/plan, and persistent win flag. The accepted
 Elite Four roster is five Pokémon at orders 1–4 (levels 55, 59, 63, 67); the
 Champion is six Pokémon at level 68–70 with the level-70 ace last. The
 validator enforces order/category/team-size/level anchors, ordinary
 default-form members, abilities on the form, natures, fixed holdable/obtainable
 items, Boss plan moves, no repeated species within a team, and no species
-shared with a gym or another League team. League moves are accepted when they
+shared with a gym or another League team. The `field-lead` record carries no
+gauntlet order: the validator requires the accepted six members at levels
+46–48 with the level-48 ace last, a core-cast entry, and exactly one
+`world.field-lead` interaction at the site. League moves are accepted when they
 appear in the form's latest canonical learnset by any admitted method
 (level-up, machine, tutor, egg), matching the accepted #17 roster rule; the gym
 and rival families keep their level-up rule.
@@ -182,11 +185,17 @@ the `champion` completion mark in that same snapshot. The eight-badge entry
 gate is content: a `badgeAtLeast: 8` interaction sets `world.league.admitted`,
 and the League-hall transition is `visibleWhenFlag` that flag. The M3
 League-opponent gate count includes only `elite-four` and `champion` records;
-a future `field-lead` record shares the family (and its own
+the `field-lead` record shares the family (and its own
 `world.field-lead` handler/flag namespace) but never counts as a League
 opponent. Quest progression is barred from reading League gauntlet state
 (`world.league.*`); the field-lead win record is main-quest progress and the
 main quest reads it through its own battle objective.
+
+`world.field-lead` starts the fixed Boss story battle with no badge, League
+order, or quest gate. Its win flag (`world.field-lead.<recordId>.won`) is
+written once in the battle-end snapshot; the controller advances the main
+quest in an `afterVictory` hook in that same snapshot, and a loss leaves every
+fact unchanged so the battle can be retried.
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 
@@ -587,8 +596,8 @@ M3 changes the live content scope and the live acceptance plan, so #156
   `trainer-classes`, `trainer-rosters`, `rival-battles`, and `league`; the
   trainer-roster row expectation counts each `rows` array on `trainer-rosters`
   records, and the battle-cast expectation is the gym plus League cast total.
-  The `league` family count counts only `elite-four`/`champion` records; a
-  reserved `field-lead` record is reported in the raw family count but never
+  The `league` family count counts only `elite-four`/`champion` records; the
+  `field-lead` record is reported in the raw family count but never
   as a League opponent.
   The M3 report also counts `trainer-placements` as `trainerPlacements`; the
   accepted corpus quantities do not fix a placement count, so that family is

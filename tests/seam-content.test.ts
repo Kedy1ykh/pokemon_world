@@ -125,9 +125,26 @@ describe('Seam layers and the Deepreach entrance', () => {
       [...content.session.listMapIds()].sort().map((id) => mapRecord(id)),
     );
     const seamMaps = maps.filter((record) => record.zoneId === 'seam');
-    expect(seamMaps.map((record) => record.id).sort()).toEqual(
+    const seamLayers = seamMaps.filter((record) =>
+      LAYERS.some((layer) => layer.id === record.id),
+    );
+    expect(seamLayers.map((record) => record.id).sort()).toEqual(
       LAYERS.map((layer) => layer.id).sort(),
     );
+    // Wave-3 Legendary/Mythical quests add distinct confrontation-room
+    // interiors inside the Seam; they are interior maps with their own
+    // room-specific sub-area and a unique spawn, never additional layers.
+    for (const room of seamMaps.filter(
+      (record) => !LAYERS.some((layer) => layer.id === record.id),
+    )) {
+      expect(room, room.id).toMatchObject({
+        environment: 'interior',
+        subAreaId: room.id,
+      });
+      expect(room.spawns.some((spawn) => spawn.role === 'unique'), room.id).toBe(
+        true,
+      );
+    }
 
     const ruin = await mapRecord('sealed-ruin');
     const ruinPortals = ruin.objects.filter(
@@ -470,7 +487,7 @@ describe('Seam gates and services', () => {
     }
   });
 
-  it('adds no Seam services, trainers, unique rooms, or extra interactions', async () => {
+  it('keeps the three Seam layers free of services, trainers, and unique spawns', async () => {
     for (const layer of LAYERS) {
       const record = await mapRecord(layer.id);
       expect(record.objects.some((object) => object.kind === 'site'), layer.id).toBe(
@@ -519,6 +536,15 @@ describe('Seam gates and services', () => {
         record.target.kind !== 'npc' && record.target.site.zoneId === 'seam',
     );
     expect(seamInteractions.map((record) => record.id)).toEqual([
+      'dialga-hand-bell',
+      'dialga-hand-shadow',
+      'dialga-hand-water',
+      'dialga-loop-bell',
+      'dialga-loop-shadow',
+      'dialga-loop-water',
+      'dialga-mark-bell',
+      'dialga-mark-shadow',
+      'dialga-mark-water',
       POD_INTERACTION_ID,
     ]);
   });

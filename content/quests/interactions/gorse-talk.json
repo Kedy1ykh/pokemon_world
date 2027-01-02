@@ -12,6 +12,12 @@
     },
     {
       "setFlag": "world.terrakion.forge-master-heard"
+    },
+    {
+      "discoverQuest": "legendary.registeel"
+    },
+    {
+      "setFlag": "world.registeel.forge-master-heard"
     }
   ]
 }

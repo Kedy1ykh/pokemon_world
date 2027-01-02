@@ -1,0 +1,17 @@
+{
+  "id": "regirock-tomb-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "sunscar-tomb-keeper"
+  },
+  "event": "interact",
+  "scriptId": "sunscar-tomb-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regirock"
+    },
+    {
+      "setFlag": "world.regirock.tomb-keeper-heard"
+    }
+  ]
+}

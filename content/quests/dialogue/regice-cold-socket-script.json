@@ -1,0 +1,30 @@
+{
+  "id": "regice-cold-socket-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regice.heart-refrozen"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shard seats in the vent's cold-socket. The warm vent closes, the heart refreezes, and the giant's shape is whole."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cold-socket waits until the three outflow channels are frozen."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "regice-outflow-channel-one",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-caves-outflow-channel-one",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regice",
+    "status": "active",
+    "beatId": "everlasting-ice"
+  },
+  "handlerId": "legendary.regice.everlasting-ice",
+  "scriptId": "regice-outflow-channel-one-script"
+}

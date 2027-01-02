@@ -7,6 +7,7 @@ import {
   createBattle,
   discoverQuestInSnapshot,
   encounterNodesFromMap,
+  fieldLeadBattleState,
   hasBadge,
   leagueBattleState,
   miniBossWinFlag,
@@ -80,6 +81,7 @@ import {
 import {
   battleActionOptions,
   buildClassTrainerBattleInit,
+  buildFieldLeadBattleInit,
   buildLeagueBattleInit,
   buildRivalBattleInit,
   buildTrainerBattleInit,
@@ -140,7 +142,11 @@ import {
   type ServiceCatalog,
 } from '../world/services';
 import { findGymAt, type GymCatalog } from '../world/gyms';
-import { findLeagueAt, type LeagueCatalog } from '../world/league';
+import {
+  findFieldLeadAt,
+  findLeagueAt,
+  type LeagueCatalog,
+} from '../world/league';
 import { findRivalAt, type RivalCatalog } from '../world/rivals';
 import {
   findMiniBossAt,
@@ -300,6 +306,7 @@ export function createAppController(
     readonly gymId: string | null;
     readonly rivalId: string | null;
     readonly leagueId: string | null;
+    readonly fieldLeadId: string | null;
     readonly classTrainer: ClassTrainerBattleRef | null;
     readonly kind: BattleKind;
     readonly battleId: string;
@@ -357,6 +364,7 @@ export function createAppController(
     readonly gymId: string | null;
     readonly rivalId: string | null;
     readonly leagueId: string | null;
+    readonly fieldLeadId: string | null;
     readonly classTrainer: ClassTrainerBattleRef | null;
     readonly observedSpeciesIds: readonly string[];
   }
@@ -380,6 +388,7 @@ export function createAppController(
       gymId: start.gymId,
       rivalId: start.rivalId,
       leagueId: start.leagueId,
+      fieldLeadId: start.fieldLeadId,
       classTrainer: start.classTrainer,
       kind: start.init.kind,
       battleId: start.battleId,
@@ -496,6 +505,7 @@ export function createAppController(
         gymId: null,
         rivalId: null,
         leagueId: null,
+        fieldLeadId: null,
         classTrainer: null,
         kind: init.kind,
         battleId,
@@ -586,6 +596,7 @@ export function createAppController(
           gymId: gym.id,
           rivalId: null,
           leagueId: null,
+          fieldLeadId: null,
           classTrainer: null,
           observedSpeciesIds: gym.roster.map((member) => member.speciesId),
         })
@@ -657,6 +668,7 @@ export function createAppController(
           gymId: null,
           rivalId: rival.id,
           leagueId: null,
+          fieldLeadId: null,
           classTrainer: null,
           observedSpeciesIds: init.opponent.party.map(
             (member) => member.speciesId,
@@ -735,6 +747,80 @@ export function createAppController(
           gymId: null,
           rivalId: null,
           leagueId: opponent.id,
+          fieldLeadId: null,
+          classTrainer: null,
+          observedSpeciesIds: init.opponent.party.map(
+            (member) => member.speciesId,
+          ),
+        })
+      ) {
+        failBattle();
+        return;
+      }
+    } catch {
+      failBattle();
+    }
+  }
+
+  /** Start the main quest's one required field-lead Boss battle. */
+  async function startFieldLeadBattle(fieldLeadId: string): Promise<void> {
+    const state = store.getState();
+    if (
+      state.battle !== null ||
+      state.save === null ||
+      state.world === null ||
+      game === undefined ||
+      league === undefined
+    ) {
+      failBattle();
+      return;
+    }
+    const opponent = league.records[fieldLeadId];
+    if (opponent === undefined || opponent.category !== 'field-lead') {
+      failBattle();
+      return;
+    }
+    try {
+      const content = await getBattleContent();
+      const latest = store.getState();
+      if (
+        latest.save === null ||
+        latest.world === null ||
+        latest.battle !== null ||
+        latest.dialogue !== null
+      ) {
+        failBattle();
+        return;
+      }
+      // No badge, League order, or other quest gates the story battle. A win
+      // never rematches; a loss writes nothing, so the same battle retries.
+      if (!fieldLeadBattleState(latest.save, opponent).available) return;
+      const battleId = ids.next('battle');
+      const backdrop = backdropArchetypeForZone(
+        worldCatalog?.zonesById[latest.world.zoneId],
+      );
+      const init = buildFieldLeadBattleInit({
+        battleId,
+        save: latest.save,
+        opponent,
+        style: selectBattleSettings(latest).style,
+        game,
+        content,
+      });
+      if (init === null) {
+        failBattle();
+        return;
+      }
+      if (
+        !startTrainerBattleRuntime({
+          content,
+          init,
+          battleId,
+          backdrop,
+          gymId: null,
+          rivalId: null,
+          leagueId: null,
+          fieldLeadId: opponent.id,
           classTrainer: null,
           observedSpeciesIds: init.opponent.party.map(
             (member) => member.speciesId,
@@ -891,6 +977,7 @@ export function createAppController(
           gymId: null,
           rivalId: null,
           leagueId: null,
+          fieldLeadId: null,
           classTrainer: setup.classTrainer,
           observedSpeciesIds: init.opponent.party.map(
             (member) => member.speciesId,
@@ -1074,6 +1161,8 @@ export function createAppController(
       runtime.rivalId === null ? undefined : rivals?.rivals[runtime.rivalId];
     const leagueOpponent =
       runtime.leagueId === null ? undefined : league?.records[runtime.leagueId];
+    const fieldLead =
+      runtime.fieldLeadId === null ? undefined : league?.records[runtime.fieldLeadId];
     const miniBossQuest =
       runtime.classTrainer?.kind === 'mini-boss'
         ? quests?.quests[runtime.classTrainer.questId]
@@ -1122,31 +1211,42 @@ export function createAppController(
         ? (snapshot: SaveSnapshot): SaveSnapshot =>
             recordLeagueChampionVictory(snapshot)
         : undefined;
+    const advancesQuest =
+      (miniBoss !== undefined || fieldLead !== undefined) &&
+      quests !== undefined;
     const afterVictory =
-      miniBoss === undefined || quests === undefined
-        ? championVictory
+      !advancesQuest && championVictory === undefined
+        ? undefined
         : (snapshot: SaveSnapshot): SaveSnapshot => {
-            const weather =
-              state.world === null || worldCatalog === undefined
-                ? undefined
-                : weatherForLocation(
-                    snapshot,
-                    worldCatalog,
-                    state.world.zoneId,
-                  );
-            const advanced = advanceQuests(snapshot, {
-              questDefinitions: quests.quests,
-              flagGroups: quests.flagGroups,
-              initialFlags: initialFlagIds(quests.flags),
-              facts: game.save,
-              ...(weather === undefined ? {} : { weather }),
-            });
-            if (!advanced.ok) {
-              throw new Error(
-                `The mini-boss trial quest could not advance: ${advanced.reason}`,
-              );
+            let current = snapshot;
+            if (advancesQuest && quests !== undefined) {
+              const weather =
+                state.world === null || worldCatalog === undefined
+                  ? undefined
+                  : weatherForLocation(
+                      snapshot,
+                      worldCatalog,
+                      state.world.zoneId,
+                    );
+              const advanced = advanceQuests(current, {
+                questDefinitions: quests.quests,
+                flagGroups: quests.flagGroups,
+                initialFlags: initialFlagIds(quests.flags),
+                facts: game.save,
+                ...(weather === undefined ? {} : { weather }),
+              });
+              if (!advanced.ok) {
+                throw new Error(
+                  fieldLead !== undefined
+                    ? `The field-lead story quest could not advance: ${advanced.reason}`
+                    : `The mini-boss trial quest could not advance: ${advanced.reason}`,
+                );
+              }
+              current = advanced.snapshot;
             }
-            return advanced.snapshot;
+            return championVictory === undefined
+              ? current
+              : championVictory(current);
           };
     const session = createBattleRewardSession({
       host,
@@ -1174,6 +1274,9 @@ export function createAppController(
         : {}),
       ...(outcome.kind === 'victory' && leagueOpponent !== undefined
         ? { flagIds: [leagueOpponent.winFlag] }
+        : {}),
+      ...(outcome.kind === 'victory' && fieldLead !== undefined
+        ? { flagIds: [fieldLead.winFlag] }
         : {}),
       ...(outcome.kind === 'victory' && miniBoss !== undefined
         ? { flagIds: [miniBossWinFlag(miniBoss.castId)] }
@@ -1774,6 +1877,7 @@ export function createAppController(
       let battleGymId: string | undefined;
       let battleRivalId: string | undefined;
       let battleLeagueId: string | undefined;
+      let battleFieldLeadId: string | undefined;
       let battleClassTrainer: ClassTrainerBattleRef | undefined;
       if (matched.handlerId === 'world.gym') {
         if (gyms === undefined) {
@@ -1821,6 +1925,21 @@ export function createAppController(
             .available
         ) {
           battleLeagueId = opponent.id;
+        }
+      } else if (matched.handlerId === 'world.field-lead') {
+        if (league === undefined) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        const fieldLead = findFieldLeadAt(league, target);
+        if (fieldLead === null) {
+          dispatch({ type: 'internal.interactionUnavailable' });
+          return;
+        }
+        // No badge, League order, or quest gate: only a won story battle
+        // closes it, and a loss leaves every fact unchanged for a retry.
+        if (fieldLeadBattleState(snapshot, fieldLead).available) {
+          battleFieldLeadId = fieldLead.id;
         }
       } else if (matched.handlerId === 'world.mini-boss') {
         if (quests === undefined || trainers === undefined) {
@@ -1986,6 +2105,9 @@ export function createAppController(
           ...(battleGymId === undefined ? {} : { battleGymId }),
           ...(battleRivalId === undefined ? {} : { battleRivalId }),
           ...(battleLeagueId === undefined ? {} : { battleLeagueId }),
+          ...(battleFieldLeadId === undefined
+            ? {}
+            : { battleFieldLeadId }),
           ...(battleClassTrainer === undefined
             ? {}
             : { battleClassTrainer }),
@@ -2002,6 +2124,10 @@ export function createAppController(
       }
       if (battleLeagueId !== undefined) {
         await startLeagueBattle(battleLeagueId);
+        return;
+      }
+      if (battleFieldLeadId !== undefined) {
+        await startFieldLeadBattle(battleFieldLeadId);
         return;
       }
       if (battleClassTrainer !== undefined) {
@@ -2331,6 +2457,9 @@ export function createAppController(
         case 'battle.startLeague':
           await startLeagueBattle(effect.leagueId);
           return;
+        case 'battle.startFieldLead':
+          await startFieldLeadBattle(effect.fieldLeadId);
+          return;
         case 'battle.startClassTrainer':
           await startClassTrainerBattle(effect.battle);
           return;
@@ -2463,6 +2592,9 @@ export function createAppController(
           failBattle();
           return;
         case 'battle.startRival':
+          failBattle();
+          return;
+        case 'battle.startFieldLead':
           failBattle();
           return;
         case 'battle.startClassTrainer':

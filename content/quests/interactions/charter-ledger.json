@@ -1,0 +1,18 @@
+{
+  "id": "charter-ledger",
+  "target": {
+    "kind": "object",
+    "objectId": "charter-ledger",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "scriptId": "charter-ledger-script",
+  "effects": [
+    {
+      "setFlag": "world.main.charter-read"
+    }
+  ]
+}

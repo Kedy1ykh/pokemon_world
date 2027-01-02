@@ -1,0 +1,17 @@
+{
+  "id": "regice-relic-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The festival's everlasting ice sits in its frost-cradle, weeping at the edges."
+        },
+        {
+          "kind": "line",
+          "text": "Giant script is worn into the cradle’s base."
+        }
+      ]
+    }
+  ]
+}

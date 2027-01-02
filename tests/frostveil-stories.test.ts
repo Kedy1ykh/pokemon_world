@@ -194,6 +194,7 @@ describe('Naming the Winter (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'read-cold-signs' },
+      'legendary.uxie': { status: 'active', beatId: 'borrowed-memories' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain('world.frostveil.winter-named');
@@ -211,6 +212,23 @@ describe('Naming the Winter (Request)', () => {
             done: false,
             current: 0,
             target: 3,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.uxie',
+        category: 'legendary-mythical',
+        title: 'The Forbidden Index',
+        status: 'active',
+        beatId: 'borrowed-memories',
+        objectives: [
+          expect.objectContaining({ id: 'hear-memory-keeper', done: true }),
+          expect.objectContaining({
+            id: 'examine-the-rack',
+            done: false,
+            current: 0,
+            target: 5,
           }),
         ],
       }),
@@ -848,7 +866,7 @@ describe('Frostveil Mystery content', () => {
 });
 
 describe('Frostveil ticket boundaries', () => {
-  it('adds no Site trial, Legendary/Mythical, main, League, or rival content', async () => {
+  it('adds no Site trial, Legendary/Mythical, League, or rival content', async () => {
     const frostveilQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'frostveil',
     );
@@ -868,20 +886,28 @@ describe('Frostveil ticket boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
       'legendary.landorus',
+      'legendary.latias',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.regice',
+      'legendary.regirock',
+      'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
@@ -894,8 +920,10 @@ describe('Frostveil ticket boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       (await content.session.listGyms())
         .filter((gym) => gym.zoneId === 'frostveil')

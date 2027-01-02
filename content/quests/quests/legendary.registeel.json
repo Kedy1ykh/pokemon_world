@@ -1,0 +1,201 @@
+{
+  "id": "legendary.registeel",
+  "kind": "legendary-mythical",
+  "speciesId": "registeel",
+  "title": "The Drill That Broke",
+  "journal": {
+    "lead": "The forge-master says the deep drill snapped on something the old works never mapped, and the shaft's timbers have been singing since. The sealed door at the gallery's end has three hammer-plates; the mark beside them says the iron age answers to a rhythm, not a key."
+  },
+  "leads": [
+    {
+      "id": "forge-master-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "gorse-talk"
+      }
+    },
+    {
+      "id": "giant-script-plate",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "registeel-plate-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "drill-that-broke",
+      "role": "lead",
+      "title": "The Drill That Broke",
+      "goal": "Learn why the deep drill snapped and the shaft collapsed.",
+      "objectives": [
+        {
+          "id": "hear-forge-master",
+          "text": "Hear Gorse, Cinderworks' forge-master, at the industrial town",
+          "doneWhen": {
+            "flag": "world.registeel.forge-master-heard"
+          }
+        },
+        {
+          "id": "read-shaft-head",
+          "text": "Examine the snapped drill bit and the giant-script plate at the sealed shaft-head",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.registeel.drill-read",
+                "world.registeel.plate-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.registeel.drill-read",
+              "world.registeel.plate-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ringing-shaft",
+      "role": "trial",
+      "title": "The Ringing Shaft",
+      "goal": "Clear the shaft and free the trapped shift-gang.",
+      "objectives": [
+        {
+          "id": "clear-the-shaft",
+          "text": "Brace the failing timbers, clear the rubble tunnel, and free the trapped miners",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.registeel.timbers-braced",
+                "legendary.registeel.rubble-cleared",
+                "legendary.registeel.miners-freed"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.registeel.timbers-braced",
+              "legendary.registeel.rubble-cleared",
+              "legendary.registeel.miners-freed"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.registeel.shaft-cleared"
+        },
+        {
+          "setFlag": "legendary.registeel.plates-found"
+        }
+      ]
+    },
+    {
+      "id": "ringing-hammers",
+      "role": "trial",
+      "signatureId": "legendary.registeel.ringing-hammers",
+      "title": "The Ringing Hammers",
+      "goal": "Wake the iron giant's figure with the old forge rhythm and hold the shaft.",
+      "objectives": [
+        {
+          "id": "strike-three-plates",
+          "text": "Strike the three hammer-plates with the forge-maul in the order the shaft's echo returns",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.registeel.plate-one-held",
+                "legendary.registeel.plate-two-held",
+                "legendary.registeel.plate-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.registeel.plate-one-held",
+              "legendary.registeel.plate-two-held",
+              "legendary.registeel.plate-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.registeel.plates-rung"
+        },
+        {
+          "setFlag": "legendary.registeel.shaft-held"
+        },
+        {
+          "setFlag": "legendary.registeel.shrine-awakened"
+        }
+      ]
+    },
+    {
+      "id": "testament-read",
+      "role": "trial",
+      "title": "The Testament Read",
+      "goal": "Read the Spoil Mines' stanza to release the seal.",
+      "objectives": [
+        {
+          "id": "read-iron-stanza",
+          "text": "Bring the awakened door's iron rubbing to the Testament Chamber and read the Spoil Mines' stanza",
+          "doneWhen": {
+            "flag": "legendary.registeel.testament-read"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.registeel.seal-released"
+        },
+        {
+          "recordDiscovery": "registeel-iron-stanza"
+        }
+      ]
+    },
+    {
+      "id": "unbroken-chamber",
+      "role": "confrontation",
+      "title": "The Unbroken Chamber",
+      "goal": "Meet and capture Registeel in the Spoil Mines' Unbroken Chamber.",
+      "objectives": [
+        {
+          "id": "capture-registeel",
+          "text": "Capture Registeel",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "registeel",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "registeel"
+          }
+        },
+        {
+          "setFlag": "legendary.registeel.shaft-secured"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "registeel",
+    "site": {
+      "lairId": "spoil-mines-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

@@ -37,6 +37,12 @@ import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
 
 const LEAGUE_DESIGN_FILE = 'design/league.json';
 
+/** The accepted #40 field-lead story battle: six at 46-48 with the ace last. */
+export const FIELD_LEAD_TEAM_SIZE = 6;
+export const FIELD_LEAD_MIN_LEVEL = 46;
+export const FIELD_LEAD_MAX_LEVEL = 48;
+export const FIELD_LEAD_ACE_LEVEL = 48;
+
 const leagueDesignFileSchema = z.strictObject({
   family: z.literal(LEAGUE_FAMILY_ID),
   schemaVersion: z.literal(LEAGUE_SCHEMA_VERSION),
@@ -203,6 +209,17 @@ function validateLeagueRecord(
         ),
       );
     }
+    if (!isOpponent && cast['kind'] !== 'core') {
+      issues.push(
+        validationIssue(
+          'LEAGUE-CAST-KIND',
+          `${base}.castId`,
+          `Field-lead record "${record.id}" must use a core-cast entry, found kind "${String(cast['kind'])}".`,
+          'core',
+          cast['kind'],
+        ),
+      );
+    }
   }
 
   if (isOpponent) {
@@ -322,6 +339,60 @@ function validateLeagueRecord(
         record.leagueOrder,
       ),
     );
+  }
+
+  if (!isOpponent) {
+    if (record.roster.length !== FIELD_LEAD_TEAM_SIZE) {
+      issues.push(
+        validationIssue(
+          'LEAGUE-TEAM-SIZE',
+          `${base}.roster`,
+          `Field-lead "${record.id}" must field ${FIELD_LEAD_TEAM_SIZE} Pokémon, found ${record.roster.length}.`,
+          FIELD_LEAD_TEAM_SIZE,
+          record.roster.length,
+        ),
+      );
+    }
+    for (const [index, member] of record.roster.entries()) {
+      if (
+        member.level < FIELD_LEAD_MIN_LEVEL ||
+        member.level > FIELD_LEAD_MAX_LEVEL
+      ) {
+        issues.push(
+          validationIssue(
+            'LEAGUE-LEVEL',
+            `${base}.roster[${index}].level`,
+            `Field-lead "${record.id}" member ${index} is level ${member.level}, outside the accepted ${FIELD_LEAD_MIN_LEVEL}-${FIELD_LEAD_MAX_LEVEL}.`,
+            `${FIELD_LEAD_MIN_LEVEL}-${FIELD_LEAD_MAX_LEVEL}`,
+            member.level,
+          ),
+        );
+      }
+    }
+    const lastIndex = record.roster.length - 1;
+    const last = record.roster[lastIndex];
+    if (last !== undefined && last.level !== FIELD_LEAD_ACE_LEVEL) {
+      issues.push(
+        validationIssue(
+          'LEAGUE-ACE-LEVEL',
+          `${base}.roster[${lastIndex}].level`,
+          `Field-lead "${record.id}" must close with its ace at level ${FIELD_LEAD_ACE_LEVEL}.`,
+          FIELD_LEAD_ACE_LEVEL,
+          last.level,
+        ),
+      );
+    }
+    if (!record.roster.some((member) => member.level === FIELD_LEAD_MIN_LEVEL)) {
+      issues.push(
+        validationIssue(
+          'LEAGUE-LEVEL',
+          `${base}.roster`,
+          `Field-lead "${record.id}" must span the accepted levels ${FIELD_LEAD_MIN_LEVEL}-${FIELD_LEAD_MAX_LEVEL}.`,
+          `a level ${FIELD_LEAD_MIN_LEVEL} member`,
+          record.roster.map((member) => member.level),
+        ),
+      );
+    }
   }
 
   const expectedFlag = `${isOpponent ? 'world.league' : 'world.field-lead'}.${record.id}.won`;
@@ -725,8 +796,8 @@ export interface LeagueCounts {
 
 /**
  * Load and validate the League content family. The same family holds the
- * accepted Elite Four and Champion gauntlet plus a reserved `field-lead`
- * category; the M3 League opponent count filters to elite-four/champion.
+ * accepted Elite Four and Champion gauntlet plus the `field-lead` story
+ * battle; the M3 League opponent count filters to elite-four/champion.
  */
 export function loadLeagueContent(
   contentDir: string,

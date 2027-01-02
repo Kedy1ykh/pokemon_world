@@ -9058,6 +9058,419 @@
           "x": 208,
           "y": 192,
           "id": 101
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-snapped-drill",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The snapped drill bit"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-drill-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 144,
+          "id": 102
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-script-plate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The giant-script plate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-plate-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 176,
+          "id": 103
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-brace-timbers",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The failing timbers"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-brace-timbers"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 192,
+          "id": 104
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-clear-rubble",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The rubble tunnel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-clear-rubble"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 208,
+          "id": 105
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-trapped-miners",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The trapped shift-gang"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-free-miners"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 192,
+          "id": 106
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-plate-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first hammer-plate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-plate-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 112,
+          "id": 107
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-plate-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second hammer-plate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-plate-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 80,
+          "y": 112,
+          "id": 108
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-plate-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third hammer-plate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-plate-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 112,
+          "id": 109
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-unbroken-chamber-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "spoil-mines-unbroken-chamber"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "unbroken-chamber-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Unbroken Chamber"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.registeel.seal-released"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 112,
+          "id": 110
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-unbroken-chamber-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "spoil-mines-unbroken-chamber-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 112,
+          "id": 111
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-shaft-secured",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The shaft stays held"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.registeel.shaft-secured"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 176,
+          "id": 112
         }
       ],
       "opacity": 1,
@@ -9068,7 +9481,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 102,
+  "nextobjectid": 113,
   "orientation": "orthogonal",
   "properties": [
     {

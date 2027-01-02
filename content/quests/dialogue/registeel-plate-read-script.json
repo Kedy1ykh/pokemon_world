@@ -1,0 +1,13 @@
+{
+  "id": "registeel-plate-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The giant-script plate at the shaft-head reads: the iron age does not break; it answers to the rhythm."
+        }
+      ]
+    }
+  ]
+}
