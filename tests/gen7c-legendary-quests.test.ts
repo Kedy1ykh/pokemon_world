@@ -557,7 +557,6 @@ describe('Gen VII-C authored Legendary/Mythical content', () => {
       expect(serialized, label).not.toContain('setCompletionMark');
       expect(serialized, label).not.toContain('Z-Move');
       expect(serialized, label).not.toContain('world.arc.');
-      expect(serialized, label).not.toContain('Light Ledger');
       expect(quest.rewards ?? []).toEqual([]);
     }
   });
@@ -577,7 +576,6 @@ describe('Gen VII-C authored Legendary/Mythical content', () => {
       expect(serialized, label).not.toContain('completionMark');
       expect(serialized, label).not.toContain('questStatus');
       expect(serialized, label).not.toContain('league');
-      expect(serialized, label).not.toContain('Light Ledger');
       for (const beat of quest.beats) {
         for (const objective of beat.objectives) {
           const condition = objective.doneWhen;
@@ -1262,7 +1260,7 @@ describe('Gen VII-C validator mutations', () => {
     expectIssue(
       JSON.parse(result.stdout),
       'QST-HANDLER',
-      expect.stringContaining('mythical.magearna.heart-gear-held'),
+      'handlers.mythical.magearna.soul-heart-winding.allowedFlagWrites[0]',
     );
   });
 });

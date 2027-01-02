@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 71,
+        quests: 75,
         cast: 100,
-        flags: 1193,
-        dialogue: 639,
+        flags: 1290,
+        dialogue: 682,
         discoveries: 36,
-        interactions: 813,
+        interactions: 856,
       },
     });
   });
@@ -1113,6 +1113,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.heatran.magma-tide',
       'legendary.regigigas.seven-eyed-pattern',
       'legendary.giratina.mirror-step',
+      'legendary.solgaleo.sun-reed-dawn',
+      'legendary.lunala.moon-phase-vigil',
+      'legendary.necrozma.prism-wound',
+      'mythical.magearna.soul-heart-winding',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1234,6 +1238,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'M3',
       ],
       ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
+      ['legendary.solgaleo.sun-reed-dawn', 'legendary.solgaleo', 'M3'],
+      ['legendary.lunala.moon-phase-vigil', 'legendary.lunala', 'M3'],
+      ['legendary.necrozma.prism-wound', 'legendary.necrozma', 'M3'],
+      ['mythical.magearna.soul-heart-winding', 'mythical.magearna', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');
