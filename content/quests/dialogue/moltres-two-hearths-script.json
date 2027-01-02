@@ -1,0 +1,54 @@
+{
+  "id": "moltres-two-hearths-script",
+  "variants": [
+    {
+      "id": "choose-form",
+      "condition": {
+        "questStatus": "legendary.moltres",
+        "status": "active",
+        "beatId": "two-hearths"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the roost threshold, two hearths wait dark."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which hearth flame will the bird answer? The choice is permanent for this save.",
+          "options": [
+            {
+              "label": "Light the Red Hearth (base form)",
+              "effects": [
+                {
+                  "choose": "legendary.moltres.form-base"
+                }
+              ]
+            },
+            {
+              "label": "Light the Dusk Hearth (Galarian form)",
+              "effects": [
+                {
+                  "choose": "legendary.moltres.form-galar"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The two hearths wait dark."
+        }
+      ]
+    }
+  ]
+}

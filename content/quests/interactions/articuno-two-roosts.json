@@ -1,0 +1,18 @@
+{
+  "id": "articuno-two-roosts",
+  "target": {
+    "kind": "object",
+    "objectId": "articuno-two-roosts",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.articuno",
+    "status": "active",
+    "beatId": "two-roosts"
+  },
+  "scriptId": "articuno-two-roosts-script"
+}

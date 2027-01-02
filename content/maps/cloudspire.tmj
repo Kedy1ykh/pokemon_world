@@ -15980,6 +15980,368 @@
           "width": 16,
           "x": 224,
           "y": 608
+        },
+        {
+          "height": 16,
+          "name": "zapdos-split-vane",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Split lightning-vane"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-split-vane-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 560,
+          "id": 232
+        },
+        {
+          "height": 16,
+          "name": "zapdos-coil-windward",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Windward coil notch"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-coil-windward"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.coil-windward-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 176,
+          "id": 233
+        },
+        {
+          "height": 16,
+          "name": "zapdos-coil-leeward",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Leeward coil notch"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-coil-leeward"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.coil-leeward-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 768,
+          "y": 176,
+          "id": 234
+        },
+        {
+          "height": 16,
+          "name": "zapdos-coil-crown",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crown coil notch"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-coil-crown"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.coil-crown-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 112,
+          "id": 235
+        },
+        {
+          "height": 16,
+          "name": "zapdos-vane-ring",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-vane platform"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-vane-ring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.vane-rung-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 160,
+          "id": 236
+        },
+        {
+          "height": 16,
+          "name": "zapdos-two-songs",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The two songs"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-two-songs"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.thunderhead-roost-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 144,
+          "id": 237
+        },
+        {
+          "height": 16,
+          "name": "cloudspire-thunderhead-roost-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "skyreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "cloudspire-thunderhead-roost"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "thunderhead-roost-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Thunderhead Roost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.thunderhead-roost-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 128,
+          "id": 238
+        },
+        {
+          "height": 16,
+          "name": "cloudspire-thunderhead-roost-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "cloudspire-thunderhead-roost-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 720,
+          "y": 128,
+          "id": 239
+        },
+        {
+          "height": 16,
+          "name": "cloudspire-summer-storm",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Summer storm over the spires"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.zapdos.summer-storm-returns"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 720,
+          "y": 144,
+          "id": 240
         }
       ],
       "opacity": 1,
@@ -15990,7 +16352,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 232,
+  "nextobjectid": 241,
   "orientation": "orthogonal",
   "properties": [
     {

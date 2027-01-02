@@ -7741,6 +7741,39 @@
         },
         {
           "height": 16,
+          "name": "winter-guide",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Winter guide"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "articuno-winter-guide-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 192,
+          "id": 103
+        },
+        {
+          "height": 16,
           "name": "ice-fishing-town-glacier-face",
           "properties": [
             {
@@ -7775,7 +7808,7 @@
           "width": 16,
           "x": 576,
           "y": 288,
-          "id": 103
+          "id": 104
         },
         {
           "height": 16,
@@ -7808,7 +7841,7 @@
           "width": 16,
           "x": 352,
           "y": 160,
-          "id": 104
+          "id": 105
         },
         {
           "height": 16,
@@ -7846,7 +7879,7 @@
           "width": 16,
           "x": 368,
           "y": 160,
-          "id": 105
+          "id": 106
         },
         {
           "height": 16,
@@ -7884,7 +7917,7 @@
           "width": 16,
           "x": 576,
           "y": 288,
-          "id": 106
+          "id": 107
         }
       ],
       "opacity": 1,
@@ -7895,7 +7928,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 107,
+  "nextobjectid": 108,
   "orientation": "orthogonal",
   "properties": [
     {

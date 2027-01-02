@@ -1,0 +1,97 @@
+{
+  "id": "articuno-winter-guide-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "legendary.articuno",
+        "status": "active",
+        "beatId": "wing-in-whiteout"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "I keep the winter's stories, and I will tell you the one that matters now.",
+          "speakerId": "winter-guide"
+        },
+        {
+          "kind": "line",
+          "text": "The blue wing used to lead the faithful home through the whiteout. Since the pass began to drip, no one has seen it.",
+          "speakerId": "winter-guide"
+        },
+        {
+          "kind": "line",
+          "text": "Three keystones are gone from the ring at the Aurora Spire's foot. The old mark says the far cold carries those who keep faith, not those who demand passage.",
+          "speakerId": "winter-guide"
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.articuno",
+            "status": "active",
+            "beatId": "whiteout-passage"
+          },
+          {
+            "questStatus": "legendary.articuno",
+            "status": "active",
+            "beatId": "two-roosts"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Follow the frost-feathers, not the white. The traces fade when you take the wrong step, and the cold presses you back to the last landing.",
+          "speakerId": "winter-guide"
+        },
+        {
+          "kind": "line",
+          "text": "The ring is at the Spire's foot. Set each keystone home as you find it.",
+          "speakerId": "winter-guide"
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "condition": {
+        "questStatus": "legendary.articuno",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The roost is open and the pass is clear. The blue wing leads the faithful home again.",
+          "speakerId": "winter-guide"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The snow remembers everyone who walks it. Mind your footing.",
+          "speakerId": "winter-guide"
+        }
+      ]
+    }
+  ]
+}
