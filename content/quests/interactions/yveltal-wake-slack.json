@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-wake-slack",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-grief-lamp-slack",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "last-lantern-wake"
+  },
+  "handlerId": "legendary.yveltal.last-lantern-wake",
+  "scriptId": "yveltal-wake-slack-script"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "zygarde-balance-script-read",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-balance-script",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zygarde-balance-script-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zygarde"
+    },
+    {
+      "setFlag": "world.zygarde.balance-script-read"
+    }
+  ]
+}

@@ -649,6 +649,10 @@ describe('The Standing Stars (Request)', () => {
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'read-the-drift' },
       'legendary.cosmoem': { status: 'active', beatId: 'heavy-star' },
+      'legendary.eternatus': {
+        status: 'active',
+        beatId: 'second-star-rain',
+      },
       'legendary.kyurem': {
         status: 'active',
         beatId: 'crater-that-should-not-be',
@@ -683,6 +687,18 @@ describe('The Standing Stars (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-star-counter', done: true }),
           expect.objectContaining({ id: 'read-mirrors-and-cocoon', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.eternatus',
+        category: 'legendary-mythical',
+        title: 'The Second Star-Rain',
+        status: 'active',
+        beatId: 'second-star-rain',
+        objectives: [
+          expect.objectContaining({ id: 'hear-the-star-counter', done: true }),
+          expect.objectContaining({ id: 'read-the-star-signs', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -800,6 +816,10 @@ describe('The Standing Stars (Request)', () => {
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'set-the-tally' },
       'legendary.cosmoem': { status: 'active', beatId: 'heavy-star' },
+      'legendary.eternatus': {
+        status: 'active',
+        beatId: 'second-star-rain',
+      },
       'legendary.kyurem': {
         status: 'active',
         beatId: 'crater-that-should-not-be',
@@ -1351,11 +1371,13 @@ describe('Skyreach story boundaries', () => {
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
@@ -1392,8 +1414,13 @@ describe('Skyreach story boundaries', () => {
       'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.xerneas',
+      'legendary.yveltal',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
+      'legendary.zygarde',
       'mythical.arceus',
       'mythical.celebi',
       'mythical.darkrai',

@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-crystal-gallery-cache",
+  "target": {
+    "kind": "object",
+    "objectId": "crystal-gallery-cell-cache",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "three-cell-caches"
+  },
+  "handlerId": "legendary.zygarde.three-cell-caches",
+  "scriptId": "zygarde-crystal-gallery-cache-script"
+}

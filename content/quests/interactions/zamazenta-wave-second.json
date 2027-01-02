@@ -1,0 +1,19 @@
+{
+  "id": "zamazenta-wave-second",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-wave-second",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zamazenta",
+    "status": "active",
+    "beatId": "held-gate"
+  },
+  "handlerId": "legendary.zamazenta.held-gate",
+  "scriptId": "zamazenta-wave-second-script"
+}

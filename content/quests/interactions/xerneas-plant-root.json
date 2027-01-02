@@ -1,0 +1,19 @@
+{
+  "id": "xerneas-plant-root",
+  "target": {
+    "kind": "object",
+    "objectId": "rootheart-garden-root",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave-rootheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "rootheart-planting"
+  },
+  "handlerId": "legendary.xerneas.rootheart-planting",
+  "scriptId": "xerneas-plant-root-script"
+}

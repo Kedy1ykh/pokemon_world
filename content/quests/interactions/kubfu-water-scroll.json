@@ -1,0 +1,23 @@
+{
+  "id": "kubfu-water-scroll",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-water-scroll",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kubfu",
+    "status": "active",
+    "beatId": "two-fists"
+  },
+  "scriptId": "kubfu-water-scroll-script",
+  "effects": [
+    {
+      "setFlag": "world.kubfu.water-scroll-read"
+    }
+  ]
+}

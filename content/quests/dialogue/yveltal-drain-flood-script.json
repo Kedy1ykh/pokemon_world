@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-drain-flood-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.yveltal.drain-flood-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flood plug seats in the third sea-wall drain. The harbor settles and the stores hold."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The drain backs up out of tide order and the plug resets."
+        }
+      ]
+    }
+  ]
+}

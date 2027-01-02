@@ -1,0 +1,24 @@
+{
+  "id": "yveltal-cocoon-read",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-black-cocoon",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "scriptId": "yveltal-cocoon-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.yveltal"
+    },
+    {
+      "setFlag": "world.yveltal.cocoon-read"
+    },
+    {
+      "setFlag": "world.yveltal.grief-lamps-read"
+    }
+  ]
+}

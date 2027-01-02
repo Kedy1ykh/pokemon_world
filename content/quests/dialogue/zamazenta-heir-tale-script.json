@@ -1,0 +1,14 @@
+{
+  "id": "zamazenta-heir-tale-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Edda takes the true ending to heart and lifts her watch-mark. 'Then the shield keeps the gate with the sword.'",
+          "speakerId": "edda"
+        }
+      ]
+    }
+  ]
+}

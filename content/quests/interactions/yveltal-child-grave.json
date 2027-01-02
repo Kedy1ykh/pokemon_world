@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-child-grave",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-grave-child",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "three-borrowed-years"
+  },
+  "handlerId": "legendary.yveltal.three-borrowed-years",
+  "scriptId": "yveltal-child-grave-script"
+}

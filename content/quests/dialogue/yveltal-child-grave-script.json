@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-child-grave-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.yveltal.year-reed-child"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The child's tide-mark reads flood. The borrowed year draws out of the grief-lamp into a Year-Reed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The child's grief-lamp gutters but the year will not come free yet."
+        }
+      ]
+    }
+  ]
+}

@@ -6399,6 +6399,381 @@
           "width": 16,
           "x": 608,
           "y": 160
+        },
+        {
+          "id": 45,
+          "name": "underground-lake-balance-life",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 608,
+          "y": 192,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The life balance-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-balance-life"
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "underground-lake-balance-loss",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 624,
+          "y": 208,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The loss balance-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-balance-loss"
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "name": "underground-lake-balance-order",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 640,
+          "y": 208,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The order balance-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-balance-order"
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "name": "underground-lake-vent-life",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 608,
+          "y": 320,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The life breach-vent"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-vent-life"
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "underground-lake-vent-loss",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 640,
+          "y": 336,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The loss breach-vent"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-vent-loss"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "underground-lake-vent-order",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 672,
+          "y": 352,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The order breach-vent"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-vent-order"
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "underground-lake-ordering-deep-entrance",
+          "type": "transition",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 656,
+          "y": 192,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "deepreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "underground-lake-ordering-deep"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "ordering-deep-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Ordering Deep"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.zygarde.lake-settled"
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "underground-lake-ordering-deep-exit",
+          "type": "spawn",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 672,
+          "y": 192,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "underground-lake-ordering-deep-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "name": "underground-lake-life-returns",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 688,
+          "y": 192,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The deep lake's life returns"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.zygarde.deep-life-returned"
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "name": "underground-lake-plinth-clear",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 624,
+          "y": 192,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Core plinth stands clear"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.zygarde.plinth-clear"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -6409,7 +6784,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 45,
+  "nextobjectid": 55,
   "orientation": "orthogonal",
   "properties": [
     {

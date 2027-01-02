@@ -1,0 +1,23 @@
+{
+  "id": "kubfu-dark-scroll",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-dark-scroll",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kubfu",
+    "status": "active",
+    "beatId": "two-fists"
+  },
+  "scriptId": "kubfu-dark-scroll-script",
+  "effects": [
+    {
+      "setFlag": "world.kubfu.dark-scroll-read"
+    }
+  ]
+}

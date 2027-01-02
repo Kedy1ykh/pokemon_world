@@ -1,0 +1,19 @@
+{
+  "id": "xerneas-dial-order",
+  "target": {
+    "kind": "object",
+    "objectId": "rootheart-dial-order",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave-rootheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "turning-read"
+  },
+  "handlerId": "legendary.xerneas.turning-read",
+  "scriptId": "xerneas-dial-order-script"
+}

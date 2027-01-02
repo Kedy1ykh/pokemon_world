@@ -1,0 +1,14 @@
+{
+  "id": "zacian-shield-heir-watch-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Edda sets her shield-mark beside the sword. 'For this watch, I will not doubt the old ward.'",
+          "speakerId": "edda"
+        }
+      ]
+    }
+  ]
+}

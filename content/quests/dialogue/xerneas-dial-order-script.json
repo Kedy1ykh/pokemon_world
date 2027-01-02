@@ -1,0 +1,30 @@
+{
+  "id": "xerneas-dial-order-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.xerneas.dial-order-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.xerneas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The order hand settles where the grove marks showed. The balanced dial turns and the tree-form lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The order hand slips and the dial resets. All three hands fall back."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "kubfu-breath-board-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The three-breath board shows earth, water, and air. The chalk of the three breaths is fresh."
+        }
+      ]
+    }
+  ]
+}

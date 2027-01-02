@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-ring-well-seal-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.ring-well-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second ring-well closes under its well-seal, and the star-rain thins further."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong well-seal reopens the second ring-well."
+        }
+      ]
+    }
+  ]
+}

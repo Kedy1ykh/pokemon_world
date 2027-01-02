@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-fisher-grave-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.yveltal.year-reed-fisher"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fisher's tide-mark reads ebb. The borrowed year draws out of the grief-lamp into a Year-Reed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fisher's grief-lamp gutters but the year will not come free yet."
+        }
+      ]
+    }
+  ]
+}

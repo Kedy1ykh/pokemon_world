@@ -1,0 +1,13 @@
+{
+  "id": "eternatus-ring-wells-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three ring-wells circle the crater. Their seals are worn, but the order is still readable."
+        }
+      ]
+    }
+  ]
+}

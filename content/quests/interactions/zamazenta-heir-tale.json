@@ -1,0 +1,23 @@
+{
+  "id": "zamazenta-heir-tale",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-heir-tale",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zamazenta",
+    "status": "active",
+    "beatId": "wardens-tale"
+  },
+  "scriptId": "zamazenta-heir-tale-script",
+  "effects": [
+    {
+      "setFlag": "world.zamazenta.heir-told"
+    }
+  ]
+}

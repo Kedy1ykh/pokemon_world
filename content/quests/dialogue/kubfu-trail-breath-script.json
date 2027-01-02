@@ -1,0 +1,30 @@
+{
+  "id": "kubfu-trail-breath-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kubfu.trail-breath-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first training post bears the breath-mark. The inner stair opens a step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trail-stone rejects the breath order. The first post resets."
+        }
+      ]
+    }
+  ]
+}

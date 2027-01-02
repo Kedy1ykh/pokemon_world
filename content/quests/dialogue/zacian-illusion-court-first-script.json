@@ -1,0 +1,30 @@
+{
+  "id": "zacian-illusion-court-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zacian.illusion-court-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zacian"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You yield the seeming crown. The first illusion-court fades and the mist thins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crown promise holds. The first illusion-court resets."
+        }
+      ]
+    }
+  ]
+}

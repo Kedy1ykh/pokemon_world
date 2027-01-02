@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-drain-slack-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.yveltal.drain-slack-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slack plug seats in the second sea-wall drain. The drain returns to the bay and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The drain backs up out of tide order and the plug resets."
+        }
+      ]
+    }
+  ]
+}

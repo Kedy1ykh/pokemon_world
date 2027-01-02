@@ -1,0 +1,30 @@
+{
+  "id": "xerneas-plant-orchard-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.xerneas.plant-orchard-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.xerneas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The orchard Grove-Token settles into the first root-garden. The roots brighten and hold."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The roots refuse the token out of the giving order. The garden withers back and resets."
+        }
+      ]
+    }
+  ]
+}

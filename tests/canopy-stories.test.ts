@@ -285,6 +285,7 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'herd-that-will-not-rest',
       },
       'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.xerneas': { status: 'active', beatId: 'browning-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
@@ -324,6 +325,18 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
           expect.objectContaining({ id: 'read-cold-courts', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.xerneas',
+        category: 'legendary-mythical',
+        title: 'The Browning Terraces',
+        status: 'active',
+        beatId: 'browning-terraces',
+        objectives: [
+          expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
+          expect.objectContaining({ id: 'read-the-terrace-edge', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -414,6 +427,7 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'herd-that-will-not-rest',
       },
       'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.xerneas': { status: 'active', beatId: 'browning-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).toEqual(
@@ -453,6 +467,7 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'herd-that-will-not-rest',
       },
       'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.xerneas': { status: 'active', beatId: 'browning-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).not.toContain('side.planters-promise.promise-read');
@@ -993,11 +1008,13 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
@@ -1034,8 +1051,13 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.xerneas',
+      'legendary.yveltal',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
+      'legendary.zygarde',
       'mythical.arceus',
       'mythical.celebi',
       'mythical.darkrai',

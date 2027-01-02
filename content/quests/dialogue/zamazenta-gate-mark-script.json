@@ -1,0 +1,13 @@
+{
+  "id": "zamazenta-gate-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A shield-mark is cut across the old gate. The star-wind hisses along its edge."
+        }
+      ]
+    }
+  ]
+}

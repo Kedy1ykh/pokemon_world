@@ -1,0 +1,19 @@
+{
+  "id": "eternatus-ring-well-seal-second",
+  "target": {
+    "kind": "object",
+    "objectId": "eternatus-ring-well-seal-second",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.eternatus",
+    "status": "active",
+    "beatId": "three-star-wells"
+  },
+  "handlerId": "legendary.eternatus.three-star-wells",
+  "scriptId": "eternatus-ring-well-seal-second-script"
+}

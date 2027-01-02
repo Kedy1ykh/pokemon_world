@@ -21,6 +21,12 @@
     },
     {
       "setFlag": "world.cosmoem.star-counter-heard"
+    },
+    {
+      "discoverQuest": "legendary.eternatus"
+    },
+    {
+      "setFlag": "world.eternatus.star-counter-heard"
     }
   ]
 }

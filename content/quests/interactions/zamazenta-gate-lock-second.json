@@ -1,0 +1,19 @@
+{
+  "id": "zamazenta-gate-lock-second",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-gate-lock-second",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zamazenta",
+    "status": "active",
+    "beatId": "three-gate-locks"
+  },
+  "handlerId": "legendary.zamazenta.three-gate-locks",
+  "scriptId": "zamazenta-gate-lock-second-script"
+}

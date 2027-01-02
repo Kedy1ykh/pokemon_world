@@ -1,0 +1,92 @@
+{
+  "id": "meteor-field-star-prospector-talk-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "legendary.eternatus",
+        "status": "active",
+        "beatId": "second-star-rain"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meteor-field-star-prospector",
+          "text": "The star-rain has come back to the Meteor Field. We came to draw it, and the old wells woke under us."
+        },
+        {
+          "kind": "line",
+          "speakerId": "meteor-field-star-prospector",
+          "text": "Three ring-wells circle the crater. The buried core is drawing the rain down, and we've only been making it worse."
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.eternatus",
+            "status": "active",
+            "beatId": "three-star-wells"
+          },
+          {
+            "questStatus": "legendary.eternatus",
+            "status": "active",
+            "beatId": "star-wardens-seal"
+          },
+          {
+            "questStatus": "legendary.eternatus",
+            "status": "active",
+            "beatId": "star-rain-descent"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meteor-field-star-prospector",
+          "text": "Our rigs are cold and our crew is pulling back. The old wells are yours now."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "questStatus": "legendary.eternatus",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meteor-field-star-prospector",
+          "text": "The star-rain has ended and the long night is breaking. We will not draw the core again."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meteor-field-star-prospector",
+          "text": "The star-prospecting crew works its rigs at the crater's edge. The star-rain falls upward behind them."
+        }
+      ]
+    }
+  ]
+}

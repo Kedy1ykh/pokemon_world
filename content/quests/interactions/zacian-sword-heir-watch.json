@@ -1,0 +1,23 @@
+{
+  "id": "zacian-sword-heir-watch",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-sword-heir-watch",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zacian",
+    "status": "active",
+    "beatId": "heirs-quarrel"
+  },
+  "scriptId": "zacian-sword-heir-watch-script",
+  "effects": [
+    {
+      "setFlag": "world.zacian.sword-heir-stands"
+    }
+  ]
+}

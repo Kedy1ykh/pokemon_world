@@ -1,0 +1,30 @@
+{
+  "id": "xerneas-dial-loss-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.xerneas.dial-loss-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.xerneas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The loss hand settles where the grove marks showed. The dial turns a notch."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The loss hand slips and the dial resets. All three hands fall back."
+        }
+      ]
+    }
+  ]
+}

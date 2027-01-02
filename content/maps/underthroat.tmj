@@ -8833,6 +8833,120 @@
           "x": 544,
           "y": 384,
           "id": 103
+        },
+        {
+          "id": 104,
+          "name": "underthroat-dim-cell-caches",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 176,
+          "y": 160,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Three dim cell-caches"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-dim-caches-read"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "name": "underthroat-balance-script",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 80,
+          "y": 160,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Wayfarers' balance-script"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-balance-script-read"
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "name": "underthroat-cell-cache",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 208,
+          "y": 160,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Underthroat gallery cache"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-underthroat-cache"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -8843,7 +8957,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 104,
+  "nextobjectid": 107,
   "orientation": "orthogonal",
   "properties": [
     {
