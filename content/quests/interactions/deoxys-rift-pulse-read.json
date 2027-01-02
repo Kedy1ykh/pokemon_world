@@ -1,0 +1,18 @@
+{
+  "id": "deoxys-rift-pulse-read",
+  "target": {
+    "kind": "object",
+    "objectId": "deoxys-rift-pulse",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "interact",
+  "scriptId": "deoxys-rift-pulse-script",
+  "effects": [
+    {
+      "setFlag": "world.deoxys.rift-pulse-read"
+    }
+  ]
+}

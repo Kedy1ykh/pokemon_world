@@ -16,6 +16,7 @@ import { MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS } from './mewtwo-handlers';
 import { GEN2A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2a-handlers';
 import { GEN3A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3a-handlers';
 import { GEN3B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3b-handlers';
+import { GEN3C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3c-handlers';
 import { MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS } from './meloetta-handlers';
 import { GENESECT_QUEST_HANDLER_IMPLEMENTATIONS } from './genesect-handlers';
 import { GEN2B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2b-handlers';
@@ -68,6 +69,7 @@ export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementatio
     ...GENESECT_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN5C_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN2B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN3C_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

@@ -1,0 +1,9 @@
+{
+  "id": "jirachi-wish-song",
+  "title": "The Wish-Song of the Sinkhole",
+  "prose": "The comet-marked rim of the Starfall Sinkhole reads: a thousand years asleep, seven days awake; a true wish is the voice that wakes. The old wish-song needs three true wishes written on the star-reader's tags, sung under the comet in the order its light touches them.",
+  "site": {
+    "zoneId": "sunscar",
+    "subAreaId": "starfall-sinkhole"
+  }
+}

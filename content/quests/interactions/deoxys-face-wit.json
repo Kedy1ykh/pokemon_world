@@ -1,0 +1,24 @@
+{
+  "id": "deoxys-face-wit",
+  "target": {
+    "kind": "object",
+    "objectId": "deoxys-face-wit",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.deoxys",
+    "status": "active",
+    "beatId": "four-faces"
+  },
+  "handlerId": "mythical.deoxys.four-faces",
+  "scriptId": "deoxys-face-wit-script",
+  "effects": [
+    {
+      "recordDiscovery": "deoxys-star-script"
+    }
+  ]
+}

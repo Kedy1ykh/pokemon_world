@@ -6837,6 +6837,267 @@
           "width": 16,
           "x": 416,
           "y": 416
+        },
+        {
+          "height": 16,
+          "id": 113,
+          "name": "deoxys-signal-array",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Rift signal-array"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-signal-array-seat"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 114,
+          "name": "deoxys-face-speed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Signal chamber: Speed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-face-speed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 115,
+          "name": "deoxys-face-attack",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Signal chamber: Attack"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-face-attack"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 116,
+          "name": "deoxys-face-defense",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Signal chamber: Defense"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-face-defense"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 117,
+          "name": "deoxys-face-wit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Signal chamber: Wit"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-face-wit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 118,
+          "name": "seam-rift-star-core-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "seam"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "seam-rift-star-core"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "star-core-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Star-Core"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.deoxys.star-core-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 119,
+          "name": "seam-rift-star-core-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "seam-rift-star-core-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 208
         }
       ],
       "opacity": 1,
@@ -6847,7 +7108,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 113,
+  "nextobjectid": 120,
   "orientation": "orthogonal",
   "properties": [
     {

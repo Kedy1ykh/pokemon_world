@@ -1,0 +1,36 @@
+{
+  "id": "jirachi-wish-tray-script",
+  "variants": [
+    {
+      "id": "written",
+      "condition": {
+        "flag": "mythical.jirachi.wish-lab"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.jirachi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "Tobin labels a tag in careful capitals: \"That the old life be remembered.\""
+        },
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "He sets it beside the fossil trays and adds a small star in the corner."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Fossil Lab's tag still hangs blank."
+        }
+      ]
+    }
+  ]
+}

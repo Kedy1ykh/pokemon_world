@@ -4,7 +4,9 @@ import {
   type QuestCatalog,
 } from '@pokeworld/application';
 import {
+  COMPLETION_MARK_IDS,
   replaceSaveBody,
+  type CompletionMarkId,
   type Quest,
   type SaveSnapshot,
 } from '@pokeworld/core';
@@ -157,5 +159,26 @@ describe('completion selectors', () => {
     ).toEqual([]);
     expect(view.creditsSeen).toBe(false);
     expect(view.stats).toBeNull();
+  });
+
+  it('acknowledges each track independently and regardless of mark order', () => {
+    const cases: readonly (readonly CompletionMarkId[])[] = [
+      ['renewed-bargain'],
+      ['champion'],
+      ['pokedex-complete'],
+      ['pokedex-complete', 'renewed-bargain'],
+      ['champion', 'renewed-bargain', 'pokedex-complete'],
+    ];
+    for (const marks of cases) {
+      const view = selectCompletionView({
+        save: completionSave([...marks], false),
+      });
+      expect(view.tracks.map((track) => track.id)).toEqual([
+        ...COMPLETION_MARK_IDS,
+      ]);
+      expect(
+        view.tracks.filter((track) => track.achieved).map((track) => track.id),
+      ).toEqual(COMPLETION_MARK_IDS.filter((id) => marks.includes(id)));
+    }
   });
 });

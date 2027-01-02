@@ -10696,6 +10696,153 @@
        "value": "groudon-well-keeper-talk"
       }
      ]
+    },
+    {
+     "height": 16,
+     "id": 141,
+     "name": "jirachi-tag-rack",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:sunscar-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Blank wish-tag rack"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "jirachi-tag-rack-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 160
+    },
+    {
+     "height": 16,
+     "id": 142,
+     "name": "jirachi-wish-watch",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:sunscar-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The star-reader's tag"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "jirachi-wish-watch"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 512,
+     "y": 144
+    },
+    {
+     "height": 16,
+     "id": 143,
+     "name": "jirachi-wish-tray",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:sunscar-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Fossil Lab's tag tray"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "crate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "jirachi-wish-tray"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 160
+    },
+    {
+     "height": 16,
+     "id": 144,
+     "name": "sunscar-lamplighter",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Sunscar lamplighter"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "jirachi-wish-lamps"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 528,
+     "y": 336
     }
    ],
    "opacity": 1,
@@ -10706,7 +10853,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 141,
+ "nextobjectid": 145,
  "orientation": "orthogonal",
  "properties": [
   {

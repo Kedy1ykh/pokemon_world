@@ -1,0 +1,30 @@
+{
+  "id": "deoxys-face-attack-script",
+  "variants": [
+    {
+      "id": "passed",
+      "condition": {
+        "flag": "mythical.deoxys.face-attack"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You bring up the three shield-rings; the meteor volley breaks against them and scatters into light. Attack's signal tower tunes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The meteor volley still hangs above the signal chamber."
+        }
+      ]
+    }
+  ]
+}

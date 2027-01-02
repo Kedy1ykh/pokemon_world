@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 65,
-        cast: 98,
-        flags: 1075,
-        dialogue: 607,
-        discoveries: 31,
-        interactions: 755,
+        quests: 67,
+        cast: 100,
+        flags: 1108,
+        dialogue: 623,
+        discoveries: 33,
+        interactions: 771,
       },
     });
   });
@@ -1105,6 +1105,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.rayquaza.three-wind-vanes',
       'legendary.rayquaza.sky-watch',
       'legendary.rayquaza.sky-knot',
+      'mythical.jirachi.three-true-wishes',
+      'mythical.jirachi.thousand-year-song',
+      'mythical.deoxys.aurora-gate',
+      'mythical.deoxys.four-faces',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1214,6 +1218,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.rayquaza.three-wind-vanes', 'legendary.rayquaza', 'M3'],
       ['legendary.rayquaza.sky-watch', 'legendary.rayquaza', 'M3'],
       ['legendary.rayquaza.sky-knot', 'legendary.rayquaza', 'M3'],
+      ['mythical.jirachi.three-true-wishes', 'mythical.jirachi', 'M3'],
+      ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
+      ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
+      ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

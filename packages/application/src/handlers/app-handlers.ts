@@ -163,6 +163,7 @@ function toTitle(state: AppState): AppState {
     progressBox: null,
     exitAfterSave: false,
     completionAck: null,
+    completionOffer: false,
   };
 }
 
@@ -229,6 +230,7 @@ function presentCompletionAcknowledgement(state: AppState): AppState {
   return {
     ...state,
     completionAck: null,
+    completionOffer: true,
     screen: 'certificate',
     menuStack: ['certificate'],
     menuReturnFocus: null,
@@ -1191,6 +1193,7 @@ function handleAppCommandFrom(
           messageLog: emptyMessageLogRuntime(),
           handoffStage: 'ready',
           completionAck: null,
+          completionOffer: false,
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -1912,9 +1915,14 @@ function handleAppCommandFrom(
       let nextSave = state.save;
       const effects: AppEffect[] = [];
       const leaving = state.screen;
+      const certificateOfferPending =
+        state.completionOffer || creditsOfferPending(nextSave);
       const markCreditsSeen =
-        (leaving === 'credits' && creditsSeenPending(nextSave)) ||
-        (leaving === 'certificate' && creditsOfferPending(nextSave));
+        leaving === 'credits'
+          ? creditsSeenPending(nextSave)
+          : leaving === 'certificate' &&
+            certificateOfferPending &&
+            creditsSeenPending(nextSave);
       if (markCreditsSeen && nextSave !== null) {
         nextSave = replaceSaveBody(nextSave, {
           completion: { ...nextSave.completion, creditsSeen: true },
@@ -1922,7 +1930,11 @@ function handleAppCommandFrom(
         effects.push({ type: 'save.writeCurrent' });
       }
       return {
-        state: unwindMenuScreen({ ...state, save: nextSave }),
+        state: unwindMenuScreen({
+          ...state,
+          save: nextSave,
+          completionOffer: false,
+        }),
         effects,
       };
     }
@@ -2818,6 +2830,7 @@ function handleAppCommandFrom(
             menuReturnFocus: null,
             exitAfterSave: false,
             completionAck: null,
+            completionOffer: false,
             notice:
               result.outcome === 'recovered'
                 ? appMessage('notice.recovered')
@@ -2911,6 +2924,7 @@ function handleAppCommandFrom(
               messageLog: emptyMessageLogRuntime(),
               handoffStage: 'ready',
               completionAck: null,
+              completionOffer: false,
             },
             effects: [],
           };
@@ -2947,6 +2961,7 @@ function handleAppCommandFrom(
               messageLog: emptyMessageLogRuntime(),
               handoffStage: 'ready',
               completionAck: null,
+              completionOffer: false,
               notice: appMessage('notice.imported'),
             },
             effects: [],

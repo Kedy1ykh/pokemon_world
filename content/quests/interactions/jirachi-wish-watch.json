@@ -1,0 +1,19 @@
+{
+  "id": "jirachi-wish-watch",
+  "target": {
+    "kind": "object",
+    "objectId": "jirachi-wish-watch",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.jirachi",
+    "status": "active",
+    "beatId": "three-true-wishes"
+  },
+  "handlerId": "mythical.jirachi.three-true-wishes",
+  "scriptId": "jirachi-wish-watch-script"
+}

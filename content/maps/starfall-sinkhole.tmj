@@ -10081,6 +10081,229 @@
           "width": 16,
           "x": 528,
           "y": 320
+        },
+        {
+          "height": 16,
+          "id": 120,
+          "name": "starfall-sinkhole-sleeping-star-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "starfall-sinkhole-sleeping-star"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "sleeping-star-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sleeping Star"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.jirachi.sleeping-star-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 121,
+          "name": "starfall-sinkhole-sleeping-star-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "starfall-sinkhole-sleeping-star-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 122,
+          "name": "jirachi-comet-shell",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Comet-marked shell"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "jirachi-comet-shell-read"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 123,
+          "name": "jirachi-song-watch",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Comet-light song: the watch"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "jirachi-song-watch"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 124,
+          "name": "jirachi-song-lamps",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Comet-light song: the lamps"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "jirachi-song-lamps"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 125,
+          "name": "jirachi-song-lab",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Comet-light song: the old life"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "jirachi-song-lab"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 192
         }
       ],
       "opacity": 1,
@@ -10091,7 +10314,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 120,
+  "nextobjectid": 126,
   "orientation": "orthogonal",
   "properties": [
     {
