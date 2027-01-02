@@ -50,6 +50,12 @@ export interface DialogueRuntimeState {
    */
   readonly battleLeagueId?: string;
   /**
+   * Set for the main quest's pre-battle field-lead script: finishing it starts
+   * the fixed Boss story battle. The controller sets it only while the story
+   * battle is available.
+   */
+  readonly battleFieldLeadId?: string;
+  /**
    * Set for a pre-battle class-trainer script: finishing it starts this
    * roster battle. A mini-boss sets it only while its trial is available.
    */

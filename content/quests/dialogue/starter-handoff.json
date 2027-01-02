@@ -2,8 +2,35 @@
   "id": "starter-handoff",
   "variants": [
     {
+      "id": "renewed-bargain",
+      "condition": {
+        "all": [
+          {
+            "flag": "world.handoff-complete"
+          },
+          {
+            "flag": "main.unfinished-bargain.renewed-bargain"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "archivist",
+          "text": "I have written it down at last: the old terms, renewed, with the Hearthmark as witness."
+        },
+        {
+          "kind": "line",
+          "speakerId": "archivist",
+          "text": "The archive is open to anyone who wants to read how the land was kept."
+        }
+      ]
+    },
+    {
       "id": "complete",
-      "condition": { "flag": "world.handoff-complete" },
+      "condition": {
+        "flag": "world.handoff-complete"
+      },
       "statements": [
         {
           "kind": "line",
@@ -27,12 +54,12 @@
         {
           "kind": "line",
           "speakerId": "archivist",
-          "text": "Your Pokédex is already bound to you. Every species you meet will be recorded there.\nThe archive door leads straight into Starter Town."
+          "text": "Your Pok\u00e9dex is already bound to you. Every species you meet will be recorded there.\nThe archive door leads straight into Starter Town."
         },
         {
           "kind": "line",
           "speakerId": "cobb",
-          "text": "I polished these while you were choosing. Ten Poké Balls and five Potions, packed for the road."
+          "text": "I polished these while you were choosing. Ten Pok\u00e9 Balls and five Potions, packed for the road."
         },
         {
           "kind": "prompt",
@@ -41,10 +68,24 @@
             {
               "label": "Take the kit",
               "effects": [
-                { "grantItem": { "itemId": "poke-ball", "quantity": 10 } },
-                { "grantItem": { "itemId": "potion", "quantity": 5 } },
-                { "setFlag": "world.starter-kit-given" },
-                { "setFlag": "world.handoff-complete" }
+                {
+                  "grantItem": {
+                    "itemId": "poke-ball",
+                    "quantity": 10
+                  }
+                },
+                {
+                  "grantItem": {
+                    "itemId": "potion",
+                    "quantity": 5
+                  }
+                },
+                {
+                  "setFlag": "world.starter-kit-given"
+                },
+                {
+                  "setFlag": "world.handoff-complete"
+                }
               ]
             }
           ]

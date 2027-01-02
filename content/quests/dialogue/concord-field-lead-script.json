@@ -1,0 +1,57 @@
+{
+  "id": "concord-field-lead-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": {
+        "flag": "world.field-lead.concord-field-lead.won"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "concord-field-lead",
+          "text": "I thought the bargain was a story the old roads told. You have shown me the terms still hold."
+        },
+        {
+          "kind": "line",
+          "speakerId": "concord-field-lead",
+          "text": "Then the work stops here. Go to the Director before the rest of the land cracks."
+        }
+      ]
+    },
+    {
+      "budgetFor": [
+        {
+          "questId": "main.unfinished-bargain",
+          "beatId": "the-reckoning"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "stage",
+          "actions": [
+            {
+              "enter": "concord-field-lead"
+            },
+            {
+              "cameraPan": "steamheart-engine-tower"
+            },
+            {
+              "wait": 0.2
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speakerId": "concord-field-lead",
+          "text": "The bargain is folklore. The Steamheart runs because people keep it running."
+        },
+        {
+          "kind": "line",
+          "speakerId": "concord-field-lead",
+          "text": "If you want to stop the work, you will have to stop me first."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "renewed-bargain",
+  "title": "The Renewed Bargain",
+  "prose": "The Archivist records the old charter and the terms spoken again at the Hearthmark. The first settlers promised restraint: take only what the land can return. The Concord's project has been halted at the old roads and energy veins until it can keep that promise. The cracked Hearthmark holds the new terms now, and the land around it has begun to settle. Anyone who walks the roads may read the record, and the world stays open for those who still have far to go.",
+  "site": {
+    "zoneId": "hearthplain",
+    "subAreaId": "starter-town"
+  }
+}

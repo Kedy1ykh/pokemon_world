@@ -3310,6 +3310,14 @@ function validateQuestCorpusSemantics(
             }
           }
         }
+        if (interaction.handlerId === 'world.field-lead') {
+          // Reaching the field-lead binding lets the player fight the main
+          // quest's story battle; its derived win flag is the battle-domain
+          // source. The League family validates the record-to-flag binding.
+          for (const flag of corpus.flagOrder) {
+            if (isFieldLeadWinFlag(flag.id)) flags.add(flag.id);
+          }
+        }
         if (interaction.handlerId !== undefined) {
           const declaration = handlerById.get(interaction.handlerId);
           for (const flagId of declaration?.allowedFlagWrites ?? []) {

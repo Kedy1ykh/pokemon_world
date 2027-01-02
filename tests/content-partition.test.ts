@@ -193,6 +193,7 @@ describe('accepted boot and lazy partition', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
+      'main.unfinished-bargain',
       'mythical.celebi',
       'mythical.diancie',
       'mythical.genesect',

@@ -655,6 +655,7 @@ export {
 } from './world/gyms';
 export {
   findLeagueAt,
+  findFieldLeadAt,
   findLeagueRecordAt,
   leagueOpponents,
   loadLeagueCatalog,

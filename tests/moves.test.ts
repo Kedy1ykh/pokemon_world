@@ -484,6 +484,7 @@ describe('production moves bundle and loader', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
+      'main.unfinished-bargain',
       'mythical.celebi',
       'mythical.diancie',
       'mythical.genesect',

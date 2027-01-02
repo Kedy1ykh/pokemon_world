@@ -9,5 +9,13 @@
     }
   },
   "event": "enter",
-  "scriptId": "hearthmark-examine-script"
+  "scriptId": "hearthmark-examine-script",
+  "effects": [
+    {
+      "discoverQuest": "main.unfinished-bargain"
+    },
+    {
+      "setFlag": "world.main.hearthmark-inspected"
+    }
+  ]
 }

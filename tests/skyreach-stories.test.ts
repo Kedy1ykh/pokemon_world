@@ -1308,7 +1308,7 @@ describe('Skyreach story placement', () => {
 });
 
 describe('Skyreach story boundaries', () => {
-  it('adds only the accepted Request, Mystery, and gym, with no Site trial, Legendary/Mythical, main, League, or rival content', async () => {
+  it('adds only the accepted Request, Mystery, and gym, with no Site trial, Legendary/Mythical, League, or rival content', async () => {
     const skyreachQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'skyreach',
     );
@@ -1358,8 +1358,10 @@ describe('Skyreach story boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       (await content.session.listGyms())
         .filter((gym) => gym.zoneId === 'skyreach')
