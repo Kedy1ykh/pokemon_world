@@ -1,0 +1,18 @@
+{
+  "id": "solgaleo-dawn-stone-two",
+  "target": {
+    "kind": "object",
+    "objectId": "solgaleo-dawn-stone-two",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "scriptId": "solgaleo-dawn-stone-two-script",
+  "effects": [
+    {
+      "setFlag": "world.solgaleo.dawn-stone-two-read"
+    }
+  ]
+}

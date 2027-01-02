@@ -1,0 +1,19 @@
+{
+  "id": "necrozma-wound-sun",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-wound-sun",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "seam-warp-prism-core"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.necrozma",
+    "status": "active",
+    "beatId": "prism-wound"
+  },
+  "handlerId": "legendary.necrozma.prism-wound",
+  "scriptId": "necrozma-wound-sun-script"
+}

@@ -5,5 +5,13 @@
     "castId": "osric"
   },
   "event": "interact",
-  "scriptId": "osric-talk-script"
+  "scriptId": "osric-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.lunala"
+    },
+    {
+      "setFlag": "world.lunala.observatory-keeper-heard"
+    }
+  ]
 }

@@ -10654,6 +10654,82 @@
               "value": "rock-pair"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "necrozma-moon-lantern",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The moon-lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-moon-lantern"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 288,
+          "id": 136
+        },
+        {
+          "height": 16,
+          "name": "necrozma-moon-light-returned",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The moon-lantern relit"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.necrozma.wound-moon-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 288,
+          "id": 137
         }
       ],
       "opacity": 1,
@@ -10664,7 +10740,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 136,
+  "nextobjectid": 138,
   "orientation": "orthogonal",
   "properties": [
     {

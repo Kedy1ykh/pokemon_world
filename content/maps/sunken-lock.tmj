@@ -9188,6 +9188,267 @@
           "x": 384,
           "y": 160,
           "id": 104
+        },
+        {
+          "height": 16,
+          "name": "magearna-sunken-lock-gate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sunken lock gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "magearna-sunken-lock-gate"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 176,
+          "id": 105
+        },
+        {
+          "height": 16,
+          "name": "magearna-empty-mount-gear",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty gear-heart mount"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "magearna-empty-mount-gear"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 176,
+          "id": 106
+        },
+        {
+          "height": 16,
+          "name": "magearna-empty-mount-spring",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty spring-heart mount"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "magearna-empty-mount-spring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 176,
+          "id": 107
+        },
+        {
+          "height": 16,
+          "name": "magearna-empty-mount-core",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty core-heart mount"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "magearna-empty-mount-core"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 176,
+          "id": 108
+        },
+        {
+          "height": 16,
+          "name": "magearna-lock-gate-open",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The lock gate opens"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.magearna.lock-gate-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 176,
+          "id": 109
+        },
+        {
+          "height": 16,
+          "name": "sunken-lock-lock-works-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "mirewood"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sunken-lock-lock-works"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "lock-works-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Lock-Works"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.magearna.lock-works-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 240,
+          "id": 110
+        },
+        {
+          "height": 16,
+          "name": "sunken-lock-lock-works-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sunken-lock-lock-works-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 240,
+          "id": 111
         }
       ],
       "opacity": 1,
@@ -9198,7 +9459,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 105,
+  "nextobjectid": 112,
   "orientation": "orthogonal",
   "properties": [
     {

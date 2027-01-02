@@ -6215,6 +6215,609 @@
           "width": 16,
           "x": 432,
           "y": 224
+        },
+        {
+          "height": 16,
+          "name": "lunala-stopped-lunar-clock",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The stopped lunar clock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-stopped-clock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 272,
+          "id": 57
+        },
+        {
+          "height": 16,
+          "name": "lunala-darkened-moon-lens",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The darkened moon-lens"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-darkened-moon-lens"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 272,
+          "id": 58
+        },
+        {
+          "height": 16,
+          "name": "lunala-moon-lens-new",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "New-phase moon-lens"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-moon-lens-new"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 176,
+          "id": 59
+        },
+        {
+          "height": 16,
+          "name": "lunala-moon-lens-half",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Half-phase moon-lens"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-moon-lens-half"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 176,
+          "id": 60
+        },
+        {
+          "height": 16,
+          "name": "lunala-moon-lens-full",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Full-phase moon-lens"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-moon-lens-full"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 176,
+          "id": 61
+        },
+        {
+          "height": 16,
+          "name": "lunala-clock-new",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lunar clock: new phase"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-clock-new"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 304,
+          "id": 62
+        },
+        {
+          "height": 16,
+          "name": "lunala-clock-half",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lunar clock: half phase"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-clock-half"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 304,
+          "id": 63
+        },
+        {
+          "height": 16,
+          "name": "lunala-clock-full",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lunar clock: full phase"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-clock-full"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 304,
+          "id": 64
+        },
+        {
+          "height": 16,
+          "name": "lunala-vigil-new",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Moon-mirror: new phase"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-vigil-new"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 336,
+          "id": 65
+        },
+        {
+          "height": 16,
+          "name": "lunala-vigil-half",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Moon-mirror: half phase"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-vigil-half"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 336,
+          "id": 66
+        },
+        {
+          "height": 16,
+          "name": "lunala-vigil-full",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Moon-mirror: full phase"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "lunala-vigil-full"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 336,
+          "id": 67
+        },
+        {
+          "height": 16,
+          "name": "lunala-lunar-clock-running",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The lunar clock runs"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lunala.lunar-clock-running"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 288,
+          "id": 68
+        },
+        {
+          "height": 16,
+          "name": "lunala-moonlight-restored",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Moonlight returns"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lunala.moonlight-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 288,
+          "id": 69
+        },
+        {
+          "height": 16,
+          "name": "lunala-moon-rises",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The moon rises"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lunala.moon-rises"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 288,
+          "id": 70
+        },
+        {
+          "height": 16,
+          "name": "lunar-solar-observatory-moon-stair-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "wayfarer"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "lunar-solar-observatory-moon-stair"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "moon-stair-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Moon-Stair"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.lunala.moon-stair-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 352,
+          "id": 71
+        },
+        {
+          "height": 16,
+          "name": "lunar-solar-observatory-moon-stair-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "lunar-solar-observatory-moon-stair-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 352,
+          "id": 72
         }
       ],
       "opacity": 1,
@@ -6225,7 +6828,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 57,
+  "nextobjectid": 73,
   "orientation": "orthogonal",
   "properties": [
     {

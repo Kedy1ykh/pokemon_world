@@ -1,0 +1,19 @@
+{
+  "id": "lunala-clock-new",
+  "target": {
+    "kind": "object",
+    "objectId": "lunala-clock-new",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.lunala",
+    "status": "active",
+    "beatId": "lunar-clock"
+  },
+  "handlerId": "legendary.lunala.moon-phase-vigil",
+  "scriptId": "lunala-clock-new-script"
+}

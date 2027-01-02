@@ -11794,6 +11794,82 @@
           "x": 320,
           "y": 432,
           "id": 205
+        },
+        {
+          "height": 16,
+          "name": "necrozma-dimming-lamps",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The dimming waystone lamps"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-dimming-lamps"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 112,
+          "id": 206
+        },
+        {
+          "height": 16,
+          "name": "necrozma-light-ledger",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Light Ledger's cracked tablet"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-light-ledger"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 112,
+          "id": 207
         }
       ],
       "opacity": 1,
@@ -11804,7 +11880,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 206,
+  "nextobjectid": 208,
   "orientation": "orthogonal",
   "properties": [
     {

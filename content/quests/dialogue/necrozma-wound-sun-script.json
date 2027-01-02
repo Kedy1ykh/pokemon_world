@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-wound-sun-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.wound-sun-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun shard fits the second crack. Light returns to the Sun-Tombs' sun-lamp."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun crack closes against the shard out of turn and the hunger surges."
+        }
+      ]
+    }
+  ]
+}

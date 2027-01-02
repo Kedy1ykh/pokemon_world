@@ -1,0 +1,211 @@
+{
+  "id": "legendary.necrozma",
+  "kind": "legendary-mythical",
+  "speciesId": "necrozma",
+  "title": "The Prism Wound",
+  "journal": {
+    "lead": "The dig-camp epigrapher says the old lamp-stones have been dimming west-to-east for a season, and a cracked tablet speaks of a Blinding One whose light was stolen and now takes light to live. The tablet lists three places where the light pools."
+  },
+  "leads": [
+    {
+      "id": "epigrapher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "light-ledger-and-debts",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "necrozma-light-ledger"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dimming-ledger",
+      "role": "lead",
+      "title": "The Dimming Ledger",
+      "goal": "Learn why Troth's light is dimming and shading toward the Seam.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the dig-camp epigrapher's account",
+          "doneWhen": {
+            "flag": "world.necrozma.epigrapher-heard"
+          }
+        },
+        {
+          "id": "read-lamps-and-tablet",
+          "text": "Examine the dimming waystone lamps and the Light Ledger's cracked tablet",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.necrozma.dimming-lamps-read",
+                "world.necrozma.light-ledger-read",
+                "world.necrozma.light-debt-crystal",
+                "world.necrozma.light-debt-sun",
+                "world.necrozma.light-debt-moon"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.necrozma.dimming-lamps-read",
+              "world.necrozma.light-ledger-read",
+              "world.necrozma.light-debt-crystal",
+              "world.necrozma.light-debt-sun",
+              "world.necrozma.light-debt-moon"
+            ],
+            "target": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-light-shards",
+      "role": "trial",
+      "title": "The Three Light-Shards",
+      "goal": "Recover the three stolen light-shards in the Ledger's order.",
+      "objectives": [
+        {
+          "id": "recover-light-shards",
+          "text": "Take the three light-shards from the prism shelf, the sun-lamp, and the moon-lantern in the Ledger's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.necrozma.shard-crystal-held",
+                "legendary.necrozma.shard-sun-held",
+                "legendary.necrozma.shard-moon-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.necrozma.shard-crystal-held",
+              "legendary.necrozma.shard-sun-held",
+              "legendary.necrozma.shard-moon-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "warps-light-gate",
+      "role": "trial",
+      "title": "The Warp's Light-Gate",
+      "goal": "Set the three light-shards into the Warp's light-gate and open the Prism Core.",
+      "objectives": [
+        {
+          "id": "cross-the-light-gate",
+          "text": "Set the three light-shards into the light-gate in the Ledger's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.necrozma.gate-crystal-held",
+                "legendary.necrozma.gate-sun-held",
+                "legendary.necrozma.gate-moon-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.necrozma.gate-crystal-held",
+              "legendary.necrozma.gate-sun-held",
+              "legendary.necrozma.gate-moon-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.necrozma.light-gate-crossed"
+        },
+        {
+          "setFlag": "legendary.necrozma.prism-core-open"
+        }
+      ]
+    },
+    {
+      "id": "prism-wound",
+      "role": "trial",
+      "title": "The Prism Wound",
+      "goal": "Fit the three light-shards into the cracks of Necrozma's crystal body in the Ledger's order.",
+      "signatureId": "legendary.necrozma.prism-wound",
+      "objectives": [
+        {
+          "id": "fit-the-light-shards",
+          "text": "Fit the three light-shards into the cracks in the Ledger's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.necrozma.wound-crystal-held",
+                "legendary.necrozma.wound-sun-held",
+                "legendary.necrozma.wound-moon-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.necrozma.wound-crystal-held",
+              "legendary.necrozma.wound-sun-held",
+              "legendary.necrozma.wound-moon-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.necrozma.lights-returned"
+        },
+        {
+          "setFlag": "legendary.necrozma.hunger-calmed"
+        }
+      ]
+    },
+    {
+      "id": "prism-core",
+      "role": "confrontation",
+      "title": "The Prism Core",
+      "goal": "Meet and capture Necrozma in the Prism Core.",
+      "objectives": [
+        {
+          "id": "capture-necrozma",
+          "text": "Capture Necrozma",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "necrozma",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "necrozma"
+          }
+        },
+        {
+          "setFlag": "legendary.necrozma.light-steadied"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "necrozma",
+    "site": {
+      "seamLayer": "warp"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

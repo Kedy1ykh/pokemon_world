@@ -6,5 +6,13 @@
   },
   "event": "interact",
   "handlerId": "world.gym",
-  "scriptId": "rhea-talk-script"
+  "scriptId": "rhea-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.solgaleo"
+    },
+    {
+      "setFlag": "world.solgaleo.hot-springs-keeper-heard"
+    }
+  ]
 }

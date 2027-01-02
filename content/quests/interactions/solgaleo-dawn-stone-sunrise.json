@@ -1,0 +1,19 @@
+{
+  "id": "solgaleo-dawn-stone-sunrise",
+  "target": {
+    "kind": "object",
+    "objectId": "solgaleo-dawn-stone-sunrise",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.solgaleo",
+    "status": "active",
+    "beatId": "dawn-stones"
+  },
+  "handlerId": "legendary.solgaleo.sun-reed-dawn",
+  "scriptId": "solgaleo-dawn-stone-sunrise-script"
+}

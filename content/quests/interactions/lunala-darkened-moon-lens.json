@@ -1,0 +1,18 @@
+{
+  "id": "lunala-darkened-moon-lens",
+  "target": {
+    "kind": "object",
+    "objectId": "lunala-darkened-moon-lens",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "lunala-darkened-moon-lens-script",
+  "effects": [
+    {
+      "setFlag": "world.lunala.moon-lens-read"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lunala-stopped-clock",
+  "target": {
+    "kind": "object",
+    "objectId": "lunala-stopped-lunar-clock",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "lunala-stopped-clock-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.lunala"
+    },
+    {
+      "setFlag": "world.lunala.lunar-clock-read"
+    }
+  ]
+}
