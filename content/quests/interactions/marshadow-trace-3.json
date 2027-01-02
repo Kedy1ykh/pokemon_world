@@ -1,0 +1,19 @@
+{
+  "id": "marshadow-trace-3",
+  "target": {
+    "kind": "object",
+    "objectId": "marshadow-trace-3",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.marshadow",
+    "status": "active",
+    "beatId": "shadow-trace"
+  },
+  "handlerId": "mythical.marshadow.shadow-trace",
+  "scriptId": "marshadow-trace-script"
+}

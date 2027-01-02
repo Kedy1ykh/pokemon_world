@@ -1308,7 +1308,7 @@ describe('Skyreach story placement', () => {
 });
 
 describe('Skyreach story boundaries', () => {
-  it('adds only the accepted Request, Mystery, and gym, with no Site trial, Legendary/Mythical, League, or rival content', async () => {
+  it('adds only the accepted Request, Mystery, and gym, with no Site trial, Legendary/Mythical, League, or zone-local rival content', async () => {
     const skyreachQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'skyreach',
     );
@@ -1333,6 +1333,7 @@ describe('Skyreach story boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -1390,11 +1391,17 @@ describe('Skyreach story boundaries', () => {
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
@@ -1411,7 +1418,12 @@ describe('Skyreach story boundaries', () => {
         (task) => task.zoneId === 'skyreach',
       ),
     ).toEqual([]);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'skyreach',
+      ),
+    ).toEqual([]);
     expect(
       await content.session.listRecordIds('trainer-classes'),
     ).toHaveLength(12);

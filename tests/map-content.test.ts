@@ -117,6 +117,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'harborlight-reflecting-grotto',
       'haunted-grove',
       'haunted-grove-charred-heart',
+      'haunted-grove-shadow-ring',
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
@@ -137,10 +138,12 @@ describe('authored map sources compile to runtime scene data', () => {
       'island-shrines-hope-spring',
       'island-shrines-ninth-island',
       'island-shrines-sunken-choir',
+      'island-shrines-warm-current-hollow',
       'kett-gym',
       'lava-tubes',
       'lava-tubes-cradle-vent',
       'lunar-solar-observatory',
+      'lunar-solar-observatory-fullmoon-bower',
       'lunar-solar-observatory-moon-stair',
       'lunar-solar-observatory-newmoon-room',
       'maren-gym',
@@ -152,6 +155,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'meteor-field-star-cocoon',
       'meteor-field-unfilled-seat',
       'millrace-run',
+      'millrace-run-sluice-box',
       'moss-shrines',
       'moss-shrines-gratitude-garden',
       'niv-gym',
@@ -193,8 +197,10 @@ describe('authored map sources compile to runtime scene data', () => {
       'snowbound-ruins-kneeling-hall',
       'snowbound-ruins-night-steeds-ruin',
       'south-foot',
+      'south-foot-lightning-post',
       'spoil-mines',
       'spoil-mines-escape-vault',
+      'spoil-mines-living-forge',
       'spoil-mines-unbroken-chamber',
       'starfall-sinkhole',
       'starfall-sinkhole-nebula-cradle',
@@ -224,6 +230,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp-shop',
       'tideglass-deep',
       'tideglass-deep-drowned-bellows',
+      'tideglass-deep-sea-crown',
       'tombs',
       'tombs-hall-of-true-testimony',
       'underground-lake',
@@ -234,7 +241,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'works-tunnels-storm-vault',
       'written-stair',
       'written-stair-hall-of-origin',
-];
+    ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
     expect(manifest.bootChunks).toContain('map-index-boot');

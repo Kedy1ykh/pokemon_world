@@ -1,0 +1,30 @@
+{
+  "id": "cresselia-bloom-toy-script",
+  "variants": [
+    {
+      "id": "bloomed",
+      "condition": {
+        "flag": "legendary.cresselia.bloom-toy"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The child's hope-bloom settles into its moon-bud. The bud opens fully, and the dream-pool brightens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first moon-bud waits for the hope-bloom that belongs to it."
+        }
+      ]
+    }
+  ]
+}

@@ -474,6 +474,7 @@ describe('Mirewood Basin stories content', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -531,11 +532,17 @@ describe('Mirewood Basin stories content', () => {
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zeraora',
 ]);
   });
 

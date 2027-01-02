@@ -1,0 +1,30 @@
+{
+  "id": "phione-altar-shell-script",
+  "variants": [
+    {
+      "id": "lit",
+      "condition": {
+        "flag": "mythical.phione.offering-shell"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shell tide-altar takes the offering. A current-marker kindles beside it and points toward the lair."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shell tide-altar waits for the offering from the outer islet."
+        }
+      ]
+    }
+  ]
+}

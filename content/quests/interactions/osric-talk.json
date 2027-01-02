@@ -8,6 +8,12 @@
   "scriptId": "osric-talk-script",
   "effects": [
     {
+      "discoverQuest": "legendary.cresselia"
+    },
+    {
+      "setFlag": "world.cresselia.observatory-keeper-heard"
+    },
+    {
       "discoverQuest": "mythical.darkrai"
     },
     {

@@ -154,6 +154,17 @@ partners, the itemless first two battles, holdable/obtainable later items, and
 exactly one `world.rival` interaction at the record's site. The win flag must
 not refresh on rest, so a loss leaves the battle available and a win never
 rematches; it is written once inside the battle-end snapshot.
+All five Wren battles are authored: the 0-badge Starter Town battle plus the
+2/4/6-badge battles at Market Port, Industrial Town, and Hot-Springs Town, and
+the 8-badge final battle at The Crown beside the League gate. Each later
+interaction carries its site sub-area and `badgeAtLeast` milestone (no prior
+rival win is required) and uses the same accepted Wren pre/post battle lines,
+with an `after-win` variant keyed to that battle's own win flag. Fixed
+partners keep their accepted #40 facts; their four moves are accepted from
+the form's latest canonical learnset by any admitted method (level-up,
+machine, tutor, egg), matching the accepted #17 roster rule. The separately
+rolled starter ace still derives its four moves from level-up moves at or
+below the battle level, with no held item.
 The Starter Town Wren is gated with `visibleWhenFlag: world.handoff-complete`,
 and the archive handoff Wren keeps its M2 talk interaction with
 `hiddenWhenFlag: world.handoff-complete`, so Wren's handoff presence is
@@ -173,8 +184,9 @@ gauntlet order: the validator requires the accepted six members at levels
 46–48 with the level-48 ace last, a core-cast entry, and exactly one
 `world.field-lead` interaction at the site. League moves are accepted when they
 appear in the form's latest canonical learnset by any admitted method
-(level-up, machine, tutor, egg), matching the accepted #17 roster rule; the gym
-and rival families keep their level-up rule.
+(level-up, machine, tutor, egg), matching the accepted #17 roster rule; the
+rival fixed partners use the same rule, and the gym family keeps its level-up
+rule.
 
 `world.league` interactions bind a Keeper/Champion NPC, and the controller
 starts the fixed Boss battle only with all eight badges and after every earlier

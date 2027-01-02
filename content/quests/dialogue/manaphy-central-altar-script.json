@@ -1,0 +1,34 @@
+{
+  "id": "manaphy-central-altar-script",
+  "variants": [
+    {
+      "id": "hatched",
+      "condition": {
+        "flag": "mythical.manaphy.hatched"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.manaphy"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the Manaphy Egg on the central altar. Its light fills the Sea Crown; the shell opens, and Manaphy rises into the water."
+        },
+        {
+          "kind": "line",
+          "text": "The Sea Crown's hum settles, and the cold current returns to the deep."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The central altar waits for the Manaphy Egg."
+        }
+      ]
+    }
+  ]
+}

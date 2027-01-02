@@ -1,0 +1,19 @@
+{
+  "id": "marshadow-stance-1",
+  "target": {
+    "kind": "object",
+    "objectId": "marshadow-stance-1",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.marshadow",
+    "status": "active",
+    "beatId": "three-shadow-stances"
+  },
+  "handlerId": "mythical.marshadow.shadow-trace",
+  "scriptId": "marshadow-stance-script"
+}

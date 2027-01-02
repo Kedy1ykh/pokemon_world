@@ -1,0 +1,23 @@
+{
+  "id": "phione-warm-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-warm-stone",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.phione",
+    "status": "active",
+    "beatId": "seas-legend"
+  },
+  "scriptId": "phione-warm-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.phione.warm-stone"
+    }
+  ]
+}

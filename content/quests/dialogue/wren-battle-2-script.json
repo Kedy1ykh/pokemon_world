@@ -1,0 +1,25 @@
+{
+  "id": "wren-battle-2-script",
+  "variants": [
+    {
+      "id": "after-win",
+      "condition": { "flag": "world.rival.wren-2.won" },
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "wren",
+          "text": "Ha! You're still ahead of me. I'll catch up."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "wren",
+          "text": "Hey, neighbor! Let's see who's kept up."
+        }
+      ]
+    }
+  ]
+}

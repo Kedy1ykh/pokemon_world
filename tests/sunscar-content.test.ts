@@ -1042,7 +1042,7 @@ describe('Sunscar ordinary trainers', () => {
 });
 
 describe('Sunscar ticket boundaries', () => {
-  it('authors the two side stories and the gym only, with no field task or rival content', async () => {
+  it('authors the two side stories and the gym only, with no field task or zone-local rival content', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1074,7 +1074,12 @@ describe('Sunscar ticket boundaries', () => {
       ),
     ).toEqual([]);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'sunscar',
+      ),
+    ).toEqual([]);
   });
 
   it('rejects an above-tier item in the T2 Sunscar shop', () => {

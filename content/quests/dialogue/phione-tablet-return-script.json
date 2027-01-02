@@ -1,0 +1,47 @@
+{
+  "id": "phione-tablet-return-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.phione.tablet-return-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The returning-tide tablet warms under your hand. Its figures point out along the cold channel."
+        }
+      ]
+    },
+    {
+      "id": "unread",
+      "condition": {
+        "flag": "mythical.phione.tablet-return-unheld"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The figures blur. This is not where the tide-priest's reading begins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The returning-tide tablet stands above the cold pool. The tide-priest's reading begins here: the sea returns to those who return what they take."
+        }
+      ]
+    }
+  ]
+}

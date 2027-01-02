@@ -1,0 +1,30 @@
+{
+  "id": "manaphy-petal-2-script",
+  "variants": [
+    {
+      "id": "reunited",
+      "condition": {
+        "flag": "mythical.manaphy.reunion-2"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.manaphy"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second pair finds each other with a startled touch. The second crown-petal opens with a soft chime."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Inside the second petal chamber, a pair of ordinary sea Pokemon circle a cold current, each listening for a voice it has misplaced."
+        }
+      ]
+    }
+  ]
+}

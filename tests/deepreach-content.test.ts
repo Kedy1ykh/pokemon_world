@@ -1029,7 +1029,7 @@ describe('Deepreach ordinary trainers', () => {
 });
 
 describe('Deepreach ticket boundaries', () => {
-  it('carries only the accepted Deepreach stories and no gym, field task, or rival battle', async () => {
+  it('carries only the accepted Deepreach stories and no gym, field task, or zone-local rival battle', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1055,6 +1055,11 @@ describe('Deepreach ticket boundaries', () => {
       (await session.listGyms()).every((gym) => gym.zoneId !== 'deepreach'),
     ).toBe(true);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'deepreach',
+      ),
+    ).toEqual([]);
   });
 });

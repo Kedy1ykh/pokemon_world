@@ -67,6 +67,13 @@
       "scriptId": "dabney-siding-script"
     },
     {
+      "id": "storm-warden",
+      "name": "Storm-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "storm-warden-talk-script"
+    },
+    {
       "id": "bracken",
       "name": "Bracken",
       "kind": "supporting",
