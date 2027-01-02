@@ -1,0 +1,30 @@
+{
+  "id": "entei-flue-ash-shrine-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.entei.flue-ash-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first flue-stone turns at the key. The mountain's rumble shifts down the old vent-line, and the ground steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ash-marks show another flue comes first. The stone does not turn; the rumble returns to the mountain."
+        }
+      ]
+    }
+  ]
+}

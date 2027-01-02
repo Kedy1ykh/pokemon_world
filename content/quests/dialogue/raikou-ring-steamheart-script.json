@@ -1,0 +1,30 @@
+{
+  "id": "raikou-ring-steamheart-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.raikou.ring-steamheart-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third ring grounds at the tower's foot. The storm's charge pours down the old road and the crown's light dims again."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old road is not yet carrying the charge to the tower's foot. The ring resets."
+        }
+      ]
+    }
+  ]
+}

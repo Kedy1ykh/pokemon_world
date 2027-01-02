@@ -4685,7 +4685,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Gorse’s forge"
+              "value": "Gorse\u2019s forge"
             },
             {
               "name": "artFrame",
@@ -5449,7 +5449,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Gorse’s forge"
+              "value": "Gorse\u2019s forge"
             }
           ],
           "rotation": 0,
@@ -8402,6 +8402,39 @@
               "value": "down"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "cinderworks-engineer",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks engineer"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-engineer-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 320,
+          "id": 125
         }
       ],
       "opacity": 1,
@@ -8412,7 +8445,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 125,
+  "nextobjectid": 126,
   "orientation": "orthogonal",
   "properties": [
     {

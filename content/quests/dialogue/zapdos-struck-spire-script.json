@@ -1,0 +1,81 @@
+{
+  "id": "zapdos-struck-spire-script",
+  "variants": [
+    {
+      "id": "vane-rung-held",
+      "condition": {
+        "flag": "legendary.zapdos.vane-rung-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-vane rings. A scripted bolt strikes it and the storm's eye opens onto the roost."
+        }
+      ]
+    },
+    {
+      "id": "crown-held",
+      "condition": {
+        "flag": "legendary.zapdos.coil-crown-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crown coil seats itself. The storm leans closer to the vane."
+        }
+      ]
+    },
+    {
+      "id": "leeward-held",
+      "condition": {
+        "flag": "legendary.zapdos.coil-leeward-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The leeward coil seats itself. The wind swings around the spire."
+        }
+      ]
+    },
+    {
+      "id": "windward-held",
+      "condition": {
+        "flag": "legendary.zapdos.coil-windward-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The windward coil seats itself. The first current runs down the vane."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm shoves you back to the last notch you set."
+        }
+      ]
+    }
+  ]
+}

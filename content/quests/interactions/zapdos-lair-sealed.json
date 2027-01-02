@@ -1,0 +1,18 @@
+{
+  "id": "zapdos-lair-sealed",
+  "target": {
+    "kind": "object",
+    "objectId": "cloudspire-lair",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "legendary.zapdos.thunderhead-roost-open"
+    }
+  },
+  "scriptId": "zapdos-thunderhead-roost-sealed-script"
+}

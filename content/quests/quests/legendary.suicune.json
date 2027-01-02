@@ -1,0 +1,141 @@
+{
+  "id": "legendary.suicune",
+  "kind": "legendary-mythical",
+  "speciesId": "suicune",
+  "title": "The Silent Bell",
+  "journal": {
+    "lead": "The fen-warden says the bell has not rung since the north wind stalled and the springs have gone black. Three stains choke the basin: the jammed sluice at the Sunken Lock, the choked spring at the Bog Sinkhole, and the bell's own spring. The old mark says: when the bell can ring, the north wind walks."
+  },
+  "leads": [
+    {
+      "id": "silent-bell-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "suicune-fen-warden-talk"
+      }
+    },
+    {
+      "id": "silent-bell-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "suicune-waterline-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "silent-bell",
+      "role": "lead",
+      "title": "The Silent Bell",
+      "goal": "Learn why the Mirewood's water is foul and the bell is silent.",
+      "objectives": [
+        {
+          "id": "hear-fen-warden",
+          "text": "Hear the Mirewood fen-warden at the stilt hamlet",
+          "doneWhen": {
+            "flag": "world.suicune.fen-warden-heard"
+          }
+        },
+        {
+          "id": "read-drowned-bell",
+          "text": "Read the Drowned Bell's black waterline and dry bell-rope",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.suicune.waterline-read",
+                "world.suicune.bell-rope-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.suicune.waterline-read",
+              "world.suicune.bell-rope-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "cleansed-walk",
+      "role": "trial",
+      "signatureId": "legendary.suicune.cleansed-walk",
+      "title": "The Cleansed Walk",
+      "goal": "Cleanse the three stains, cross the revealed ford-stones, and ring the Drowned Bell.",
+      "objectives": [
+        {
+          "id": "walk-cleansed-path",
+          "text": "Cleanse the three stains, walk the ford, and ring the bell",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.suicune.stain-sluice-held",
+                "legendary.suicune.stain-spring-held",
+                "legendary.suicune.stain-bell-held",
+                "legendary.suicune.ford-walked-held",
+                "legendary.suicune.bell-rung-held"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.suicune.stain-sluice-held",
+              "legendary.suicune.stain-spring-held",
+              "legendary.suicune.stain-bell-held",
+              "legendary.suicune.ford-walked-held",
+              "legendary.suicune.bell-rung-held"
+            ],
+            "target": 5
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.suicune.cleansed-walk"
+        },
+        {
+          "setFlag": "legendary.suicune.clear-spring-open"
+        }
+      ]
+    },
+    {
+      "id": "clear-spring",
+      "role": "confrontation",
+      "title": "The Clear Spring",
+      "goal": "Meet and capture Suicune in the Drowned Bell's Clear Spring.",
+      "objectives": [
+        {
+          "id": "capture-suicune",
+          "text": "Capture Suicune",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "suicune",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "suicune"
+          }
+        },
+        {
+          "setFlag": "legendary.suicune.basin-cleared"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "suicune",
+    "site": {
+      "lairId": "drowned-bell-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "legendary.raikou",
+  "kind": "legendary-mythical",
+  "speciesId": "raikou",
+  "title": "The Tower That Calls Lightning",
+  "journal": {
+    "lead": "The works' engineer says the Steamheart's new lightning-crown has been struck every storm since the old earthing rings were bypassed, and a yellow beast has been seen on the spoil heaps. The ring at the tower's foot is scorched; the old mark says: when the sky is drawn to iron, give it the old road to ground."
+  },
+  "leads": [
+    {
+      "id": "tower-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "raikou-engineer-talk"
+      }
+    },
+    {
+      "id": "tower-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "raikou-lightning-crown-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "tower-that-calls-lightning",
+      "role": "lead",
+      "title": "The Tower That Calls Lightning",
+      "goal": "Learn why storms keep striking Cinderworks.",
+      "objectives": [
+        {
+          "id": "hear-engineer",
+          "text": "Hear the Cinderworks engineer at the industrial town",
+          "doneWhen": {
+            "flag": "world.raikou.engineer-heard"
+          }
+        },
+        {
+          "id": "read-crown",
+          "text": "Read the Steamheart's iron lightning-crown and the scorched earthing-ring",
+          "doneWhen": {
+            "flag": "world.raikou.crown-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "earthing-circuit",
+      "role": "trial",
+      "signatureId": "legendary.raikou.earthing-circuit",
+      "title": "The Earthing Circuit",
+      "goal": "Carry the earthing key along the old rail/waystone line and ground the three scorched earthing rings in spark-scar order.",
+      "objectives": [
+        {
+          "id": "ground-three-rings",
+          "text": "Ground the three scorched earthing rings in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.raikou.ring-spoil-held",
+                "legendary.raikou.ring-dead-line-held",
+                "legendary.raikou.ring-steamheart-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.raikou.ring-spoil-held",
+              "legendary.raikou.ring-dead-line-held",
+              "legendary.raikou.ring-steamheart-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.raikou.earthing-circuit"
+        }
+      ]
+    },
+    {
+      "id": "crown-unmade",
+      "role": "trial",
+      "title": "The Crown Unmade",
+      "goal": "Take the iron lightning-crown down so the storm can leave the works.",
+      "objectives": [
+        {
+          "id": "pull-grounding-bolts",
+          "text": "Remove the three grounding bolts from the Steamheart's crown",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.raikou.bolt-one",
+                "legendary.raikou.bolt-two",
+                "legendary.raikou.bolt-three"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.raikou.bolt-one",
+              "legendary.raikou.bolt-two",
+              "legendary.raikou.bolt-three"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.raikou.crown-unmade"
+        },
+        {
+          "setFlag": "legendary.raikou.storm-vault-open"
+        }
+      ]
+    },
+    {
+      "id": "storm-vault",
+      "role": "confrontation",
+      "title": "The Storm Vault",
+      "goal": "Meet and capture Raikou in the Works Tunnels' Storm Vault.",
+      "objectives": [
+        {
+          "id": "capture-raikou",
+          "text": "Capture Raikou",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "raikou",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "raikou"
+          }
+        },
+        {
+          "setFlag": "legendary.raikou.storm-moved-on"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "raikou",
+    "site": {
+      "lairId": "works-tunnels-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

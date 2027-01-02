@@ -1,0 +1,30 @@
+{
+  "id": "suicune-bell-ring-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.suicune.bell-rung-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You ring the Drowned Bell. The note rolls across the basin, and the north wind rises."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell is still dry, and the rope will not move. The stains must be cleansed first."
+        }
+      ]
+    }
+  ]
+}

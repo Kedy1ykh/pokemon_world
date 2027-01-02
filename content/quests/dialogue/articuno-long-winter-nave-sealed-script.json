@@ -1,0 +1,13 @@
+{
+  "id": "articuno-long-winter-nave-sealed-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Long-Winter Nave is sealed by frost. The roost-song has not been sung."
+        }
+      ]
+    }
+  ]
+}

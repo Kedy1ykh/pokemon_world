@@ -1,0 +1,54 @@
+{
+  "id": "articuno-two-roosts-script",
+  "variants": [
+    {
+      "id": "choose-form",
+      "condition": {
+        "questStatus": "legendary.articuno",
+        "status": "active",
+        "beatId": "two-roosts"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the Spire's threshold, two roost-songs wait in the cold."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which roost-song will you sing? The choice is permanent for this save.",
+          "options": [
+            {
+              "label": "Sing the Old Frost (base form)",
+              "effects": [
+                {
+                  "choose": "legendary.articuno.form-base"
+                }
+              ]
+            },
+            {
+              "label": "Sing the Far Flight (Galarian form)",
+              "effects": [
+                {
+                  "choose": "legendary.articuno.form-galar"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The roost-shaft is quiet. No roost-song has been chosen."
+        }
+      ]
+    }
+  ]
+}

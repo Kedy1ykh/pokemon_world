@@ -1,0 +1,13 @@
+{
+  "id": "moltres-spring-caldera-sealed-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Spring Caldera is sealed by cold ash. The hearth has not been chosen."
+        }
+      ]
+    }
+  ]
+}

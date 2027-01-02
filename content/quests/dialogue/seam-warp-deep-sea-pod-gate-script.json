@@ -1,0 +1,17 @@
+{
+  "id": "seam-warp-deep-sea-pod-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The deep-sea pod's membrane shimmers behind the gate."
+        },
+        {
+          "kind": "line",
+          "text": "Swim/Dive would let you pass into it."
+        }
+      ]
+    }
+  ]
+}

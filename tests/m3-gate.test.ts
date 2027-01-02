@@ -57,7 +57,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
-        actual: 11,
+        actual: 17,
       }),
     );
     const categoryIds = Object.keys(report.m3Corpus.categories);
@@ -98,11 +98,11 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
-        maps: { subAreas: 57, confrontationRooms: 11 },
+        maps: { subAreas: 57, confrontationRooms: 17 },
         lairs: 42,
-        seamLayers: 0,
+        seamLayers: 3,
         waypoints: 60,
-        quests: { legendaryMythical: 11, side: 31, main: 0, mainBeats: 0, miniBosses: 3 },
+        quests: { legendaryMythical: 17, side: 31, main: 0, mainBeats: 0, miniBosses: 3 },
         cast: { supporting: 30, supportingStates: 94, battle: 13 },
         trainers: { rosterRows: 288 },
         assets: { forms: 1143, starters: 312 },
@@ -132,11 +132,11 @@ describe('M3 content-complete gate', () => {
     });
     // The merged wave-1/2 field zones close the maps, lairs, and waypoint
     // categories, the merged zone story families close their side-quest gaps,
-    // the arc roles close the remaining supporting-cast gaps, and the League
-    // closes the League-opponent and battle-cast gaps. Rivals, the main quest,
-    // the Legendary/Mythical corpus and confrontation rooms, and the Seam
-    // remain open.
-    expect(report.gaps.length).toBe(6);
+    // the arc roles close the remaining supporting-cast gaps, the League
+    // closes the League-opponent and battle-cast gaps, and the Seam layers
+    // close their layer count. Rivals, the main quest, the Legendary/Mythical
+    // corpus, and confrontation rooms remain open.
+    expect(report.gaps.length).toBe(5);
   });
 
   it('rejects every pair of gate modes', () => {

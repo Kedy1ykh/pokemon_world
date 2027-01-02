@@ -6727,6 +6727,110 @@
         },
         {
           "height": 16,
+          "name": "hot-springs-keeper",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Hot-springs keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entei-keeper-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 320,
+          "id": 73
+        },
+        {
+          "height": 16,
+          "name": "moltres-cold-hearth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cold festival hearth"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-cold-hearth-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 160,
+          "id": 74
+        },
+        {
+          "height": 16,
+          "name": "hot-springs-keeper-moltres",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Hot-springs keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "moltres-hot-springs-keeper-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 160,
+          "id": 75
+        },
+        {
+          "height": 16,
           "name": "enamorus-thaw-wind",
           "properties": [
             {
@@ -6761,7 +6865,7 @@
           "width": 16,
           "x": 384,
           "y": 208,
-          "id": 73
+          "id": 76
         }
       ],
       "opacity": 1,
@@ -6772,7 +6876,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 74,
+  "nextobjectid": 77,
   "orientation": "orthogonal",
   "properties": [
     {

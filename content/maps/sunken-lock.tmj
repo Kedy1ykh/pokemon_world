@@ -9150,6 +9150,44 @@
           "width": 16,
           "x": 144,
           "y": 144
+        },
+        {
+          "height": 16,
+          "name": "suicune-stain-sunken-lock",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Jammed sluice"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-stain-sunken-lock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 160,
+          "id": 104
         }
       ],
       "opacity": 1,
@@ -9160,7 +9198,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 104,
+  "nextobjectid": 105,
   "orientation": "orthogonal",
   "properties": [
     {

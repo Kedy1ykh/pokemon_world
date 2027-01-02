@@ -1,0 +1,30 @@
+{
+  "id": "entei-flue-boiling-crown-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.entei.flue-crown-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third flue-stone opens at the walkable foot of the Boiling Crown. The mountain's pressure finds its line."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old vent-line is not open to the foot yet. The stone stays sealed."
+        }
+      ]
+    }
+  ]
+}

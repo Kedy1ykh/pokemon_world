@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 42,
-        cast: 80,
-        flags: 670,
-        dialogue: 405,
-        discoveries: 17,
-        interactions: 535,
+        quests: 48,
+        cast: 86,
+        flags: 758,
+        dialogue: 444,
+        discoveries: 20,
+        interactions: 582,
       },
     });
   });
@@ -1042,6 +1042,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.league',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.articuno.whiteout-passage',
+      'legendary.zapdos.struck-spire',
+      'legendary.moltres.borrowed-ember',
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
@@ -1053,6 +1056,11 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.raikou.earthing-circuit',
+      'legendary.raikou.crown-unmade',
+      'legendary.entei.mountains-throat',
+      'legendary.entei.summer-beacon',
+      'legendary.suicune.cleansed-walk',
       'legendary.glastrier.frozen-lake',
       'legendary.glastrier.ice-root-beds',
       'legendary.glastrier.iceroot-harvest',
@@ -1099,30 +1107,61 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 14)).toMatchObject([
-      {
-        id: 'legendary.mewtwo.creators-echo',
-        scope: 'legendary.mewtwo',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.mewtwo.quiet-descent',
-        scope: 'legendary.mewtwo',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.mew.mirage-census',
-        scope: 'mythical.mew',
-        milestone: 'M3',
-      },
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11).map((declaration) => [
+        declaration.id,
+        declaration.scope,
+        declaration.milestone,
+      ]),
+    ).toEqual([
+      ['legendary.articuno.whiteout-passage', 'legendary.articuno', 'M3'],
+      ['legendary.zapdos.struck-spire', 'legendary.zapdos', 'M3'],
+      ['legendary.moltres.borrowed-ember', 'legendary.moltres', 'M3'],
+      ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
+      ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
+      ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
+      ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
+      ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
+      ['legendary.terrakion.shielded-small', 'legendary.terrakion', 'M3'],
+      ['legendary.terrakion.escape-gate', 'legendary.terrakion', 'M3'],
+      ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
+      ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
+      ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
+      ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
+      ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
+      ['legendary.glastrier.frozen-lake', 'legendary.glastrier', 'M3'],
+      ['legendary.glastrier.ice-root-beds', 'legendary.glastrier', 'M3'],
+      ['legendary.glastrier.iceroot-harvest', 'legendary.glastrier', 'M3'],
+      ['legendary.spectrier.three-night-bells', 'legendary.spectrier', 'M3'],
+      ['legendary.spectrier.shade-root-bed', 'legendary.spectrier', 'M3'],
+      ['legendary.spectrier.midnight-ride', 'legendary.spectrier', 'M3'],
+      ['legendary.calyrex.three-harvest-tokens', 'legendary.calyrex', 'M3'],
+      ['legendary.calyrex.borrowed-vessel', 'legendary.calyrex', 'M3'],
+      ['legendary.calyrex.steed-tellings', 'legendary.calyrex', 'M3'],
+      ['legendary.enamorus.three-thaws', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.fourth-offering', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.thaw-rite', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.reveal-glass', 'legendary.enamorus', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 25)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
         'legendary.cobalion',
         'legendary.terrakion',
         'legendary.virizion',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.raikou',
+        'legendary.entei',
+        'legendary.suicune',
         'legendary.glastrier',
         'legendary.spectrier',
         'legendary.calyrex',

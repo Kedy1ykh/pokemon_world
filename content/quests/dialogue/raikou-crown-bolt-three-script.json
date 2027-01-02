@@ -1,0 +1,30 @@
+{
+  "id": "raikou-crown-bolt-three-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.raikou.bolt-three"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last bolt comes free. The iron crown lifts, and the storm-clouds turn toward the highlands."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last bolt still holds the crown to the tower."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "suicune-ford-stones",
+  "title": "The Old Ford-Stones",
+  "prose": "Three stains choke the Mirewood basin: the jammed sluice at the Sunken Lock, the choked spring at the Bog Sinkhole, and the Drowned Bell's own spring. When the stains are cleansed, the old Wayfarer ford-stones show through the clear water, and the mark at the bell reads: when the bell can ring, the north wind walks.",
+  "site": {
+    "zoneId": "mirewood",
+    "subAreaId": "drowned-bell"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "zapdos-thunderhead-roost-sealed-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Thunderhead Roost is closed by the storm. The storm-song has not been chosen."
+        }
+      ]
+    }
+  ]
+}
