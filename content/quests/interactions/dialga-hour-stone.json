@@ -1,0 +1,18 @@
+{
+  "id": "dialga-hour-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-hour-stone",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "dialga-hour-stone-script",
+  "effects": [
+    {
+      "setFlag": "world.dialga.hour-stone-read"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "azelf-still-lake-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crater lake lies motionless below the rim, not a ripple on it. On still days the town's workers used to row here; now no one asks why the water holds its breath."
+        }
+      ]
+    }
+  ]
+}

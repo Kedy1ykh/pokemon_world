@@ -1,0 +1,30 @@
+{
+  "id": "uxie-lake-read-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.uxie.index-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You read the third tag back to the lake. The last memory returns, the ice parts, and the Remembering Pool opens before you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lake refuses the reading. The tags knock together in your hand; the pages' margins still show the order: first, second, third."
+        }
+      ]
+    }
+  ]
+}

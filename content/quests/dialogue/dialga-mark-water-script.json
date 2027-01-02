@@ -1,0 +1,30 @@
+{
+  "id": "dialga-mark-water-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.mark-water-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The water drop at the Rift's entry marks the first change. First the drop."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The marks scatter. The hour-stone's order resets: the drop, the bell, the shadow's edge."
+        }
+      ]
+    }
+  ]
+}

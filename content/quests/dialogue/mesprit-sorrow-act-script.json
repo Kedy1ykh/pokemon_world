@@ -1,0 +1,17 @@
+{
+  "id": "mesprit-sorrow-act-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the Sunken Lock's old ford, a grief has gone unheard for want of anyone to sit beside it. You sit with it until the water loosens."
+        },
+        {
+          "kind": "line",
+          "text": "Sorrow moves through the fen like a long tide, and the sorrow-bowl fills."
+        }
+      ]
+    }
+  ]
+}

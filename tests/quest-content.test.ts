@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 75,
+        quests: 79,
         cast: 101,
-        flags: 1269,
-        dialogue: 653,
-        discoveries: 36,
-        interactions: 853,
+        flags: 1373,
+        dialogue: 697,
+        discoveries: 40,
+        interactions: 903,
       },
     });
   });
@@ -1113,6 +1113,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.heatran.magma-tide',
       'legendary.regigigas.seven-eyed-pattern',
       'legendary.giratina.mirror-step',
+      'legendary.uxie.forbidden-index',
+      'legendary.mesprit.roaming-heart',
+      'legendary.azelf.three-refusals',
+      'legendary.dialga.repeating-noon',
+      'mythical.marshadow.shadow-trace',
+      'mythical.zeraora.lightning-redirection',
+      'mythical.meltan.sluice-box',
+      'mythical.melmetal.living-forge',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1234,6 +1242,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'M3',
       ],
       ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
+      ['legendary.uxie.forbidden-index', 'legendary.uxie', 'M3'],
+      ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
+      ['legendary.azelf.three-refusals', 'legendary.azelf', 'M3'],
+      ['legendary.dialga.repeating-noon', 'legendary.dialga', 'M3'],
       ['mythical.marshadow.shadow-trace', 'mythical.marshadow', 'M3'],
       ['mythical.zeraora.lightning-redirection', 'mythical.zeraora', 'M3'],
       ['mythical.meltan.sluice-box', 'mythical.meltan', 'M3'],

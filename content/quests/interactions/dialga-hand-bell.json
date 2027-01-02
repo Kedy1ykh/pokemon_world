@@ -1,0 +1,19 @@
+{
+  "id": "dialga-hand-bell",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-hand-bell",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "seam-rift-hourglass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.dialga",
+    "status": "active",
+    "beatId": "first-second"
+  },
+  "scriptId": "dialga-hand-bell-script",
+  "handlerId": "legendary.dialga.repeating-noon"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "mesprit-lock-2-script",
+  "variants": [
+    {
+      "id": "offered",
+      "condition": {
+        "flag": "legendary.mesprit.lock-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mesprit"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second feeling-bowl settles into the second lock."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "The pool's voice offers to let you keep this feeling forever. Take it, or refuse and set the next lock.",
+          "options": [
+            {
+              "label": "Refuse the offer",
+              "effects": []
+            },
+            {
+              "label": "Keep this feeling forever",
+              "effects": [
+                {
+                  "choose": "legendary.mesprit.lock-2-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bowl does not settle into this lock yet. The reeds point to the earlier locks first."
+        }
+      ]
+    }
+  ]
+}
