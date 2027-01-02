@@ -807,7 +807,7 @@ describe('Tideglass Mystery content', () => {
 });
 
 describe('Tideglass ticket boundaries', () => {
-  it('adds only the zone Request and Mystery, with no Site trial, gym, badge, rival, or extra trainer class', async () => {
+  it('adds only the zone Request and Mystery, with no Site trial, gym, badge, zone-local rival, or extra trainer class', async () => {
     const tideglassQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'tideglass',
     );
@@ -874,7 +874,12 @@ describe('Tideglass ticket boundaries', () => {
         (gym) => gym.zoneId === 'tideglass',
       ),
     ).toEqual([]);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'tideglass',
+      ),
+    ).toEqual([]);
     expect(
       await content.session.listRecordIds('trainer-classes'),
     ).toHaveLength(12);

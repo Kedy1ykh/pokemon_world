@@ -1233,7 +1233,7 @@ describe('Spireward ordinary trainers', () => {
 });
 
 describe('Spireward ticket boundaries', () => {
-  it('authors only the two Spireward stories, with no gym, rival battle, field task, or extra trainer class', async () => {
+  it("authors only the two Spireward stories and Wren's 8-badge League-gate rival, with no gym, field task, or extra trainer class", async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1257,11 +1257,12 @@ describe('Spireward ticket boundaries', () => {
     expect(
       (await session.listGyms()).every((gym) => gym.zoneId !== 'spireward'),
     ).toBe(true);
+    expect(await session.listRivalBattles()).toHaveLength(5);
     expect(
-      (await session.listRivalBattles()).every(
-        (battle) => battle.zoneId !== 'spireward',
-      ),
-    ).toBe(true);
+      (await session.listRivalBattles())
+        .filter((battle) => battle.zoneId === 'spireward')
+        .map((battle) => battle.id),
+    ).toEqual(['rival-wren-8']);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
     expect(Object.values(services.fieldTasks).every((task) => task.zoneId !== 'spireward')).toBe(
       true,
