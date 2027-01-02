@@ -331,6 +331,8 @@ describe('authored map sources compile to runtime scene data', () => {
       'starter-town-archive-door',
       'starter-town-start',
       'starter-town-from-millrace',
+      'starter-town-from-quarry-stair',
+      'starter-town-from-old-barrow',
       'starter-town-healing-door',
       'starter-town-shop-door',
       'starter-town-gym-door',
@@ -338,6 +340,51 @@ describe('authored map sources compile to runtime scene data', () => {
       expect(town.spawns.map((spawn) => spawn.anchorId)).toContain(anchor);
     }
     expect(town.spawns.filter((spawn) => spawn.role === 'wild')).toHaveLength(28);
+    const quarry = await session.getMap('quarry-stair');
+    const oldBarrow = await session.getMap('old-barrow');
+    const millrace = await session.getMap('millrace-run');
+    const hearthplainMaps = {
+      'starter-town': town,
+      'quarry-stair': quarry,
+      'old-barrow': oldBarrow,
+      'millrace-run': millrace,
+    } as const;
+    // Hearthplain's accepted intra-zone links: Starter Town connects
+    // directly to Millrace Run, Quarry Stair, and Old Barrow in both
+    // directions, and Millrace Run still links to Quarry Stair and Old
+    // Barrow.
+    const hearthplainLinks = [
+      ['starter-town', 'starter-town-to-millrace', 'millrace-run', 'millrace-run-entry'],
+      ['millrace-run', 'millrace-run-to-starter-town', 'starter-town', 'starter-town-from-millrace'],
+      ['millrace-run', 'millrace-run-to-quarry-stair', 'quarry-stair', 'quarry-stair-entry'],
+      ['quarry-stair', 'quarry-stair-to-millrace', 'millrace-run', 'millrace-run-from-quarry'],
+      ['millrace-run', 'millrace-run-to-old-barrow', 'old-barrow', 'old-barrow-entry'],
+      ['old-barrow', 'old-barrow-to-millrace', 'millrace-run', 'millrace-run-from-old-barrow'],
+      ['starter-town', 'starter-town-to-quarry-stair', 'quarry-stair', 'quarry-stair-from-starter-town'],
+      ['quarry-stair', 'quarry-stair-to-starter-town', 'starter-town', 'starter-town-from-quarry-stair'],
+      ['starter-town', 'starter-town-to-old-barrow', 'old-barrow', 'old-barrow-from-starter-town'],
+      ['old-barrow', 'old-barrow-to-starter-town', 'starter-town', 'starter-town-from-old-barrow'],
+    ] as const;
+    for (const [fromMap, transitionId, toSubArea, targetAnchor] of hearthplainLinks) {
+      expect(
+        hearthplainMaps[fromMap].objects.find(
+          (entry) => entry.kind === 'transition' && entry.id === transitionId,
+        ),
+        `${fromMap}.${transitionId}`,
+      ).toMatchObject({
+        kind: 'transition',
+        trigger: 'enter',
+        target: {
+          zoneId: 'hearthplain',
+          subAreaId: toSubArea,
+          anchorId: targetAnchor,
+        },
+      });
+      expect(
+        hearthplainMaps[toSubArea].spawns.map((spawn) => spawn.anchorId),
+        `${toSubArea}.${targetAnchor}`,
+      ).toContain(targetAnchor);
+    }
     const door = town.objects.find(
       (entry) => entry.kind === 'transition' && entry.id === 'archive-door',
     );
