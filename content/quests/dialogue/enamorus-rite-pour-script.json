@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-rite-pour-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.rite-pour-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You pour the thaw-water at the spring-court; the frozen ground softens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rite falls out of season-order; the poured water freezes again."
+        }
+      ]
+    }
+  ]
+}

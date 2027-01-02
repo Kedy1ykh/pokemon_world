@@ -1,0 +1,19 @@
+{
+  "id": "enamorus-thaw-bloom",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-thaw-bloom",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.enamorus",
+    "status": "active",
+    "beatId": "three-thaws"
+  },
+  "handlerId": "legendary.enamorus.three-thaws",
+  "scriptId": "enamorus-thaw-bloom-script"
+}

@@ -1,0 +1,200 @@
+{
+  "id": "legendary.glastrier",
+  "kind": "legendary-mythical",
+  "speciesId": "glastrier",
+  "title": "The Out-of-Season Freeze",
+  "journal": {
+    "lead": "The ice-festival keeper says the lake froze out of season and the ice-root beds died under the frost; a proud ice steed has been seen at the Ice Caves. The old winter legend says only a root grown in frost and planted at the steed's threshold will draw it out."
+  },
+  "leads": [
+    {
+      "id": "ice-festival-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "pell-talk"
+      }
+    },
+    {
+      "id": "locked-lake-and-frost-scars",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "glastrier-locked-lake"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "out-of-season-freeze",
+      "role": "lead",
+      "title": "The Out-of-Season Freeze",
+      "goal": "Learn why the Frostveil has frozen out of season and the highland lake is locked.",
+      "objectives": [
+        {
+          "id": "hear-ice-festival-keeper",
+          "text": "Hear the Frostveil ice-festival keeper's account",
+          "doneWhen": {
+            "flag": "world.glastrier.ice-festival-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-frozen-signs",
+          "text": "Examine the locked lake, the frost-scars at the Ice Caves' threshold, and the frozen ice-root beds",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.glastrier.locked-lake-read",
+                "world.glastrier.frost-scars-read",
+                "world.glastrier.ice-root-beds-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.glastrier.locked-lake-read",
+              "world.glastrier.frost-scars-read",
+              "world.glastrier.ice-root-beds-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "frozen-lake",
+      "role": "trial",
+      "title": "The Frozen Lake",
+      "goal": "Follow the steed's frost-track across the frozen lake at the three frost-gates.",
+      "objectives": [
+        {
+          "id": "cross-the-frost-gates",
+          "text": "Cross the three frost-gates in the winter-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.glastrier.frost-gate-first-held",
+                "legendary.glastrier.frost-gate-second-held",
+                "legendary.glastrier.frost-gate-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.glastrier.frost-gate-first-held",
+              "legendary.glastrier.frost-gate-second-held",
+              "legendary.glastrier.frost-gate-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ice-root-beds",
+      "role": "trial",
+      "title": "The Ice-Root Beds",
+      "goal": "Tend the three ice-root beds in the winter-order.",
+      "objectives": [
+        {
+          "id": "tend-the-ice-root-beds",
+          "text": "Tend the three ice-root beds in the winter-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.glastrier.ice-root-bed-first-held",
+                "legendary.glastrier.ice-root-bed-second-held",
+                "legendary.glastrier.ice-root-bed-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.glastrier.ice-root-bed-first-held",
+              "legendary.glastrier.ice-root-bed-second-held",
+              "legendary.glastrier.ice-root-bed-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "iceroot-harvest",
+      "role": "trial",
+      "signatureId": "legendary.glastrier.iceroot-harvest",
+      "title": "The Iceroot Harvest",
+      "goal": "Harvest the ice-root at the frost-melt hour and plant it in the Ice Caves' old root-niche to draw Glastrier out.",
+      "objectives": [
+        {
+          "id": "harvest-and-plant-the-ice-root",
+          "text": "Harvest the ice-root at the frost-melt hour and plant it in the old root-niche",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.glastrier.harvest-held",
+                "legendary.glastrier.plant-held"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.glastrier.harvest-held",
+              "legendary.glastrier.plant-held"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.glastrier.iceroot-harvest"
+        },
+        {
+          "setFlag": "legendary.glastrier.steed-track-open"
+        },
+        {
+          "setFlag": "legendary.glastrier.frost-cave-open"
+        }
+      ]
+    },
+    {
+      "id": "frost-steeds-cave",
+      "role": "confrontation",
+      "title": "The Frost-Steed's Cave",
+      "goal": "Meet and capture Glastrier in the Frost-Steed's Cave.",
+      "objectives": [
+        {
+          "id": "capture-glastrier",
+          "text": "Capture Glastrier",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "glastrier",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "glastrier"
+          }
+        },
+        {
+          "setFlag": "legendary.glastrier.freeze-lifted"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "glastrier",
+    "site": {
+      "lairId": "ice-caves-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}

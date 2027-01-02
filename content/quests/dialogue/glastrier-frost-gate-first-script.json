@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-frost-gate-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.frost-gate-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You follow the first frost-gate's marked slide-path across the ice."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ice cracks under a wrong step; the first frost-gate re-forms."
+        }
+      ]
+    }
+  ]
+}

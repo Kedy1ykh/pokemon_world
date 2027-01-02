@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-thaw-wind-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.thaw-wind-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first warm wind gathers in the hot-springs town."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warm wind slips past at the wrong site; the second thaw resets."
+        }
+      ]
+    }
+  ]
+}

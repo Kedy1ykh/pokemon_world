@@ -1,0 +1,92 @@
+{
+  "id": "frostveil-night-watch-talk-script",
+  "variants": [
+    {
+      "id": "spectrier-lead",
+      "condition": {
+        "questStatus": "legendary.spectrier",
+        "status": "active",
+        "beatId": "stolen-sleep"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "frostveil-night-watch",
+          "text": "Sleepers have begun waking without their dreams. A ghost horse runs the old night road to the Snowbound Ruins."
+        },
+        {
+          "kind": "line",
+          "speakerId": "frostveil-night-watch",
+          "text": "The night-bells have gone dark, and the shade-root bed at the ruin's foot is still unripe."
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.spectrier",
+            "status": "active",
+            "beatId": "three-night-bells"
+          },
+          {
+            "questStatus": "legendary.spectrier",
+            "status": "active",
+            "beatId": "shade-root-bed"
+          },
+          {
+            "questStatus": "legendary.spectrier",
+            "status": "active",
+            "beatId": "midnight-ride"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "frostveil-night-watch",
+          "text": "The night-watch keeps a tired eye on the dark windows. Keep the lanterns lit and the bells in their order."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "questStatus": "legendary.spectrier",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "frostveil-night-watch",
+          "text": "The dreams are back, and the night road is quiet. The night-watch sleeps at last."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "frostveil-night-watch",
+          "text": "The night-watch keeps the lanterns trimmed. Nothing has crossed the road since dusk."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "enamorus-almanac-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Field-Shrine's season-almanac has three lines filled and a fourth left blank. The old spring-marks name three thaws."
+        }
+      ]
+    }
+  ]
+}
