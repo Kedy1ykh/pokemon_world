@@ -1,0 +1,9 @@
+{
+  "id": "latios-mist-search",
+  "title": "The Mist Search",
+  "prose": "A camp child slipped into the mist below the Tanglefall, and the blue jet that rides the thermals will not let the search close. Fresh search-ropes hang at the basin's three terraces, and a severed net at the mist sill holds more than the rangers know.",
+  "site": {
+    "zoneId": "canopy",
+    "subAreaId": "tanglefall"
+  }
+}

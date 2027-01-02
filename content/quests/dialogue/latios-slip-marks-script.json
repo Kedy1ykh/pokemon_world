@@ -1,0 +1,17 @@
+{
+  "id": "latios-slip-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Fresh slip-marks score the wet stone of the lower basin, and a torn search-rope trails from the terrace above."
+        },
+        {
+          "kind": "line",
+          "text": "The marks end at the mist's edge, where no boot-print shows."
+        }
+      ]
+    }
+  ]
+}

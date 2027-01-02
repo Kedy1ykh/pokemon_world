@@ -1,0 +1,21 @@
+{
+  "id": "latios-search-ropes-read",
+  "target": {
+    "kind": "object",
+    "objectId": "latios-search-ropes",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "latios-search-ropes-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.latios"
+    },
+    {
+      "setFlag": "world.latios.search-ropes-read"
+    }
+  ]
+}

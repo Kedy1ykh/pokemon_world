@@ -15399,6 +15399,495 @@
           "width": 16,
           "x": 1008,
           "y": 48
+        },
+        {
+          "id": 215,
+          "name": "rayquaza-fallen-vanes",
+          "type": "prop",
+          "x": 720,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fallen wind-vanes"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-fallen-vanes-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 216,
+          "name": "rayquaza-sky-mirror",
+          "type": "prop",
+          "x": 816,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cracked sky-mirror"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-sky-mirror-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 217,
+          "name": "rayquaza-vane-rain",
+          "type": "prop",
+          "x": 704,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wind-vane socket (rain)"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-vane-rain"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 218,
+          "name": "rayquaza-vane-sun",
+          "type": "prop",
+          "x": 768,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wind-vane socket (sun)"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-vane-sun"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 219,
+          "name": "rayquaza-vane-clean",
+          "type": "prop",
+          "x": 832,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wind-vane socket (clean)"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-vane-clean"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 220,
+          "name": "rayquaza-pattern-first",
+          "type": "prop",
+          "x": 736,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Mirror weather-pattern mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-pattern-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 221,
+          "name": "rayquaza-pattern-second",
+          "type": "prop",
+          "x": 768,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Mirror weather-pattern mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-pattern-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 222,
+          "name": "rayquaza-pattern-third",
+          "type": "prop",
+          "x": 800,
+          "y": 80,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Mirror weather-pattern mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-pattern-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 223,
+          "name": "rayquaza-cord-one",
+          "type": "prop",
+          "x": 704,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "White knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-cord-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 224,
+          "name": "rayquaza-cord-two",
+          "type": "prop",
+          "x": 768,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "White knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-cord-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 225,
+          "name": "rayquaza-cord-three",
+          "type": "prop",
+          "x": 832,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "White knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-cord-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 226,
+          "name": "sky-ruins-ozone-nave-entrance",
+          "type": "transition",
+          "x": 768,
+          "y": 112,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "skyreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sky-ruins-ozone-nave"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "ozone-nave-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Ozone Nave"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.rayquaza.ozone-nave-open"
+            }
+          ]
+        },
+        {
+          "id": 227,
+          "name": "sky-ruins-ozone-nave-exit",
+          "type": "spawn",
+          "x": 752,
+          "y": 112,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sky-ruins-ozone-nave-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -15409,7 +15898,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 215,
+  "nextobjectid": 228,
   "orientation": "orthogonal",
   "properties": [
     {

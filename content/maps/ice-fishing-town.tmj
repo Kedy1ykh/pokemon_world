@@ -7771,6 +7771,153 @@
           "x": 352,
           "y": 192,
           "id": 103
+        },
+        {
+          "height": 16,
+          "name": "ice-fishing-town-glacier-face",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The shrinking glacier face"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-glacier-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 288,
+          "id": 104
+        },
+        {
+          "height": 16,
+          "name": "ice-fishing-town-festival-shrine",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The festival shrine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 160,
+          "id": 105
+        },
+        {
+          "height": 16,
+          "name": "ice-fishing-town-frost-cradle",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The relic's frost-cradle"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-relic-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 160,
+          "id": 106
+        },
+        {
+          "height": 16,
+          "name": "ice-fishing-town-glacier-steadied",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The glacier steadies"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.regice.glacier-refrozen"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 288,
+          "id": 107
         }
       ],
       "opacity": 1,
@@ -7781,7 +7928,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 104,
+  "nextobjectid": 108,
   "orientation": "orthogonal",
   "properties": [
     {

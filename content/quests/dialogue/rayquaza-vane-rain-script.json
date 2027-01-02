@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-vane-rain-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.rayquaza.vane-rain"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rain-set vane stands in its socket, and the wet front stirs above the ruins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rain-set vane still lies toppled from its socket."
+        }
+      ]
+    }
+  ]
+}

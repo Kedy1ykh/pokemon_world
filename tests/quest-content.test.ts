@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 60,
-        cast: 92,
-        flags: 990,
-        dialogue: 561,
-        discoveries: 23,
-        interactions: 709,
+        quests: 68,
+        cast: 98,
+        flags: 1151,
+        dialogue: 642,
+        discoveries: 31,
+        interactions: 790,
       },
     });
   });
@@ -1082,6 +1082,29 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
       'mythical.celebi.threefold-grove',
+      'legendary.regirock.three-borrowed-stones',
+      'legendary.regirock.stonewrought-body',
+      'legendary.regirock.testament-read',
+      'legendary.regice.three-melt-veins',
+      'legendary.regice.everlasting-ice',
+      'legendary.regice.cold-socket',
+      'legendary.regice.testament-read',
+      'legendary.registeel.ringing-shaft',
+      'legendary.registeel.ringing-hammers',
+      'legendary.registeel.testament-read',
+      'legendary.latias.collectors-net',
+      'legendary.latias.freely-given-down',
+      'legendary.latios.search-below-the-falls',
+      'legendary.latios.sight-sharing-rite',
+      'legendary.kyogre.three-tide-valves',
+      'legendary.kyogre.pressure-gate',
+      'legendary.kyogre.tide-knot',
+      'legendary.groudon.three-land-nails',
+      'legendary.groudon.fault-walk',
+      'legendary.groudon.ash-knot',
+      'legendary.rayquaza.three-wind-vanes',
+      'legendary.rayquaza.sky-watch',
+      'legendary.rayquaza.sky-knot',
       'mythical.darkrai.newmoon-vigil',
       'mythical.darkrai.dreamers-fear',
       'mythical.shaymin.three-thanks',
@@ -1174,6 +1197,29 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
       ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
       ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
+      ['legendary.regirock.three-borrowed-stones', 'legendary.regirock', 'M3'],
+      ['legendary.regirock.stonewrought-body', 'legendary.regirock', 'M3'],
+      ['legendary.regirock.testament-read', 'legendary.regirock', 'M3'],
+      ['legendary.regice.three-melt-veins', 'legendary.regice', 'M3'],
+      ['legendary.regice.everlasting-ice', 'legendary.regice', 'M3'],
+      ['legendary.regice.cold-socket', 'legendary.regice', 'M3'],
+      ['legendary.regice.testament-read', 'legendary.regice', 'M3'],
+      ['legendary.registeel.ringing-shaft', 'legendary.registeel', 'M3'],
+      ['legendary.registeel.ringing-hammers', 'legendary.registeel', 'M3'],
+      ['legendary.registeel.testament-read', 'legendary.registeel', 'M3'],
+      ['legendary.latias.collectors-net', 'legendary.latias', 'M3'],
+      ['legendary.latias.freely-given-down', 'legendary.latias', 'M3'],
+      ['legendary.latios.search-below-the-falls', 'legendary.latios', 'M3'],
+      ['legendary.latios.sight-sharing-rite', 'legendary.latios', 'M3'],
+      ['legendary.kyogre.three-tide-valves', 'legendary.kyogre', 'M3'],
+      ['legendary.kyogre.pressure-gate', 'legendary.kyogre', 'M3'],
+      ['legendary.kyogre.tide-knot', 'legendary.kyogre', 'M3'],
+      ['legendary.groudon.three-land-nails', 'legendary.groudon', 'M3'],
+      ['legendary.groudon.fault-walk', 'legendary.groudon', 'M3'],
+      ['legendary.groudon.ash-knot', 'legendary.groudon', 'M3'],
+      ['legendary.rayquaza.three-wind-vanes', 'legendary.rayquaza', 'M3'],
+      ['legendary.rayquaza.sky-watch', 'legendary.rayquaza', 'M3'],
+      ['legendary.rayquaza.sky-knot', 'legendary.rayquaza', 'M3'],
       ['mythical.darkrai.newmoon-vigil', 'mythical.darkrai', 'M3'],
       ['mythical.darkrai.dreamers-fear', 'mythical.darkrai', 'M3'],
       ['mythical.shaymin.three-thanks', 'mythical.shaymin', 'M3'],
@@ -1181,7 +1227,68 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.arceus.six-stanzas', 'mythical.arceus', 'M3'],
       ['mythical.arceus.unwritten-type', 'mythical.arceus', 'M3'],
     ]);
-
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.landorus',
+        'legendary.kyurem',
+        'mythical.keldeo',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22, 30)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'mythical.victini',
+        'legendary.cobalion',
+        'legendary.terrakion',
+        'legendary.virizion',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30, 38)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.tornadus',
+        'legendary.thundurus',
+        'legendary.reshiram',
+        'legendary.zekrom',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(38, 43)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.raikou',
+        'legendary.entei',
+        'legendary.suicune',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(43, 47)) {
+      expect(declaration.milestone).toBe('M3');
+      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
+        declaration.scope,
+      );
+    }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(47, 51)).toMatchObject([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
       value.beats[0].handlerId = 'fixture.lost-lamp-beat';

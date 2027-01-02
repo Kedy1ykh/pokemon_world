@@ -1,0 +1,19 @@
+{
+  "id": "groudon-land-nail-one",
+  "target": {
+    "kind": "object",
+    "objectId": "groudon-land-nail-one",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.groudon",
+    "status": "active",
+    "beatId": "three-land-nails"
+  },
+  "handlerId": "legendary.groudon.three-land-nails",
+  "scriptId": "groudon-land-nail-one-script"
+}

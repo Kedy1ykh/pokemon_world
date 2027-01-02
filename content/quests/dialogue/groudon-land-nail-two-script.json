@@ -1,0 +1,30 @@
+{
+  "id": "groudon-land-nail-two-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.groudon.land-nail-two"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second iron land-nail comes free of the overturned marker."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second rim marker still hides its land-nail."
+        }
+      ]
+    }
+  ]
+}

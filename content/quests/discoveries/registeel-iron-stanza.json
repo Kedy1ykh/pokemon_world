@@ -1,0 +1,9 @@
+{
+  "id": "registeel-iron-stanza",
+  "title": "The Iron Stanza of the Spoil Mines",
+  "prose": "The Spoil Mines' stanza, read at the Testament Chamber: the iron age does not break; it answers to the rhythm. The Wayfarers keyed the iron giant's seal to the old forge rhythm — three hammer-plates struck in the order the shaft's echo returns.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "written-stair"
+  }
+}

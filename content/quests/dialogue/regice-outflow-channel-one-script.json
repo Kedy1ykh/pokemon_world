@@ -1,0 +1,30 @@
+{
+  "id": "regice-outflow-channel-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regice.channel-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The everlasting ice freezes the high outflow channel. The melt slows, and the first ring of the cold-socket answers."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The high channel does not take the frost out of order; the melt returns you to the last light."
+        }
+      ]
+    }
+  ]
+}

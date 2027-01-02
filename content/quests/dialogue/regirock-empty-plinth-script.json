@@ -1,0 +1,17 @@
+{
+  "id": "regirock-empty-plinth-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The empty giant plinth squats in the outer court."
+        },
+        {
+          "kind": "line",
+          "text": "Three pale sockets wait for stones the tomb has borrowed."
+        }
+      ]
+    }
+  ]
+}

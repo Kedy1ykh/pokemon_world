@@ -1,0 +1,210 @@
+{
+  "id": "legendary.groudon",
+  "kind": "legendary-mythical",
+  "speciesId": "groudon",
+  "title": "The Dry Wells",
+  "journal": {
+    "lead": "The well-keeper says the wells have dropped since the quarry's floor cracked, and the badlands' old boundary stones have been thrown from their sockets. The new fault runs from the quarry rim; the old mark says the ash-knot calls its keeper when the land forgets its rest."
+  },
+  "leads": [
+    {
+      "id": "dry-wells-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "groudon-well-keeper-talk"
+      }
+    },
+    {
+      "id": "dry-wells-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "groudon-fault-crack-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dry-wells",
+      "role": "lead",
+      "title": "The Dry Wells",
+      "goal": "Learn why the wells are failing and the quarry floor is cracking.",
+      "objectives": [
+        {
+          "id": "hear-well-keeper",
+          "text": "Hear the Sunscar well-keeper at the oasis town",
+          "doneWhen": {
+            "flag": "world.groudon.well-keeper-heard"
+          }
+        },
+        {
+          "id": "read-fault-and-stones",
+          "text": "Read the new fault crack and the toppled Wayfarer boundary stones at the Bone Quarry",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.groudon.fault-crack-read",
+                "world.groudon.boundary-stones-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.groudon.fault-crack-read",
+              "world.groudon.boundary-stones-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-land-nails",
+      "role": "trial",
+      "title": "The Three Land-Nails",
+      "goal": "Recover the Wayfarer land-nails from the quarry's three overturned rim markers.",
+      "objectives": [
+        {
+          "id": "recover-three-land-nails",
+          "text": "Recover the three iron land-nails from the overturned rim markers",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.groudon.land-nail-one",
+                "legendary.groudon.land-nail-two",
+                "legendary.groudon.land-nail-three"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.groudon.land-nail-one",
+              "legendary.groudon.land-nail-two",
+              "legendary.groudon.land-nail-three"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.groudon.land-nails-found"
+        }
+      ]
+    },
+    {
+      "id": "fault-walk",
+      "role": "trial",
+      "title": "The Fault-Walk",
+      "goal": "Follow the new fault and drive the land-nails at its three pulse points in the heat-shimmer's order.",
+      "objectives": [
+        {
+          "id": "still-the-three-pulses",
+          "text": "Drive the land-nails at the fault's three pulse points in the heat-shimmer's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.groudon.pulse-one-held",
+                "legendary.groudon.pulse-two-held",
+                "legendary.groudon.pulse-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.groudon.pulse-one-held",
+              "legendary.groudon.pulse-two-held",
+              "legendary.groudon.pulse-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.groudon.fault-walk",
+      "effects": [
+        {
+          "setFlag": "legendary.groudon.fault-walk"
+        },
+        {
+          "setFlag": "legendary.groudon.ash-knot-revealed"
+        }
+      ]
+    },
+    {
+      "id": "ash-knot",
+      "role": "trial",
+      "title": "The Ash Knot",
+      "goal": "Retie the ash-grey knot's three cords in the weather-mark's order at the fault's heart.",
+      "objectives": [
+        {
+          "id": "retie-ash-knot",
+          "text": "Retie the ash-grey knot's three cords in the weather-mark's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.groudon.cord-one-held",
+                "legendary.groudon.cord-two-held",
+                "legendary.groudon.cord-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.groudon.cord-one-held",
+              "legendary.groudon.cord-two-held",
+              "legendary.groudon.cord-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.groudon.ash-knot"
+        },
+        {
+          "setFlag": "legendary.groudon.red-vault-open"
+        }
+      ]
+    },
+    {
+      "id": "red-vault",
+      "role": "confrontation",
+      "title": "The Red Vault",
+      "goal": "Meet and capture Groudon in the Red Vault.",
+      "objectives": [
+        {
+          "id": "capture-groudon",
+          "text": "Capture Groudon",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "groudon",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "groudon"
+          }
+        },
+        {
+          "setFlag": "legendary.groudon.wells-refilled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "groudon",
+    "site": {
+      "lairId": "bone-quarry-lair"
+    },
+    "level": 26,
+    "acquisition": "capture"
+  }
+}

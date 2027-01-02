@@ -1,0 +1,19 @@
+{
+  "id": "latias-net-weights",
+  "target": {
+    "kind": "object",
+    "objectId": "market-port-net-weights",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.latias",
+    "status": "active",
+    "beatId": "collectors-net"
+  },
+  "handlerId": "legendary.latias.collectors-net",
+  "scriptId": "latias-net-weights-script"
+}

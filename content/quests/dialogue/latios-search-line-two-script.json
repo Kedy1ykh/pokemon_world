@@ -1,0 +1,30 @@
+{
+  "id": "latios-search-line-two-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.latios.search-line-two"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second search-line is anchored, and the second trace is ruled out."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The search-line still hangs loose from the second terrace."
+        }
+      ]
+    }
+  ]
+}

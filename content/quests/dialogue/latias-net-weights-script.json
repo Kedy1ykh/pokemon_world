@@ -1,0 +1,30 @@
+{
+  "id": "latias-net-weights-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.latias.weights-freed"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The net's anchor weights come free. The net sags, and a girl's voice catches in the dark."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The net's anchor weights hold fast."
+        }
+      ]
+    }
+  ]
+}

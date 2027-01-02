@@ -1,0 +1,30 @@
+{
+  "id": "latios-guide-rangers-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.latios.child-rescued-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You point the rangers to the ledge only the shared sight could show. The child is lifted clear, and the blue jet turns up the falls."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rangers wait at the mist sill; the hidden ledge is still lost in the mist."
+        }
+      ]
+    }
+  ]
+}

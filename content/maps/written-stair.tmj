@@ -12706,6 +12706,153 @@
           "x": 320,
           "y": 448,
           "id": 229
+        },
+        {
+          "height": 16,
+          "name": "written-stair-testament-mouth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 432,
+          "id": 230
+        },
+        {
+          "height": 16,
+          "name": "written-stair-regirock-stanza",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber: stone stanza"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-testament-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 432,
+          "id": 231
+        },
+        {
+          "height": 16,
+          "name": "written-stair-regice-stanza",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber: ice stanza"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-testament-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 432,
+          "id": 232
+        },
+        {
+          "height": 16,
+          "name": "written-stair-registeel-stanza",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber: iron stanza"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-testament-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 432,
+          "id": 233
         }
       ],
       "opacity": 1,
@@ -12716,7 +12863,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 230,
+  "nextobjectid": 234,
   "orientation": "orthogonal",
   "properties": [
     {

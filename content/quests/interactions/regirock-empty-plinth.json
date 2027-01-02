@@ -1,0 +1,21 @@
+{
+  "id": "regirock-empty-plinth",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-empty-plinth",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regirock-empty-plinth-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regirock"
+    },
+    {
+      "setFlag": "world.regirock.plinth-read"
+    }
+  ]
+}

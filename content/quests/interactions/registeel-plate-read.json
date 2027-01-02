@@ -1,0 +1,21 @@
+{
+  "id": "registeel-plate-read",
+  "target": {
+    "kind": "object",
+    "objectId": "spoil-mines-script-plate",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "registeel-plate-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.registeel"
+    },
+    {
+      "setFlag": "world.registeel.plate-read"
+    }
+  ]
+}

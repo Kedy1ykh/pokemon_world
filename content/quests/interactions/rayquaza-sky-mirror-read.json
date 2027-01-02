@@ -1,0 +1,21 @@
+{
+  "id": "rayquaza-sky-mirror-read",
+  "target": {
+    "kind": "object",
+    "objectId": "rayquaza-sky-mirror",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "interact",
+  "scriptId": "rayquaza-sky-mirror-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.rayquaza"
+    },
+    {
+      "setFlag": "world.rayquaza.sky-mirror-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-cord-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.rayquaza.cord-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cord ties the Sky Knot whole. The still eye holds, and the Ozone Nave's door opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cord will not take; the weather-pattern gives a different order."
+        }
+      ]
+    }
+  ]
+}

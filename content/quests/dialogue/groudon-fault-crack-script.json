@@ -1,0 +1,17 @@
+{
+  "id": "groudon-fault-crack-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A new fault splits the quarry rim, still warm at its lip."
+        },
+        {
+          "kind": "line",
+          "text": "The old mark beside it reads: when the land forgets its rest, the ash-knot calls its keeper."
+        }
+      ]
+    }
+  ]
+}

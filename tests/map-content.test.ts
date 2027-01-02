@@ -76,6 +76,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'boiling-crown-spring-caldera',
       'bone-quarry',
       'bone-quarry-deep-cradle',
+      'bone-quarry-red-vault',
       'bram-gym',
       'canopy-cave',
       'ciel-gym',
@@ -114,6 +115,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'hot-springs-town-healing',
       'hot-springs-town-shop',
       'ice-caves',
+      'ice-caves-everlasting-heart',
       'ice-fishing-town',
       'ice-fishing-town-healing',
       'ice-fishing-town-shop',
@@ -159,11 +161,14 @@ describe('authored map sources compile to runtime scene data', () => {
       'seam-rift',
       'seam-warp',
       'sewers-works',
+      'sewers-works-drowned-roost',
       'sky-ruins',
+      'sky-ruins-ozone-nave',
       'snowbound-ruins',
       'south-foot',
       'spoil-mines',
       'spoil-mines-escape-vault',
+      'spoil-mines-unbroken-chamber',
       'starfall-sinkhole',
       'starter-archive',
       'starter-town',
@@ -175,10 +180,13 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
       'storm-wreck',
+      'storm-wreck-seafloor-vault',
       'sun-tombs',
+      'sun-tombs-stonewrought-chamber',
       'sunken-lock',
       'tanglefall',
       'tanglefall-fourth-cut',
+      'tanglefall-mist-bough',
       'tansy-gym',
       'terraced-camp',
       'terraced-camp-healing',
@@ -194,7 +202,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'works-tunnels-storm-vault',
       'written-stair',
       'written-stair-hall-of-origin',
-    ];
+];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
     expect(manifest.bootChunks).toContain('map-index-boot');

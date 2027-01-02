@@ -1,0 +1,19 @@
+{
+  "id": "kyogre-valve-two",
+  "target": {
+    "kind": "object",
+    "objectId": "kyogre-valve-two",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyogre",
+    "status": "active",
+    "beatId": "three-tide-valves"
+  },
+  "handlerId": "legendary.kyogre.three-tide-valves",
+  "scriptId": "kyogre-valve-two-script"
+}

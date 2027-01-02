@@ -6708,6 +6708,39 @@
           "y": 144
         },
         {
+          "id": 72,
+          "name": "cloudspire-sky-reader",
+          "type": "npc",
+          "x": 352,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sky-reader"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rayquaza-sky-reader-talk"
+            }
+          ]
+        },
+        {
           "height": 16,
           "name": "storm-watch-researcher",
           "properties": [
@@ -6738,7 +6771,7 @@
           "width": 16,
           "x": 352,
           "y": 208,
-          "id": 72
+          "id": 73
         }
       ],
       "opacity": 1,
@@ -6749,7 +6782,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 73,
+  "nextobjectid": 74,
   "orientation": "orthogonal",
   "properties": [
     {
