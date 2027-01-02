@@ -1,0 +1,21 @@
+{
+  "id": "darkrai-newmoon-mark",
+  "target": {
+    "kind": "object",
+    "objectId": "darkrai-newmoon-mark",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "darkrai-newmoon-mark-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.darkrai"
+    },
+    {
+      "setFlag": "world.darkrai.newmoon-mark-read"
+    }
+  ]
+}

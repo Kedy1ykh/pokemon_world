@@ -1,0 +1,17 @@
+{
+  "id": "type-null-lab-car-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last lab-car on the Dead Line hums with a suppression field, its door sealed behind three override marks."
+        },
+        {
+          "kind": "line",
+          "text": "A stasis lamp burns behind the grate with a suppressed, animal glow."
+        }
+      ]
+    }
+  ]
+}

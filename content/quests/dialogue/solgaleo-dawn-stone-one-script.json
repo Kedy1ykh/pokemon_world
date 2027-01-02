@@ -1,0 +1,13 @@
+{
+  "id": "solgaleo-dawn-stone-one-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first of the rim's dawn-stones is cold to the touch, its carved sun-mark dark."
+        }
+      ]
+    }
+  ]
+}

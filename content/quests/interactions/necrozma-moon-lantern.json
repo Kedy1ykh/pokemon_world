@@ -1,0 +1,19 @@
+{
+  "id": "necrozma-moon-lantern",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-moon-lantern",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.necrozma",
+    "status": "active",
+    "beatId": "three-light-shards"
+  },
+  "handlerId": "legendary.necrozma.prism-wound",
+  "scriptId": "necrozma-moon-lantern-script"
+}

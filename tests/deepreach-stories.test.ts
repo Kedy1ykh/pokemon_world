@@ -351,6 +351,10 @@ describe('The Tremor Log (Deepreach Request)', () => {
     let state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'knock-sounders' },
+      'legendary.silvally': {
+        status: 'active',
+        beatId: 'beast-killer-station',
+      },
     });
     expect(state.save?.flags).not.toContain(
       'world.deepreach.tremor-log-filed',

@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-light-ledger",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-light-ledger",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "necrozma-light-ledger-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.necrozma"
+    },
+    {
+      "setFlag": "world.necrozma.light-ledger-read"
+    },
+    {
+      "setFlag": "world.necrozma.light-debt-crystal"
+    },
+    {
+      "setFlag": "world.necrozma.light-debt-sun"
+    },
+    {
+      "setFlag": "world.necrozma.light-debt-moon"
+    }
+  ]
+}

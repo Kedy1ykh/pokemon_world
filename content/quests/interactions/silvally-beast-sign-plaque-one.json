@@ -1,0 +1,21 @@
+{
+  "id": "silvally-beast-sign-plaque-one",
+  "target": {
+    "kind": "object",
+    "objectId": "silvally-beast-sign-plaque-one",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "scriptId": "silvally-beast-sign-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.silvally"
+    },
+    {
+      "setFlag": "world.silvally.plaque-one-read"
+    }
+  ]
+}

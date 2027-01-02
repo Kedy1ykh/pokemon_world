@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-graft-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.graft-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cutting grafts into the cradle and takes root. The spring clears a little."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cutting withers out of order. The stem resets."
+        }
+      ]
+    }
+  ]
+}

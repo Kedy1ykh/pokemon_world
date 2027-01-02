@@ -1,0 +1,21 @@
+{
+  "id": "solgaleo-sun-reed-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "solgaleo-sun-reed-niche",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "scriptId": "solgaleo-sun-reed-niche-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.solgaleo"
+    },
+    {
+      "setFlag": "world.solgaleo.sun-reed-niche-read"
+    }
+  ]
+}

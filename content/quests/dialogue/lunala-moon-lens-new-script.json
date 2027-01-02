@@ -1,0 +1,30 @@
+{
+  "id": "lunala-moon-lens-new-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.lens-new-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The new-phase lens aligns and shows the first step of the phase order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The new-phase lens slips out of turn and darkens again."
+        }
+      ]
+    }
+  ]
+}

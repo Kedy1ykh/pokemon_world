@@ -7348,6 +7348,44 @@
      "x": 592,
      "y": 128,
      "id": 86
+    },
+    {
+     "height": 16,
+     "name": "shaymin-choked-spring",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The choked spring"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-choked-spring"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "well"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 416,
+     "y": 400,
+     "id": 87
     }
    ],
    "opacity": 1,
@@ -7358,7 +7396,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 87,
+ "nextobjectid": 88,
  "orientation": "orthogonal",
  "properties": [
   {

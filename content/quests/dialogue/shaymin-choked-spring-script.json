@@ -1,0 +1,34 @@
+{
+  "id": "shaymin-choked-spring-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.shaymin.petal-three"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You clear the choked spring in the Root Caves, and the water runs clean.\nThe live bud opens its third petal."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The choked spring is clotted with ash and old roots.\nThe cave's keeper gestures toward the blocked mouth."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    }
+  ]
+}

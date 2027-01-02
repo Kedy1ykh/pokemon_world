@@ -1,0 +1,19 @@
+{
+  "id": "darkrai-dreamers-fear",
+  "target": {
+    "kind": "object",
+    "objectId": "darkrai-dreamers-fear",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.darkrai",
+    "status": "active",
+    "beatId": "dreamers-fear"
+  },
+  "handlerId": "mythical.darkrai.dreamers-fear",
+  "scriptId": "darkrai-dreamers-fear-script"
+}

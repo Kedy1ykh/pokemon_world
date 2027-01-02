@@ -7610,6 +7610,1596 @@
       "initial": false
     },
     {
+      "id": "world.darkrai.observatory-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.darkrai.newmoon-card-given",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.darkrai.watch-fire.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.darkrai.watch-fire.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.darkrai.watch-fire.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.darkrai.newmoon-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.darkrai.watch-one-held",
+      "owner": "mythical.darkrai",
+      "initial": false,
+      "group": "darkrai-watch-one"
+    },
+    {
+      "id": "mythical.darkrai.watch-one-unheld",
+      "owner": "mythical.darkrai",
+      "initial": false,
+      "group": "darkrai-watch-one"
+    },
+    {
+      "id": "mythical.darkrai.watch-two-held",
+      "owner": "mythical.darkrai",
+      "initial": false,
+      "group": "darkrai-watch-two"
+    },
+    {
+      "id": "mythical.darkrai.watch-two-unheld",
+      "owner": "mythical.darkrai",
+      "initial": false,
+      "group": "darkrai-watch-two"
+    },
+    {
+      "id": "mythical.darkrai.watch-three-held",
+      "owner": "mythical.darkrai",
+      "initial": false,
+      "group": "darkrai-watch-three"
+    },
+    {
+      "id": "mythical.darkrai.watch-three-unheld",
+      "owner": "mythical.darkrai",
+      "initial": false,
+      "group": "darkrai-watch-three"
+    },
+    {
+      "id": "mythical.darkrai.dream-door-open",
+      "owner": "mythical.darkrai",
+      "initial": false
+    },
+    {
+      "id": "mythical.darkrai.fear-faced",
+      "owner": "mythical.darkrai",
+      "initial": false
+    },
+    {
+      "id": "mythical.darkrai.nightmare-lifted",
+      "owner": "mythical.darkrai",
+      "initial": false
+    },
+    {
+      "id": "mythical.darkrai.newmoon-room-open",
+      "owner": "mythical.darkrai",
+      "initial": false
+    },
+    {
+      "id": "mythical.darkrai.sleepers-wake",
+      "owner": "mythical.darkrai",
+      "initial": false
+    },
+    {
+      "id": "world.shaymin.garden-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.shaymin.bud-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.shaymin.live-bud-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.shaymin.gratitude-bed.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.shaymin.gratitude-bed.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.shaymin.gratitude-bed.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.thanks-seed",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.thanks-fence",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.thanks-spring",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.petal-one",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.petal-two",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.petal-three",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.bloom",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.garden-open",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "mythical.shaymin.air-clears",
+      "owner": "mythical.shaymin",
+      "initial": false
+    },
+    {
+      "id": "world.arceus.epigrapher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.arceus.broken-stanza-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.arceus.reliefs-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.stanza-time",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.stanza-space",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.stanza-antimatter",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.stanza-knowledge",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.stanza-emotion",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.stanza-will",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.judgment-fire-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-fire"
+    },
+    {
+      "id": "mythical.arceus.judgment-fire-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-fire"
+    },
+    {
+      "id": "mythical.arceus.judgment-water-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-water"
+    },
+    {
+      "id": "mythical.arceus.judgment-water-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-water"
+    },
+    {
+      "id": "mythical.arceus.judgment-electric-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-electric"
+    },
+    {
+      "id": "mythical.arceus.judgment-electric-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-electric"
+    },
+    {
+      "id": "mythical.arceus.judgment-grass-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-grass"
+    },
+    {
+      "id": "mythical.arceus.judgment-grass-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-grass"
+    },
+    {
+      "id": "mythical.arceus.judgment-ice-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-ice"
+    },
+    {
+      "id": "mythical.arceus.judgment-ice-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-ice"
+    },
+    {
+      "id": "mythical.arceus.judgment-fighting-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-fighting"
+    },
+    {
+      "id": "mythical.arceus.judgment-fighting-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-fighting"
+    },
+    {
+      "id": "mythical.arceus.judgment-poison-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-poison"
+    },
+    {
+      "id": "mythical.arceus.judgment-poison-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-poison"
+    },
+    {
+      "id": "mythical.arceus.judgment-ground-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-ground"
+    },
+    {
+      "id": "mythical.arceus.judgment-ground-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-ground"
+    },
+    {
+      "id": "mythical.arceus.judgment-flying-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-flying"
+    },
+    {
+      "id": "mythical.arceus.judgment-flying-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-flying"
+    },
+    {
+      "id": "mythical.arceus.judgment-psychic-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-psychic"
+    },
+    {
+      "id": "mythical.arceus.judgment-psychic-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-psychic"
+    },
+    {
+      "id": "mythical.arceus.judgment-bug-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-bug"
+    },
+    {
+      "id": "mythical.arceus.judgment-bug-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-bug"
+    },
+    {
+      "id": "mythical.arceus.judgment-rock-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-rock"
+    },
+    {
+      "id": "mythical.arceus.judgment-rock-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-rock"
+    },
+    {
+      "id": "mythical.arceus.judgment-ghost-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-ghost"
+    },
+    {
+      "id": "mythical.arceus.judgment-ghost-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-ghost"
+    },
+    {
+      "id": "mythical.arceus.judgment-dragon-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-dragon"
+    },
+    {
+      "id": "mythical.arceus.judgment-dragon-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-dragon"
+    },
+    {
+      "id": "mythical.arceus.judgment-dark-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-dark"
+    },
+    {
+      "id": "mythical.arceus.judgment-dark-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-dark"
+    },
+    {
+      "id": "mythical.arceus.judgment-steel-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-steel"
+    },
+    {
+      "id": "mythical.arceus.judgment-steel-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-steel"
+    },
+    {
+      "id": "mythical.arceus.judgment-fairy-lit",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-fairy"
+    },
+    {
+      "id": "mythical.arceus.judgment-fairy-dark",
+      "owner": "mythical.arceus",
+      "initial": false,
+      "group": "arceus-judgment-fairy"
+    },
+    {
+      "id": "mythical.arceus.antechamber-lit",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.inner-gate-open",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.unwritten-type",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.hall-open",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "mythical.arceus.testament-complete",
+      "owner": "mythical.arceus",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.rail-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.lab-car-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.override-mark-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.override-mark-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.override-mark-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.stasis-lamp-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.key-one-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.key-two-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.key-three-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.signal-first-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-first"
+    },
+    {
+      "id": "legendary.type-null.signal-first-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-first"
+    },
+    {
+      "id": "legendary.type-null.signal-second-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-second"
+    },
+    {
+      "id": "legendary.type-null.signal-second-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-second"
+    },
+    {
+      "id": "legendary.type-null.signal-third-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-third"
+    },
+    {
+      "id": "legendary.type-null.signal-third-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-third"
+    },
+    {
+      "id": "legendary.type-null.lab-car-open",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.key-first-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-first"
+    },
+    {
+      "id": "legendary.type-null.key-first-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-first"
+    },
+    {
+      "id": "legendary.type-null.key-second-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-second"
+    },
+    {
+      "id": "legendary.type-null.key-second-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-second"
+    },
+    {
+      "id": "legendary.type-null.key-third-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-third"
+    },
+    {
+      "id": "legendary.type-null.key-third-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-third"
+    },
+    {
+      "id": "legendary.type-null.suppression-array",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.helmet-released",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.lamps-quiet",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.beast-watcher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.plaque-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.plaque-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.plaque-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.cradle-dim-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.shard-one-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.shard-two-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.shard-three-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.sign-first-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-first"
+    },
+    {
+      "id": "legendary.silvally.sign-first-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-first"
+    },
+    {
+      "id": "legendary.silvally.sign-second-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-second"
+    },
+    {
+      "id": "legendary.silvally.sign-second-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-second"
+    },
+    {
+      "id": "legendary.silvally.sign-third-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-third"
+    },
+    {
+      "id": "legendary.silvally.sign-third-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-third"
+    },
+    {
+      "id": "legendary.silvally.crest-first-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-first"
+    },
+    {
+      "id": "legendary.silvally.crest-first-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-first"
+    },
+    {
+      "id": "legendary.silvally.crest-second-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-second"
+    },
+    {
+      "id": "legendary.silvally.crest-second-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-second"
+    },
+    {
+      "id": "legendary.silvally.crest-third-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-third"
+    },
+    {
+      "id": "legendary.silvally.crest-third-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-third"
+    },
+    {
+      "id": "legendary.silvally.rks-awake",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.station-open",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.rks-light-wakes",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.deep-stair-open",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.storm-watch-fisher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.plinth-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.trial-post-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.trial-post-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.trial-post-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.piece-one-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.piece-two-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.piece-three-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-first-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-first"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-first-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-first"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-second-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-second"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-second-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-second"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-third-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-third"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-third-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-third"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-first-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-first"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-first-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-first"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-second-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-second"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-second-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-second"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-third-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-third"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-third-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-third"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-first-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-first"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-first-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-first"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-second-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-second"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-second-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-second"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-third-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-third"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-third-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-third"
+    },
+    {
+      "id": "legendary.tapu-koko.conflict-light-relit",
+      "owner": "legendary.tapu-koko",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-koko.conflict-post-open",
+      "owner": "legendary.tapu-koko",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-koko.trial-ring-shines",
+      "owner": "legendary.tapu-koko",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.spring-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.spring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.torn-stem-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.torn-stem-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.torn-stem-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.stem-ring-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.stem-ring-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.stem-ring-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-first-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-first"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-first-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-first"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-second-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-second"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-second-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-second"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-third-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-third"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-third-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-third"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-first-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-first"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-first-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-first"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-second-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-second"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-second-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-second"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-third-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-third"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-third-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-third"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-first-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-first"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-first-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-first"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-second-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-second"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-second-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-second"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-third-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-third"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-third-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-third"
+    },
+    {
+      "id": "legendary.tapu-lele.life-bell-rung",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.spring-chamber-open",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.spring-steady",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.spring-healed",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.life-light-returns",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.hot-springs-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.dawn-stone-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.dawn-stone-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.dawn-stone-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.sun-reed-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunset-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunset-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.segment-eclipse-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.segment-eclipse-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunrise-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunrise"
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunrise-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunrise"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunset-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunset-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.stone-eclipse-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.stone-eclipse-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunrise-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunrise"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunrise-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunrise"
+    },
+    {
+      "id": "legendary.lunala.lens-new-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-new"
+    },
+    {
+      "id": "legendary.lunala.lens-new-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-new"
+    },
+    {
+      "id": "legendary.lunala.lens-half-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-half"
+    },
+    {
+      "id": "legendary.lunala.lens-half-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-half"
+    },
+    {
+      "id": "legendary.lunala.lens-full-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-full"
+    },
+    {
+      "id": "legendary.lunala.lens-full-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-full"
+    },
+    {
+      "id": "legendary.lunala.clock-new-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-new"
+    },
+    {
+      "id": "legendary.lunala.clock-new-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-new"
+    },
+    {
+      "id": "legendary.lunala.clock-half-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-half"
+    },
+    {
+      "id": "legendary.lunala.clock-half-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-half"
+    },
+    {
+      "id": "legendary.lunala.clock-full-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-full"
+    },
+    {
+      "id": "legendary.lunala.clock-full-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-full"
+    },
+    {
+      "id": "legendary.lunala.vigil-new-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-new"
+    },
+    {
+      "id": "legendary.lunala.vigil-new-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-new"
+    },
+    {
+      "id": "legendary.lunala.vigil-half-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-half"
+    },
+    {
+      "id": "legendary.lunala.vigil-half-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-half"
+    },
+    {
+      "id": "legendary.lunala.vigil-full-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-full"
+    },
+    {
+      "id": "legendary.lunala.vigil-full-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-full"
+    },
+    {
+      "id": "legendary.necrozma.shard-crystal-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-crystal"
+    },
+    {
+      "id": "legendary.necrozma.shard-crystal-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-crystal"
+    },
+    {
+      "id": "legendary.necrozma.shard-sun-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-sun"
+    },
+    {
+      "id": "legendary.necrozma.shard-sun-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-sun"
+    },
+    {
+      "id": "legendary.necrozma.shard-moon-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-moon"
+    },
+    {
+      "id": "legendary.necrozma.shard-moon-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-moon"
+    },
+    {
+      "id": "legendary.necrozma.gate-crystal-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-crystal"
+    },
+    {
+      "id": "legendary.necrozma.gate-crystal-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-crystal"
+    },
+    {
+      "id": "legendary.necrozma.gate-sun-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-sun"
+    },
+    {
+      "id": "legendary.necrozma.gate-sun-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-sun"
+    },
+    {
+      "id": "legendary.necrozma.gate-moon-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-moon"
+    },
+    {
+      "id": "legendary.necrozma.gate-moon-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-moon"
+    },
+    {
+      "id": "legendary.necrozma.wound-crystal-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-crystal"
+    },
+    {
+      "id": "legendary.necrozma.wound-crystal-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-crystal"
+    },
+    {
+      "id": "legendary.necrozma.wound-sun-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-sun"
+    },
+    {
+      "id": "legendary.necrozma.wound-sun-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-sun"
+    },
+    {
+      "id": "legendary.necrozma.wound-moon-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-moon"
+    },
+    {
+      "id": "legendary.necrozma.wound-moon-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-moon"
+    },
+    {
+      "id": "mythical.magearna.heart-gear-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-gear"
+    },
+    {
+      "id": "mythical.magearna.heart-gear-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-gear"
+    },
+    {
+      "id": "mythical.magearna.heart-spring-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-spring"
+    },
+    {
+      "id": "mythical.magearna.heart-spring-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-spring"
+    },
+    {
+      "id": "mythical.magearna.heart-core-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-core"
+    },
+    {
+      "id": "mythical.magearna.heart-core-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-core"
+    },
+    {
+      "id": "mythical.magearna.wind-gear-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-gear"
+    },
+    {
+      "id": "mythical.magearna.wind-gear-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-gear"
+    },
+    {
+      "id": "mythical.magearna.wind-spring-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-spring"
+    },
+    {
+      "id": "mythical.magearna.wind-spring-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-spring"
+    },
+    {
+      "id": "mythical.magearna.wind-core-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-core"
+    },
+    {
+      "id": "mythical.magearna.wind-core-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-core"
+    },
+    {
+      "id": "legendary.solgaleo.sun-reed-restored",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.eclipse-receding",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.eclipse-lifted",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.sun-heart-open",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.caldera-warm",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.lunar-clock-running",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.moonlight-restored",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.moon-stair-open",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.moon-rises",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.light-gate-crossed",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.prism-core-open",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.lights-returned",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.hunger-calmed",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.light-steadied",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.lock-works-open",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.soul-heart-restored",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.lock-gate-open",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.clocks-running",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "world.lunala.observatory-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lunala.lunar-clock-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lunala.moon-lens-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.epigrapher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.dimming-lamps-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-ledger-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-debt-crystal",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-debt-sun",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-debt-moon",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.lock-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.lock-gate-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.mount-gear-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.mount-spring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.mount-core-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.urshifu.dojo-master-heard",
       "owner": "world",
       "initial": false

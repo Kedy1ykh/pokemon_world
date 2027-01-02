@@ -12296,6 +12296,1141 @@
     },
     {
      "height": 16,
+     "name": "arceus-broken-stanza",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The broken last stanza"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-broken-stanza"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 144,
+     "id": 219
+    },
+    {
+     "height": 16,
+     "name": "arceus-antechamber",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Hall's seventeen dark type-reliefs"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-antechamber"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 464,
+     "id": 220
+    },
+    {
+     "height": 16,
+     "name": "arceus-niche-time",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The time niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-niche-time"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 192,
+     "id": 221
+    },
+    {
+     "height": 16,
+     "name": "arceus-niche-space",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The space niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-niche-space"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 192,
+     "id": 222
+    },
+    {
+     "height": 16,
+     "name": "arceus-niche-antimatter",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The antimatter niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-niche-antimatter"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 192,
+     "id": 223
+    },
+    {
+     "height": 16,
+     "name": "arceus-niche-knowledge",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The knowledge niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-niche-knowledge"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 192,
+     "id": 224
+    },
+    {
+     "height": 16,
+     "name": "arceus-niche-emotion",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The emotion niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-niche-emotion"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 192,
+     "id": 225
+    },
+    {
+     "height": 16,
+     "name": "arceus-niche-will",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The will niche"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-niche-will"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 192,
+     "id": 226
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-fire",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-fire"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 480,
+     "id": 227
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-water",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-water"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 480,
+     "id": 228
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-electric",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-electric"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 480,
+     "id": 229
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-grass",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-grass"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 480,
+     "id": 230
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-ice",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-ice"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 480,
+     "id": 231
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-fighting",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-fighting"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 480,
+     "id": 232
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-poison",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-poison"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 480,
+     "id": 233
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-ground",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-ground"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 480,
+     "id": 234
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-flying",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-flying"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 480,
+     "id": 235
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-psychic",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-psychic"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 480,
+     "id": 236
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-bug",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-bug"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 480,
+     "id": 237
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-rock",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-rock"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 480,
+     "id": 238
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-ghost",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-ghost"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 480,
+     "id": 239
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-dragon",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-dragon"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 480,
+     "id": 240
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-dark",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-dark"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 480,
+     "id": 241
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-steel",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-steel"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 400,
+     "y": 480,
+     "id": 242
+    },
+    {
+     "height": 16,
+     "name": "arceus-judgment-fairy",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A dark type-relief"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-judgment-fairy"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 416,
+     "y": 480,
+     "id": 243
+    },
+    {
+     "height": 16,
+     "name": "arceus-unwritten-dais",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The blank eighteenth dais"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "arceus-unwritten-dais"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 432,
+     "id": 244
+    },
+    {
+     "height": 16,
+     "name": "written-stair-hall-of-origin-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "wayfarer"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "written-stair-hall-of-origin"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "written-stair-hall-of-origin-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Hall of Origin"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.arceus.hall-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 448,
+     "id": 245
+    },
+    {
+     "height": 16,
+     "name": "written-stair-hall-of-origin-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "written-stair-hall-of-origin-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 448,
+     "id": 246
+    },
+    {
+     "height": 16,
+     "name": "necrozma-dimming-lamps",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The dimming waystone lamps"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "necrozma-dimming-lamps"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 112,
+     "id": 247
+    },
+    {
+     "height": 16,
+     "name": "necrozma-light-ledger",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Light Ledger's cracked tablet"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "necrozma-light-ledger"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 112,
+     "id": 248
+    },
+    {
+     "height": 16,
      "name": "written-stair-regieleki-stanza",
      "properties": [
       {
@@ -12330,7 +13465,7 @@
      "width": 16,
      "x": 352,
      "y": 432,
-     "id": 219
+     "id": 249
     },
     {
      "height": 16,
@@ -12368,7 +13503,7 @@
      "width": 16,
      "x": 368,
      "y": 432,
-     "id": 220
+     "id": 250
     }
    ],
    "opacity": 1,
@@ -12379,7 +13514,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 219,
+ "nextobjectid": 249,
  "orientation": "orthogonal",
  "properties": [
   {

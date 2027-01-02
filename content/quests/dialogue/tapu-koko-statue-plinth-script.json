@@ -1,0 +1,17 @@
+{
+  "id": "tapu-koko-statue-plinth-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The guardian's shell-statue lies broken at the trial ring. The empty plinth waits where the statue should rest."
+        },
+        {
+          "kind": "line",
+          "text": "Three dark trial posts ring the plinth, and something in the wreck hums with the tide."
+        }
+      ]
+    }
+  ]
+}

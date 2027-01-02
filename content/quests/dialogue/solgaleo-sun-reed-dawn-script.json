@@ -1,0 +1,50 @@
+{
+  "id": "solgaleo-sun-reed-dawn-script",
+  "variants": [
+    {
+      "id": "owned",
+      "condition": {
+        "uniqueSlot": {
+          "speciesId": "solgaleo",
+          "state": "acquired"
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The restored Sun-Reed sounds over the altar. The eclipse breaks and the Sun-Heart opens. The Solgaleo you raised from Cosmoem answers the dawn; no second battle is needed."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.sun-reed-restored"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The restored Sun-Reed sounds clear over the sun-altar. The three dawn-stones burn in their order, the caldera's night breaks, and the Sun-Heart opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The reed's note falls flat. The eclipse holds."
+        }
+      ]
+    }
+  ]
+}

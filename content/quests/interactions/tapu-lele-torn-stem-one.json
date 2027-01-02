@@ -1,0 +1,21 @@
+{
+  "id": "tapu-lele-torn-stem-one",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-lele-torn-stem-one",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "scriptId": "tapu-lele-torn-stem-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tapu-lele"
+    },
+    {
+      "setFlag": "world.tapu-lele.torn-stem-one-read"
+    }
+  ]
+}

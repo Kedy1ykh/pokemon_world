@@ -20,6 +20,12 @@
       "setFlag": "world.zekrom.engineer-heard"
     },
     {
+      "discoverQuest": "legendary.type-null"
+    },
+    {
+      "setFlag": "world.type-null.rail-warden-heard"
+    },
+    {
       "discoverQuest": "legendary.regieleki"
     },
     {

@@ -1,0 +1,21 @@
+{
+  "id": "silvally-memory-cradle-dim",
+  "target": {
+    "kind": "object",
+    "objectId": "silvally-memory-cradle-dim",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "scriptId": "silvally-memory-cradle-dim-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.silvally"
+    },
+    {
+      "setFlag": "world.silvally.cradle-dim-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-graft-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.graft-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cutting grafts and takes root, and the water clears another shade."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cutting withers out of order. The stem resets."
+        }
+      ]
+    }
+  ]
+}

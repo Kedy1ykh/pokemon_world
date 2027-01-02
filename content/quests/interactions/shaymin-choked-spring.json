@@ -1,0 +1,19 @@
+{
+  "id": "shaymin-choked-spring",
+  "target": {
+    "kind": "object",
+    "objectId": "shaymin-choked-spring",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "root-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.shaymin",
+    "status": "active",
+    "beatId": "three-thanks"
+  },
+  "handlerId": "mythical.shaymin.three-thanks",
+  "scriptId": "shaymin-choked-spring-script"
+}

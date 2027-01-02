@@ -1,0 +1,30 @@
+{
+  "id": "type-null-signal-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.type-null.signal-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.type-null"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first signal post answers. Its override mark names the first key in the release order, and the key comes free."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first signal post rejects the key out of turn. Its mark flares and the signal resets."
+        }
+      ]
+    }
+  ]
+}

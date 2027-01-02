@@ -1,0 +1,19 @@
+{
+  "id": "tapu-koko-seat-third",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-koko-seat-third",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-koko",
+    "status": "active",
+    "beatId": "shell-statue-restored"
+  },
+  "handlerId": "legendary.tapu-koko.storm-duel",
+  "scriptId": "tapu-koko-seat-third-script"
+}

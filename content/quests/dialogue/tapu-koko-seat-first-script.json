@@ -1,0 +1,30 @@
+{
+  "id": "tapu-koko-seat-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-koko.rod-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-koko"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first shell-statue piece seats in the trial ring. The first storm-rod charges with a low crackle."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first piece will not seat out of order. It springs loose and the post resets."
+        }
+      ]
+    }
+  ]
+}

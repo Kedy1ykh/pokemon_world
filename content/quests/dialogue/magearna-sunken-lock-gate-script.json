@@ -1,0 +1,17 @@
+{
+  "id": "magearna-sunken-lock-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunken lock gate has not opened in living memory. Beyond it, three empty clockwork mounts wait in the lock-works."
+        },
+        {
+          "kind": "line",
+          "text": "A winding key hangs beside them."
+        }
+      ]
+    }
+  ]
+}

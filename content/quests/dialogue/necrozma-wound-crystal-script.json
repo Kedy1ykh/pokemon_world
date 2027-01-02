@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-wound-crystal-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.wound-crystal-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crystal shard fits the first crack. Light returns to the Crystal Gallery's prism shelf."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crystal crack pushes the shard out of turn and the light dims."
+        }
+      ]
+    }
+  ]
+}

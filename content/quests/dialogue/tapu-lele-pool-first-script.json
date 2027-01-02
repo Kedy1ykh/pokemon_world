@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-pool-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.cutting-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the first living bell-blossom cutting from its matching pool. It roots warm in your hand."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first pool's cutting tears loose out of order. It wilts, and the ring resets."
+        }
+      ]
+    }
+  ]
+}

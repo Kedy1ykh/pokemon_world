@@ -1,0 +1,30 @@
+{
+  "id": "solgaleo-sun-mirror-sunset-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.segment-sunset-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunset mirror yields a Sun-Reed segment; its dawn-mark is the first step of the order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunset mirror turns aside out of order. The segment slips back and its mark fades."
+        }
+      ]
+    }
+  ]
+}
