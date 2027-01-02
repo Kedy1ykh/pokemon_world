@@ -1,0 +1,30 @@
+{
+  "id": "regice-outflow-channel-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regice.channel-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The everlasting ice freezes the deep outflow channel. The three channels are bound, and the vent's cold-socket waits."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The deep channel does not take the frost out of order; the melt returns you to the last light."
+        }
+      ]
+    }
+  ]
+}

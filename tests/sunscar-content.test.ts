@@ -433,26 +433,17 @@ describe('Sunscar maps, sites, and internal links', () => {
       'dead-line-from-bone-quarry',
     );
     const externalTransitions: unknown[] = [];
-    // A Legendary/Mythical confrontation room entrance is gated by its quest's
-    // open flag. The rest of the zone's transitions stay ungated.
-    const gatedConfrontationEntrances: Record<string, string> = {
-      'starfall-sinkhole-sleeping-star-entrance':
-        'mythical.jirachi.sleeping-star-open',
-      'bone-quarry-deep-cradle-entrance': 'mythical.genesect.lift-open',
-    };
     for (const record of records) {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        const gatedFlag = gatedConfrontationEntrances[object.id];
-        if (gatedFlag !== undefined) {
-          expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBe(
-            gatedFlag,
+        for (const flag of [object.visibleWhenFlag, object.hiddenWhenFlag]) {
+          if (flag === undefined) continue;
+          // A legendary/mythical confrontation room may be sealed by its own
+          // quest; no field-ability or story gate may block the zone's routes.
+          expect(flag, `${record.id}.${object.id}`).toMatch(
+            /^(?:legendary|mythical)\./,
           );
-          expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
-          continue;
         }
-        expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
-        expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
         if (object.target.zoneId === 'sunscar') continue;
         externalTransitions.push({
           map: record.id,

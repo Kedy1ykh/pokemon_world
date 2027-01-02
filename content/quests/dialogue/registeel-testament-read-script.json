@@ -1,0 +1,36 @@
+{
+  "id": "registeel-testament-read-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.registeel.testament-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The iron rubbing matches the chamber wall. The Spoil Mines' stanza reads: the iron age does not break; it answers to the rhythm."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Wayfarers keyed the seal to the iron rhythm. The Unbroken Chamber will open now."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The iron rubbing is blank to the chamber light; there is nothing to read yet."
+        }
+      ]
+    }
+  ]
+}

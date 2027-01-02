@@ -1,0 +1,58 @@
+{
+  "id": "sunscar-tomb-keeper-talk-script",
+  "variants": [
+    {
+      "id": "regirock-lead",
+      "condition": {
+        "questStatus": "legendary.regirock",
+        "status": "active",
+        "beatId": "tomb-that-sheds-stones"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sunscar-tomb-keeper",
+          "text": "The Sun-Tombs have begun shedding their stones. The oasis well has dropped a hand since, and the outer court's plinth stands empty."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sunscar-tomb-keeper",
+          "text": "Three giant-marked stones are missing from the tomb's walls. The knuckle-script says the borrowed stone must return to the borrower."
+        }
+      ]
+    },
+    {
+      "id": "regirock-complete",
+      "condition": {
+        "questStatus": "legendary.regirock",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sunscar-tomb-keeper",
+          "text": "The tomb has settled and the well runs full again. The giant is where it belongs."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sunscar-tomb-keeper",
+          "text": "The oasis well is the town's life. Mind the tomb road; the stones have been shifting."
+        }
+      ]
+    }
+  ]
+}

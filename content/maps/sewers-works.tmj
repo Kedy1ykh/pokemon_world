@@ -6253,6 +6253,267 @@
           "width": 16,
           "x": 672,
           "y": 256
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-drowned-grate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The locked drowned-tier grate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-grate-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 336,
+          "id": 58
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-light-step-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first refracted step"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-light-step-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 336,
+          "id": 59
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-light-step-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second refracted step"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-light-step-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 336,
+          "id": 60
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-light-step-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third refracted step"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-light-step-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 336,
+          "id": 61
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-drowned-roost-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sewers-works-drowned-roost"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "drowned-roost-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Drowned Roost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.latias.roost-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 336,
+          "id": 62
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-drowned-roost-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sewers-works-drowned-roost-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 336,
+          "id": 63
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-roost-glow",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The drowned roost glows"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.latias.collector-exposed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 320,
+          "id": 64
         }
       ],
       "opacity": 1,
@@ -6263,7 +6524,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 58,
+  "nextobjectid": 65,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,9 @@
+{
+  "id": "latias-freely-given-down",
+  "title": "The Freely Given Down",
+  "prose": "A single glass-like down, given freely by the masked girl at the docks, throws harbor light into strange, hard colors. Its refracted light exposed the relic collector's counterfeit relic and, at the drowned tier, picked out the safe steps down the flooded stairs to the roost.",
+  "site": {
+    "zoneId": "harborline",
+    "subAreaId": "market-port"
+  }
+}

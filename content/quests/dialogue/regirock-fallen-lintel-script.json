@@ -1,0 +1,17 @@
+{
+  "id": "regirock-fallen-lintel-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Fallen lintel stones lie cracked across the outer court."
+        },
+        {
+          "kind": "line",
+          "text": "The knuckle-script cut into them reads: the borrowed stone returns to the borrower; the heartless body keeps the age."
+        }
+      ]
+    }
+  ]
+}

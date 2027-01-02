@@ -1,0 +1,202 @@
+{
+  "id": "legendary.regice",
+  "kind": "legendary-mythical",
+  "speciesId": "regice",
+  "title": "The Melting Relic",
+  "journal": {
+    "lead": "The festival keeper says the everlasting ice has begun to weep, and the glacier has thinned a hand's breadth since. The festival's relic sits in its cradle with the giant script worn into its base; the glacier's melt runs into three veins."
+  },
+  "leads": [
+    {
+      "id": "festival-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "pell-talk"
+      }
+    },
+    {
+      "id": "frost-cradle",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "regice-relic-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "melting-relic",
+      "role": "lead",
+      "title": "The Melting Relic",
+      "goal": "Learn why the Frostveil glacier is thawing and the lake is rising.",
+      "objectives": [
+        {
+          "id": "hear-festival-keeper",
+          "text": "Hear Pell, Frostveil's ice-festival keeper, at the ice-fishing town",
+          "doneWhen": {
+            "flag": "world.regice.keeper-heard"
+          }
+        },
+        {
+          "id": "read-glacier-and-cradle",
+          "text": "Examine the shrinking glacier face and the relic's frost-marked cradle",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.regice.glacier-read",
+                "world.regice.relic-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.regice.glacier-read",
+              "world.regice.relic-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-melt-veins",
+      "role": "trial",
+      "title": "The Three Melt-Veins",
+      "goal": "Read the Ice Caves' knuckle-script through the meltwater.",
+      "objectives": [
+        {
+          "id": "read-three-veins",
+          "text": "Seat the everlasting ice in each frost-pin and read the three melt-vein lines",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regice.vein-one",
+                "legendary.regice.vein-two",
+                "legendary.regice.vein-three"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regice.vein-one",
+              "legendary.regice.vein-two",
+              "legendary.regice.vein-three"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regice.veins-read"
+        }
+      ]
+    },
+    {
+      "id": "everlasting-ice",
+      "role": "trial",
+      "signatureId": "legendary.regice.everlasting-ice",
+      "title": "The Everlasting Ice",
+      "goal": "Bind the warm vent thawing Regice's heart.",
+      "objectives": [
+        {
+          "id": "freeze-three-channels",
+          "text": "Freeze the high, low, and deep outflow channels in the script's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regice.channel-one-held",
+                "legendary.regice.channel-two-held",
+                "legendary.regice.channel-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regice.channel-one-held",
+              "legendary.regice.channel-two-held",
+              "legendary.regice.channel-three-held"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "seat-cold-socket",
+          "text": "Seat the shard in the vent's cold-socket as the final plug",
+          "doneWhen": {
+            "flag": "legendary.regice.heart-refrozen"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regice.vent-bound"
+        },
+        {
+          "setFlag": "legendary.regice.shrine-awakened"
+        }
+      ]
+    },
+    {
+      "id": "testament-read",
+      "role": "trial",
+      "title": "The Testament Read",
+      "goal": "Read the Ice Caves' stanza to release the seal.",
+      "objectives": [
+        {
+          "id": "read-ice-stanza",
+          "text": "Carry the heart's frost rubbing to the Testament Chamber and read the Ice Caves' stanza",
+          "doneWhen": {
+            "flag": "legendary.regice.testament-read"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regice.seal-released"
+        },
+        {
+          "recordDiscovery": "regice-ice-stanza"
+        }
+      ]
+    },
+    {
+      "id": "everlasting-heart",
+      "role": "confrontation",
+      "title": "The Everlasting Heart",
+      "goal": "Meet and capture Regice in the Ice Caves' Everlasting Heart.",
+      "objectives": [
+        {
+          "id": "capture-regice",
+          "text": "Capture Regice",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "regice",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "regice"
+          }
+        },
+        {
+          "setFlag": "legendary.regice.glacier-refrozen"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "regice",
+    "site": {
+      "lairId": "ice-caves-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "regice-glacier-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The glacier face above the frozen lake has thinned, its melt running down into three veins."
+        },
+        {
+          "kind": "line",
+          "text": "A hand's breadth of ice is gone since the festival began."
+        }
+      ]
+    }
+  ]
+}
