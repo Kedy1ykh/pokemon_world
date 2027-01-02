@@ -1,0 +1,13 @@
+{
+  "id": "tapu-koko-trial-post-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A dark trial post stands over a tide-cut mark at the ring's edge. The storm-trial cannot begin while the posts stay dark."
+        }
+      ]
+    }
+  ]
+}

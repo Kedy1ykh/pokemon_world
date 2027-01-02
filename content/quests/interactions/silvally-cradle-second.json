@@ -1,0 +1,24 @@
+{
+  "id": "silvally-cradle-second",
+  "target": {
+    "kind": "object",
+    "objectId": "silvally-cradle-second",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.silvally",
+    "status": "active",
+    "beatId": "three-memory-shards"
+  },
+  "handlerId": "legendary.silvally.memory-cradle",
+  "scriptId": "silvally-cradle-second-script",
+  "effects": [
+    {
+      "setFlag": "world.silvally.shard-two-taken"
+    }
+  ]
+}

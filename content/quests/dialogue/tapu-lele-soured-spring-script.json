@@ -1,0 +1,17 @@
+{
+  "id": "tapu-lele-soured-spring-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Drowned Bell's spring runs bitter and grey, and the bell-blossom cradle at the altar lies torn."
+        },
+        {
+          "kind": "line",
+          "text": "The shrine's life-light gutters low above the water."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "tapu-lele-outlet-second",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-lele-outlet-second",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-lele",
+    "status": "active",
+    "beatId": "soured-outlets"
+  },
+  "handlerId": "legendary.tapu-lele.life-mending",
+  "scriptId": "tapu-lele-outlet-second-script"
+}
