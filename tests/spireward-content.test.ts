@@ -1000,15 +1000,20 @@ describe('Spireward supporting cast', () => {
           : [],
       )
       .sort();
+    // The Crown service staff, the Upper Range shrine keeper, the League
+    // battle cast, and Wren at the League gate are the only sprite:npc-set
+    // NPCs across Spireward.
     expect(npcSetIds).toEqual([
       'crown-healer',
       'crown-shopkeeper',
+      'crown-shrine-keeper',
       'hale',
       'kestrel',
       'linnet',
       'oriel',
       'rook',
       'tarn',
+      'wren',
     ]);
   });
 });
