@@ -815,7 +815,8 @@ describe('rival battle validation', () => {
       const member = rivals.records[0].partners[0];
       member.abilityId = 'adaptability';
       member.natureId = 'not-a-nature';
-      member.moves[1] = 'blizzard';
+      // Pidgey has no latest-generation learnset method for Spore.
+      member.moves[1] = 'spore';
       member.heldItemId = 'silk-scarf';
     });
     expectIssue(
@@ -849,6 +850,16 @@ describe('rival battle validation', () => {
       `${RIVAL_FILE}.records.rival-wren-0.partners[0].speciesId`,
     );
   });
+
+  it('accepts a latest-generation learnset move above the partner level', () => {
+    const { result, report } = validateCopy((rivals) => {
+      // Pidgey learns Gust at level 9; the accepted rule is not level-gated,
+      // so the move is legal for the level 5 fixed partner.
+      rivals.records[0].partners[0].moves[1] = 'gust';
+    });
+    expect(result.status).toBe(0);
+    expect(report.ok).toBe(true);
+  }, 420_000);
 
   it('rejects a non-Trainer AI, a missing win flag declaration, and an unbound handler', () => {
     const ai = validateCopy((rivals) => {
