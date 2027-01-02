@@ -1,0 +1,13 @@
+{
+  "id": "manaphy-petal-seal-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crown-petal is sealed shut by an old Heart Swap. Two dim shapes within it have forgotten each other."
+        }
+      ]
+    }
+  ]
+}

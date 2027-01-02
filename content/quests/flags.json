@@ -4879,6 +4879,287 @@
       "id": "mythical.celebi.temple-grove-blooms",
       "owner": "mythical.celebi",
       "initial": false
+    },
+    {
+      "id": "world.cresselia.observatory-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cresselia.dream-pool-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cresselia.moon-bud.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cresselia.moon-bud.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cresselia.moon-bud.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cresselia.moon-thread",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.dream-toy",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.dream-notes",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.dream-net",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bud-toy-open",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bud-notes-open",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bud-net-open",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bloom-toy",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bloom-notes",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bloom-net",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.dream-restored",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.bower-open",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "legendary.cresselia.dreamers-rest",
+      "owner": "legendary.cresselia",
+      "initial": false
+    },
+    {
+      "id": "world.phione.tide-priest-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.cold-tidepool-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.tablet-1-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.tablet-2-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.tablet-3-examined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.pink-shell",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.warm-stone",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.phione.sea-grass",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.tablet-return-held",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-return"
+    },
+    {
+      "id": "mythical.phione.tablet-return-unheld",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-return"
+    },
+    {
+      "id": "mythical.phione.tablet-warmth-held",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-warmth"
+    },
+    {
+      "id": "mythical.phione.tablet-warmth-unheld",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-warmth"
+    },
+    {
+      "id": "mythical.phione.tablet-salt-held",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-salt"
+    },
+    {
+      "id": "mythical.phione.tablet-salt-unheld",
+      "owner": "mythical.phione",
+      "initial": false,
+      "group": "phione-tablet-salt"
+    },
+    {
+      "id": "mythical.phione.offering-shell",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.offering-stone",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.offering-grass",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.warm-current-restored",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.warm-current-hollow-open",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "mythical.phione.shallows-bloom",
+      "owner": "mythical.phione",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.tide-priest-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.egg-shrine-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.egg-carried",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.petal-1-sealed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.petal-2-sealed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.manaphy.petal-3-sealed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.sea-crown-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.reunion-1",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.reunion-2",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.reunion-3",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.petal-1-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.petal-2-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.petal-3-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.inner-crown-open",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.central-altar",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.hatched",
+      "owner": "mythical.manaphy",
+      "initial": false
+    },
+    {
+      "id": "mythical.manaphy.crown-settled",
+      "owner": "mythical.manaphy",
+      "initial": false
     }
   ]
 }

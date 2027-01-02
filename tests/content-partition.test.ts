@@ -173,6 +173,7 @@ describe('accepted boot and lazy partition', () => {
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
+      'legendary.cresselia',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
@@ -193,8 +194,10 @@ describe('accepted boot and lazy partition', () => {
       'mythical.diancie',
       'mythical.genesect',
       'mythical.keldeo',
+      'mythical.manaphy',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.phione',
       'mythical.victini',
       'side.bathhouse-spring',
       'side.cold-joint',

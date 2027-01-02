@@ -1,0 +1,30 @@
+{
+  "id": "manaphy-petal-1-script",
+  "variants": [
+    {
+      "id": "reunited",
+      "condition": {
+        "flag": "mythical.manaphy.reunion-1"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.manaphy"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first pair circles each other once, then settles side by side. The first crown-petal opens with a soft chime."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Inside the first petal chamber, a pair of ordinary sea Pokemon drift in slow circles, each searching for a bond an old Heart Swap cut loose."
+        }
+      ]
+    }
+  ]
+}

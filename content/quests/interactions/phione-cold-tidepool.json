@@ -1,0 +1,21 @@
+{
+  "id": "phione-cold-tidepool",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-cold-tidepool",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "phione-cold-tidepool-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.phione"
+    },
+    {
+      "setFlag": "world.phione.cold-tidepool-read"
+    }
+  ]
+}

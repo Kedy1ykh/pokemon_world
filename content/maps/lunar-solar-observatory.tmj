@@ -6215,6 +6215,568 @@
           "width": 16,
           "x": 432,
           "y": 224
+        },
+        {
+          "height": 16,
+          "id": 57,
+          "name": "cresselia-dream-pool",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The dark dream-pool"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-dream-pool"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.dreamers-rest"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 58,
+          "name": "cresselia-moonlit-pool",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The moonlit dream-pool"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.dreamers-rest"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 59,
+          "name": "cresselia-moon-bud-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First closed moon-bud"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-moon-bud-1"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bud-toy-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 60,
+          "name": "cresselia-moon-bud-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second closed moon-bud"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-moon-bud-2"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bud-notes-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 61,
+          "name": "cresselia-moon-bud-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third closed moon-bud"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-moon-bud-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bud-net-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 62,
+          "name": "cresselia-moon-thread",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The keeper's moon-thread"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-moon-thread"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 63,
+          "name": "cresselia-dream-toy",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The child's lost toy"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-dream-toy"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 64,
+          "name": "cresselia-dream-notes",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The researcher's failed notes"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-dream-notes"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "bench"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 65,
+          "name": "cresselia-dream-net",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The fisher's empty net"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-dream-net"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "barrel"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 66,
+          "name": "cresselia-bloom-toy",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first hope-bloom"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-bloom-toy"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bud-toy-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 67,
+          "name": "cresselia-bloom-notes",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second hope-bloom"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-bloom-notes"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bud-notes-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 68,
+          "name": "cresselia-bloom-net",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third hope-bloom"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cresselia-bloom-net"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bud-net-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 208
+        },
+        {
+          "height": 16,
+          "id": 69,
+          "name": "lunar-solar-observatory-fullmoon-bower-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "wayfarer"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "lunar-solar-observatory-fullmoon-bower"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "fullmoon-bower-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Fullmoon Bower"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cresselia.bower-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 336
+        },
+        {
+          "height": 16,
+          "id": 70,
+          "name": "lunar-solar-observatory-fullmoon-bower-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "lunar-solar-observatory-fullmoon-bower-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 336
         }
       ],
       "opacity": 1,
@@ -6225,7 +6787,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 57,
+  "nextobjectid": 71,
   "orientation": "orthogonal",
   "properties": [
     {

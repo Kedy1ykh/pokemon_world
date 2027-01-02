@@ -6,5 +6,21 @@
   },
   "event": "interact",
   "scriptId": "isla-talk-script",
-  "effects": [{ "discoverQuest": "side.ebb-tide-offerings" }]
+  "effects": [
+    {
+      "discoverQuest": "side.ebb-tide-offerings"
+    },
+    {
+      "discoverQuest": "mythical.phione"
+    },
+    {
+      "setFlag": "world.phione.tide-priest-heard"
+    },
+    {
+      "discoverQuest": "mythical.manaphy"
+    },
+    {
+      "setFlag": "world.manaphy.tide-priest-heard"
+    }
+  ]
 }

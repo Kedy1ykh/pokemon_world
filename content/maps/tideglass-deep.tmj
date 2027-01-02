@@ -10654,6 +10654,391 @@
               "value": "rock-pair"
             }
           ]
+        },
+        {
+          "height": 16,
+          "id": 136,
+          "name": "manaphy-egg-shrine",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The humming outer shrine"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-egg-shrine"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.manaphy.crown-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 137,
+          "name": "manaphy-calm-shrine",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The quiet outer shrine"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.manaphy.crown-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 138,
+          "name": "manaphy-egg-cradle",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Manaphy Egg's coral cradle"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-egg-cradle"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.manaphy.egg-carried"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 139,
+          "name": "manaphy-empty-cradle",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The empty coral cradle"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.manaphy.egg-carried"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 140,
+          "name": "manaphy-petal-seal-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first sealed crown-petal"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-petal-seal-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 141,
+          "name": "manaphy-petal-seal-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second sealed crown-petal"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-petal-seal-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 142,
+          "name": "manaphy-petal-seal-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third sealed crown-petal"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-petal-seal-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 143,
+          "name": "tideglass-deep-sea-crown-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tideglass-deep-sea-crown"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "sea-crown-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sea Crown"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.manaphy.sea-crown-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 144,
+          "name": "tideglass-deep-sea-crown-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "tideglass-deep-sea-crown-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 288
+        },
+        {
+          "height": 16,
+          "id": 145,
+          "name": "manaphy-crown-settled",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The quiet Sea Crown"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.manaphy.crown-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flower-clump-rose"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 288
         }
       ],
       "opacity": 1,
@@ -10664,7 +11049,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 136,
+  "nextobjectid": 146,
   "orientation": "orthogonal",
   "properties": [
     {

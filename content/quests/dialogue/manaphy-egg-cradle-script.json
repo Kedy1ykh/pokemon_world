@@ -1,0 +1,13 @@
+{
+  "id": "manaphy-egg-cradle-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You lift the Manaphy Egg from its coral cradle. It is warm, and something inside it turns toward the light."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cresselia-moon-bud-3",
+  "target": {
+    "kind": "object",
+    "objectId": "cresselia-moon-bud-3",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cresselia-moon-bud-script",
+  "effects": [
+    {
+      "setFlag": "world.cresselia.moon-bud.3"
+    }
+  ]
+}

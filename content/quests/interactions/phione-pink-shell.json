@@ -1,0 +1,23 @@
+{
+  "id": "phione-pink-shell",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-pink-shell",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.phione",
+    "status": "active",
+    "beatId": "seas-legend"
+  },
+  "scriptId": "phione-pink-shell-script",
+  "effects": [
+    {
+      "setFlag": "world.phione.pink-shell"
+    }
+  ]
+}

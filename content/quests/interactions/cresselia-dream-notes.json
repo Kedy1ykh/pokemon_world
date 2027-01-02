@@ -1,0 +1,19 @@
+{
+  "id": "cresselia-dream-notes",
+  "target": {
+    "kind": "object",
+    "objectId": "cresselia-dream-notes",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cresselia",
+    "status": "active",
+    "beatId": "three-sleepers-dreams"
+  },
+  "handlerId": "legendary.cresselia.lunar-bower",
+  "scriptId": "cresselia-dream-notes-script"
+}

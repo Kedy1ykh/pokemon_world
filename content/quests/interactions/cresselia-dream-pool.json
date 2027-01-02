@@ -1,0 +1,21 @@
+{
+  "id": "cresselia-dream-pool",
+  "target": {
+    "kind": "object",
+    "objectId": "cresselia-dream-pool",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cresselia-dream-pool-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.cresselia"
+    },
+    {
+      "setFlag": "world.cresselia.dream-pool-read"
+    }
+  ]
+}

@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 56,
+        quests: 59,
         cast: 90,
-        flags: 902,
-        dialogue: 520,
+        flags: 957,
+        dialogue: 547,
         discoveries: 22,
-        interactions: 668,
+        interactions: 699,
       },
     });
   });
@@ -1081,6 +1081,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
       'mythical.celebi.threefold-grove',
+      'legendary.cresselia.lunar-bower',
+      'mythical.phione.seas-legend',
+      'mythical.manaphy.sea-crown',
+      'mythical.manaphy.prince-of-the-sea',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1160,6 +1164,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
       ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
       ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
+      ['legendary.cresselia.lunar-bower', 'legendary.cresselia', 'M3'],
+      ['mythical.phione.seas-legend', 'mythical.phione', 'M3'],
+      ['mythical.manaphy.sea-crown', 'mythical.manaphy', 'M3'],
+      ['mythical.manaphy.prince-of-the-sea', 'mythical.manaphy', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
       expect(declaration.milestone).toBe('M3');
@@ -1201,7 +1209,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         declaration.scope,
       );
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46, 50)).toMatchObject([
       {
         id: 'legendary.lugia.partners-bell',
         scope: 'legendary.lugia',
@@ -1220,6 +1228,28 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       {
         id: 'mythical.celebi.threefold-grove',
         scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(50)).toMatchObject([
+      {
+        id: 'legendary.cresselia.lunar-bower',
+        scope: 'legendary.cresselia',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.phione.seas-legend',
+        scope: 'mythical.phione',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.manaphy.sea-crown',
+        scope: 'mythical.manaphy',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.manaphy.prince-of-the-sea',
+        scope: 'mythical.manaphy',
         milestone: 'M3',
       },
     ]);

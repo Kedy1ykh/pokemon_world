@@ -1,0 +1,173 @@
+{
+  "id": "legendary.cresselia",
+  "kind": "legendary-mythical",
+  "speciesId": "cresselia",
+  "title": "The Lunar Bower",
+  "journal": {
+    "lead": "The observatory keeper says the dreamers wake exhausted and the dream-pool has lost the moon. Three moon-buds stand closed on the terrace, and the keeper's moon-thread can carry a sleeper into the dream."
+  },
+  "leads": [
+    {
+      "id": "observatory-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "osric-talk"
+      }
+    },
+    {
+      "id": "dark-pool-and-buds",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "cresselia-dream-pool"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dark-moon",
+      "role": "lead",
+      "title": "The Dark Moon",
+      "goal": "Learn why the observatory's dreamers cannot wake rested.",
+      "objectives": [
+        {
+          "id": "hear-observatory-keeper",
+          "text": "Hear the observatory keeper's account of the dreamers",
+          "doneWhen": {
+            "flag": "world.cresselia.observatory-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-lunar-terrace",
+          "text": "Examine the dark dream-pool, the three closed moon-buds, and the moon-thread",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.cresselia.dream-pool-read",
+                "world.cresselia.moon-bud.1",
+                "world.cresselia.moon-bud.2",
+                "world.cresselia.moon-bud.3",
+                "world.cresselia.moon-thread"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.cresselia.dream-pool-read",
+              "world.cresselia.moon-bud.1",
+              "world.cresselia.moon-bud.2",
+              "world.cresselia.moon-bud.3",
+              "world.cresselia.moon-thread"
+            ],
+            "target": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-sleepers-dreams",
+      "role": "trial",
+      "title": "The Three Sleepers' Dreams",
+      "goal": "Enter the dream and restore hope in three sleepers' dreams.",
+      "objectives": [
+        {
+          "id": "restore-the-dreams",
+          "text": "Return the lost toy, read the failed notes with kindness, and mend the empty net",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cresselia.dream-toy",
+                "legendary.cresselia.dream-notes",
+                "legendary.cresselia.dream-net"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cresselia.dream-toy",
+              "legendary.cresselia.dream-notes",
+              "legendary.cresselia.dream-net"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunar-bower",
+      "role": "trial",
+      "signatureId": "legendary.cresselia.lunar-bower",
+      "title": "The Lunar Bower",
+      "goal": "Set the three hope-blooms in the moon-buds and open the Fullmoon Bower.",
+      "objectives": [
+        {
+          "id": "fill-the-moon-buds",
+          "text": "Set the three hope-blooms' light in the opened moon-buds",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cresselia.bloom-toy",
+                "legendary.cresselia.bloom-notes",
+                "legendary.cresselia.bloom-net"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cresselia.bloom-toy",
+              "legendary.cresselia.bloom-notes",
+              "legendary.cresselia.bloom-net"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cresselia.dream-restored"
+        },
+        {
+          "setFlag": "legendary.cresselia.bower-open"
+        }
+      ]
+    },
+    {
+      "id": "fullmoon-bower",
+      "role": "confrontation",
+      "title": "The Fullmoon Bower",
+      "goal": "Enter the Fullmoon Bower and capture Cresselia.",
+      "objectives": [
+        {
+          "id": "capture-cresselia",
+          "text": "Capture Cresselia",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "cresselia",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "cresselia"
+          }
+        },
+        {
+          "setFlag": "legendary.cresselia.dreamers-rest"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "cresselia",
+    "site": {
+      "lairId": "lunar-solar-observatory-lair"
+    },
+    "level": 44,
+    "acquisition": "capture"
+  }
+}

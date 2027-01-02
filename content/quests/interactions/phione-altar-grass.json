@@ -1,0 +1,19 @@
+{
+  "id": "phione-altar-grass",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-altar-grass",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.phione",
+    "status": "active",
+    "beatId": "seas-legend"
+  },
+  "handlerId": "mythical.phione.seas-legend",
+  "scriptId": "phione-altar-grass-script"
+}

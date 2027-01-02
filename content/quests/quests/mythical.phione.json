@@ -1,0 +1,163 @@
+{
+  "id": "mythical.phione",
+  "kind": "legendary-mythical",
+  "speciesId": "phione",
+  "title": "The Sea's Legend",
+  "journal": {
+    "lead": "The tide-priest says the warm current has left the outer islets and the sea-drifters have not been seen since. Three tablets stand above the cold pools; the old salt-mark says the sea returns to those who return what they take."
+  },
+  "leads": [
+    {
+      "id": "tide-priest-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "isla-talk"
+      }
+    },
+    {
+      "id": "tablets-and-cold-pools",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "phione-cold-tidepool"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "cold-shallows",
+      "role": "lead",
+      "title": "The Cold Shallows",
+      "goal": "Learn why the warm current has left the Island Shrines.",
+      "objectives": [
+        {
+          "id": "hear-tide-priest",
+          "text": "Hear the tide-priest's account of the warm current",
+          "doneWhen": {
+            "flag": "world.phione.tide-priest-heard"
+          }
+        },
+        {
+          "id": "examine-the-islets",
+          "text": "Examine the cold tidepools and the three sea-legend tablets on the outer islets",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.phione.cold-tidepool-read",
+                "world.phione.tablet-1-examined",
+                "world.phione.tablet-2-examined",
+                "world.phione.tablet-3-examined"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.phione.cold-tidepool-read",
+              "world.phione.tablet-1-examined",
+              "world.phione.tablet-2-examined",
+              "world.phione.tablet-3-examined"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "seas-legend",
+      "role": "trial",
+      "signatureId": "mythical.phione.seas-legend",
+      "title": "The Sea's Legend",
+      "goal": "Read the tablets in the tide-priest's order, gather the offerings, and light the three current-markers.",
+      "objectives": [
+        {
+          "id": "read-the-tablets",
+          "text": "Read the three sea-legend tablets in the order the tide-priest gave",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.phione.tablet-return-held",
+                "mythical.phione.tablet-warmth-held",
+                "mythical.phione.tablet-salt-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.phione.tablet-return-held",
+              "mythical.phione.tablet-warmth-held",
+              "mythical.phione.tablet-salt-held"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "set-the-offerings",
+          "text": "Set the pink shell, warm stone, and sea-grass on the three tide-altars",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.phione.offering-shell",
+                "mythical.phione.offering-stone",
+                "mythical.phione.offering-grass"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.phione.offering-shell",
+              "mythical.phione.offering-stone",
+              "mythical.phione.offering-grass"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.phione.warm-current-restored"
+        },
+        {
+          "setFlag": "mythical.phione.warm-current-hollow-open"
+        }
+      ]
+    },
+    {
+      "id": "warm-current-hollow",
+      "role": "confrontation",
+      "title": "The Warm-Current Hollow",
+      "goal": "Dive along the returning current and capture Phione.",
+      "objectives": [
+        {
+          "id": "capture-phione",
+          "text": "Capture Phione",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "phione",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "phione"
+          }
+        },
+        {
+          "setFlag": "mythical.phione.shallows-bloom"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "phione",
+    "site": {
+      "lairId": "island-shrines-lair"
+    },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}
