@@ -1,0 +1,29 @@
+{
+  "id": "oricorio-nectar-pickup",
+  "target": {
+    "kind": "object",
+    "objectId": "oricorio-nectar-pickup",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.oricorio-nectar-taken"
+    }
+  },
+  "scriptId": "oricorio-nectar-pickup-script",
+  "effects": [
+    {
+      "grantItem": {
+        "itemId": "oricorio-nectar",
+        "quantity": 1
+      }
+    },
+    {
+      "setFlag": "world.oricorio-nectar-taken"
+    }
+  ]
+}

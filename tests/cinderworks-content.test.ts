@@ -303,13 +303,16 @@ describe('Cinderworks maps and sites', () => {
     });
     expect(zoneRecords.length).toBeGreaterThan(0);
     // The story ticket (#185) adds story-state conditions to the zone's story
-    // objects; every approach, service, and waypoint interaction stays open.
-    const storyObjectIds = new Set([
+    // objects; the accepted Rotom Catalog pickup reads only its one-time
+    // pickup flag. Every approach, service, and waypoint interaction stays
+    // open.
+    const conditionedObjectIds = new Set([
       'dead-line-rail-clip-1',
       'dead-line-rail-clip-2',
       'dead-line-rail-clip-3',
       'dead-line-lab-car-ledger',
       'steamheart-old-gauge',
+      'rotom-catalog-pickup',
     ]);
     // Legendary/Mythical trial objects read their own quest's beat when the
     // boss trials run; they are still not approaches, and no interaction in
@@ -319,7 +322,7 @@ describe('Cinderworks maps and sites', () => {
         JSON.stringify(condition ?? {}),
       );
     for (const record of zoneRecords) {
-      if (storyObjectIds.has(record.id)) continue;
+      if (conditionedObjectIds.has(record.id)) continue;
       if (isLegendaryTrialCondition(record.condition)) {
         expect(
           JSON.stringify(record.condition ?? {}),
@@ -329,8 +332,8 @@ describe('Cinderworks maps and sites', () => {
       }
       expect(record.condition, record.id).toBeUndefined();
     }
-    for (const id of storyObjectIds) {
-      // Story objects may read story state, never a field-ability gate.
+    for (const id of conditionedObjectIds) {
+      // These objects may read their own state, never a field-ability gate.
       expect(JSON.stringify((await interaction(id)).condition ?? {})).not.toContain(
         'fieldAbility',
       );

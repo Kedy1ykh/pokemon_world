@@ -11,6 +11,16 @@
       "initial": false
     },
     {
+      "id": "world.oricorio-nectar-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rotom-catalog-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.rival.wren-0.won",
       "owner": "world",
       "initial": false

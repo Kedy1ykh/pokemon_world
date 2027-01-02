@@ -9738,6 +9738,49 @@
      "x": 704,
      "y": 96,
      "id": 118
+    },
+    {
+     "height": 16,
+     "name": "oricorio-nectar-pickup",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Oricorio Nectar"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "flower-clump-rose"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "oricorio-nectar-pickup"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "world.oricorio-nectar-taken"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 432,
+     "id": 119
     }
    ],
    "opacity": 1,
@@ -9748,7 +9791,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 119,
+ "nextobjectid": 120,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -1,0 +1,13 @@
+{
+  "id": "rotom-catalog-pickup-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A water-stained catalogue of appliance schematics sits beside the old energy vein. Rotom Catalog obtained."
+        }
+      ]
+    }
+  ]
+}

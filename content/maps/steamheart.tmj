@@ -10487,6 +10487,49 @@
           "x": 128,
           "y": 128,
           "id": 142
+        },
+        {
+          "height": 16,
+          "name": "rotom-catalog-pickup",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Rotom Catalog"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "rotom-catalog-pickup"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.rotom-catalog-taken"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 176,
+          "id": 143
         }
       ],
       "opacity": 1,
@@ -10497,7 +10540,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 133,
+  "nextobjectid": 144,
   "orientation": "orthogonal",
   "properties": [
     {

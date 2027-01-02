@@ -1080,13 +1080,13 @@
       "id": "duelist/T4/base",
       "rows": [
         {
-          "speciesId": "pangoro"
+          "speciesId": "bisharp"
         },
         {
-          "speciesId": "scrafty"
+          "speciesId": "bisharp"
         },
         {
-          "speciesId": "mienfoo"
+          "speciesId": "bisharp"
         }
       ],
       "tier": "T4",
@@ -1097,13 +1097,13 @@
       "id": "duelist/T4/rematch",
       "rows": [
         {
-          "speciesId": "pangoro"
+          "speciesId": "bisharp"
         },
         {
-          "speciesId": "scrafty"
+          "speciesId": "bisharp"
         },
         {
-          "speciesId": "mienshao"
+          "speciesId": "bisharp"
         },
         {
           "heldItemId": "black-belt",

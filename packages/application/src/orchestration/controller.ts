@@ -73,6 +73,8 @@ import {
   consumeThrownBall,
   consumeUsedBagItem,
   evolutionBattleFacts,
+  grantGimmighoulChestCoins,
+  isGimmighoulChest,
   markObservedSpecies,
   resolveActiveUniqueSpawns,
   type BattleRewardSession,
@@ -1214,8 +1216,21 @@ export function createAppController(
     const advancesQuest =
       (miniBoss !== undefined || fieldLead !== undefined) &&
       quests !== undefined;
+    // The accepted Gimmighoul Chest loop (#19/#28): a wild base-form chest
+    // pays 100 coins on defeat or capture in the same battle-end snapshot.
+    // Its ordinary wild appearance supplies the respawn rule, and the item
+    // grant caps at the per-save 999-coin limit.
+    const chestReward =
+      runtime.kind === 'wild' &&
+      runtime.spawn !== null &&
+      isGimmighoulChest(runtime.spawn.speciesId, runtime.spawn.formKey)
+        ? (snapshot: SaveSnapshot): SaveSnapshot =>
+            grantGimmighoulChestCoins(snapshot, game)
+        : undefined;
     const afterVictory =
-      !advancesQuest && championVictory === undefined
+      !advancesQuest &&
+      championVictory === undefined &&
+      chestReward === undefined
         ? undefined
         : (snapshot: SaveSnapshot): SaveSnapshot => {
             let current = snapshot;
@@ -1244,10 +1259,15 @@ export function createAppController(
               }
               current = advanced.snapshot;
             }
-            return championVictory === undefined
+            current =
+              championVictory === undefined
+                ? current
+                : championVictory(current);
+            return chestReward === undefined
               ? current
-              : championVictory(current);
+              : chestReward(current);
           };
+    const afterCapture = uniqueCapture?.afterCapture ?? chestReward;
     const session = createBattleRewardSession({
       host,
       content: game,
@@ -1263,8 +1283,8 @@ export function createAppController(
         ? {}
         : {
             captureMetadata: uniqueCapture.metadata,
-            afterCapture: uniqueCapture.afterCapture,
           }),
+      ...(afterCapture === undefined ? {} : { afterCapture }),
       nickname: null,
       ...(outcome.kind === 'victory' && gym !== undefined
         ? { badgeIds: [gym.badgeId] }
