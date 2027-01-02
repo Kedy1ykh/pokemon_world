@@ -1,0 +1,21 @@
+{
+  "id": "glastrier-locked-lake",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-locked-lake",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "glastrier-locked-lake-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.glastrier"
+    },
+    {
+      "setFlag": "world.glastrier.locked-lake-read"
+    }
+  ]
+}

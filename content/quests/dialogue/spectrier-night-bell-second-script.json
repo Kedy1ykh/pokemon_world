@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-night-bell-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.night-bell-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second night-bell answers the first; the second night-way is warded."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bell clangs out of order; its way falls dark again."
+        }
+      ]
+    }
+  ]
+}

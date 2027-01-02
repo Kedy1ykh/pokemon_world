@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-road-stone-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.road-stone-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second road-stone's lantern holds; the ghost horse's shadow passes on."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lantern gutters at the second road-stone; the dream slips and the stage resets."
+        }
+      ]
+    }
+  ]
+}

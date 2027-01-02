@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-shade-bed-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.shade-bed-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The night-water settles; the shade-root ripens under the moonless sky."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shade-root bed re-frosts at the wrong tending; the third step resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-relief-night-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.night-telling-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The night-tyrant relief shows the king breaking a proud ghost steed. You record the telling in the journal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The night-tyrant relief is worn; its telling still reads of the king and the ghost steed."
+        }
+      ]
+    }
+  ]
+}

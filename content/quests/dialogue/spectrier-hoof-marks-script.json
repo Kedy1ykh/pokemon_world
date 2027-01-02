@@ -1,0 +1,13 @@
+{
+  "id": "spectrier-hoof-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Hoof-marks climb the night road toward the Snowbound Ruins, printed in old frost. The road-stones have gone unlit."
+        }
+      ]
+    }
+  ]
+}

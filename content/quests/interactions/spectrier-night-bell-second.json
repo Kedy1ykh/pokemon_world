@@ -1,0 +1,19 @@
+{
+  "id": "spectrier-night-bell-second",
+  "target": {
+    "kind": "object",
+    "objectId": "spectrier-night-bell-second",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.spectrier",
+    "status": "active",
+    "beatId": "three-night-bells"
+  },
+  "handlerId": "legendary.spectrier.three-night-bells",
+  "scriptId": "spectrier-night-bell-second-script"
+}

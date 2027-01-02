@@ -1,0 +1,19 @@
+{
+  "id": "calyrex-token-season",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-token-season",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.calyrex",
+    "status": "active",
+    "beatId": "three-harvest-tokens"
+  },
+  "handlerId": "legendary.calyrex.three-harvest-tokens",
+  "scriptId": "calyrex-token-season-script"
+}

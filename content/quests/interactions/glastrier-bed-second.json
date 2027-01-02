@@ -1,0 +1,19 @@
+{
+  "id": "glastrier-bed-second",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-bed-second",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.glastrier",
+    "status": "active",
+    "beatId": "ice-root-beds"
+  },
+  "handlerId": "legendary.glastrier.ice-root-beds",
+  "scriptId": "glastrier-bed-second-script"
+}

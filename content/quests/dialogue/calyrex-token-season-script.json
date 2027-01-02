@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-token-season-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.token-season-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The season token completes the harvest-order; all three strands are learned."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The terrace-shrine refuses the wrong order; the season token resets."
+        }
+      ]
+    }
+  ]
+}

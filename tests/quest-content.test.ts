@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 75,
-        cast: 100,
-        flags: 1297,
-        dialogue: 683,
+        quests: 79,
+        cast: 102,
+        flags: 1401,
+        dialogue: 732,
         discoveries: 40,
-        interactions: 863,
+        interactions: 912,
       },
     });
   });
@@ -1117,6 +1117,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.mesprit.roaming-heart',
       'legendary.azelf.three-refusals',
       'legendary.dialga.repeating-noon',
+      'legendary.glastrier.frozen-lake',
+      'legendary.glastrier.ice-root-beds',
+      'legendary.glastrier.iceroot-harvest',
+      'legendary.spectrier.three-night-bells',
+      'legendary.spectrier.shade-root-bed',
+      'legendary.spectrier.midnight-ride',
+      'legendary.calyrex.three-harvest-tokens',
+      'legendary.calyrex.borrowed-vessel',
+      'legendary.calyrex.steed-tellings',
+      'legendary.enamorus.three-thaws',
+      'legendary.enamorus.fourth-offering',
+      'legendary.enamorus.thaw-rite',
+      'legendary.enamorus.reveal-glass',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1242,6 +1255,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
       ['legendary.azelf.three-refusals', 'legendary.azelf', 'M3'],
       ['legendary.dialga.repeating-noon', 'legendary.dialga', 'M3'],
+      ['legendary.glastrier.frozen-lake', 'legendary.glastrier', 'M3'],
+      ['legendary.glastrier.ice-root-beds', 'legendary.glastrier', 'M3'],
+      ['legendary.glastrier.iceroot-harvest', 'legendary.glastrier', 'M3'],
+      ['legendary.spectrier.three-night-bells', 'legendary.spectrier', 'M3'],
+      ['legendary.spectrier.shade-root-bed', 'legendary.spectrier', 'M3'],
+      ['legendary.spectrier.midnight-ride', 'legendary.spectrier', 'M3'],
+      ['legendary.calyrex.three-harvest-tokens', 'legendary.calyrex', 'M3'],
+      ['legendary.calyrex.borrowed-vessel', 'legendary.calyrex', 'M3'],
+      ['legendary.calyrex.steed-tellings', 'legendary.calyrex', 'M3'],
+      ['legendary.enamorus.three-thaws', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.fourth-offering', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.thaw-rite', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.reveal-glass', 'legendary.enamorus', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');
