@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-pool-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.cutting-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the second living bell-blossom cutting from its matching pool. Its stem-ring glows faintly."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second pool's cutting tears loose out of order. It wilts, and the ring resets."
+        }
+      ]
+    }
+  ]
+}

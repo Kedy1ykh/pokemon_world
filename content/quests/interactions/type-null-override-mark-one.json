@@ -1,0 +1,21 @@
+{
+  "id": "type-null-override-mark-one",
+  "target": {
+    "kind": "object",
+    "objectId": "type-null-override-mark-one",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "scriptId": "type-null-override-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.type-null"
+    },
+    {
+      "setFlag": "world.type-null.override-mark-one-read"
+    }
+  ]
+}

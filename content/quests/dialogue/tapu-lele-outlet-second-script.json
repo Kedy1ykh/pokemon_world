@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-outlet-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.outlet-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You clear the second outlet. The spring steadies and the water warms."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second outlet clouds again out of order. The blight settles back."
+        }
+      ]
+    }
+  ]
+}

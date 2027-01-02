@@ -1,0 +1,180 @@
+{
+  "id": "legendary.silvally",
+  "kind": "legendary-mythical",
+  "speciesId": "silvally",
+  "title": "The Memory Cradle",
+  "journal": {
+    "lead": "The beast-watcher says the old station above the Underthroat has been dark since the last beast came up, and its sign-lamps no longer burn. Three plaques show three beasts; beside them a cradle holds three empty sockets."
+  },
+  "leads": [
+    {
+      "id": "beast-watcher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "emrys-talk"
+      }
+    },
+    {
+      "id": "beast-sign-plaques",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "silvally-beast-sign-plaque-one"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "beast-killer-station",
+      "role": "lead",
+      "title": "The Beast-Killer Station",
+      "goal": "Learn why the Underthroat station's watch-lamps have gone dim and the deep stair is guarded.",
+      "objectives": [
+        {
+          "id": "hear-beast-watcher",
+          "text": "Hear the Deepreach entrance post's beast-watcher",
+          "doneWhen": {
+            "flag": "world.silvally.beast-watcher-heard"
+          }
+        },
+        {
+          "id": "read-station-signs",
+          "text": "Examine the station's three dormant beast-sign plaques and the dim Memory Cradle",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.silvally.plaque-one-read",
+                "world.silvally.plaque-two-read",
+                "world.silvally.plaque-three-read",
+                "world.silvally.cradle-dim-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.silvally.plaque-one-read",
+              "world.silvally.plaque-two-read",
+              "world.silvally.plaque-three-read",
+              "world.silvally.cradle-dim-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-memory-shards",
+      "role": "trial",
+      "title": "The Three Memory-Shards",
+      "goal": "Read the beast-sign order and gather the three Memory-shards.",
+      "objectives": [
+        {
+          "id": "gather-memory-shards",
+          "text": "Read the three beast-signs and take their Memory-shards in the beast-sign order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.silvally.sign-first-held",
+                "legendary.silvally.sign-second-held",
+                "legendary.silvally.sign-third-held",
+                "world.silvally.shard-one-taken",
+                "world.silvally.shard-two-taken",
+                "world.silvally.shard-three-taken"
+              ],
+              "n": 6
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.silvally.sign-first-held",
+              "legendary.silvally.sign-second-held",
+              "legendary.silvally.sign-third-held",
+              "world.silvally.shard-one-taken",
+              "world.silvally.shard-two-taken",
+              "world.silvally.shard-three-taken"
+            ],
+            "target": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-cradle",
+      "role": "trial",
+      "title": "The Memory Cradle",
+      "goal": "Set the three Memory-shards in the beast-sign order and wake Silvally's RKS System.",
+      "objectives": [
+        {
+          "id": "wake-rks",
+          "text": "Set the three Memory-shards in the beast-sign order at the Memory Cradle",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.silvally.crest-first-held",
+                "legendary.silvally.crest-second-held",
+                "legendary.silvally.crest-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.silvally.crest-first-held",
+              "legendary.silvally.crest-second-held",
+              "legendary.silvally.crest-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.silvally.memory-cradle",
+      "effects": [
+        {
+          "setFlag": "legendary.silvally.rks-awake"
+        },
+        {
+          "setFlag": "legendary.silvally.station-open"
+        }
+      ]
+    },
+    {
+      "id": "underthroat-station",
+      "role": "confrontation",
+      "title": "The Underthroat Station",
+      "goal": "Meet and capture Silvally at the Memory Cradle.",
+      "objectives": [
+        {
+          "id": "capture-silvally",
+          "text": "Capture Silvally",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "silvally",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "silvally"
+          }
+        },
+        {
+          "setFlag": "legendary.silvally.rks-light-wakes"
+        },
+        {
+          "setFlag": "legendary.silvally.deep-stair-open"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "silvally",
+    "site": {
+      "lairId": "underthroat-lair"
+    },
+    "level": 64,
+    "acquisition": "capture"
+  }
+}

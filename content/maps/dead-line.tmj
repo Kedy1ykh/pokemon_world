@@ -8811,6 +8811,533 @@
           "x": 672,
           "y": 128,
           "id": 94
+        },
+        {
+          "height": 16,
+          "name": "type-null-lab-car",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sealed lab-car"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-lab-car"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 160,
+          "id": 95
+        },
+        {
+          "height": 16,
+          "name": "type-null-override-mark-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First override mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-override-mark-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 160,
+          "id": 96
+        },
+        {
+          "height": 16,
+          "name": "type-null-override-mark-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second override mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-override-mark-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 160,
+          "id": 97
+        },
+        {
+          "height": 16,
+          "name": "type-null-override-mark-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third override mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-override-mark-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 160,
+          "id": 98
+        },
+        {
+          "height": 16,
+          "name": "type-null-stasis-lamp",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The humming stasis lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-stasis-lamp"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 160,
+          "id": 99
+        },
+        {
+          "height": 16,
+          "name": "type-null-signal-post-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First signal post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-signal-post-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 208,
+          "id": 100
+        },
+        {
+          "height": 16,
+          "name": "type-null-signal-post-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second signal post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-signal-post-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 208,
+          "id": 101
+        },
+        {
+          "height": 16,
+          "name": "type-null-signal-post-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third signal post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-signal-post-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 208,
+          "id": 102
+        },
+        {
+          "height": 16,
+          "name": "dead-line-suppression-lab-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "dead-line-suppression-lab"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "suppression-lab-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Suppression Lab"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.type-null.lab-car-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 176,
+          "id": 103
+        },
+        {
+          "height": 16,
+          "name": "dead-line-suppression-lab-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "dead-line-suppression-lab-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 176,
+          "id": 104
+        },
+        {
+          "height": 16,
+          "name": "type-null-lamps-quiet",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Dead Line's lamps are quiet"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.type-null.lamps-quiet"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 160,
+          "id": 105
+        },
+        {
+          "height": 16,
+          "name": "type-null-array-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First suppression socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-array-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 176,
+          "id": 106
+        },
+        {
+          "height": 16,
+          "name": "type-null-array-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second suppression socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-array-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 176,
+          "id": 107
+        },
+        {
+          "height": 16,
+          "name": "type-null-array-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third suppression socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "type-null-array-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 192,
+          "id": 108
         }
       ],
       "opacity": 1,
@@ -8821,7 +9348,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 95,
+  "nextobjectid": 109,
   "orientation": "orthogonal",
   "properties": [
     {
