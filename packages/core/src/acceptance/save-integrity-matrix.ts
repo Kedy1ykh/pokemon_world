@@ -50,7 +50,7 @@ export type SaveIntegrityBrowserHook =
 const SAVE_EXPORT_HOOK = SAVE_INTEGRITY_BROWSER_HOOKS[0];
 const SAVE_IMPORT_HOOK = SAVE_INTEGRITY_BROWSER_HOOKS[1];
 
-/** The acceptance scope the S matrix runs inside (M2: the slice). */
+/** The acceptance scope the S matrix runs inside (M3: the full corpus). */
 export interface SaveIntegrityMatrixScope {
   readonly speciesIds: readonly string[];
   readonly formKeys: readonly string[];

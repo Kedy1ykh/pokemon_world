@@ -175,6 +175,14 @@ export interface AcquisitionPlanQuest {
 export interface AcquisitionPlannerInput {
   readonly contentVersion: string;
   readonly scope: AcquisitionPlanScope;
+  /**
+   * The full-corpus plan's target set. These are content-derived target ids
+   * that every plan must cover; a missing route fails the plan instead of
+   * silently shrinking the target list. The slice plan leaves them absent and
+   * derives its targets from the slice reachability.
+   */
+  readonly requiredSpeciesIds?: readonly string[];
+  readonly requiredVariantFormKeys?: readonly string[];
   readonly species: readonly AcquisitionPlanSpecies[];
   readonly forms: readonly AcquisitionPlanForm[];
   readonly evolutions: readonly AcquisitionPlanEvolution[];
@@ -526,12 +534,41 @@ export function deriveAcquisitionPlan(
     if (rule !== undefined) speciesTargets.add(rule.speciesId);
   }
 
+  for (const speciesId of sortedUnique(input.requiredSpeciesIds ?? [])) {
+    if (!speciesById.has(speciesId)) {
+      addIssue(
+        'ACQUISITION-PLAN-UNOBTAINABLE',
+        `acquisition-plan.species.${speciesId}`,
+        `Required target species "${speciesId}" has no admitted content record.`,
+        'an admitted species record',
+        null,
+      );
+      continue;
+    }
+    speciesTargets.add(speciesId);
+  }
+
   const variantFormTargets = new Set<string>();
   for (const formKey of reachableForms) {
     const rule = formsById.get(formKey);
     if (rule === undefined) continue;
     if (!rule.variantFlag) continue;
     if (rule.kind === 'battle' || rule.acquisition.kind === 'derived') continue;
+    variantFormTargets.add(formKey);
+  }
+
+  for (const formKey of sortedUnique(input.requiredVariantFormKeys ?? [])) {
+    const rule = formsById.get(formKey);
+    if (rule === undefined || rule.variantFlag !== true) {
+      addIssue(
+        'ACQUISITION-PLAN-UNOBTAINABLE',
+        `acquisition-plan.variant-form.${formKey}`,
+        `Required variant form "${formKey}" is not an admitted persistent variant form.`,
+        'an admitted persistent variant form',
+        null,
+      );
+      continue;
+    }
     variantFormTargets.add(formKey);
   }
 
@@ -967,7 +1004,7 @@ export function deriveAcquisitionPlan(
   }
 
   const supplyStepsByForm = new Map<string, string[]>();
-  const addMaterializeWildStep = (
+  const addMaterializeStep = (
     formKey: string,
     index: number,
     route: Route,
@@ -976,7 +1013,7 @@ export function deriveAcquisitionPlan(
     const id = `materialize:${formKey}:${index}`;
     steps.push({
       id,
-      kind: 'wild',
+      kind: route.kind === 'wild' ? 'wild' : 'evolution',
       target: {
         speciesId: rule.speciesId,
         formKey,
@@ -988,11 +1025,12 @@ export function deriveAcquisitionPlan(
       commandPath: route.commandPath,
       handlerIds: [],
       dependsOn: [],
-      consumes: [],
-      requires: [],
+      consumes: normalizeItemUses(route.consumes),
+      requires: normalizeItemUses(route.requires),
       covers: [],
       requiresBall: route.requiresBall,
-      sourceFormKey: null,
+      sourceFormKey:
+        route.kind === 'evolution' ? route.sourceFormKey : null,
       baseFormKey: null,
     });
     return id;
@@ -1004,55 +1042,87 @@ export function deriveAcquisitionPlan(
     supplyStepsByForm.set(step.target.formKey, bucket);
   }
   for (const bucket of supplyStepsByForm.values()) bucket.sort(compare);
+  // A branch whose source form is not wild-caught needs another instance of
+  // that source. Walk the evolution graph backwards so the extra instance is
+  // itself materialized through the chain (for example a second Dartrix is a
+  // second Rowlet evolved into Dartrix). Every added step is a supply for its
+  // target form and, when it is an evolution, a demand on its own source.
+  const reportedSupplyForms = new Set<string>();
+  const supplyRoundLimit = formsById.size * 4 + 16;
+  let supplyRounds = 0;
+  let suppliesChanged = true;
+  while (suppliesChanged) {
+    suppliesChanged = false;
+    supplyRounds += 1;
+    if (supplyRounds > supplyRoundLimit) {
+      addIssue(
+        'ACQUISITION-PLAN-ORDER',
+        'acquisition-plan.instance',
+        'The extra source instances cannot be materialized without a cycle.',
+        'an acyclic source supply',
+        null,
+      );
+      break;
+    }
+    const demandByForm = new Map<string, number>();
+    for (const step of steps) {
+      if (step.kind !== 'evolution' || step.sourceFormKey === null) continue;
+      demandByForm.set(
+        step.sourceFormKey,
+        (demandByForm.get(step.sourceFormKey) ?? 0) + 1,
+      );
+    }
+    for (const [formKey, demand] of [...demandByForm.entries()].sort(
+      ([left], [right]) => compare(left, right),
+    )) {
+      const supplies = supplyStepsByForm.get(formKey) ?? [];
+      if (supplies.length >= demand) continue;
+      const rule = formsById.get(formKey);
+      const species =
+        rule === undefined ? undefined : speciesById.get(rule.speciesId);
+      if (rule === undefined || species === undefined) continue;
+      if (isUniqueSpecies(rule.speciesId)) {
+        if (!reportedSupplyForms.has(formKey)) {
+          reportedSupplyForms.add(formKey);
+          addIssue(
+            'ACQUISITION-PLAN-UNIQUE',
+            `acquisition-plan.instance.${formKey}`,
+            `Unique species form "${formKey}" cannot supply more than one evolution.`,
+            'at most one owned instance',
+            demand,
+          );
+        }
+        continue;
+      }
+      const routes = routesForForm(formKey);
+      const repeatable =
+        routes.find((route) => route.kind === 'wild') ??
+        routes.find((route) => route.kind === 'evolution');
+      if (repeatable === undefined) {
+        if (!reportedSupplyForms.has(formKey)) {
+          reportedSupplyForms.add(formKey);
+          addIssue(
+            'ACQUISITION-PLAN-UNOBTAINABLE',
+            `acquisition-plan.instance.${formKey}`,
+            `Form "${formKey}" needs ${demand} instances but no repeatable route supplies them.`,
+            'a repeatable route for extra source instances',
+            null,
+          );
+        }
+        continue;
+      }
+      const added: string[] = [];
+      for (let index = supplies.length; index < demand; index += 1) {
+        added.push(addMaterializeStep(formKey, index + 1, repeatable));
+      }
+      supplyStepsByForm.set(formKey, [...supplies, ...added]);
+      suppliesChanged = true;
+    }
+  }
+
   const evolutionSteps = steps
     .filter((step) => step.kind === 'evolution')
     .sort((left, right) => compare(left.id, right.id));
-  const demandByForm = new Map<string, number>();
-  for (const step of evolutionSteps) {
-    if (step.sourceFormKey === null) continue;
-    demandByForm.set(step.sourceFormKey, (demandByForm.get(step.sourceFormKey) ?? 0) + 1);
-  }
-  for (const [formKey, demand] of [...demandByForm.entries()].sort(([left], [right]) =>
-    compare(left, right),
-  )) {
-    const supplies = supplyStepsByForm.get(formKey) ?? [];
-    if (supplies.length >= demand) continue;
-    const rule = formsById.get(formKey);
-    const species = rule === undefined ? undefined : speciesById.get(rule.speciesId);
-    if (rule === undefined || species === undefined) continue;
-    if (isUniqueSpecies(rule.speciesId)) {
-      addIssue(
-        'ACQUISITION-PLAN-UNIQUE',
-        `acquisition-plan.instance.${formKey}`,
-        `Unique species form "${formKey}" cannot supply more than one evolution.`,
-        'at most one owned instance',
-        demand,
-      );
-      continue;
-    }
-    const repeatable = routesForForm(formKey).find((route) => route.kind === 'wild');
-    if (repeatable === undefined) {
-      addIssue(
-        'ACQUISITION-PLAN-UNOBTAINABLE',
-        `acquisition-plan.instance.${formKey}`,
-        `Form "${formKey}" needs ${demand} instances but no repeatable route supplies them.`,
-        'a repeatable route for extra source instances',
-        null,
-      );
-      continue;
-    }
-    for (let index = supplies.length; index < demand; index += 1) {
-      addMaterializeWildStep(formKey, index + 1, repeatable);
-    }
-    supplyStepsByForm.set(formKey, [
-      ...supplies,
-      ...Array.from(
-        { length: demand - supplies.length },
-        (_, offset) => `materialize:${formKey}:${supplies.length + offset + 1}`,
-      ),
-    ]);
-  }
-
   const supplyCursor = new Map<string, number>();
   for (const step of evolutionSteps) {
     const formKey = step.sourceFormKey;
@@ -1089,7 +1159,7 @@ export function deriveAcquisitionPlan(
         );
         if (repeatable !== undefined) {
           const index = supplies.length + 1;
-          supplyId = addMaterializeWildStep(baseFormKey, index, repeatable);
+          supplyId = addMaterializeStep(baseFormKey, index, repeatable);
           supplyStepsByForm.set(baseFormKey, [...supplies, supplyId]);
         }
       }

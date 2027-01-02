@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import {
   BASE_TABLE_FAMILY_IDS,
   FORM_FAMILY_ID,
+  ITEM_ECONOMY_FAMILY_ID,
+  ITEM_FAMILY_ID,
   LEARNSET_FAMILY_ID,
   acquisitionPlanSchema,
   canonicalJson,
@@ -16,10 +18,12 @@ import {
   STARTERS_FAMILY_ID,
   WILD_ENTRY_FAMILY_ID,
   ZONE_APPEARANCE_FAMILY_ID,
+  ZONE_FAMILY_ID,
   deriveAcquisitionPlan,
   sortIssues,
   validationIssue,
   type AcquisitionPlanResult,
+  type AcquisitionPlanScope,
   type AcquisitionPlanQuest,
   type AcquisitionPlanWildEntry,
   type AcquisitionPlanAppearance,
@@ -234,11 +238,18 @@ export interface ProductionAcquisitionPlanInput {
   readonly sliceDesign: SliceDesignFile | null;
   readonly sliceCoverage: SliceCoverage | null;
   readonly starterSelection: StarterSelectionConfig | null;
+  /**
+   * The acceptance target to plan for. The slice target preserves the M1/M2
+   * slice scope; the full target covers the complete admitted corpus.
+   */
+  readonly target?: ProductionAcquisitionPlanTarget;
   readonly contentVersion: string;
   readonly chosenStarterId?: string;
   readonly starterCandidateIds?: readonly string[];
   readonly questHandlerIds?: Readonly<Record<string, readonly string[]>>;
 }
+
+export type ProductionAcquisitionPlanTarget = 'slice' | 'full';
 
 export interface BootstrapStarterChoice {
   readonly candidateIds: readonly string[];
@@ -344,13 +355,20 @@ export function readAcceptanceBootstrapSeed(manifestPath: string): number | null
 export function buildAcquisitionPlannerInput(
   input: ProductionAcquisitionPlanInput,
 ): AcquisitionPlannerInput | null {
-  const { families, designForms, designEvolutions, sliceDesign, sliceCoverage } =
-    input;
+  const {
+    families,
+    designForms,
+    designEvolutions,
+    sliceDesign,
+    sliceCoverage,
+    target = 'slice',
+  } = input;
+  const fullTarget = target === 'full';
   if (
     designForms === null ||
     designEvolutions === null ||
     sliceDesign === null ||
-    sliceCoverage === null ||
+    (!fullTarget && sliceCoverage === null) ||
     input.starterSelection === null
   ) {
     return null;
@@ -366,15 +384,21 @@ export function buildAcquisitionPlannerInput(
   const starterRecords = families.get(STARTERS_FAMILY_ID)?.records ?? {};
   return {
     contentVersion: input.contentVersion,
-    scope: {
-      zoneIds: [...sliceCoverage.zoneIds],
-      questIds: [...sliceDesign.questIds],
-      wildEntryIds: [...sliceCoverage.wildEntryIds],
-      itemIds: [...sliceCoverage.itemIds],
-      ballIds: [...sliceCoverage.ballIds],
-      evolutionOutcomeIds: [...sliceCoverage.evolutionOutcomeIds],
-      starterKitItemIds: [...sliceDesign.starterKitItemIds],
-    },
+    scope: fullTarget
+      ? buildFullCorpusScope({
+          families,
+          designEvolutions,
+          sliceDesign,
+        })
+      : {
+          zoneIds: [...sliceCoverage!.zoneIds],
+          questIds: [...sliceDesign.questIds],
+          wildEntryIds: [...sliceCoverage!.wildEntryIds],
+          itemIds: [...sliceCoverage!.itemIds],
+          ballIds: [...sliceCoverage!.ballIds],
+          evolutionOutcomeIds: [...sliceCoverage!.evolutionOutcomeIds],
+          starterKitItemIds: [...sliceDesign.starterKitItemIds],
+        },
     species: readSpecies(speciesRecords),
     forms: designForms.records,
     evolutions: designEvolutions.records,
@@ -384,6 +408,15 @@ export function buildAcquisitionPlannerInput(
     itemLimits: readLimits(limitRecords),
     starterPoolIds: Object.keys(starterRecords).sort(),
     starterSelection: input.starterSelection,
+    ...(fullTarget
+      ? {
+          requiredSpeciesIds: Object.keys(speciesRecords).sort(),
+          requiredVariantFormKeys: designForms.records
+            .filter((rule) => rule.variantFlag === true)
+            .map((rule) => rule.id)
+            .sort(),
+        }
+      : {}),
     ...(input.chosenStarterId === undefined
       ? {}
       : { chosenStarterId: input.chosenStarterId }),
@@ -393,7 +426,72 @@ export function buildAcquisitionPlannerInput(
   };
 }
 
-/** Derive the production slice plan, or report why no valid plan exists. */
+/**
+ * The complete admitted corpus target. Every fact is derived from the live
+ * content families: all zones, every primary wild entry, every obtainable
+ * item, all admitted evolution outcomes, all 23 balls, and every
+ * Legendary/Mythical quest. Item admission follows the accepted
+ * item-economy obtainable flag, the same admission the evolution and form
+ * validators use for offline routes. Target membership is fixed separately
+ * by the planner's required-species and required-variant-form sets, so a
+ * lost route fails the plan rather than shrinking the target.
+ */
+function buildFullCorpusScope(input: {
+  readonly families: ReadonlyMap<string, FamilyRecords>;
+  readonly designEvolutions: EvolutionsDesignFile;
+  readonly sliceDesign: SliceDesignFile;
+}): AcquisitionPlanScope {
+  const { families, designEvolutions, sliceDesign } = input;
+  const zoneRecords = families.get(ZONE_FAMILY_ID)?.records ?? {};
+  const appearanceRecords =
+    families.get(ZONE_APPEARANCE_FAMILY_ID)?.records ?? {};
+  const wildRecords = families.get(WILD_ENTRY_FAMILY_ID)?.records ?? {};
+  const questRecords = families.get(QUEST_FAMILY_IDS.quests)?.records ?? {};
+  const itemRecords = families.get(ITEM_FAMILY_ID)?.records ?? {};
+  const economyRecords =
+    families.get(ITEM_ECONOMY_FAMILY_ID)?.records ?? {};
+  const zoneIds = Object.keys(zoneRecords).sort();
+  const primaryEntries = new Set<string>();
+  for (const appearance of Object.values(appearanceRecords)) {
+    if (appearance['placement'] !== 'primary') continue;
+    const zoneId = appearance['zoneId'];
+    const entryId = appearance['entryId'];
+    if (typeof zoneId !== 'string' || typeof entryId !== 'string') continue;
+    if (!zoneIds.includes(zoneId)) continue;
+    primaryEntries.add(entryId);
+  }
+  const wildEntryIds = Object.keys(wildRecords)
+    .filter((entryId) => primaryEntries.has(entryId))
+    .sort();
+  const questIds = Object.values(questRecords)
+    .filter((record) => record['kind'] === 'legendary-mythical')
+    .map((record) => record['id'])
+    .filter((id): id is string => typeof id === 'string')
+    .sort();
+  const itemIds = Object.keys(itemRecords)
+    .filter(
+      (itemId) =>
+        (economyRecords[itemId] as { obtainable?: unknown } | undefined)
+          ?.obtainable === true,
+    )
+    .sort();
+  const ballIds = Object.keys(itemRecords)
+    .filter((itemId) => isRecord(itemRecords[itemId]?.['ball']))
+    .sort();
+  return {
+    zoneIds,
+    questIds,
+    wildEntryIds,
+    itemIds,
+    ballIds,
+    evolutionOutcomeIds: designEvolutions.records
+      .map((outcome) => outcome.id)
+      .sort(),
+    starterKitItemIds: [...sliceDesign.starterKitItemIds],
+  };
+}
+
+/** Derive the production acquisition plan, or report why no valid plan exists. */
 export function deriveProductionAcquisitionPlan(
   input: ProductionAcquisitionPlanInput,
 ): AcquisitionPlanResult {
@@ -403,8 +501,8 @@ export function deriveProductionAcquisitionPlan(
       validationIssue(
         'ACQUISITION-PLAN-MISSING',
         'acquisition-plan',
-        'The slice scope, forms, evolutions, or starter selection required to derive the acquisition plan is absent.',
-        'complete slice content and design inputs',
+        'The acquisition target scope, forms, evolutions, or starter selection required to derive the acquisition plan is absent.',
+        'complete acquisition-target content and design inputs',
         null,
       ),
     ];

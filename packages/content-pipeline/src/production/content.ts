@@ -209,6 +209,7 @@ import {
   readAcceptanceBootstrapSeed,
   validateRecordedAcquisitionPlan,
   validateRecordedAcquisitionPlanValue,
+  type ProductionAcquisitionPlanTarget,
 } from './acquisitionPlan';
 import {
   buildUniquenessFamilies,
@@ -5133,11 +5134,22 @@ function deriveLoadedAcquisitionPlan(
   overrides: {
     bootstrapSeed?: number;
     starterSelection?: StarterSelectionConfig | null;
+    target?: ProductionAcquisitionPlanTarget;
   } = {},
 ): AcquisitionPlanResult {
+  const target =
+    overrides.target ??
+    (options.m3Gate === true ||
+    (options.m2Gate === true && options.acceptanceManifestPath !== undefined)
+      ? 'full'
+      : 'slice');
   const starterSelection =
     overrides.starterSelection !== undefined
       ? overrides.starterSelection
+      : target === 'full'
+        ? (loaded.designStarters?.selection ??
+          loaded.designM1Gate?.starterSelection ??
+          null)
       : options.m1Gate === true
         ? (loaded.designM1Gate?.starterSelection ??
           loaded.designStarters?.selection ??
@@ -5168,7 +5180,11 @@ function deriveLoadedAcquisitionPlan(
   }
   for (const bucket of Object.values(questHandlerIds)) bucket.sort();
   let coverage = loaded.sliceCoverage;
-  if (starterChoice !== null && loaded.designSlice !== null) {
+  if (
+    target === 'slice' &&
+    starterChoice !== null &&
+    loaded.designSlice !== null
+  ) {
     const battleUseItemIds = new Set(
       (loaded.designItems?.records ?? [])
         .filter((entry) => entry.battleUse === true)
@@ -5197,9 +5213,10 @@ function deriveLoadedAcquisitionPlan(
     designForms: loaded.designForms,
     designEvolutions: loaded.designEvolutions,
     sliceDesign: loaded.designSlice,
-    sliceCoverage: coverage,
+    sliceCoverage: target === 'full' ? null : coverage,
     starterSelection,
     contentVersion,
+    target,
     questHandlerIds,
     ...(starterChoice === null
       ? {}
@@ -5230,12 +5247,19 @@ export async function runProductionValidation(
       let planResult: AcquisitionPlanResult | null = null;
       try {
         const pin = loaded.designM2Gate;
+        const pinnedM2 =
+          options.m2Gate === true &&
+          options.acceptanceManifestPath === undefined &&
+          pin !== null;
         const pinOverrides =
-          options.acceptanceManifestPath === undefined && pin !== null
+          pinnedM2
             ? {
                 bootstrapSeed: pin.acceptance.seeds.bootstrap,
                 starterSelection: pin.starterSelection,
+                target: 'slice' as const,
               }
+            : options.m3Gate === true
+              ? { target: 'full' as const }
             : {};
         planResult = deriveLoadedAcquisitionPlan(
           loaded,
@@ -5278,7 +5302,7 @@ export async function runProductionValidation(
   ) {
     const pin = loaded.designM2Gate;
     const pinnedPlanMode =
-      (options.m2Gate === true || options.m3Gate === true) &&
+      options.m2Gate === true &&
       options.acceptanceManifestPath === undefined &&
       pin !== null;
     if (pinnedPlanMode) {
@@ -5289,6 +5313,7 @@ export async function runProductionValidation(
         {
           bootstrapSeed: pin.acceptance.seeds.bootstrap,
           starterSelection: pin.starterSelection,
+          target: 'slice',
         },
       );
       issues = [
@@ -5302,13 +5327,46 @@ export async function runProductionValidation(
         ),
       ];
     } else {
+      const target =
+        options.m3Gate === true ||
+        (options.m2Gate === true &&
+          options.acceptanceManifestPath !== undefined)
+          ? 'full'
+          : 'slice';
       planResult = deriveLoadedAcquisitionPlan(
         loaded,
         planned.plan.contentVersion,
         options,
+        { target },
       );
       issues = [...issues, ...planResult.issues];
       if (options.m2Gate === true || options.m3Gate === true) {
+        if (
+          options.m3Gate === true &&
+          options.acceptanceManifestPath === undefined &&
+          pin !== null
+        ) {
+          const pinResult = deriveLoadedAcquisitionPlan(
+            loaded,
+            pin.acceptance.contentVersion,
+            options,
+            {
+              bootstrapSeed: pin.acceptance.seeds.bootstrap,
+              starterSelection: pin.starterSelection,
+              target: 'slice',
+            },
+          );
+          issues = [
+            ...issues,
+            ...pinResult.issues,
+            ...validateRecordedAcquisitionPlanValue(
+              pinResult,
+              pin.acceptance.contentVersion,
+              pin.acceptance,
+              'design/m2-gate.json.acceptance',
+            ),
+          ];
+        }
         issues = [
           ...issues,
           ...validateRecordedAcquisitionPlan(
@@ -5351,9 +5409,10 @@ export async function runProductionM3Report(
 }
 
 /**
- * Report the content-derived slice acquisition plan and its canonical hash.
- * This is the report-only seam the checked-in acceptance manifest records and
- * the pilots consume; the M1/M2 validation gates make the same plan blocking.
+ * Report the content-derived full-corpus acquisition plan and its canonical
+ * hash. This is the report-only seam the checked-in acceptance manifest
+ * records and the pilots consume; the M3 validation gate makes the same plan
+ * blocking.
  */
 export async function runProductionAcquisitionPlan(
   contentDirInput: string,
@@ -5377,6 +5436,7 @@ export async function runProductionAcquisitionPlan(
     loaded,
     planned.plan.contentVersion,
     { ...options, m1Gate: false, m2Gate: false, m3Gate: false, m3Report: false },
+    { target: 'full' },
   );
   return acquisitionPlanReport(
     planResult.issues,
