@@ -1,0 +1,18 @@
+{
+  "id": "koraidon-roost-nest",
+  "target": {
+    "kind": "object",
+    "objectId": "koraidon-roost-nest",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "scriptId": "koraidon-roost-nest-script",
+  "effects": [
+    {
+      "setFlag": "world.koraidon.nest-read"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "miraidon-light-trails",
+  "target": {
+    "kind": "object",
+    "objectId": "miraidon-light-trails",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "scriptId": "miraidon-light-trails-script",
+  "effects": [
+    {
+      "setFlag": "world.miraidon.light-trails-read"
+    }
+  ]
+}

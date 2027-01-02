@@ -1,0 +1,169 @@
+{
+  "id": "legendary.miraidon",
+  "kind": "legendary-mythical",
+  "speciesId": "miraidon",
+  "title": "The Iron Serpent",
+  "journal": {
+    "lead": "The entrance-post researcher says the Rift's future side is racing ahead, and the 'Iron Serpent' rides the rush. The charge-trails all run through three junction-stones above the Future Roost."
+  },
+  "leads": [
+    {
+      "id": "researcher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "emrys-talk"
+      }
+    },
+    {
+      "id": "future-side-charge-scars",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "miraidon-charge-scars"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "iron-serpent",
+      "role": "lead",
+      "title": "The Iron Serpent",
+      "goal": "Learn why the Rift's future side is racing and locate the Future Roost.",
+      "objectives": [
+        {
+          "id": "hear-the-researcher",
+          "text": "Hear the Deepreach entrance-post researcher",
+          "doneWhen": {
+            "flag": "world.miraidon.researcher-heard"
+          }
+        },
+        {
+          "id": "read-the-future-side",
+          "text": "Examine the Future Roost's charge-scars and the racing light-trails",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.miraidon.charge-scars-read",
+                "world.miraidon.light-trails-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.miraidon.charge-scars-read",
+              "world.miraidon.light-trails-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-echo",
+      "role": "trial",
+      "title": "The Future-Echo",
+      "goal": "Set the three charge-stones to balance the future side so the Future Roost opens.",
+      "objectives": [
+        {
+          "id": "balance-the-three-charge-stones",
+          "text": "Set the three charge-stones to the light, speed, and storm marks in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.miraidon.charge-stone-first-held",
+                "legendary.miraidon.charge-stone-second-held",
+                "legendary.miraidon.charge-stone-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.miraidon.charge-stone-first-held",
+              "legendary.miraidon.charge-stone-second-held",
+              "legendary.miraidon.charge-stone-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.miraidon.future-roost-open"
+        }
+      ]
+    },
+    {
+      "id": "currents-ground",
+      "role": "trial",
+      "signatureId": "legendary.miraidon.currents-ground",
+      "title": "The Current's Ground",
+      "goal": "Route the future current through the Future Roost's three junction-stones into their grounding rings.",
+      "objectives": [
+        {
+          "id": "ground-the-three-junctions",
+          "text": "Route each junction-stone into its grounding ring in the order the charge-trails show",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.miraidon.junction-first-held",
+                "legendary.miraidon.junction-second-held",
+                "legendary.miraidon.junction-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.miraidon.junction-first-held",
+              "legendary.miraidon.junction-second-held",
+              "legendary.miraidon.junction-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.miraidon.roost-steady"
+        }
+      ]
+    },
+    {
+      "id": "future-roost",
+      "role": "confrontation",
+      "title": "The Future Roost",
+      "goal": "Meet and capture Miraidon in the Future Roost.",
+      "objectives": [
+        {
+          "id": "capture-miraidon",
+          "text": "Capture Miraidon",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "miraidon",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "miraidon"
+          }
+        },
+        {
+          "setFlag": "legendary.miraidon.future-side-steadied"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "miraidon",
+    "site": {
+      "seamLayer": "rift"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

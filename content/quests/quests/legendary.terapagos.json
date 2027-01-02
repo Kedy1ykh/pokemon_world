@@ -1,0 +1,224 @@
+{
+  "id": "legendary.terapagos",
+  "kind": "legendary-mythical",
+  "speciesId": "terapagos",
+  "title": "The Crystal Choir",
+  "journal": {
+    "lead": "The entrance-post researcher says the Crystal Gallery's crystals have begun to sing and a scholar's expedition has gone deeper to find the 'fictional' turtle of the old book. Three prism-shelves ring with the book's notes, and the expedition has rigged a harness to draw on something at the gallery's heart."
+  },
+  "leads": [
+    {
+      "id": "researcher-and-epigrapher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "emrys-talk"
+      }
+    },
+    {
+      "id": "singing-crystals",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "terapagos-singing-crystals"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "crystal-choir",
+      "role": "lead",
+      "title": "The Crystal Choir",
+      "goal": "Learn why Deepreach's crystals have begun to sing and what the expedition seeks.",
+      "objectives": [
+        {
+          "id": "hear-the-researcher-and-epigrapher",
+          "text": "Hear the Deepreach entrance-post researcher and the Wayfarer Ruins dig-camp epigrapher",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.terapagos.researcher-heard",
+                "world.terapagos.epigrapher-heard"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.terapagos.researcher-heard",
+              "world.terapagos.epigrapher-heard"
+            ],
+            "target": 2
+          }
+        },
+        {
+          "id": "read-the-gallery",
+          "text": "Read the expedition's disputed book and examine the singing crystals, the hour-crystal glints, and the shell's age-rings",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.terapagos.singing-crystals-read",
+                "world.terapagos.old-book-read",
+                "world.terapagos.hour-crystal-glints-read",
+                "world.terapagos.shell-age-rings-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.terapagos.singing-crystals-read",
+              "world.terapagos.old-book-read",
+              "world.terapagos.hour-crystal-glints-read",
+              "world.terapagos.shell-age-rings-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "crystal-steps",
+      "role": "trial",
+      "title": "The Crystal Steps",
+      "goal": "Align the Crystal Gallery's three prism-shelves to open the way to the Sleeping Prism's chamber.",
+      "objectives": [
+        {
+          "id": "align-the-three-shelves",
+          "text": "Set the three prism-shelves to the old book's notes in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.terapagos.shelf-first-held",
+                "legendary.terapagos.shelf-second-held",
+                "legendary.terapagos.shelf-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.terapagos.shelf-first-held",
+              "legendary.terapagos.shelf-second-held",
+              "legendary.terapagos.shelf-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.terapagos.prism-chamber-open"
+        }
+      ]
+    },
+    {
+      "id": "harness",
+      "role": "trial",
+      "title": "The Harness",
+      "goal": "Close the harness's three draw-valves so the scholar lets the prism wake on its own terms.",
+      "objectives": [
+        {
+          "id": "close-the-three-draw-valves",
+          "text": "Close the three draw-valves in the order the crystal song shows",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.terapagos.valve-first-held",
+                "legendary.terapagos.valve-second-held",
+                "legendary.terapagos.valve-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.terapagos.valve-first-held",
+              "legendary.terapagos.valve-second-held",
+              "legendary.terapagos.valve-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.terapagos.harness-locked"
+        },
+        {
+          "setFlag": "legendary.terapagos.scholar-agreed"
+        }
+      ]
+    },
+    {
+      "id": "long-sleeps-end",
+      "role": "trial",
+      "signatureId": "legendary.terapagos.long-sleeps-end",
+      "title": "The Long Sleep's End",
+      "goal": "Set the Sleeping Prism's three age-rings to wake Terapagos without cracking the shell.",
+      "objectives": [
+        {
+          "id": "set-the-three-age-rings",
+          "text": "Set each age-ring to the deep past, the first fracture, and the last sleep in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.terapagos.age-ring-first-held",
+                "legendary.terapagos.age-ring-second-held",
+                "legendary.terapagos.age-ring-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.terapagos.age-ring-first-held",
+              "legendary.terapagos.age-ring-second-held",
+              "legendary.terapagos.age-ring-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.terapagos.shell-softened"
+        }
+      ]
+    },
+    {
+      "id": "sleeping-prism",
+      "role": "confrontation",
+      "title": "The Sleeping Prism",
+      "goal": "Meet and capture Terapagos in the Sleeping Prism.",
+      "objectives": [
+        {
+          "id": "capture-terapagos",
+          "text": "Capture Terapagos",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "terapagos",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "terapagos"
+          }
+        },
+        {
+          "setFlag": "legendary.terapagos.crystal-choir-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "terapagos",
+    "site": {
+      "lairId": "crystal-gallery-lair"
+    },
+    "level": 64,
+    "acquisition": "capture"
+  }
+}

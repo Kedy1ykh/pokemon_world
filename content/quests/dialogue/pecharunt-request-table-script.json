@@ -1,0 +1,13 @@
+{
+  "id": "pecharunt-request-table-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old couple's request-table in the back room is crowded with request-strips. Three bowls sit on it, each waiting for a strip."
+        }
+      ]
+    }
+  ]
+}

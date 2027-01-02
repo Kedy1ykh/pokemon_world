@@ -1,0 +1,13 @@
+{
+  "id": "koraidon-roost-nest-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A nest of old times hangs at the edge of the past side, built from warm, familiar stone."
+        }
+      ]
+    }
+  ]
+}

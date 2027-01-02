@@ -13101,6 +13101,526 @@
       "id": "legendary.zygarde.deep-life-returned",
       "owner": "legendary.zygarde",
       "initial": false
+    },
+    {
+      "id": "mythical.pecharunt.bowl-first-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-bowl-first"
+    },
+    {
+      "id": "mythical.pecharunt.bowl-first-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-bowl-first"
+    },
+    {
+      "id": "mythical.pecharunt.bowl-second-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-bowl-second"
+    },
+    {
+      "id": "mythical.pecharunt.bowl-second-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-bowl-second"
+    },
+    {
+      "id": "mythical.pecharunt.bowl-third-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-bowl-third"
+    },
+    {
+      "id": "mythical.pecharunt.bowl-third-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-bowl-third"
+    },
+    {
+      "id": "mythical.pecharunt.cairn-first-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-cairn-first"
+    },
+    {
+      "id": "mythical.pecharunt.cairn-first-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-cairn-first"
+    },
+    {
+      "id": "mythical.pecharunt.cairn-second-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-cairn-second"
+    },
+    {
+      "id": "mythical.pecharunt.cairn-second-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-cairn-second"
+    },
+    {
+      "id": "mythical.pecharunt.cairn-third-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-cairn-third"
+    },
+    {
+      "id": "mythical.pecharunt.cairn-third-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-cairn-third"
+    },
+    {
+      "id": "mythical.pecharunt.gate-first-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-gate-first"
+    },
+    {
+      "id": "mythical.pecharunt.gate-first-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-gate-first"
+    },
+    {
+      "id": "mythical.pecharunt.gate-second-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-gate-second"
+    },
+    {
+      "id": "mythical.pecharunt.gate-second-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-gate-second"
+    },
+    {
+      "id": "mythical.pecharunt.gate-third-held",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-gate-third"
+    },
+    {
+      "id": "mythical.pecharunt.gate-third-unheld",
+      "owner": "mythical.pecharunt",
+      "initial": false,
+      "group": "mythical-pecharunt-gate-third"
+    },
+    {
+      "id": "world.pecharunt.antique-shop-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.pecharunt.display-stand-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.pecharunt.mochi-crumbs-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.pecharunt.orchard-path-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.pecharunt.request-table-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.pecharunt.grove-path-learned",
+      "owner": "mythical.pecharunt",
+      "initial": false
+    },
+    {
+      "id": "mythical.pecharunt.grove-open",
+      "owner": "mythical.pecharunt",
+      "initial": false
+    },
+    {
+      "id": "mythical.pecharunt.shell-in-pit",
+      "owner": "mythical.pecharunt",
+      "initial": false
+    },
+    {
+      "id": "mythical.pecharunt.grove-settled",
+      "owner": "mythical.pecharunt",
+      "initial": false
+    },
+    {
+      "id": "legendary.koraidon.past-echo-first-held",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-past-echo-first"
+    },
+    {
+      "id": "legendary.koraidon.past-echo-first-unheld",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-past-echo-first"
+    },
+    {
+      "id": "legendary.koraidon.past-echo-second-held",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-past-echo-second"
+    },
+    {
+      "id": "legendary.koraidon.past-echo-second-unheld",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-past-echo-second"
+    },
+    {
+      "id": "legendary.koraidon.past-echo-third-held",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-past-echo-third"
+    },
+    {
+      "id": "legendary.koraidon.past-echo-third-unheld",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-past-echo-third"
+    },
+    {
+      "id": "legendary.koraidon.era-stone-first-held",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-era-stone-first"
+    },
+    {
+      "id": "legendary.koraidon.era-stone-first-unheld",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-era-stone-first"
+    },
+    {
+      "id": "legendary.koraidon.era-stone-second-held",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-era-stone-second"
+    },
+    {
+      "id": "legendary.koraidon.era-stone-second-unheld",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-era-stone-second"
+    },
+    {
+      "id": "legendary.koraidon.era-stone-third-held",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-era-stone-third"
+    },
+    {
+      "id": "legendary.koraidon.era-stone-third-unheld",
+      "owner": "legendary.koraidon",
+      "initial": false,
+      "group": "legendary-koraidon-era-stone-third"
+    },
+    {
+      "id": "world.koraidon.researcher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.koraidon.claw-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.koraidon.nest-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.koraidon.ancient-roost-open",
+      "owner": "legendary.koraidon",
+      "initial": false
+    },
+    {
+      "id": "legendary.koraidon.standoff-broken",
+      "owner": "legendary.koraidon",
+      "initial": false
+    },
+    {
+      "id": "legendary.koraidon.rift-loop-broken",
+      "owner": "legendary.koraidon",
+      "initial": false
+    },
+    {
+      "id": "legendary.miraidon.charge-stone-first-held",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-charge-stone-first"
+    },
+    {
+      "id": "legendary.miraidon.charge-stone-first-unheld",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-charge-stone-first"
+    },
+    {
+      "id": "legendary.miraidon.charge-stone-second-held",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-charge-stone-second"
+    },
+    {
+      "id": "legendary.miraidon.charge-stone-second-unheld",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-charge-stone-second"
+    },
+    {
+      "id": "legendary.miraidon.charge-stone-third-held",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-charge-stone-third"
+    },
+    {
+      "id": "legendary.miraidon.charge-stone-third-unheld",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-charge-stone-third"
+    },
+    {
+      "id": "legendary.miraidon.junction-first-held",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-junction-first"
+    },
+    {
+      "id": "legendary.miraidon.junction-first-unheld",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-junction-first"
+    },
+    {
+      "id": "legendary.miraidon.junction-second-held",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-junction-second"
+    },
+    {
+      "id": "legendary.miraidon.junction-second-unheld",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-junction-second"
+    },
+    {
+      "id": "legendary.miraidon.junction-third-held",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-junction-third"
+    },
+    {
+      "id": "legendary.miraidon.junction-third-unheld",
+      "owner": "legendary.miraidon",
+      "initial": false,
+      "group": "legendary-miraidon-junction-third"
+    },
+    {
+      "id": "world.miraidon.researcher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miraidon.charge-scars-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.miraidon.light-trails-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.miraidon.future-roost-open",
+      "owner": "legendary.miraidon",
+      "initial": false
+    },
+    {
+      "id": "legendary.miraidon.roost-steady",
+      "owner": "legendary.miraidon",
+      "initial": false
+    },
+    {
+      "id": "legendary.miraidon.future-side-steadied",
+      "owner": "legendary.miraidon",
+      "initial": false
+    },
+    {
+      "id": "legendary.terapagos.shelf-first-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-shelf-first"
+    },
+    {
+      "id": "legendary.terapagos.shelf-first-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-shelf-first"
+    },
+    {
+      "id": "legendary.terapagos.shelf-second-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-shelf-second"
+    },
+    {
+      "id": "legendary.terapagos.shelf-second-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-shelf-second"
+    },
+    {
+      "id": "legendary.terapagos.shelf-third-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-shelf-third"
+    },
+    {
+      "id": "legendary.terapagos.shelf-third-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-shelf-third"
+    },
+    {
+      "id": "legendary.terapagos.valve-first-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-valve-first"
+    },
+    {
+      "id": "legendary.terapagos.valve-first-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-valve-first"
+    },
+    {
+      "id": "legendary.terapagos.valve-second-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-valve-second"
+    },
+    {
+      "id": "legendary.terapagos.valve-second-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-valve-second"
+    },
+    {
+      "id": "legendary.terapagos.valve-third-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-valve-third"
+    },
+    {
+      "id": "legendary.terapagos.valve-third-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-valve-third"
+    },
+    {
+      "id": "legendary.terapagos.age-ring-first-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-age-ring-first"
+    },
+    {
+      "id": "legendary.terapagos.age-ring-first-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-age-ring-first"
+    },
+    {
+      "id": "legendary.terapagos.age-ring-second-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-age-ring-second"
+    },
+    {
+      "id": "legendary.terapagos.age-ring-second-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-age-ring-second"
+    },
+    {
+      "id": "legendary.terapagos.age-ring-third-held",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-age-ring-third"
+    },
+    {
+      "id": "legendary.terapagos.age-ring-third-unheld",
+      "owner": "legendary.terapagos",
+      "initial": false,
+      "group": "legendary-terapagos-age-ring-third"
+    },
+    {
+      "id": "world.terapagos.researcher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terapagos.epigrapher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terapagos.singing-crystals-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terapagos.old-book-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terapagos.hour-crystal-glints-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.terapagos.shell-age-rings-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.terapagos.prism-chamber-open",
+      "owner": "legendary.terapagos",
+      "initial": false
+    },
+    {
+      "id": "legendary.terapagos.harness-locked",
+      "owner": "legendary.terapagos",
+      "initial": false
+    },
+    {
+      "id": "legendary.terapagos.scholar-agreed",
+      "owner": "legendary.terapagos",
+      "initial": false
+    },
+    {
+      "id": "legendary.terapagos.shell-softened",
+      "owner": "legendary.terapagos",
+      "initial": false
+    },
+    {
+      "id": "legendary.terapagos.crystal-choir-settled",
+      "owner": "legendary.terapagos",
+      "initial": false
     }
   ]
 }

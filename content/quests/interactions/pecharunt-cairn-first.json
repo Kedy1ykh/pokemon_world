@@ -1,0 +1,19 @@
+{
+  "id": "pecharunt-cairn-first",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-cairn-first",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.pecharunt",
+    "status": "active",
+    "beatId": "mochi-trail"
+  },
+  "scriptId": "pecharunt-cairn-first-script",
+  "handlerId": "mythical.pecharunt.mochi-trail"
+}

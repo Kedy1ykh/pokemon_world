@@ -1,0 +1,19 @@
+{
+  "id": "koraidon-era-stone-second",
+  "target": {
+    "kind": "object",
+    "objectId": "koraidon-era-stone-second",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "seam-rift-ancient-roost"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.koraidon",
+    "status": "active",
+    "beatId": "two-kings-standoff"
+  },
+  "scriptId": "koraidon-era-stone-second-script",
+  "handlerId": "legendary.koraidon.two-kings-standoff"
+}

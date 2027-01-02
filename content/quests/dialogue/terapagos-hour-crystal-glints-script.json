@@ -1,0 +1,13 @@
+{
+  "id": "terapagos-hour-crystal-glints-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Hour-crystal glints flicker across the gallery walls, counting out the old book's notes."
+        }
+      ]
+    }
+  ]
+}

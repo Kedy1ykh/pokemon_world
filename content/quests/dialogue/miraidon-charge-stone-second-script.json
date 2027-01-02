@@ -1,0 +1,30 @@
+{
+  "id": "miraidon-charge-stone-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.miraidon.charge-stone-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.miraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second charge-stone to the speed mark; the future side slows a little."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second charge-stone overloads and resets; the future side races on."
+        }
+      ]
+    }
+  ]
+}

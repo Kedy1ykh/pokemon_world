@@ -1,0 +1,19 @@
+{
+  "id": "koraidon-past-echo-first",
+  "target": {
+    "kind": "object",
+    "objectId": "koraidon-past-echo-first",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.koraidon",
+    "status": "active",
+    "beatId": "past-echo"
+  },
+  "scriptId": "koraidon-past-echo-first-script",
+  "handlerId": "legendary.koraidon.past-echo"
+}

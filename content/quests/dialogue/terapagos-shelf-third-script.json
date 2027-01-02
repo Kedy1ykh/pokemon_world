@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-shelf-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.shelf-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third prism-shelf to the book's third note; the crystals chime true and the next step opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third prism-shelf cracks its light and resets; the way stays closed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-gate-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.gate-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You open the third orchard gate at the right turn; the shell rolls into the old peach-pit without breaking, and Pecharunt emerges."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third gate is mis-set; the shell thuds into the thicket and rolls back to the gate."
+        }
+      ]
+    }
+  ]
+}

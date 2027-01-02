@@ -1,0 +1,77 @@
+{
+  "id": "pecharunt-antique-shop-keeper-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "mythical.pecharunt",
+        "status": "active",
+        "beatId": "never-rotting-peach"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "antique-shop-keeper",
+          "text": "The Never-Rotting Peach? It has sat on that stand since before my grandmother kept the shop."
+        },
+        {
+          "kind": "line",
+          "speakerId": "antique-shop-keeper",
+          "text": "Three nights ago it was gone. Now my regulars come in demanding favors, just like the old couple in the shop's stories."
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "condition": {
+        "questStatus": "mythical.pecharunt",
+        "status": "active"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "antique-shop-keeper",
+          "text": "Mochi crumbs on my floor and a withered path out of town. The old couple always said the peach rolled toward the Haunted Grove."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "condition": {
+        "questStatus": "mythical.pecharunt",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "antique-shop-keeper",
+          "text": "The shop is quiet again. My regulars have stopped asking for favors, and the peach-trees out past the orchard are settling."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "antique-shop-keeper",
+          "text": "The antique shop keeps Harborline's oldest things - and one peach that never seemed to rot."
+        }
+      ]
+    }
+  ]
+}

@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 118,
-        cast: 110,
-        flags: 2394,
-        dialogue: 1145,
+        quests: 122,
+        cast: 111,
+        flags: 2486,
+        dialogue: 1189,
         discoveries: 42,
-        interactions: 1363,
+        interactions: 1407,
       },
     });
   });
@@ -1203,6 +1203,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.munkidori.whispering-well',
       'legendary.fezandipiti.flattering-glass',
       'legendary.ogerpon.four-mask-ballad',
+      'mythical.pecharunt.request-table',
+      'mythical.pecharunt.mochi-trail',
+      'mythical.pecharunt.rolling-peach',
+      'legendary.koraidon.past-echo',
+      'legendary.koraidon.two-kings-standoff',
+      'legendary.miraidon.future-echo',
+      'legendary.miraidon.currents-ground',
+      'legendary.terapagos.crystal-steps',
+      'legendary.terapagos.harness',
+      'legendary.terapagos.long-sleeps-end',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1410,6 +1420,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.munkidori.whispering-well', 'legendary.munkidori', 'M3'],
       ['legendary.fezandipiti.flattering-glass', 'legendary.fezandipiti', 'M3'],
       ['legendary.ogerpon.four-mask-ballad', 'legendary.ogerpon', 'M3'],
+      ['mythical.pecharunt.request-table', 'mythical.pecharunt', 'M3'],
+      ['mythical.pecharunt.mochi-trail', 'mythical.pecharunt', 'M3'],
+      ['mythical.pecharunt.rolling-peach', 'mythical.pecharunt', 'M3'],
+      ['legendary.koraidon.past-echo', 'legendary.koraidon', 'M3'],
+      ['legendary.koraidon.two-kings-standoff', 'legendary.koraidon', 'M3'],
+      ['legendary.miraidon.future-echo', 'legendary.miraidon', 'M3'],
+      ['legendary.miraidon.currents-ground', 'legendary.miraidon', 'M3'],
+      ['legendary.terapagos.crystal-steps', 'legendary.terapagos', 'M3'],
+      ['legendary.terapagos.harness', 'legendary.terapagos', 'M3'],
+      ['legendary.terapagos.long-sleeps-end', 'legendary.terapagos', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

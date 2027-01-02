@@ -1,0 +1,30 @@
+{
+  "id": "miraidon-junction-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.miraidon.junction-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.miraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You route the first junction-stone into its grounding ring; one surge bleeds off."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first junction-stone arcs back and resets; the surge builds again."
+        }
+      ]
+    }
+  ]
+}

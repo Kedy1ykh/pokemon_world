@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-bowl-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.bowl-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third bowl - the one the old couple always set for the child who never came - and lay a strip in it. The table goes quiet, and the shopkeeper remembers the peach's rolling-song and the grove path."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bowl refills with request-strips; this part of the table resets."
+        }
+      ]
+    }
+  ]
+}

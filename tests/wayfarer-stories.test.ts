@@ -536,9 +536,11 @@ describe('The Fair Copy (Request)', () => {
       [REQUEST]: { status: 'active', beatId: 'take-rubbings' },
       'legendary.dialga': { status: 'active', beatId: 'same-noon' },
       'legendary.giratina': { status: 'active', beatId: 'wrong-shadow' },
+      'legendary.necrozma': { status: 'active', beatId: 'dimming-ledger' },
       'legendary.palkia': { status: 'active', beatId: 'wrong-street' },
       'legendary.regigigas': { status: 'active', beatId: 'makers-stanza' },
       'legendary.reshiram': { status: 'active', beatId: 'court-forgot-verdict' },
+      'legendary.terapagos': { status: 'active', beatId: 'crystal-choir' },
       'mythical.arceus': { status: 'active', beatId: 'unwritten-stanza' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
@@ -586,6 +588,18 @@ describe('The Fair Copy (Request)', () => {
       }),
       expect.objectContaining({
         kind: 'quest',
+        id: 'legendary.necrozma',
+        category: 'legendary-mythical',
+        title: 'The Prism Wound',
+        status: 'active',
+        beatId: 'dimming-ledger',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-lamps-and-tablet', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
         id: 'legendary.palkia',
         category: 'legendary-mythical',
         title: 'The Folded Districts',
@@ -619,6 +633,21 @@ describe('The Fair Copy (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-epigrapher', done: true }),
           expect.objectContaining({ id: 'read-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.terapagos',
+        category: 'legendary-mythical',
+        title: 'The Crystal Choir',
+        status: 'active',
+        beatId: 'crystal-choir',
+        objectives: [
+          expect.objectContaining({
+            id: 'hear-the-researcher-and-epigrapher',
+            done: false,
+          }),
+          expect.objectContaining({ id: 'read-the-gallery', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -1004,6 +1033,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.koraidon',
       'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
@@ -1014,6 +1044,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.lunala',
       'legendary.mesprit',
       'legendary.mewtwo',
+      'legendary.miraidon',
       'legendary.moltres',
       'legendary.munkidori',
       'legendary.necrozma',
@@ -1037,6 +1068,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
+      'legendary.terapagos',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
@@ -1067,6 +1099,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.meloetta',
       'mythical.meltan',
       'mythical.mew',
+      'mythical.pecharunt',
       'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',

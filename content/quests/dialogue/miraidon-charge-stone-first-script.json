@@ -1,0 +1,30 @@
+{
+  "id": "miraidon-charge-stone-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.miraidon.charge-stone-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.miraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first charge-stone to the light mark; the future side slows a little."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first charge-stone overloads and resets; the future side races on."
+        }
+      ]
+    }
+  ]
+}

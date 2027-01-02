@@ -795,6 +795,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "old-cemetery-sexton-talk-script"
+    },
+    {
+      "id": "antique-shop-keeper",
+      "name": "Antique-shop keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "pecharunt-antique-shop-keeper-talk-script"
     }
   ]
 }

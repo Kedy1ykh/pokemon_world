@@ -1,0 +1,18 @@
+{
+  "id": "pecharunt-orchard-path",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-orchard-path",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "scriptId": "pecharunt-orchard-path-script",
+  "effects": [
+    {
+      "setFlag": "world.pecharunt.orchard-path-read"
+    }
+  ]
+}
