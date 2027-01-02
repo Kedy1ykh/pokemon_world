@@ -1,0 +1,19 @@
+{
+  "id": "necrozma-gate-sun",
+  "target": {
+    "kind": "object",
+    "objectId": "necrozma-gate-sun",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "warp"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.necrozma",
+    "status": "active",
+    "beatId": "warps-light-gate"
+  },
+  "handlerId": "legendary.necrozma.prism-wound",
+  "scriptId": "necrozma-gate-sun-script"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "magearna-empty-mount-core",
+  "target": {
+    "kind": "object",
+    "objectId": "magearna-empty-mount-core",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "interact",
+  "scriptId": "magearna-empty-mount-core-script",
+  "effects": [
+    {
+      "setFlag": "world.magearna.mount-core-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "solgaleo-sun-mirror-eclipse-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.segment-eclipse-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eclipse mirror yields the second Sun-Reed segment; its dawn-mark follows sunset."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eclipse mirror refuses the hand out of turn. Its segment resets."
+        }
+      ]
+    }
+  ]
+}

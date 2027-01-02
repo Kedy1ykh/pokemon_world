@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-gate-moon-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.gate-moon-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third light-shard seats; the third path opens and the Prism Core door stands open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The light-gate rejects the third shard out of turn and its path closes."
+        }
+      ]
+    }
+  ]
+}

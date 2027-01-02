@@ -9081,6 +9081,551 @@
       "id": "legendary.tapu-lele.life-light-returns",
       "owner": "legendary.tapu-lele",
       "initial": false
+    },
+    {
+      "id": "world.solgaleo.hot-springs-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.dawn-stone-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.dawn-stone-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.dawn-stone-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.solgaleo.sun-reed-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunset-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunset-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.segment-eclipse-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.segment-eclipse-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunrise-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunrise"
+    },
+    {
+      "id": "legendary.solgaleo.segment-sunrise-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-segment-sunrise"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunset-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunset-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunset"
+    },
+    {
+      "id": "legendary.solgaleo.stone-eclipse-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.stone-eclipse-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-eclipse"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunrise-held",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunrise"
+    },
+    {
+      "id": "legendary.solgaleo.stone-sunrise-unheld",
+      "owner": "legendary.solgaleo",
+      "initial": false,
+      "group": "solgaleo-stone-sunrise"
+    },
+    {
+      "id": "legendary.lunala.lens-new-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-new"
+    },
+    {
+      "id": "legendary.lunala.lens-new-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-new"
+    },
+    {
+      "id": "legendary.lunala.lens-half-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-half"
+    },
+    {
+      "id": "legendary.lunala.lens-half-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-half"
+    },
+    {
+      "id": "legendary.lunala.lens-full-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-full"
+    },
+    {
+      "id": "legendary.lunala.lens-full-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-lens-full"
+    },
+    {
+      "id": "legendary.lunala.clock-new-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-new"
+    },
+    {
+      "id": "legendary.lunala.clock-new-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-new"
+    },
+    {
+      "id": "legendary.lunala.clock-half-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-half"
+    },
+    {
+      "id": "legendary.lunala.clock-half-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-half"
+    },
+    {
+      "id": "legendary.lunala.clock-full-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-full"
+    },
+    {
+      "id": "legendary.lunala.clock-full-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-clock-full"
+    },
+    {
+      "id": "legendary.lunala.vigil-new-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-new"
+    },
+    {
+      "id": "legendary.lunala.vigil-new-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-new"
+    },
+    {
+      "id": "legendary.lunala.vigil-half-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-half"
+    },
+    {
+      "id": "legendary.lunala.vigil-half-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-half"
+    },
+    {
+      "id": "legendary.lunala.vigil-full-held",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-full"
+    },
+    {
+      "id": "legendary.lunala.vigil-full-unheld",
+      "owner": "legendary.lunala",
+      "initial": false,
+      "group": "lunala-vigil-full"
+    },
+    {
+      "id": "legendary.necrozma.shard-crystal-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-crystal"
+    },
+    {
+      "id": "legendary.necrozma.shard-crystal-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-crystal"
+    },
+    {
+      "id": "legendary.necrozma.shard-sun-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-sun"
+    },
+    {
+      "id": "legendary.necrozma.shard-sun-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-sun"
+    },
+    {
+      "id": "legendary.necrozma.shard-moon-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-moon"
+    },
+    {
+      "id": "legendary.necrozma.shard-moon-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-shard-moon"
+    },
+    {
+      "id": "legendary.necrozma.gate-crystal-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-crystal"
+    },
+    {
+      "id": "legendary.necrozma.gate-crystal-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-crystal"
+    },
+    {
+      "id": "legendary.necrozma.gate-sun-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-sun"
+    },
+    {
+      "id": "legendary.necrozma.gate-sun-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-sun"
+    },
+    {
+      "id": "legendary.necrozma.gate-moon-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-moon"
+    },
+    {
+      "id": "legendary.necrozma.gate-moon-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-gate-moon"
+    },
+    {
+      "id": "legendary.necrozma.wound-crystal-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-crystal"
+    },
+    {
+      "id": "legendary.necrozma.wound-crystal-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-crystal"
+    },
+    {
+      "id": "legendary.necrozma.wound-sun-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-sun"
+    },
+    {
+      "id": "legendary.necrozma.wound-sun-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-sun"
+    },
+    {
+      "id": "legendary.necrozma.wound-moon-held",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-moon"
+    },
+    {
+      "id": "legendary.necrozma.wound-moon-unheld",
+      "owner": "legendary.necrozma",
+      "initial": false,
+      "group": "necrozma-wound-moon"
+    },
+    {
+      "id": "mythical.magearna.heart-gear-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-gear"
+    },
+    {
+      "id": "mythical.magearna.heart-gear-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-gear"
+    },
+    {
+      "id": "mythical.magearna.heart-spring-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-spring"
+    },
+    {
+      "id": "mythical.magearna.heart-spring-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-spring"
+    },
+    {
+      "id": "mythical.magearna.heart-core-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-core"
+    },
+    {
+      "id": "mythical.magearna.heart-core-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-heart-core"
+    },
+    {
+      "id": "mythical.magearna.wind-gear-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-gear"
+    },
+    {
+      "id": "mythical.magearna.wind-gear-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-gear"
+    },
+    {
+      "id": "mythical.magearna.wind-spring-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-spring"
+    },
+    {
+      "id": "mythical.magearna.wind-spring-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-spring"
+    },
+    {
+      "id": "mythical.magearna.wind-core-held",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-core"
+    },
+    {
+      "id": "mythical.magearna.wind-core-unheld",
+      "owner": "mythical.magearna",
+      "initial": false,
+      "group": "magearna-wind-core"
+    },
+    {
+      "id": "legendary.solgaleo.sun-reed-restored",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.eclipse-receding",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.eclipse-lifted",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.sun-heart-open",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.solgaleo.caldera-warm",
+      "owner": "legendary.solgaleo",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.lunar-clock-running",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.moonlight-restored",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.moon-stair-open",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.lunala.moon-rises",
+      "owner": "legendary.lunala",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.light-gate-crossed",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.prism-core-open",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.lights-returned",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.hunger-calmed",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "legendary.necrozma.light-steadied",
+      "owner": "legendary.necrozma",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.lock-works-open",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.soul-heart-restored",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.lock-gate-open",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "mythical.magearna.clocks-running",
+      "owner": "mythical.magearna",
+      "initial": false
+    },
+    {
+      "id": "world.lunala.observatory-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lunala.lunar-clock-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lunala.moon-lens-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.epigrapher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.dimming-lamps-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-ledger-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-debt-crystal",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-debt-sun",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.necrozma.light-debt-moon",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.lock-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.lock-gate-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.mount-gear-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.mount-spring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.magearna.mount-core-read",
+      "owner": "world",
+      "initial": false
     }
   ]
 }

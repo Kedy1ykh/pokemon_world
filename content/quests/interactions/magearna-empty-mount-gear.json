@@ -1,0 +1,18 @@
+{
+  "id": "magearna-empty-mount-gear",
+  "target": {
+    "kind": "object",
+    "objectId": "magearna-empty-mount-gear",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "interact",
+  "scriptId": "magearna-empty-mount-gear-script",
+  "effects": [
+    {
+      "setFlag": "world.magearna.mount-gear-read"
+    }
+  ]
+}

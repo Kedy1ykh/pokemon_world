@@ -1,0 +1,30 @@
+{
+  "id": "solgaleo-dawn-stone-sunset-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.stone-sunset-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunset dawn-stone catches the first Sun-Reed segment and burns. The eclipse recedes a step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sunset stone will not take the segments out of order. It resets, cold again."
+        }
+      ]
+    }
+  ]
+}

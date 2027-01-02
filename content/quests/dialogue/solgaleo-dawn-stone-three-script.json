@@ -1,0 +1,13 @@
+{
+  "id": "solgaleo-dawn-stone-three-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third dawn-stone stands cold. Its mark should be burning at this hour."
+        }
+      ]
+    }
+  ]
+}

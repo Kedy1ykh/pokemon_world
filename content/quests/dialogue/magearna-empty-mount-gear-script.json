@@ -1,0 +1,13 @@
+{
+  "id": "magearna-empty-mount-gear-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gear-heart mount is empty; its socket is cut for a turning gear."
+        }
+      ]
+    }
+  ]
+}

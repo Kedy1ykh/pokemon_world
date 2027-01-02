@@ -1,0 +1,19 @@
+{
+  "id": "lunala-moon-lens-full",
+  "target": {
+    "kind": "object",
+    "objectId": "lunala-moon-lens-full",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.lunala",
+    "status": "active",
+    "beatId": "three-moon-lenses"
+  },
+  "handlerId": "legendary.lunala.moon-phase-vigil",
+  "scriptId": "lunala-moon-lens-full-script"
+}
