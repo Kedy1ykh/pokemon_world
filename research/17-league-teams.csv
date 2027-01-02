@@ -5,9 +5,9 @@ e4-ghost,hale,elite_four,1,ghost,3,Chandelure,,55,Life Orb,Flash Fire,Modest,sha
 e4-ghost,hale,elite_four,1,ghost,4,Mismagius,,55,Spell Tag,Levitate,Timid,shadow-ball,dazzling-gleam,thunderbolt,nasty-plot,no
 e4-ghost,hale,elite_four,1,ghost,5,Gengar,,55,Life Orb,Cursed Body,Timid,shadow-ball,sludge-wave,thunderbolt,nasty-plot,yes
 e4-steel,rook,elite_four,2,steel,1,Corviknight,,59,Leftovers,Pressure,Impish,brave-bird,iron-head,body-press,bulk-up,no
-e4-steel,rook,elite_four,2,steel,2,Magnezone,,59,Air Balloon,Magnet Pull,Modest,thunderbolt,flash-cannon,volt-switch,thunder-wave,no
-e4-steel,rook,elite_four,2,steel,3,Excadrill,,59,Life Orb,Mold Breaker,Jolly,earthquake,iron-head,rock-slide,swords-dance,no
-e4-steel,rook,elite_four,2,steel,4,Scizor,,59,Life Orb,Technician,Adamant,bullet-punch,x-scissor,iron-head,swords-dance,no
+e4-steel,rook,elite_four,2,steel,2,Bisharp,,59,Life Orb,Defiant,Adamant,iron-head,night-slash,swords-dance,brick-break,no
+e4-steel,rook,elite_four,2,steel,3,Bisharp,,59,Life Orb,Defiant,Adamant,iron-head,night-slash,swords-dance,x-scissor,no
+e4-steel,rook,elite_four,2,steel,4,Bisharp,,59,Life Orb,Defiant,Adamant,iron-head,night-slash,swords-dance,low-kick,no
 e4-steel,rook,elite_four,2,steel,5,Metagross,,59,Life Orb,Clear Body,Adamant,meteor-mash,zen-headbutt,earthquake,agility,yes
 e4-dragon,oriel,elite_four,3,dragon,1,Garchomp,,63,Life Orb,Rough Skin,Jolly,outrage,earthquake,stone-edge,swords-dance,no
 e4-dragon,oriel,elite_four,3,dragon,2,Salamence,,63,Lum Berry,Intimidate,Jolly,outrage,earthquake,fire-blast,dragon-dance,no

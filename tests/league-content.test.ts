@@ -113,10 +113,17 @@ describe('League content family', () => {
       expect(aces, id).toHaveLength(1);
       expect(Number(aces[0]!.slot), id).toBe(members.length);
       expect(record.ai.plan.lookahead, id).toBe(true);
-      expect(
-        new Set(record.roster.map((member) => member.speciesId)).size,
-        id,
-      ).toBe(record.roster.length);
+      const speciesCounts = new Map<string, number>();
+      for (const member of record.roster) {
+        speciesCounts.set(
+          member.speciesId,
+          (speciesCounts.get(member.speciesId) ?? 0) + 1,
+        );
+      }
+      const repeated = [...speciesCounts].filter(([, count]) => count > 1);
+      // Rook fields the accepted Bisharp trio: defeating three Bisharp in
+      // one battle is Kingambit's evolution condition.
+      expect(repeated, id).toEqual(id === 'rook' ? [['bisharp', 3]] : []);
     }
   });
 

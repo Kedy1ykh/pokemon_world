@@ -2355,6 +2355,11 @@
           "abilityId": "steadfast",
           "hidden": true,
           "slot": 3
+        },
+        {
+          "abilityId": "own-tempo",
+          "hidden": true,
+          "slot": 4
         }
       ],
       "assetKeys": {

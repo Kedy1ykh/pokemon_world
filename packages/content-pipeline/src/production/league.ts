@@ -47,6 +47,14 @@ export const FIELD_LEAD_MIN_LEVEL = 46;
 export const FIELD_LEAD_MAX_LEVEL = 48;
 export const FIELD_LEAD_ACE_LEVEL = 48;
 
+/**
+ * The accepted Kingambit evolution requires defeating three Bisharp in one
+ * battle, so one League team deliberately fields a Bisharp trio. This is the
+ * only repeated species the League validator admits.
+ */
+const KINGAMBIT_OPPONENT_SPECIES_ID = 'bisharp';
+const KINGAMBIT_OPPONENT_COUNT = 3;
+
 const leagueDesignFileSchema = z.strictObject({
   family: z.literal(LEAGUE_FAMILY_ID),
   schemaVersion: z.literal(LEAGUE_SCHEMA_VERSION),
@@ -437,6 +445,9 @@ function validateLeagueRecord(
   }
 
   const seenSpecies = new Set<string>();
+  const bisharpCount = record.roster.filter(
+    (member) => member.speciesId === KINGAMBIT_OPPONENT_SPECIES_ID,
+  ).length;
   record.roster.forEach((member, index) => {
     const location = `${base}.roster[${index}]`;
     const memberSpecies = species[member.speciesId];
@@ -451,7 +462,10 @@ function validateLeagueRecord(
         ),
       );
     } else {
-      if (seenSpecies.has(member.speciesId)) {
+      const kingambitTrio =
+        member.speciesId === KINGAMBIT_OPPONENT_SPECIES_ID &&
+        bisharpCount === KINGAMBIT_OPPONENT_COUNT;
+      if (seenSpecies.has(member.speciesId) && !kingambitTrio) {
         issues.push(
           validationIssue(
             'LEAGUE-SPECIES-DUPLICATE',

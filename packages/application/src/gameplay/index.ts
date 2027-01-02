@@ -25,6 +25,15 @@ export {
   type CaptureMutationFailure,
   type CaptureMutationResult,
 } from './capture';
+export {
+  GIMMIGHOUL_CHEST_COIN_YIELD,
+  GIMMIGHOUL_CHEST_FORM_KEY,
+  GIMMIGHOUL_CHEST_SPECIES_ID,
+  GIMMIGHOUL_COIN_ITEM_ID,
+  gimmighoulChestCoinGrant,
+  grantGimmighoulChestCoins,
+  isGimmighoulChest,
+} from './chest-rewards';
 export { loadGameplayContent } from './content';
 export {
   currentEvolutionContext,

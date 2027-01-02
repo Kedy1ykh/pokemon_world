@@ -119,18 +119,21 @@
         "tier": "boss",
         "plan": {
           "lookahead": true,
-          "openingMoveId": "bulk-up",
-          "preferredMoveIds": [
-            "bullet-punch",
-            "meteor-mash",
-            "iron-head",
-            "brave-bird",
-            "body-press",
-            "earthquake",
-            "zen-headbutt",
-            "x-scissor",
-            "agility"
-          ]
+      "openingMoveId": "bulk-up",
+      "preferredMoveIds": [
+        "iron-head",
+        "night-slash",
+        "swords-dance",
+        "x-scissor",
+        "brick-break",
+        "low-kick",
+        "meteor-mash",
+        "brave-bird",
+        "body-press",
+        "earthquake",
+        "zen-headbutt",
+        "agility"
+      ]
         }
       },
       "roster": [
@@ -148,48 +151,48 @@
             "bulk-up"
           ]
         },
-        {
-          "speciesId": "magnezone",
-          "formKey": "magnezone",
-          "level": 59,
-          "abilityId": "magnet-pull",
-          "natureId": "modest",
-          "heldItemId": "air-balloon",
-          "moves": [
-            "thunderbolt",
-            "flash-cannon",
-            "volt-switch",
-            "thunder-wave"
-          ]
-        },
-        {
-          "speciesId": "excadrill",
-          "formKey": "excadrill",
-          "level": 59,
-          "abilityId": "mold-breaker",
-          "natureId": "jolly",
-          "heldItemId": "life-orb",
-          "moves": [
-            "earthquake",
-            "iron-head",
-            "rock-slide",
-            "swords-dance"
-          ]
-        },
-        {
-          "speciesId": "scizor",
-          "formKey": "scizor",
-          "level": 59,
-          "abilityId": "technician",
-          "natureId": "adamant",
-          "heldItemId": "life-orb",
-          "moves": [
-            "bullet-punch",
-            "x-scissor",
-            "iron-head",
-            "swords-dance"
-          ]
-        },
+    {
+      "speciesId": "bisharp",
+      "formKey": "bisharp",
+      "level": 59,
+      "abilityId": "defiant",
+      "natureId": "adamant",
+      "heldItemId": "life-orb",
+      "moves": [
+        "iron-head",
+        "night-slash",
+        "swords-dance",
+        "brick-break"
+      ]
+    },
+    {
+      "speciesId": "bisharp",
+      "formKey": "bisharp",
+      "level": 59,
+      "abilityId": "defiant",
+      "natureId": "adamant",
+      "heldItemId": "life-orb",
+      "moves": [
+        "iron-head",
+        "night-slash",
+        "swords-dance",
+        "x-scissor"
+      ]
+    },
+    {
+      "speciesId": "bisharp",
+      "formKey": "bisharp",
+      "level": 59,
+      "abilityId": "defiant",
+      "natureId": "adamant",
+      "heldItemId": "life-orb",
+      "moves": [
+        "iron-head",
+        "night-slash",
+        "swords-dance",
+        "low-kick"
+      ]
+    },
         {
           "speciesId": "metagross",
           "formKey": "metagross",

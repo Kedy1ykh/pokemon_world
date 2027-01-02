@@ -1,0 +1,13 @@
+{
+  "id": "oricorio-nectar-pickup-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A bright gout of nectar rests in a rose-coloured blossom. Oricorio Nectar obtained."
+        }
+      ]
+    }
+  ]
+}
