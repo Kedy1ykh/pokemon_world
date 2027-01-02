@@ -574,8 +574,18 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       const record = await map(id);
       for (const object of record.objects) {
         if (object.kind === 'transition') {
-          expect(object.visibleWhenFlag, `${id}.${object.id}`).toBeUndefined();
-          expect(object.hiddenWhenFlag, `${id}.${object.id}`).toBeUndefined();
+          // A quest confrontation room may be gated by its own quest-room
+          // flag; field-ability gates stay forbidden on Glimmerwood routes.
+          for (const flagId of [
+            object.visibleWhenFlag,
+            object.hiddenWhenFlag,
+          ]) {
+            if (flagId !== undefined) {
+              expect(flagId, `${id}.${object.id}`).toMatch(
+                /^(legendary|mythical)\./,
+              );
+            }
+          }
         }
         if (object.kind === 'site' && object.siteKind === 'lair') {
           expect(object.interactionId, `${id}.${object.id}`).toBeUndefined();
@@ -624,6 +634,7 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       'nettle',
       'lark',
       'tansy',
+      'hollowheart-forest-keeper',
       'hollowheart-shopkeeper',
       'hollowheart-healer',
     ]);

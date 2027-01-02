@@ -1,0 +1,50 @@
+{
+  "id": "darkrai-watch-fire-3-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.darkrai.watch-three-held"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third watch-fire holds against the dark. The night's third watch is kept."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.darkrai.watch-three-unheld"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A nightmare shade floods the third watch-fire and it gutters out before the watch is kept."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third watch-fire is cold. Its ash has not been disturbed since the moon went out."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    }
+  ]
+}

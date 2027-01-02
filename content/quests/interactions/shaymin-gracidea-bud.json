@@ -1,0 +1,24 @@
+{
+  "id": "shaymin-gracidea-bud",
+  "target": {
+    "kind": "object",
+    "objectId": "shaymin-gracidea-bud",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "moss-shrines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "shaymin-gracidea-bud-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.shaymin"
+    },
+    {
+      "setFlag": "world.shaymin.bud-examined"
+    },
+    {
+      "setFlag": "world.shaymin.live-bud-taken"
+    }
+  ]
+}

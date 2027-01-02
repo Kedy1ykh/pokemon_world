@@ -1,0 +1,110 @@
+{
+  "id": "arceus-judgment-fire-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-fire-lit"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first relief shines. Its judgment is answered."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-fire-dark"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first relief stays dark. Its question can be answered again."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Grass, Ice, Bug, and Steel?",
+          "options": [
+            {
+              "label": "Fire",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-fire-lit"
+                }
+              ]
+            },
+            {
+              "label": "Water",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-fire-dark"
+                }
+              ]
+            },
+            {
+              "label": "Rock",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-fire-dark"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A first relief waits in the dark."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Grass, Ice, Bug, and Steel?",
+          "options": [
+            {
+              "label": "Fire",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-fire-lit"
+                }
+              ]
+            },
+            {
+              "label": "Water",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-fire-dark"
+                }
+              ]
+            },
+            {
+              "label": "Rock",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-fire-dark"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

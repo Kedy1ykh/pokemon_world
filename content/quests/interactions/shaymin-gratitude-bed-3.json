@@ -1,0 +1,21 @@
+{
+  "id": "shaymin-gratitude-bed-3",
+  "target": {
+    "kind": "object",
+    "objectId": "shaymin-gratitude-bed-3",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "moss-shrines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "shaymin-gratitude-bed-3-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.shaymin"
+    },
+    {
+      "setFlag": "world.shaymin.gratitude-bed.3"
+    }
+  ]
+}

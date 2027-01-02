@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 57,
+        quests: 60,
         cast: 92,
-        flags: 910,
-        dialogue: 522,
+        flags: 990,
+        dialogue: 561,
         discoveries: 23,
-        interactions: 670,
+        interactions: 709,
       },
     });
   });
@@ -1082,6 +1082,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
       'mythical.celebi.threefold-grove',
+      'mythical.darkrai.newmoon-vigil',
+      'mythical.darkrai.dreamers-fear',
+      'mythical.shaymin.three-thanks',
+      'mythical.shaymin.gratitude-bloom',
+      'mythical.arceus.six-stanzas',
+      'mythical.arceus.unwritten-type',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1168,6 +1174,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
       ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
       ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
+      ['mythical.darkrai.newmoon-vigil', 'mythical.darkrai', 'M3'],
+      ['mythical.darkrai.dreamers-fear', 'mythical.darkrai', 'M3'],
+      ['mythical.shaymin.three-thanks', 'mythical.shaymin', 'M3'],
+      ['mythical.shaymin.gratitude-bloom', 'mythical.shaymin', 'M3'],
+      ['mythical.arceus.six-stanzas', 'mythical.arceus', 'M3'],
+      ['mythical.arceus.unwritten-type', 'mythical.arceus', 'M3'],
     ]);
 
     const dir = copyQuestCorpus();

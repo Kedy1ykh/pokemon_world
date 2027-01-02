@@ -5,5 +5,16 @@
     "castId": "osric"
   },
   "event": "interact",
-  "scriptId": "osric-talk-script"
+  "scriptId": "osric-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.darkrai"
+    },
+    {
+      "setFlag": "world.darkrai.observatory-keeper-heard"
+    },
+    {
+      "setFlag": "world.darkrai.newmoon-card-given"
+    }
+  ]
 }

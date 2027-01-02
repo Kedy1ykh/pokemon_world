@@ -127,6 +127,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'lava-tubes',
       'lava-tubes-cradle-vent',
       'lunar-solar-observatory',
+      'lunar-solar-observatory-newmoon-room',
       'maren-gym',
       'market-port',
       'market-port-healing',
@@ -136,6 +137,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'meteor-field-unfilled-seat',
       'millrace-run',
       'moss-shrines',
+      'moss-shrines-gratitude-garden',
       'niv-gym',
       'oasis-town',
       'oasis-town-healing',
@@ -191,6 +193,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'upper-range-rainbow-nave',
       'works-tunnels-storm-vault',
       'written-stair',
+      'written-stair-hall-of-origin',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);

@@ -1,0 +1,18 @@
+{
+  "id": "arceus-broken-stanza-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last stanza of the testament breaks off mid-line at the summit altar.\nIts final blank is not a missing word; it is a place to stand."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

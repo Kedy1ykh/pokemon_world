@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.reshiram.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "mythical.arceus"
+    },
+    {
+      "setFlag": "world.arceus.epigrapher-heard"
     }
   ]
 }
