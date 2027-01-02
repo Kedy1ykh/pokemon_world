@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 90,
+        quests: 94,
         cast: 102,
-        flags: 1687,
-        dialogue: 856,
+        flags: 1796,
+        dialogue: 903,
         discoveries: 40,
-        interactions: 1044,
+        interactions: 1091,
       },
     });
   });
@@ -1144,6 +1144,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.lunala.moon-phase-vigil',
       'legendary.necrozma.prism-wound',
       'mythical.magearna.soul-heart-winding',
+      'legendary.wo-chien.scribes-last-line',
+      'legendary.chien-pao.hundred-ton-snow-play',
+      'legendary.ting-lu.fissure-walk',
+      'legendary.chi-yu.jade-swim',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1296,6 +1300,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.lunala.moon-phase-vigil', 'legendary.lunala', 'M3'],
       ['legendary.necrozma.prism-wound', 'legendary.necrozma', 'M3'],
       ['mythical.magearna.soul-heart-winding', 'mythical.magearna', 'M3'],
+      ['legendary.wo-chien.scribes-last-line', 'legendary.wo-chien', 'M3'],
+      ['legendary.chien-pao.hundred-ton-snow-play', 'legendary.chien-pao', 'M3'],
+      ['legendary.ting-lu.fissure-walk', 'legendary.ting-lu', 'M3'],
+      ['legendary.chi-yu.jade-swim', 'legendary.chi-yu', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

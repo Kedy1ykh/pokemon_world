@@ -51,6 +51,12 @@
     },
     {
       "setFlag": "world.necrozma.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.deeds-read"
     }
   ]
 }

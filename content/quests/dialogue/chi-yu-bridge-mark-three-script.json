@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-bridge-mark-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.bridge-mark-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bridge cools to the inner shrine’s shore."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cool current slips away; you are returned to the shore."
+        }
+      ]
+    }
+  ]
+}

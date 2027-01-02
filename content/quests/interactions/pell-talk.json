@@ -18,6 +18,12 @@
     },
     {
       "setFlag": "world.regice.keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.chien-pao"
+    },
+    {
+      "setFlag": "world.chien-pao.avalanche-watch-heard"
     }
   ]
 }

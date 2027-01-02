@@ -284,6 +284,10 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.wo-chien': {
+        status: 'active',
+        beatId: 'withering-rings',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(TRAIL_FLAG);
@@ -310,6 +314,23 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
           expect.objectContaining({ id: 'read-the-outer-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.wo-chien',
+        category: 'legendary-mythical',
+        title: "The Scribe's Last Line",
+        status: 'active',
+        beatId: 'withering-rings',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({ id: 'read-dead-leaf-rings', done: false }),
+          expect.objectContaining({ id: 'recover-wither-tablet', done: false }),
+          expect.objectContaining({
+            id: 'read-deeds-with-epigrapher',
+            done: false,
+          }),
         ],
       }),
     ]);
@@ -953,6 +974,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.articuno',
       'legendary.azelf',
       'legendary.calyrex',
+      'legendary.chi-yu',
+      'legendary.chien-pao',
       'legendary.cobalion',
       'legendary.dialga',
       'legendary.enamorus',
@@ -989,10 +1012,12 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.tapu-lele',
       'legendary.terrakion',
       'legendary.thundurus',
+      'legendary.ting-lu',
       'legendary.tornadus',
       'legendary.type-null',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.wo-chien',
       'legendary.zapdos',
       'legendary.zekrom',
       'mythical.arceus',

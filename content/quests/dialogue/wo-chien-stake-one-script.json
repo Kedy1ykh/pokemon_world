@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-stake-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.stake-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first sapling settles into its leaf-marked ring; the first stake loosens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sapling withers in the wrong ring. The ring resets."
+        }
+      ]
+    }
+  ]
+}

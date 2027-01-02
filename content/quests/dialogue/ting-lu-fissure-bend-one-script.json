@@ -1,0 +1,30 @@
+{
+  "id": "ting-lu-fissure-bend-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ting-lu.fissure-bend-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ting-lu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vessel-shard holds the fissure’s mouth open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Without its shard the bend closes; the walk resets to the fissure mouth."
+        }
+      ]
+    }
+  ]
+}

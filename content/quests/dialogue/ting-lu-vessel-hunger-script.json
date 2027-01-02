@@ -1,0 +1,30 @@
+{
+  "id": "ting-lu-vessel-hunger-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ting-lu.vessel-note-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ting-lu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The greed-side rings true: the ground’s fear is the king’s greed, and the note points to the four-stake order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hunger-side rings hollow; the vessel’s note fades and resets."
+        }
+      ]
+    }
+  ]
+}

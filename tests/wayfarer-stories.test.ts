@@ -538,9 +538,33 @@ describe('The Fair Copy (Request)', () => {
         status: 'active',
         beatId: 'same-noon',
       },
+      'legendary.giratina': {
+        status: 'active',
+        beatId: 'wrong-shadow',
+      },
+      'legendary.necrozma': {
+        status: 'active',
+        beatId: 'dimming-ledger',
+      },
+      'legendary.palkia': {
+        status: 'active',
+        beatId: 'wrong-street',
+      },
+      'legendary.regigigas': {
+        status: 'active',
+        beatId: 'makers-stanza',
+      },
       'legendary.reshiram': {
         status: 'active',
         beatId: 'court-forgot-verdict',
+      },
+      'legendary.wo-chien': {
+        status: 'active',
+        beatId: 'withering-rings',
+      },
+      'mythical.arceus': {
+        status: 'active',
+        beatId: 'unwritten-stanza',
       },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
@@ -576,6 +600,58 @@ describe('The Fair Copy (Request)', () => {
       }),
       expect.objectContaining({
         kind: 'quest',
+        id: 'legendary.giratina',
+        category: 'legendary-mythical',
+        title: 'The Mirror Step',
+        status: 'active',
+        beatId: 'wrong-shadow',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-stair-foot', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.necrozma',
+        category: 'legendary-mythical',
+        title: 'The Prism Wound',
+        status: 'active',
+        beatId: 'dimming-ledger',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({
+            id: 'read-lamps-and-tablet',
+            done: false,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.palkia',
+        category: 'legendary-mythical',
+        title: 'The Folded Districts',
+        status: 'active',
+        beatId: 'wrong-street',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-threshold', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.regigigas',
+        category: 'legendary-mythical',
+        title: 'The Seven-Eyed Pattern',
+        status: 'active',
+        beatId: 'makers-stanza',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-maker-stanza', done: false }),
+          expect.objectContaining({ id: 'read-seven-eye-seal', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
         id: 'legendary.reshiram',
         category: 'legendary-mythical',
         title: 'The Ringing Testimony',
@@ -584,6 +660,38 @@ describe('The Fair Copy (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-epigrapher', done: true }),
           expect.objectContaining({ id: 'read-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.wo-chien',
+        category: 'legendary-mythical',
+        title: "The Scribe's Last Line",
+        status: 'active',
+        beatId: 'withering-rings',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: false }),
+          expect.objectContaining({ id: 'read-dead-leaf-rings', done: false }),
+          expect.objectContaining({ id: 'recover-wither-tablet', done: false }),
+          expect.objectContaining({
+            id: 'read-deeds-with-epigrapher',
+            done: true,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.arceus',
+        category: 'legendary-mythical',
+        title: 'The Seventeen Judgments',
+        status: 'active',
+        beatId: 'unwritten-stanza',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({
+            id: 'examine-stanza-and-reliefs',
+            done: false,
+          }),
         ],
       }),
     ]);
@@ -943,6 +1051,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.articuno',
       'legendary.azelf',
       'legendary.calyrex',
+      'legendary.chi-yu',
+      'legendary.chien-pao',
       'legendary.cobalion',
       'legendary.dialga',
       'legendary.enamorus',
@@ -979,10 +1089,12 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.tapu-lele',
       'legendary.terrakion',
       'legendary.thundurus',
+      'legendary.ting-lu',
       'legendary.tornadus',
       'legendary.type-null',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.wo-chien',
       'legendary.zapdos',
       'legendary.zekrom',
       'mythical.arceus',

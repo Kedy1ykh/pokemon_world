@@ -1,0 +1,17 @@
+{
+  "id": "chien-pao-seal-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seal-stone beside the shrine’s outer door is cracked clean through."
+        },
+        {
+          "kind": "line",
+          "text": "A broken sword-half lies in the drift at its foot, its edge warm against the snow."
+        }
+      ]
+    }
+  ]
+}

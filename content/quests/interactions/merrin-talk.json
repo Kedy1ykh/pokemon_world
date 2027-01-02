@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.cobalion.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.orchard-keeper-heard"
     }
   ]
 }

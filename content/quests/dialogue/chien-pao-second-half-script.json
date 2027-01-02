@@ -1,0 +1,30 @@
+{
+  "id": "chien-pao-second-half-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chien-pao.second-half-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chien-pao"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second blade-half lies where the slide-scars end; its hatred warms the steel."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "No blade lies in this drift; the snow slides back."
+        }
+      ]
+    }
+  ]
+}

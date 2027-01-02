@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-stake-four-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.stake-four-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth stake cools, the lava-bridge holds, and the outer seal opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The quench order fails; the bridge re-melts and the stake resets."
+        }
+      ]
+    }
+  ]
+}

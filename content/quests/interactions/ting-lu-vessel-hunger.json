@@ -1,0 +1,19 @@
+{
+  "id": "ting-lu-vessel-hunger",
+  "target": {
+    "kind": "object",
+    "objectId": "ting-lu-vessel-hunger",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ting-lu",
+    "status": "active",
+    "beatId": "vessels-note"
+  },
+  "handlerId": "legendary.ting-lu.fissure-walk",
+  "scriptId": "ting-lu-vessel-hunger-script"
+}

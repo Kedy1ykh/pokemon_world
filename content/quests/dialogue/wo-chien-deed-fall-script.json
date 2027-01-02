@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-deed-fall-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.deed-fall-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fall-line matches the last relief, and the outer court’s road glows clear."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fall-line is out of place. The relief dims and the road fades."
+        }
+      ]
+    }
+  ]
+}

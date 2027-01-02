@@ -1,0 +1,30 @@
+{
+  "id": "chien-pao-blade-memory-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chien-pao.blade-memory-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chien-pao"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The two halves close into one blade’s memory: a host slain by those who wielded it, and the way to the four stake-burrows."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The halves do not join out of turn; the memory dims."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ting-lu-stake-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ting-lu.stake-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ting-lu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third pit-prop lifts its stake’s weight off the fault."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The prop slips; the stake settles back and the fault resets."
+        }
+      ]
+    }
+  ]
+}

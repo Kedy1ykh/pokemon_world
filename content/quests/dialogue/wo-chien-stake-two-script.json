@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-stake-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.stake-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second sapling takes root; its stake loosens in the ring."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sapling withers in the wrong ring. The ring resets."
+        }
+      ]
+    }
+  ]
+}

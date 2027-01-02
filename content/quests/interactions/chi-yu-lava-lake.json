@@ -1,0 +1,21 @@
+{
+  "id": "chi-yu-lava-lake",
+  "target": {
+    "kind": "object",
+    "objectId": "chi-yu-lava-lake",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes"
+    }
+  },
+  "event": "interact",
+  "scriptId": "chi-yu-lava-lake-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.chi-yu"
+    },
+    {
+      "setFlag": "world.chi-yu.lava-lake-seen"
+    }
+  ]
+}

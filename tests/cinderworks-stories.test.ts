@@ -466,6 +466,7 @@ describe('The Cold Joint (Request)', () => {
     let state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'recover-clips' },
+      'legendary.ting-lu': { status: 'active', beatId: 'splitting-ground' },
       'legendary.zekrom': { status: 'active', beatId: 'dark-district' },
       'legendary.type-null': { status: 'active', beatId: 'sealed-lab-car' },
     });

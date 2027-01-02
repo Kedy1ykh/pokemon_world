@@ -9198,6 +9198,625 @@
       "id": "world.magearna.mount-core-read",
       "owner": "world",
       "initial": false
+    },
+    {
+      "id": "world.wo-chien.orchard-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wo-chien.deeds-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wo-chien.dead-leaf-rings-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.wo-chien.wither-tablet-recovered",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.wo-chien.deed-greed-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-deed-greed"
+    },
+    {
+      "id": "legendary.wo-chien.deed-greed-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-deed-greed"
+    },
+    {
+      "id": "legendary.wo-chien.deed-warning-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-deed-warning"
+    },
+    {
+      "id": "legendary.wo-chien.deed-warning-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-deed-warning"
+    },
+    {
+      "id": "legendary.wo-chien.deed-fall-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-deed-fall"
+    },
+    {
+      "id": "legendary.wo-chien.deed-fall-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-deed-fall"
+    },
+    {
+      "id": "legendary.wo-chien.stake-one-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-one"
+    },
+    {
+      "id": "legendary.wo-chien.stake-one-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-one"
+    },
+    {
+      "id": "legendary.wo-chien.stake-two-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-two"
+    },
+    {
+      "id": "legendary.wo-chien.stake-two-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-two"
+    },
+    {
+      "id": "legendary.wo-chien.stake-three-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-three"
+    },
+    {
+      "id": "legendary.wo-chien.stake-three-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-three"
+    },
+    {
+      "id": "legendary.wo-chien.stake-four-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-four"
+    },
+    {
+      "id": "legendary.wo-chien.stake-four-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-stake-four"
+    },
+    {
+      "id": "legendary.wo-chien.pen-greed-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-pen-greed"
+    },
+    {
+      "id": "legendary.wo-chien.pen-greed-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-pen-greed"
+    },
+    {
+      "id": "legendary.wo-chien.pen-warning-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-pen-warning"
+    },
+    {
+      "id": "legendary.wo-chien.pen-warning-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-pen-warning"
+    },
+    {
+      "id": "legendary.wo-chien.pen-fall-held",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-pen-fall"
+    },
+    {
+      "id": "legendary.wo-chien.pen-fall-unheld",
+      "owner": "legendary.wo-chien",
+      "initial": false,
+      "group": "wo-chien-pen-fall"
+    },
+    {
+      "id": "legendary.wo-chien.outer-court-revealed",
+      "owner": "legendary.wo-chien",
+      "initial": false
+    },
+    {
+      "id": "legendary.wo-chien.outer-seal-open",
+      "owner": "legendary.wo-chien",
+      "initial": false
+    },
+    {
+      "id": "legendary.wo-chien.scribes-last-line",
+      "owner": "legendary.wo-chien",
+      "initial": false
+    },
+    {
+      "id": "legendary.wo-chien.grasswither-shrine-open",
+      "owner": "legendary.wo-chien",
+      "initial": false
+    },
+    {
+      "id": "legendary.wo-chien.canopy-regrows",
+      "owner": "legendary.wo-chien",
+      "initial": false
+    },
+    {
+      "id": "world.chien-pao.avalanche-watch-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.chien-pao.cracked-seal-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.chien-pao.first-sword-half",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.chien-pao.slide-scars-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.chien-pao.second-half-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-second-half"
+    },
+    {
+      "id": "legendary.chien-pao.second-half-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-second-half"
+    },
+    {
+      "id": "legendary.chien-pao.blade-memory-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-blade-memory"
+    },
+    {
+      "id": "legendary.chien-pao.blade-memory-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-blade-memory"
+    },
+    {
+      "id": "legendary.chien-pao.stake-one-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-one"
+    },
+    {
+      "id": "legendary.chien-pao.stake-one-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-one"
+    },
+    {
+      "id": "legendary.chien-pao.stake-two-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-two"
+    },
+    {
+      "id": "legendary.chien-pao.stake-two-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-two"
+    },
+    {
+      "id": "legendary.chien-pao.stake-three-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-three"
+    },
+    {
+      "id": "legendary.chien-pao.stake-three-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-three"
+    },
+    {
+      "id": "legendary.chien-pao.stake-four-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-four"
+    },
+    {
+      "id": "legendary.chien-pao.stake-four-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-stake-four"
+    },
+    {
+      "id": "legendary.chien-pao.slide-path-one-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-slide-path-one"
+    },
+    {
+      "id": "legendary.chien-pao.slide-path-one-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-slide-path-one"
+    },
+    {
+      "id": "legendary.chien-pao.slide-path-two-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-slide-path-two"
+    },
+    {
+      "id": "legendary.chien-pao.slide-path-two-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-slide-path-two"
+    },
+    {
+      "id": "legendary.chien-pao.slide-path-three-held",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-slide-path-three"
+    },
+    {
+      "id": "legendary.chien-pao.slide-path-three-unheld",
+      "owner": "legendary.chien-pao",
+      "initial": false,
+      "group": "chien-pao-slide-path-three"
+    },
+    {
+      "id": "legendary.chien-pao.stake-sites-shown",
+      "owner": "legendary.chien-pao",
+      "initial": false
+    },
+    {
+      "id": "legendary.chien-pao.outer-seal-open",
+      "owner": "legendary.chien-pao",
+      "initial": false
+    },
+    {
+      "id": "legendary.chien-pao.hundred-ton-snow-play",
+      "owner": "legendary.chien-pao",
+      "initial": false
+    },
+    {
+      "id": "legendary.chien-pao.icerend-shrine-open",
+      "owner": "legendary.chien-pao",
+      "initial": false
+    },
+    {
+      "id": "legendary.chien-pao.slides-still",
+      "owner": "legendary.chien-pao",
+      "initial": false
+    },
+    {
+      "id": "world.ting-lu.works-engineer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ting-lu.fault-found",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ting-lu.vessel-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.ting-lu.vessel-note-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-vessel-note"
+    },
+    {
+      "id": "legendary.ting-lu.vessel-note-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-vessel-note"
+    },
+    {
+      "id": "legendary.ting-lu.stake-one-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-one"
+    },
+    {
+      "id": "legendary.ting-lu.stake-one-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-one"
+    },
+    {
+      "id": "legendary.ting-lu.stake-two-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-two"
+    },
+    {
+      "id": "legendary.ting-lu.stake-two-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-two"
+    },
+    {
+      "id": "legendary.ting-lu.stake-three-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-three"
+    },
+    {
+      "id": "legendary.ting-lu.stake-three-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-three"
+    },
+    {
+      "id": "legendary.ting-lu.stake-four-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-four"
+    },
+    {
+      "id": "legendary.ting-lu.stake-four-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-stake-four"
+    },
+    {
+      "id": "legendary.ting-lu.fissure-bend-one-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-fissure-bend-one"
+    },
+    {
+      "id": "legendary.ting-lu.fissure-bend-one-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-fissure-bend-one"
+    },
+    {
+      "id": "legendary.ting-lu.fissure-bend-two-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-fissure-bend-two"
+    },
+    {
+      "id": "legendary.ting-lu.fissure-bend-two-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-fissure-bend-two"
+    },
+    {
+      "id": "legendary.ting-lu.fissure-bend-three-held",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-fissure-bend-three"
+    },
+    {
+      "id": "legendary.ting-lu.fissure-bend-three-unheld",
+      "owner": "legendary.ting-lu",
+      "initial": false,
+      "group": "ting-lu-fissure-bend-three"
+    },
+    {
+      "id": "legendary.ting-lu.stake-order-learned",
+      "owner": "legendary.ting-lu",
+      "initial": false
+    },
+    {
+      "id": "legendary.ting-lu.outer-seal-open",
+      "owner": "legendary.ting-lu",
+      "initial": false
+    },
+    {
+      "id": "legendary.ting-lu.fissure-walk",
+      "owner": "legendary.ting-lu",
+      "initial": false
+    },
+    {
+      "id": "legendary.ting-lu.groundblight-shrine-open",
+      "owner": "legendary.ting-lu",
+      "initial": false
+    },
+    {
+      "id": "legendary.ting-lu.fault-knits",
+      "owner": "legendary.ting-lu",
+      "initial": false
+    },
+    {
+      "id": "world.chi-yu.spring-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.chi-yu.collector-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.chi-yu.lava-lake-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.chi-yu.jade-glint-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.chi-yu.bidding-post-one-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bidding-post-one"
+    },
+    {
+      "id": "legendary.chi-yu.bidding-post-one-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bidding-post-one"
+    },
+    {
+      "id": "legendary.chi-yu.bidding-post-two-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bidding-post-two"
+    },
+    {
+      "id": "legendary.chi-yu.bidding-post-two-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bidding-post-two"
+    },
+    {
+      "id": "legendary.chi-yu.bidding-post-three-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bidding-post-three"
+    },
+    {
+      "id": "legendary.chi-yu.bidding-post-three-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bidding-post-three"
+    },
+    {
+      "id": "legendary.chi-yu.stake-one-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-one"
+    },
+    {
+      "id": "legendary.chi-yu.stake-one-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-one"
+    },
+    {
+      "id": "legendary.chi-yu.stake-two-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-two"
+    },
+    {
+      "id": "legendary.chi-yu.stake-two-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-two"
+    },
+    {
+      "id": "legendary.chi-yu.stake-three-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-three"
+    },
+    {
+      "id": "legendary.chi-yu.stake-three-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-three"
+    },
+    {
+      "id": "legendary.chi-yu.stake-four-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-four"
+    },
+    {
+      "id": "legendary.chi-yu.stake-four-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-stake-four"
+    },
+    {
+      "id": "legendary.chi-yu.bridge-mark-one-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bridge-mark-one"
+    },
+    {
+      "id": "legendary.chi-yu.bridge-mark-one-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bridge-mark-one"
+    },
+    {
+      "id": "legendary.chi-yu.bridge-mark-two-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bridge-mark-two"
+    },
+    {
+      "id": "legendary.chi-yu.bridge-mark-two-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bridge-mark-two"
+    },
+    {
+      "id": "legendary.chi-yu.bridge-mark-three-held",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bridge-mark-three"
+    },
+    {
+      "id": "legendary.chi-yu.bridge-mark-three-unheld",
+      "owner": "legendary.chi-yu",
+      "initial": false,
+      "group": "chi-yu-bridge-mark-three"
+    },
+    {
+      "id": "legendary.chi-yu.beads-recovered",
+      "owner": "legendary.chi-yu",
+      "initial": false
+    },
+    {
+      "id": "legendary.chi-yu.outer-seal-open",
+      "owner": "legendary.chi-yu",
+      "initial": false
+    },
+    {
+      "id": "legendary.chi-yu.jade-swim",
+      "owner": "legendary.chi-yu",
+      "initial": false
+    },
+    {
+      "id": "legendary.chi-yu.firescourge-shrine-open",
+      "owner": "legendary.chi-yu",
+      "initial": false
+    },
+    {
+      "id": "legendary.chi-yu.springs-return",
+      "owner": "legendary.chi-yu",
+      "initial": false
     }
   ]
 }

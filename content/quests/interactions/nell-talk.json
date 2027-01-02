@@ -5,5 +5,13 @@
     "castId": "nell"
   },
   "event": "interact",
-  "scriptId": "nell-talk-script"
+  "scriptId": "nell-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.chi-yu"
+    },
+    {
+      "setFlag": "world.chi-yu.collector-heard"
+    }
+  ]
 }
