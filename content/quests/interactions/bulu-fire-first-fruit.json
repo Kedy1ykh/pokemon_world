@@ -1,0 +1,19 @@
+{
+  "id": "bulu-fire-first-fruit",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-fire-first-fruit",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-bulu",
+    "status": "active",
+    "beatId": "festival-kindling"
+  },
+  "handlerId": "legendary.tapu-bulu.festival-kindling",
+  "scriptId": "bulu-fire-first-fruit-script"
+}

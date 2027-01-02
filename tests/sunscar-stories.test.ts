@@ -626,6 +626,7 @@ describe("The Star-Roof's Broken Chart (Request)", () => {
     let state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       'mythical.jirachi': { status: 'active', beatId: 'star-that-returns' },
+      'legendary.cosmog': { status: 'active', beatId: 'fallen-stars-cry' },
       [REQUEST]: { status: 'active', beatId: 'recover-star-glass' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();

@@ -1,0 +1,19 @@
+{
+  "id": "cosmoem-tithe-third",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmoem-tithe-third",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmoem",
+    "status": "active",
+    "beatId": "starlight-tithe"
+  },
+  "handlerId": "legendary.cosmoem.starlight-tithe",
+  "scriptId": "cosmoem-tithe-third-script"
+}

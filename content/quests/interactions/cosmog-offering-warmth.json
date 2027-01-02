@@ -1,0 +1,19 @@
+{
+  "id": "cosmog-offering-warmth",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-offering-warmth",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmog",
+    "status": "active",
+    "beatId": "cradle-calm"
+  },
+  "handlerId": "legendary.cosmog.cradle-calm",
+  "scriptId": "cosmog-offering-warmth-script"
+}

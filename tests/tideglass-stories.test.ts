@@ -226,6 +226,7 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'gather-offerings' },
+      'legendary.tapu-fini': { status: 'active', beatId: 'shrouded-shrine' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(
@@ -246,6 +247,18 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.tapu-fini',
+        category: 'legendary-mythical',
+        title: 'The Shrouded Shrine',
+        status: 'active',
+        beatId: 'shrouded-shrine',
+        objectives: [
+          expect.objectContaining({ id: 'hear-shrine-keeper', done: true }),
+          expect.objectContaining({ id: 'read-mist-and-lantern', done: false }),
         ],
       }),
     ]);
@@ -336,6 +349,7 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = relit.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'restore-offerings' },
+      'legendary.tapu-fini': { status: 'active', beatId: 'shrouded-shrine' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -838,6 +852,8 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -871,6 +887,8 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.solgaleo',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
       'legendary.terrakion',

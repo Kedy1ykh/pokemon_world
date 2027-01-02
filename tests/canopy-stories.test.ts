@@ -284,6 +284,7 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
@@ -311,6 +312,18 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
           expect.objectContaining({ id: 'read-the-outer-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.tapu-bulu',
+        category: 'legendary-mythical',
+        title: 'The Barren Terraces',
+        status: 'active',
+        beatId: 'barren-terraces',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({ id: 'read-cold-courts', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -400,6 +413,7 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).toEqual(
@@ -438,6 +452,7 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).not.toContain('side.planters-promise.promise-read');
@@ -972,6 +987,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -1005,6 +1022,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.solgaleo',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
       'legendary.terrakion',

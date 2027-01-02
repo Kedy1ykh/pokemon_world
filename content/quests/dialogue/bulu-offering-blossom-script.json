@@ -1,0 +1,30 @@
+{
+  "id": "bulu-offering-blossom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.offering-blossom-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The blossom settles into the second niche. A second terrace wakes, and the stone's hum deepens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The blessing-stone will not take the blossom before the first-fruit."
+        }
+      ]
+    }
+  ]
+}

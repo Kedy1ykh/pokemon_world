@@ -1,0 +1,13 @@
+{
+  "id": "cosmoem-cocoon-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-cocoon sits heavy in the crater, cool to the touch and slow as a sleeping heart. It is starving for starlight."
+        }
+      ]
+    }
+  ]
+}

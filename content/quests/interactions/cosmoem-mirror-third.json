@@ -1,0 +1,19 @@
+{
+  "id": "cosmoem-mirror-third",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmoem-mirror-third",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmoem",
+    "status": "active",
+    "beatId": "three-star-mirrors"
+  },
+  "handlerId": "legendary.cosmoem.star-mirrors",
+  "scriptId": "cosmoem-mirror-third-script"
+}

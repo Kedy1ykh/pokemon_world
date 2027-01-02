@@ -17,6 +17,12 @@
       "setFlag": "world.cobalion.grove-keeper-heard"
     },
     {
+      "discoverQuest": "legendary.tapu-bulu"
+    },
+    {
+      "setFlag": "world.tapu-bulu.orchard-keeper-heard"
+    },
+    {
       "discoverQuest": "mythical.zarude"
     },
     {

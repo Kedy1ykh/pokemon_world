@@ -10304,6 +10304,495 @@
           "width": 16,
           "x": 480,
           "y": 192
+        },
+        {
+          "height": 16,
+          "name": "starfall-sinkhole-nebula-cradle-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "starfall-sinkhole-nebula-cradle"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "nebula-cradle-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Nebula Cradle"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cosmog.nebula-cradle-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 208,
+          "id": 126
+        },
+        {
+          "height": 16,
+          "name": "starfall-sinkhole-nebula-cradle-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "starfall-sinkhole-nebula-cradle-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 208,
+          "id": 127
+        },
+        {
+          "height": 16,
+          "name": "cosmog-fallen-star",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The fallen star"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-fallen-star-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 256,
+          "id": 128
+        },
+        {
+          "height": 16,
+          "name": "cosmog-wormhole",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The wormhole shimmer"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-wormhole-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 256,
+          "id": 129
+        },
+        {
+          "height": 16,
+          "name": "cosmog-star-sign-light",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-sign: light"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-star-sign-light"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 272,
+          "id": 130
+        },
+        {
+          "height": 16,
+          "name": "cosmog-star-sign-warmth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-sign: warmth"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-star-sign-warmth"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 272,
+          "id": 131
+        },
+        {
+          "height": 16,
+          "name": "cosmog-star-sign-stillness",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-sign: stillness"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-star-sign-stillness"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 272,
+          "id": 132
+        },
+        {
+          "height": 16,
+          "name": "cosmog-offering-light",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Calm-offering: star-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-offering-light"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 272,
+          "id": 133
+        },
+        {
+          "height": 16,
+          "name": "cosmog-offering-warmth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Calm-offering: warm stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-offering-warmth"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 272,
+          "id": 134
+        },
+        {
+          "height": 16,
+          "name": "cosmog-offering-stillness",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Calm-offering: still-water bowl"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-offering-stillness"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 272,
+          "id": 135
+        },
+        {
+          "height": 16,
+          "name": "cosmog-lamp-light",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Basin lamp: light"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-lamp-light"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 352,
+          "id": 136
+        },
+        {
+          "height": 16,
+          "name": "cosmog-lamp-warmth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Basin lamp: warmth"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-lamp-warmth"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 352,
+          "id": 137
+        },
+        {
+          "height": 16,
+          "name": "cosmog-lamp-stillness",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Basin lamp: stillness"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmog-lamp-stillness"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 352,
+          "id": 138
         }
       ],
       "opacity": 1,

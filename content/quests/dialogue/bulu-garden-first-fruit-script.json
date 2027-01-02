@@ -1,0 +1,30 @@
+{
+  "id": "bulu-garden-first-fruit-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.seed-first-fruit-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the first-fruit seed from the garden and turn its kindling-mark in the light. It reads first."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The garden's kindling-mark lies out of turn. The first-fruit seed must be read first."
+        }
+      ]
+    }
+  ]
+}

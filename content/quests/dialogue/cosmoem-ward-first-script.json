@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-ward-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.ward-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first meteor-ward on the field's path. A streak of fire turns aside above the crater."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The path flares as the ward fails. The meteor-wards follow the constellation order: first first."
+        }
+      ]
+    }
+  ]
+}

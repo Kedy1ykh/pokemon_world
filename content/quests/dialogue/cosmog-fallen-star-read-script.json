@@ -1,0 +1,17 @@
+{
+  "id": "cosmog-fallen-star-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fallen star lies at the sinkhole's edge, its light guttering like a lamp in wind. The oasis water below flickers with every pulse."
+        },
+        {
+          "kind": "line",
+          "text": "The star is crying: a thin ring of light shivers above the water where a wormhole has opened."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-offering-stillness-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmog.offering-stillness-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the still-water bowl in the last ring. The wormhole closes, and the Cosmog settles into the Nebula Cradle."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wormhole flares. The still-water bowl waits for the star-lamp and the warm stone."
+        }
+      ]
+    }
+  ]
+}

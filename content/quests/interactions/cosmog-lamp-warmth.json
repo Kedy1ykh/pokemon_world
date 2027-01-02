@@ -1,0 +1,19 @@
+{
+  "id": "cosmog-lamp-warmth",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-lamp-warmth",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmog",
+    "status": "active",
+    "beatId": "oasis-lamps"
+  },
+  "handlerId": "legendary.cosmog.oasis-lamps",
+  "scriptId": "cosmog-lamp-warmth-script"
+}
