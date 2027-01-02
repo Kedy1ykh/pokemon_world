@@ -78,6 +78,7 @@
             "sleep-powder",
             "confusion",
             "gust",
+            "morning-sun",
             "absorb",
             "twineedle",
             "rage"
@@ -115,7 +116,9 @@
           "level": 14,
           "moves": [
             "absorb",
-            "gust"
+            "gust",
+            "stun-spore",
+            "morning-sun"
           ],
           "natureId": "modest",
           "speciesId": "beautifly"
@@ -128,7 +131,8 @@
           "moves": [
             "rage",
             "fury-attack",
-            "twineedle"
+            "twineedle",
+            "focus-energy"
           ],
           "natureId": "jolly",
           "speciesId": "beedrill"
@@ -241,6 +245,7 @@
             "icicle-crash",
             "ice-punch",
             "confuse-ray",
+            "earthquake",
             "ice-shard",
             "ancient-power"
           ]
@@ -304,6 +309,8 @@
           "heldItemId": "leftovers",
           "level": 36,
           "moves": [
+            "ice-beam",
+            "surf",
             "confuse-ray",
             "ice-shard"
           ],
@@ -316,6 +323,7 @@
           "heldItemId": "life-orb",
           "level": 36,
           "moves": [
+            "earthquake",
             "ice-shard",
             "ancient-power",
             "mist"
@@ -336,6 +344,7 @@
             "calm-mind",
             "psychic",
             "recover",
+            "stealth-rock",
             "gyro-ball",
             "heavy-slam",
             "air-slash",
@@ -358,7 +367,12 @@
           "formKey": "alakazam",
           "heldItemId": "life-orb",
           "level": 58,
-          "moves": ["psychic", "calm-mind"],
+          "moves": [
+            "psychic",
+            "calm-mind",
+            "shadow-ball",
+            "energy-ball"
+          ],
           "natureId": "timid",
           "speciesId": "alakazam"
         },
@@ -367,7 +381,12 @@
           "formKey": "reuniclus",
           "heldItemId": "leftovers",
           "level": 58,
-          "moves": ["psychic", "recover"],
+          "moves": [
+            "psychic",
+            "focus-blast",
+            "shadow-ball",
+            "recover"
+          ],
           "natureId": "modest",
           "speciesId": "reuniclus"
         },
@@ -376,7 +395,12 @@
           "formKey": "bronzong",
           "heldItemId": "leftovers",
           "level": 58,
-          "moves": ["gyro-ball", "heavy-slam"],
+          "moves": [
+            "gyro-ball",
+            "heavy-slam",
+            "psychic",
+            "stealth-rock"
+          ],
           "natureId": "relaxed",
           "speciesId": "bronzong"
         },
@@ -385,7 +409,12 @@
           "formKey": "sigilyph",
           "heldItemId": "twisted-spoon",
           "level": 58,
-          "moves": ["air-slash", "psychic"],
+          "moves": [
+            "air-slash",
+            "psychic",
+            "shadow-ball",
+            "calm-mind"
+          ],
           "natureId": "timid",
           "speciesId": "sigilyph"
         },
@@ -394,7 +423,12 @@
           "formKey": "gardevoir",
           "heldItemId": "twisted-spoon",
           "level": 58,
-          "moves": ["psychic", "moonblast", "calm-mind"],
+          "moves": [
+            "psychic",
+            "moonblast",
+            "calm-mind",
+            "thunderbolt"
+          ],
           "natureId": "timid",
           "speciesId": "gardevoir"
         }
@@ -407,7 +441,23 @@
         "plan": {
           "lookahead": true,
           "openingMoveId": "water-pulse",
-          "preferredMoveIds": ["water-pulse", "aqua-ring", "wide-guard", "minimize", "fell-stinger", "aqua-jet", "bind", "bite", "rapid-spin", "tackle", "water-gun", "harden", "growl", "pound", "play-nice"]
+          "preferredMoveIds": [
+            "water-pulse",
+            "aqua-ring",
+            "wide-guard",
+            "minimize",
+            "fell-stinger",
+            "aqua-jet",
+            "bind",
+            "bite",
+            "rapid-spin",
+            "tackle",
+            "water-gun",
+            "harden",
+            "growl",
+            "pound",
+            "play-nice"
+          ]
         },
         "tier": "boss"
       },
@@ -425,7 +475,12 @@
           "formKey": "drizzile",
           "heldItemId": "mystic-water",
           "level": 18,
-          "moves": ["water-pulse", "bind", "growl", "pound"],
+          "moves": [
+            "water-pulse",
+            "bind",
+            "growl",
+            "pound"
+          ],
           "natureId": "modest",
           "speciesId": "drizzile"
         },
@@ -434,7 +489,12 @@
           "formKey": "qwilfish",
           "heldItemId": "black-sludge",
           "level": 18,
-          "moves": ["water-gun", "minimize", "fell-stinger", "harden"],
+          "moves": [
+            "water-gun",
+            "minimize",
+            "fell-stinger",
+            "harden"
+          ],
           "natureId": "adamant",
           "speciesId": "qwilfish"
         },
@@ -443,7 +503,12 @@
           "formKey": "alomomola",
           "heldItemId": "leftovers",
           "level": 18,
-          "moves": ["wide-guard", "aqua-jet", "aqua-ring", "play-nice"],
+          "moves": [
+            "wide-guard",
+            "aqua-jet",
+            "aqua-ring",
+            "play-nice"
+          ],
           "natureId": "bold",
           "speciesId": "alomomola"
         },
@@ -452,7 +517,12 @@
           "formKey": "wartortle",
           "heldItemId": "mystic-water",
           "level": 18,
-          "moves": ["water-pulse", "bite", "rapid-spin", "tackle"],
+          "moves": [
+            "water-pulse",
+            "bite",
+            "rapid-spin",
+            "tackle"
+          ],
           "natureId": "modest",
           "speciesId": "wartortle"
         }
@@ -497,7 +567,12 @@
           "formKey": "magby",
           "heldItemId": "eviolite",
           "level": 28,
-          "moves": ["fire-punch", "flame-wheel", "confuse-ray", "scary-face"],
+          "moves": [
+            "fire-punch",
+            "flame-wheel",
+            "confuse-ray",
+            "scary-face"
+          ],
           "natureId": "adamant",
           "speciesId": "magby"
         },
@@ -506,7 +581,12 @@
           "formKey": "torkoal",
           "heldItemId": "heat-rock",
           "level": 28,
-          "moves": ["lava-plume", "flame-wheel", "protect", "clear-smog"],
+          "moves": [
+            "lava-plume",
+            "flame-wheel",
+            "protect",
+            "clear-smog"
+          ],
           "natureId": "bold",
           "speciesId": "torkoal"
         },
@@ -515,7 +595,12 @@
           "formKey": "growlithe-hisui",
           "heldItemId": "eviolite",
           "level": 28,
-          "moves": ["fire-fang", "flame-wheel", "bite", "retaliate"],
+          "moves": [
+            "fire-fang",
+            "flame-wheel",
+            "bite",
+            "retaliate"
+          ],
           "natureId": "adamant",
           "speciesId": "growlithe"
         },
@@ -524,7 +609,12 @@
           "formKey": "ceruledge",
           "heldItemId": "charcoal",
           "level": 28,
-          "moves": ["incinerate", "flame-charge", "night-shade", "will-o-wisp"],
+          "moves": [
+            "incinerate",
+            "flame-charge",
+            "night-shade",
+            "will-o-wisp"
+          ],
           "natureId": "adamant",
           "speciesId": "ceruledge"
         }
@@ -565,7 +655,12 @@
           "formKey": "luxio",
           "heldItemId": "magnet",
           "level": 22,
-          "moves": ["spark", "bite", "charge", "leer"],
+          "moves": [
+            "spark",
+            "bite",
+            "charge",
+            "leer"
+          ],
           "natureId": "adamant",
           "speciesId": "luxio"
         },
@@ -574,7 +669,12 @@
           "formKey": "magnemite",
           "heldItemId": "eviolite",
           "level": 22,
-          "moves": ["spark", "gyro-ball", "electro-ball", "thunder-wave"],
+          "moves": [
+            "spark",
+            "gyro-ball",
+            "electro-ball",
+            "thunder-wave"
+          ],
           "natureId": "modest",
           "speciesId": "magnemite"
         },
@@ -583,7 +683,12 @@
           "formKey": "togedemaru",
           "heldItemId": "rocky-helmet",
           "level": 22,
-          "moves": ["thunder-shock", "fell-stinger", "charge", "defense-curl"],
+          "moves": [
+            "thunder-shock",
+            "fell-stinger",
+            "charge",
+            "defense-curl"
+          ],
           "natureId": "adamant",
           "speciesId": "togedemaru"
         },
@@ -592,7 +697,12 @@
           "formKey": "raichu",
           "heldItemId": "life-orb",
           "level": 22,
-          "moves": ["thunderbolt", "agility", "charm", "discharge"],
+          "moves": [
+            "thunderbolt",
+            "agility",
+            "charm",
+            "discharge"
+          ],
           "natureId": "timid",
           "speciesId": "raichu"
         }

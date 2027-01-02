@@ -31,8 +31,12 @@ import {
   type FamilyRecords,
   type RawRecord,
 } from './familyRecords';
-import { knownLearnsetMove, targetMatchesSite } from './gyms';
-import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
+import { targetMatchesSite } from './gyms';
+import {
+  isOrdinarySpecies,
+  knownLearnsetMove,
+  legalAtLevel,
+} from './rosterLegality';
 
 const RIVALS_DESIGN_FILE = 'design/rival-battles.json';
 
@@ -442,8 +446,8 @@ function validateRival(
           validationIssue(
             'RIVAL-MOVE-ILLEGAL',
             `${location}.moves[${moveIndex}]`,
-            `Move "${moveId}" is not a level-up move at or below level ${partner.level} for form "${partner.formKey}".`,
-            'a level-up move at or below the member level',
+            `Move "${moveId}" is not in the latest-generation learnset for form "${partner.formKey}".`,
+            'a move in the latest-generation learnset',
             moveId,
           ),
         );

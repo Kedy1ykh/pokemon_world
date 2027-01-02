@@ -1047,6 +1047,7 @@ describe('Ciel gym content', () => {
             'calm-mind',
             'psychic',
             'recover',
+            'stealth-rock',
             'gyro-ball',
             'heavy-slam',
             'air-slash',
@@ -1055,15 +1056,6 @@ describe('Ciel gym content', () => {
         },
       },
     });
-    // Source conflict: research/17-gym-teams.csv lists machine moves
-    // (Alakazam's Shadow Ball and Energy Ball, Reuniclus's Focus Blast and
-    // Shadow Ball, Bronzong's Psychic and Stealth Rock, Sigilyph's Shadow Ball
-    // and Calm Mind, Gardevoir's Thunderbolt) at top level 58. The production
-    // gym validator requires every gym move to be a level-up move at or below
-    // the member's level, so those entries are omitted rather than changing the
-    // level or relaxing the rule; all five accepted species, forms, abilities,
-    // natures, held items, and top level 58 are kept. See
-    // docs/m3-ciel-team-deviation.md.
     expect(gym.roster).toEqual([
       {
         speciesId: 'alakazam',
@@ -1072,7 +1064,7 @@ describe('Ciel gym content', () => {
         abilityId: 'magic-guard',
         natureId: 'timid',
         heldItemId: 'life-orb',
-        moves: ['psychic', 'calm-mind'],
+        moves: ['psychic', 'calm-mind', 'shadow-ball', 'energy-ball'],
       },
       {
         speciesId: 'reuniclus',
@@ -1081,7 +1073,7 @@ describe('Ciel gym content', () => {
         abilityId: 'magic-guard',
         natureId: 'modest',
         heldItemId: 'leftovers',
-        moves: ['psychic', 'recover'],
+        moves: ['psychic', 'focus-blast', 'shadow-ball', 'recover'],
       },
       {
         speciesId: 'bronzong',
@@ -1090,7 +1082,7 @@ describe('Ciel gym content', () => {
         abilityId: 'levitate',
         natureId: 'relaxed',
         heldItemId: 'leftovers',
-        moves: ['gyro-ball', 'heavy-slam'],
+        moves: ['gyro-ball', 'heavy-slam', 'psychic', 'stealth-rock'],
       },
       {
         speciesId: 'sigilyph',
@@ -1099,7 +1091,7 @@ describe('Ciel gym content', () => {
         abilityId: 'magic-guard',
         natureId: 'timid',
         heldItemId: 'twisted-spoon',
-        moves: ['air-slash', 'psychic'],
+        moves: ['air-slash', 'psychic', 'shadow-ball', 'calm-mind'],
       },
       {
         speciesId: 'gardevoir',
@@ -1108,7 +1100,7 @@ describe('Ciel gym content', () => {
         abilityId: 'trace',
         natureId: 'timid',
         heldItemId: 'twisted-spoon',
-        moves: ['psychic', 'moonblast', 'calm-mind'],
+        moves: ['psychic', 'moonblast', 'calm-mind', 'thunderbolt'],
       },
     ]);
     const highestLevel = Math.max(...gym.roster.map((member) => member.level));

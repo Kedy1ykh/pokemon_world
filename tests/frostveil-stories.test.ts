@@ -461,19 +461,13 @@ describe('Niv gym content', () => {
             'icicle-crash',
             'ice-punch',
             'confuse-ray',
+            'earthquake',
             'ice-shard',
             'ancient-power',
           ],
         },
       },
     });
-    // Source conflict: research/17-gym-teams.csv lists Lapras's Ice Beam
-    // (level 45) and Surf (not a level-up move) and Mamoswine's Earthquake
-    // (level 51) at top level 36. The production gym validator requires every
-    // gym move to be a level-up move at or below the member's level, so those
-    // three entries are omitted rather than changing the level or relaxing
-    // the rule; all five accepted species, abilities, natures, held items,
-    // and top level 36 are kept. See docs/m3-niv-team-deviation.md.
     expect(gym.roster).toEqual([
       {
         speciesId: 'ninetales',
@@ -509,7 +503,7 @@ describe('Niv gym content', () => {
         abilityId: 'water-absorb',
         natureId: 'modest',
         heldItemId: 'leftovers',
-        moves: ['confuse-ray', 'ice-shard'],
+        moves: ['ice-beam', 'surf', 'confuse-ray', 'ice-shard'],
       },
       {
         speciesId: 'mamoswine',
@@ -518,7 +512,7 @@ describe('Niv gym content', () => {
         abilityId: 'thick-fat',
         natureId: 'adamant',
         heldItemId: 'life-orb',
-        moves: ['ice-shard', 'ancient-power', 'mist'],
+        moves: ['earthquake', 'ice-shard', 'ancient-power', 'mist'],
       },
     ]);
     const highestLevel = Math.max(...gym.roster.map((member) => member.level));

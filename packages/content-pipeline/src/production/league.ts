@@ -33,7 +33,11 @@ import {
   type RawRecord,
 } from './familyRecords';
 import { targetMatchesSite } from './gyms';
-import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
+import {
+  isOrdinarySpecies,
+  knownLearnsetMove,
+  legalAtLevel,
+} from './rosterLegality';
 
 const LEAGUE_DESIGN_FILE = 'design/league.json';
 
@@ -82,11 +86,11 @@ function readLeagueDesignFile(
 }
 
 /**
- * Whether a League member may know a move. The accepted #40 review rule
- * (#17's `legal_moves()`) accepts every latest-generation learnset method —
- * level-up, machine, tutor, egg — without level-gating, so a Champion-level
- * roster may carry its accepted TM moves. Moves absent from the form's
- * canonical learnset fail.
+ * Whether a League member may know a move. Kept as a named alias for the
+ * shared accepted-rule validator: every latest-generation learnset method
+ * (level-up, machine, tutor, egg) is allowed without level-gating, so a
+ * Champion-level roster may carry its accepted TM moves. Moves absent from the
+ * form's canonical learnset fail.
  */
 export function knownLeagueLearnsetMove(
   forms: Record<string, RawRecord>,
@@ -94,29 +98,7 @@ export function knownLeagueLearnsetMove(
   member: LeagueRecord['roster'][number],
   moveId: string,
 ): boolean {
-  const form = forms[member.formKey];
-  if (form === undefined) return false;
-  const learnsetId =
-    typeof form['learnsetId'] === 'string' ? form['learnsetId'] : member.formKey;
-  const learnset = learnsets[learnsetId];
-  if (learnset === undefined) return false;
-  const entries = Array.isArray(learnset['entries'])
-    ? (learnset['entries'] as unknown[])
-    : [];
-  for (const rawEntry of entries) {
-    const entry = asRecord(rawEntry);
-    if (entry === null || entry['moveId'] !== moveId) continue;
-    const methods = asRecord(entry['methods']);
-    if (methods === null) continue;
-    if (
-      Object.values(methods).some(
-        (value) => value === true || typeof value === 'number',
-      )
-    ) {
-      return true;
-    }
-  }
-  return false;
+  return knownLearnsetMove(forms, learnsets, member, moveId);
 }
 
 function gymSpeciesOwners(

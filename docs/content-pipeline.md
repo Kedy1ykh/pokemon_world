@@ -171,10 +171,12 @@ items, Boss plan moves, no repeated species within a team, and no species
 shared with a gym or another League team. The `field-lead` record carries no
 gauntlet order: the validator requires the accepted six members at levels
 46–48 with the level-48 ace last, a core-cast entry, and exactly one
-`world.field-lead` interaction at the site. League moves are accepted when they
-appear in the form's latest canonical learnset by any admitted method
-(level-up, machine, tutor, egg), matching the accepted #17 roster rule; the gym
-and rival families keep their level-up rule.
+`world.field-lead` interaction at the site. Gym, rival, League, and field-lead
+moves are accepted when they appear in the form's latest canonical learnset by
+any admitted method (level-up, machine, tutor, egg), matching the accepted #17
+roster rule; moves absent from that learnset fail. Ordinary trainers are
+unaffected: they author no moves and derive their level-up movesets at battle
+time.
 
 `world.league` interactions bind a Keeper/Champion NPC, and the controller
 starts the fixed Boss battle only with all eight badges and after every earlier
