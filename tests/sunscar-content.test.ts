@@ -437,9 +437,14 @@ describe('Sunscar maps, sites, and internal links', () => {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
         expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
-        // M3-48 gates the Red Vault confrontation-room entrance on its quest's
-        // open flag; every other Sunscar transition stays ungated.
-        if (object.visibleWhenFlag?.startsWith('legendary.') === true) continue;
+        // M3-48 and later quest batches gate confrontation-room entrances on
+        // their quest's open flag; every other Sunscar transition stays ungated.
+        if (
+          object.visibleWhenFlag?.startsWith('legendary.') === true ||
+          object.visibleWhenFlag?.startsWith('mythical.') === true
+        ) {
+          continue;
+        }
         expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
         if (object.target.zoneId === 'sunscar') continue;
         externalTransitions.push({

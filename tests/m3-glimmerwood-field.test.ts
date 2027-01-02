@@ -575,9 +575,12 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       for (const object of record.objects) {
         if (object.kind === 'transition') {
           expect(object.hiddenWhenFlag, `${id}.${object.id}`).toBeUndefined();
-          // M3-48 allows a Legendary/Mythical quest-gated confrontation-room
-          // entrance; the zone's own transitions stay ungated.
-          if (object.visibleWhenFlag?.startsWith('legendary.') !== true) {
+          // M3-48 and later quest batches gate confrontation-room entrances on
+          // their quest's open flag; the zone's own transitions stay ungated.
+          const questGated =
+            object.visibleWhenFlag?.startsWith('legendary.') === true ||
+            object.visibleWhenFlag?.startsWith('mythical.') === true;
+          if (!questGated) {
             expect(object.visibleWhenFlag, `${id}.${object.id}`).toBeUndefined();
           }
         }

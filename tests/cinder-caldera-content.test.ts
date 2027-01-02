@@ -371,7 +371,10 @@ describe('Cinder Caldera maps and sites', () => {
         if (object.kind === 'transition') {
           // M3-48 allows a Legendary/Mythical quest-gated confrontation-room
           // entrance; the zone's lairs themselves stay free of ability gates.
-          if (object.visibleWhenFlag?.startsWith('legendary.') !== true) {
+          const questGated =
+            object.visibleWhenFlag?.startsWith('legendary.') === true ||
+            object.visibleWhenFlag?.startsWith('mythical.') === true;
+          if (!questGated) {
             expect(object.visibleWhenFlag, object.id).toBeUndefined();
           }
         }
