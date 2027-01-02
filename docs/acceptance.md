@@ -69,7 +69,7 @@ contract without a browser.
 
 The acceptance build also exposes the browser scenario driver as
 `window.__POKEWORLD_ACCEPTANCE_PILOT__`. It receives the app's already-loaded
-content and the bridge, and drives the shared slice plan only through the
+content and the bridge, and drives the shared acquisition plan only through the
 bridge's semantic commands and production save path; it has no general state
 setter and is absent from the release build, like the bridge.
 
@@ -97,9 +97,11 @@ is written through the production save service. No save field is added.
   `save-integrity`);
 - `contentVersion`, `contentFormatVersion`, `saveSchemaVersion`, and
   `manifestVersion`;
-- `plan`, the content-derived canonical acquisition plan shared by the
-  headless and browser pilots. Its starter is the first of the six candidates
-  rolled from the manifest's `bootstrap` seed, so the pilot can execute it;
+- `plan`, the content-derived canonical full-corpus acquisition plan shared
+  by the headless and browser pilots. It covers all 1,025 species, all 99
+  persistent form flags, and all 94 Legendary/Mythical quests. Its starter is
+  the first of the six candidates rolled from the manifest's `bootstrap`
+  seed, so the pilot can execute it;
 - `planHash`, the canonical hash of that plan. Both are recorded together and
   must match; `validateAcceptanceManifest` accepts `requirePlanHash: true`
   for the planner's blocking gate.
@@ -108,10 +110,12 @@ The manifest is not baked into the production build. Its content version is
 pinned; a content change that changes the plan updates the manifest as a
 reviewable change. `validateAcceptanceManifest` reports
 `ACCEPTANCE-MANIFEST-SCHEMA`, `ACCEPTANCE-MANIFEST-VERSION`, and
-`ACCEPTANCE-MANIFEST-PLAN` issues. `pnpm validate:m2-gate` derives the same
-plan from content and fails with `ACQUISITION-PLAN-*` when the plan is absent,
-unobtainable, or differs from the manifest. `pnpm acquisition:plan` prints the
-content-derived plan and hash.
+`ACCEPTANCE-MANIFEST-PLAN` issues. `pnpm validate:m3-gate` derives the
+full-corpus plan from content and fails with `ACQUISITION-PLAN-*` when the
+plan is absent, unobtainable, or differs from the manifest.
+`pnpm validate:m2-gate` keeps the retained M2 contract and compares the
+frozen slice plan with the `design/m2-gate.json` pin. `pnpm acquisition:plan`
+prints the current full-corpus plan and hash.
 
 ## Save fault injection
 
@@ -128,24 +132,25 @@ release scan.
 `deriveUniqueSlotMatrix(content, scope)` in
 `packages/core/src/acceptance/unique-slot-matrix.ts` derives the U1–U21 matrix
 from the admitted unique species, forms, evolution routes, per-save
-alternatives, and unique quests, using the same content-derived slice scope as
+alternatives, and unique quests, using the same content-derived full scope as
 the acquisition plan. Each row reports its applicable `subjectIds` and, when
 the row cannot run inside the current scope, a `pendingContentIds` list naming
 the missing species, forms, quests, evolution-route nodes, or empty content
 family. The report also carries the sorted union of pending content ids and
 the pending row ids.
 
-On the M2 slice the initial ledger, save-row, capture, encounter, fast-travel,
+At the full 1,025-species / 99-flag / 94-quest scope all 21 rows are green
+with an empty content-derived `pending-content` set: the initial ledger,
+save-row, capture, gift/choice, evolution, encounter, fast-travel,
 export/import, recovery, multi-slot, release, rollback, duplicate-rejection,
-and wild-spawn rows are green. U3/U4/U5/U10/U16/U17/U18/U19 are reported
-`pending-content` with their missing ids because the slice has no gift/choice
-unique quest, no unique evolution route, no multi-form unique species, no
-per-save form alternative, and only the Diancie unique quest. The full
-94-species/all-quest matrix stays at M3. `tests/unique-slot-matrix.test.ts`
-executes every slice-applicable row with a forced save/load boundary, covers
-every pending row's mechanics with content fixtures (including the production
-`pokemon.release` path, forms, evolution chains, and quests), and generates
-legal operation sequences with fast-check.
+form-change, quest-after-evolution, per-save-alternative, evolution-chain,
+and wild-spawn rows all have applicable content. The confrontation and
+fast-travel rows apply to the 93 capture quests that author a battle node;
+gift, choice, and evolution routes are covered by the gift/choice, evolution,
+and quest-after-evolution rows. `tests/unique-slot-matrix.test.ts` executes
+every row at full scope with a forced save/load boundary, keeps the
+fixture-only mechanics for the rows that need them, and generates legal
+operation sequences with fast-check.
 
 ## Save-integrity matrix
 
@@ -153,24 +158,22 @@ legal operation sequences with fast-check.
 `packages/core/src/acceptance/save-integrity-matrix.ts` derives the S1–S16
 matrix from the save content facts, save-schema version, migration steps,
 immutable fixture versions, and accepted autosave triggers, using the same
-content-derived slice scope as the acquisition plan. Each row reports its
+content-derived full scope as the acquisition plan. Each row reports its
 layers, pass criteria, and executable subcases; each subcase reports its
 applicable subject ids and, when the current scope cannot run it, the exact
 `pendingContentIds`. A row remains green while at least one subcase applies
 and is `pending-content` only when none can run.
 
-The derivation marks all 16 rows green on the M2 slice: every row has at least
-one applicable subcase. Two content-dependent subcases are `pending-content`:
-S13's completion autosave needs the 953 species outside the slice scope, and
-S15's derived battle-form state needs the 19 battle forms outside the slice
-form scope. The full save-integrity matrix stays at M3.
+At the full scope the derivation marks all 16 rows green and every subcase
+executable, including S13's completion autosave (all 1,025 species are in
+scope) and S15's derived battle-form state (all 19 battle forms are in
+scope); the pending-subcase and pending-content sets are empty.
 M2 content has no removed or renamed IDs, so S8 exercises additions and the
 refusal of removed/renamed species; the alias-migration exception does not
 arise.
-`tests/save-integrity-matrix.test.tsx` executes every applicable subcase
-across fake IndexedDB, the acceptance fault-injecting port, the autosave
-scheduler and controller, and the narrow recovery/save UI checks, and covers
-both pending subcases' mechanics with fixtures.
+`tests/save-integrity-matrix.test.tsx` executes every subcase across fake
+IndexedDB, the acceptance fault-injecting port, the autosave scheduler and
+controller, and the narrow recovery/save UI checks.
 
 The S11 save-transfer hooks are also exposed on the acceptance bridge as
 `exportSaveFile` and `importSaveFile` (listed in
@@ -314,11 +317,12 @@ offline/no-request assertions, the browser-context restart requirement, the
 
 ## Gate and CI wiring (M2-29)
 
-`pnpm validate` now defaults to the cumulative M2 gate, which derives the
-slice acquisition plan and checks it (plan and hash) against
-`acceptance/manifest.json`; `pnpm validate:m1-gate` stays pinned to the M1
-configuration. The three acceptance layers are the blocking plan in
-`pnpm validate`, `pnpm acceptance:headless`, and `pnpm acceptance:browser`
+`pnpm validate` remains the cumulative M2 gate, which derives the M2 slice
+acquisition plan and checks it (plan and hash) against the
+`design/m2-gate.json` pin; `pnpm validate:m3-gate` derives the full-corpus
+plan and checks it against `acceptance/manifest.json`; `pnpm validate:m1-gate`
+stays pinned to the M1 configuration. The acceptance layers are the blocking
+plan checks, `pnpm acceptance:headless`, and `pnpm acceptance:browser`
 (Chromium then Firefox). The offline PR workflow (`.github/workflows/ci.yml`)
 runs the M2 gate, the pinned M1 gate, the production smoke, and does not run
 the acceptance lanes. The nightly workflow

@@ -11,7 +11,7 @@ import type {
  *
  * The matrix is acceptance tooling, not a second rules engine. Every row's
  * subjects and its `pending-content` set are derived from the content facts
- * and the acceptance scope (the same slice target set the acquisition planner
+ * and the acceptance scope (the same target set the acquisition planner
  * consumes), so a content change moves rows between green and pending without
  * editing a hand-maintained list of species, forms, quests, or routes.
  */
@@ -43,7 +43,7 @@ export type UniqueSlotMatrixRowId =
 
 export type UniqueSlotMatrixRowStatus = 'green' | 'pending-content';
 
-/** The acceptance scope the U matrix runs inside (M2: the slice). */
+/** The acceptance scope the U matrix runs inside (M3: the full corpus). */
 export interface UniqueSlotMatrixScope {
   readonly speciesIds: readonly string[];
   readonly formKeys: readonly string[];
@@ -293,11 +293,13 @@ export function deriveUniqueSlotMatrix(
   addRow('U4', routeSubjects, inScopeRoutes.length > 0 ? [] : routePending);
   addRow('U5', routeSubjects, inScopeRoutes.length > 0 ? [] : routePending);
 
-  // U6/U7/U9: confrontation, failure, retry, and fast travel/re-entry need a
-  // unique encounter quest in scope.
+  // U6/U7/U9: confrontation, failure, retry, and fast travel/re-entry apply
+  // to the capture quests that author a battle node. Gift, choice, and
+  // evolution routes complete through their own interactions without a
+  // confrontation spawn, so they are U3/U4/U16 subjects instead.
   const encounterPending =
-    content.uniqueQuests.length > 0
-      ? content.uniqueQuests
+    captureQuests.length > 0
+      ? captureQuests
           .filter(
             (quest) =>
               !questIds.has(quest.questId) || !speciesIds.has(quest.speciesId),
@@ -307,8 +309,8 @@ export function deriveUniqueSlotMatrix(
   for (const id of ['U6', 'U7', 'U9'] as const) {
     addRow(
       id,
-      scopeQuests.map((quest) => quest.questId),
-      scopeQuests.length > 0 ? [] : encounterPending,
+      scopeCaptureQuests.map((quest) => quest.questId),
+      scopeCaptureQuests.length > 0 ? [] : encounterPending,
     );
   }
 

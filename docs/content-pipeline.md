@@ -640,21 +640,28 @@ M1/M2/slice failure.
 ## Single-save acquisition plan (M2-24)
 
 `pnpm acquisition:plan` (CLI `acquisition-plan`) derives the deterministic
-single-save plan for the current content scope. The planner lives in
-`@pokeworld/core` (`deriveAcquisitionPlan`) so the content validator and the
-acceptance pilots share one implementation. Its inputs are content facts
-plus the manifest's pinned bootstrap seed: slice coverage supplies the zones,
-wild entries, items, balls, and satisfiable evolution outcomes; the design
-files supply forms, evolutions, quests, per-save limits, and starter
-selection. Nothing in the planner names a species, form, route, item, or
-zone.
+full-corpus single-save plan. The planner lives in `@pokeworld/core`
+(`deriveAcquisitionPlan`) so the content validator and the acceptance pilots
+share one implementation. Its inputs are content facts plus the manifest's
+pinned bootstrap seed: the live content supplies all zones, every primary
+wild entry, every obtainable item, all 23 balls, all 522 admitted evolution
+outcomes, and all 94 Legendary/Mythical quests; the design files supply
+forms, evolutions, quests, per-save limits, and starter selection. Nothing in
+the planner names a species, form, route, item, or zone.
 
 The content pipeline rolls the six offered starters exactly as the acceptance
 bootstrap does (same pool order, nature order, and shared seeded PRNG from
 core), and the plan records the first rolled candidate as the chosen starter.
-The target set is the slice-authored acquisition scope (wild entries and slice
-quest species) plus the chosen starter and its reachable forms/evolutions,
-closed over reachable evolutions and form-change forms. The plan:
+The target set is the complete admitted corpus: every species, every
+persistent variant form, and every Legendary/Mythical quest. Those targets are
+content-derived and required, so a lost route fails the plan instead of
+shrinking the targets. The M2 slice target is still derivable for the pinned
+M2 gate. The full plan's accounting is exactly 1,025 species (the starter plus
+the other 1,024 acquisitions), 99 persistent variant-form flags (one chosen
+branch of each of the four per-save alternatives, never both), and 94
+Legendary/Mythical quests. The six quest-routed species with evolution routes
+resolve their quests against the owned instance when the evolution is the
+chosen route. The plan:
 
 - records the first of the six rolled starters and includes its reachable
   line even when it is outside the slice world content;
@@ -663,7 +670,10 @@ closed over reachable evolutions and form-change forms. The plan:
 - keeps one branch of every per-save form alternative, choosing the declared
   alternative and never the base form;
 - adds extra source instances for branching evolutions through a repeatable
-  wild route (for example Eevee's three evolutions need three Eevee);
+  wild route (for example Eevee's three evolutions need three Eevee) or, for
+  an evolution-only intermediate form, through the evolution chain that
+  produces it (for example a second Dartrix is a second Rowlet evolved into
+  Dartrix);
 - adds a resolve-owned quest step when a unique species is acquired by a route
   other than its quest, and never fills a unique slot twice;
 - orders evolutions, form changes, and quest resolution after their source
@@ -671,17 +681,18 @@ closed over reachable evolutions and form-change forms. The plan:
 - checks consumed item quantities against the named per-save item limits and
   treats form-change items as reusable.
 
-The plan hash is `sha256` over the canonical plan. `pnpm validate:m2-gate`
-derives the plan, fails with `ACQUISITION-PLAN-*` when no valid plan exists,
-and checks that the checked-in `design/m2-gate.json` pin records the same
-plan and hash (the M2 slice acceptance plan it preserves). Passing
-`--acceptance-manifest <path>` makes the gate check that manifest instead,
-which is the negative-fixture seam. The live `acceptance/manifest.json`
-carries the plan itself so the headless and browser pilots consume the
-validated plan directly; M3 updates it as a reviewable change and M3-74 wires
-the full-corpus plan into the M3 gate. The M1 gate also reports plan failures,
-but only the M2/M3 gates check a recorded plan. The full 1,025-species /
-99-flag / 94-quest plan remains the M3 scope; M2 derives the slice plan.
+The plan hash is `sha256` over the canonical plan. `pnpm validate:m3-gate`
+derives the full plan, fails with `ACQUISITION-PLAN-*` when no valid plan
+exists, and checks that `acceptance/manifest.json` records the same plan and
+hash. `pnpm validate:m2-gate` derives the slice plan and checks that the
+checked-in `design/m2-gate.json` pin records the same plan and hash (the M2
+slice acceptance plan it preserves). Passing `--acceptance-manifest <path>`
+makes either gate check that manifest instead, which is the
+negative-fixture seam. The live `acceptance/manifest.json` carries the full
+plan itself so the headless and browser pilots consume the validated plan
+directly. The M1 gate also reports plan failures, but only the M2/M3 gates
+check a recorded plan. The default `pnpm validate` remains the M2 gate until
+the close-out ticket flips it.
 
 Plan issue codes are `ACQUISITION-PLAN-MISSING`,
 `ACQUISITION-PLAN-UNOBTAINABLE`, `ACQUISITION-PLAN-QUEST`,
