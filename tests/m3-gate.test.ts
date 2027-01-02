@@ -36,39 +36,40 @@ describe('M3 content-complete gate', () => {
     );
   });
 
-  it('reports missing M3 content as M3 gaps without failing the retained contracts', () => {
+  it('validates the complete wave 3-4 content corpus without failing the retained contracts', () => {
     const result = runCli('validate', [
       '--content-dir',
       productionContentPath,
       '--m3-gate',
     ]);
-    expect(result.status).toBe(1);
+    expect(result.status).toBe(0);
     const report = JSON.parse(result.stdout);
     expect(report).toMatchObject({
       scope: 'production',
-      ok: false,
+      ok: true,
     });
-    expect(report.issues.length).toBeGreaterThan(0);
     expect(
-      report.issues.every((issue: any) => issue.code === 'M3-GAP'),
-    ).toBe(true);
-    expect(report.issues).toContainEqual(
-      expect.objectContaining({
-        code: 'M3-GAP',
-        location: 'm3.quests.legendaryMythical',
-        expected: 94,
-        actual: 94,
-      }),
-    );
+      report.issues.filter((issue: any) => issue.code === 'M3-GAP'),
+    ).toEqual([]);
     const categoryIds = Object.keys(report.m3Corpus.categories);
     for (const id of [
       'zones',
       'maps.subAreas',
+      'maps.confrontationRooms',
       'lairs',
+      'seamLayers',
+      'waypoints',
       'quests.legendaryMythical',
+      'quests.side',
+      'quests.main',
+      'quests.mainBeats',
+      'quests.miniBosses',
       'cast.supporting',
+      'cast.supportingStates',
+      'cast.battle',
       'trainers.classes',
       'trainers.rosters',
+      'trainers.rosterRows',
       'gyms',
       'league.opponents',
       'rivals.battles',
@@ -77,14 +78,20 @@ describe('M3 content-complete gate', () => {
       'assets.starters',
       'assets.artSlots',
       'assets.audioSlots',
+      'assets.fallbacks',
     ]) {
       expect(categoryIds).toContain(id);
+    }
+    for (const category of Object.values(report.m3Corpus.categories)) {
+      expect((category as { ok: boolean }).ok).toBe(true);
     }
 
     expect(report.m3Corpus).toMatchObject({
       schemaVersion: 1,
       scope: 'm3-corpus',
-      ok: false,
+      ok: true,
+      issues: [],
+      gaps: [],
       counts: {
         families: {
           'field-tasks': 4,
@@ -98,6 +105,16 @@ describe('M3 content-complete gate', () => {
           'zone-appearances': 833,
           zones: 15,
         },
+        zones: 15,
+        wildEntries: 487,
+        zoneAppearances: 833,
+        glasshouseExhibits: 8,
+        fieldTasks: 4,
+        gyms: 8,
+        trainerClasses: 12,
+        trainerRosters: 96,
+        rivalBattles: 5,
+        leagueOpponents: 5,
         maps: { subAreas: 57, confrontationRooms: 94 },
         lairs: 42,
         seamLayers: 3,
@@ -105,38 +122,60 @@ describe('M3 content-complete gate', () => {
         quests: { legendaryMythical: 94, side: 31, main: 1, mainBeats: 6, miniBosses: 3 },
         cast: { supporting: 30, supportingStates: 94, battle: 13 },
         trainers: { rosterRows: 288 },
-        assets: { forms: 1143, starters: 312 },
+        assets: {
+          forms: 1143,
+          starters: 312,
+          artSlots: 8822,
+          audioSlots: 2355,
+        },
       },
       categories: {
+        zones: { expected: 15, actual: 15, ok: true },
+        wildEntries: { expected: 487, actual: 487, ok: true },
+        zoneAppearances: { expected: 833, actual: 833, ok: true },
+        glasshouseExhibits: { expected: 8, actual: 8, ok: true },
+        fieldTasks: { expected: 4, actual: 4, ok: true },
+        gyms: { expected: 8, actual: 8, ok: true },
+        'maps.subAreas': { expected: 57, actual: 57, ok: true },
+        'maps.confrontationRooms': { expected: 94, actual: 94, ok: true },
+        lairs: { expected: 42, actual: 42, ok: true },
+        seamLayers: { expected: 3, actual: 3, ok: true },
+        waypoints: { expected: 60, actual: 60, ok: true },
+        'quests.legendaryMythical': { expected: 94, actual: 94, ok: true },
+        'quests.side': { expected: 31, max: 34, actual: 31, ok: true },
+        'quests.main': { expected: 1, actual: 1, ok: true },
+        'quests.mainBeats': { expected: 6, actual: 6, ok: true },
+        'quests.miniBosses': { expected: 3, actual: 3, ok: true },
+        'cast.supporting': { expected: 30, actual: 30, ok: true },
+        'cast.supportingStates': { expected: 94, actual: 94, ok: true },
+        'cast.battle': { expected: 13, actual: 13, ok: true },
         'trainers.classes': { expected: 12, actual: 12, ok: true },
         'trainers.rosters': { expected: 96, actual: 96, ok: true },
         'trainers.rosterRows': { expected: 288, actual: 288, ok: true },
+        'league.opponents': { expected: 5, actual: 5, ok: true },
+        'rivals.battles': { expected: 5, actual: 5, ok: true },
         'assets.forms': { expected: 1143, actual: 1143, ok: true },
         'assets.starters': { expected: 312, actual: 312, ok: true },
         'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
         'assets.audioSlots': { expected: 2355, actual: 2355, ok: true },
+        'assets.fallbacks': { expected: 0, actual: 0, ok: true },
       },
     });
   });
 
-  it('reports the same M3 corpus through the report-only command deterministically', () => {
+  it('reports the completed M3 corpus through the report-only command deterministically', () => {
     const first = runCli('coverage-m3', ['--content-dir', productionContentPath]);
     const second = runCli('coverage-m3', ['--content-dir', productionContentPath]);
-    expect(first.status).toBe(1);
+    expect(first.status).toBe(0);
     expect(first.stdout).toBe(second.stdout);
     const report = JSON.parse(first.stdout);
     expect(report).toMatchObject({
       schemaVersion: 1,
       scope: 'm3-corpus',
-      ok: false,
+      ok: true,
+      issues: [],
+      gaps: [],
     });
-    // The merged wave-1/2 field zones close the maps, lairs, and waypoint
-    // categories, the merged zone story families close their side-quest gaps,
-    // the arc roles close the remaining supporting-cast gaps, the League
-    // closes the League-opponent and battle-cast gaps, the Seam layers close
-    // their layer count, and Wren's five rival battles close the rival gap.
-    // The Legendary/Mythical corpus and confrontation rooms remain open.
-    expect(report.gaps.length).toBe(2);
   });
 
   it('rejects every pair of gate modes', () => {
@@ -155,6 +194,172 @@ describe('M3 content-complete gate', () => {
       expectIssue(JSON.parse(result.stdout), 'GATE-MODE-CONFLICT', 'cli.gate');
     }
   }, 120_000);
+});
+
+describe('M3 corpus gap detection', () => {
+  const expectations: M3CorpusInput['expectations'] = {
+    schemaVersion: 1,
+    family: 'm3-gate',
+    familyCounts: {
+      zones: 1,
+      'wild-entries': 1,
+      'zone-appearances': 1,
+      'glasshouse-exhibits': 1,
+      'field-tasks': 1,
+      gyms: 1,
+      'trainer-classes': 1,
+      'trainer-rosters': 1,
+      'rival-battles': 1,
+      league: 1,
+    },
+    world: {
+      subAreas: 1,
+      lairs: 1,
+      seamZoneId: 'seam',
+      seamLayers: 1,
+      waypoints: 1,
+    },
+    quests: {
+      legendaryMythical: 1,
+      side: 1,
+      maxSide: 1,
+      standardPerZone: 0,
+      main: 1,
+      mainBeats: 1,
+      miniBosses: 0,
+    },
+    cast: { supporting: 1, supportingStates: 1, battle: 1 },
+    trainers: { rosterRows: 1 },
+    assets: { documentedFallbackIds: [] },
+  };
+
+  const family = (...records: Record<string, unknown>[]): FamilyRecords => ({
+    schemaVersion: 1,
+    records: Object.fromEntries(
+      records.map((record) => [String(record.id), record]),
+    ),
+  });
+
+  const completeFamilies = (): Map<string, FamilyRecords> =>
+    new Map<string, FamilyRecords>([
+      ['zones', family({ id: 'hearthplain' })],
+      ['wild-entries', family({ id: 'wild-1' })],
+      ['zone-appearances', family({ id: 'appearance-1' })],
+      ['glasshouse-exhibits', family({ id: 'exhibit-1' })],
+      ['field-tasks', family({ id: 'task-1' })],
+      ['gyms', family({ id: 'gym-1' })],
+      ['trainer-classes', family({ id: 'class-1' })],
+      ['trainer-rosters', family({ id: 'roster-1', rows: [{}] })],
+      ['league', family({ id: 'hale', category: 'elite-four' })],
+      ['rival-battles', family({ id: 'rival-1' })],
+      [
+        'maps',
+        family(
+          {
+            id: 'map-hearthplain',
+            zoneId: 'hearthplain',
+            subAreaId: 'fields',
+            environment: 'overworld',
+          },
+          {
+            id: 'seam-warp',
+            zoneId: 'seam',
+            subAreaId: 'warp',
+            environment: 'interior',
+          },
+        ),
+      ],
+      ['unique-species', family()],
+      [
+        'world-index',
+        family({
+          id: 'world',
+          sites: [
+            { id: 'lair-1', category: 'lair' },
+            { id: 'waypoint-1', category: 'waypoint' },
+          ],
+        }),
+      ],
+      [
+        'quests',
+        family(
+          { id: 'legendary.deity', kind: 'legendary-mythical' },
+          { id: 'side.example', kind: 'side' },
+          { id: 'main.story', kind: 'main', beats: [{}] },
+        ),
+      ],
+      [
+        'cast',
+        family(
+          { id: 'support-1', kind: 'supporting', scriptId: 'support-script' },
+          { id: 'battle-1', kind: 'battle' },
+        ),
+      ],
+      ['dialogue', family({ id: 'support-script', variants: [{}] })],
+    ]);
+
+  const reportFor = (families: ReadonlyMap<string, FamilyRecords>) =>
+    deriveM3CorpusReport({
+      families,
+      assetCoverage: null,
+      fixedRequiredArtSlots: [],
+      fixedRequiredAudioSlots: [],
+      expectations,
+    });
+
+  it('accepts a complete synthetic corpus', () => {
+    const report = reportFor(completeFamilies());
+    expect(report.ok).toBe(true);
+    expect(report.gaps).toEqual([]);
+    expect(report.issues).toEqual([]);
+  });
+
+  it('reports missing wave 3-4 content as M3 gaps', () => {
+    const families = completeFamilies();
+    families.delete('league');
+    families.delete('rival-battles');
+    families.set(
+      'quests',
+      family(
+        { id: 'side.example', kind: 'side' },
+        { id: 'main.story', kind: 'main', beats: [{}] },
+      ),
+    );
+
+    const report = reportFor(families);
+    expect(report.ok).toBe(false);
+    expect(report.gaps.map((gap) => gap.category).sort()).toEqual([
+      'league.opponents',
+      'quests.legendaryMythical',
+      'rivals.battles',
+    ]);
+    expect(report.issues).toHaveLength(3);
+    expect(
+      report.issues.every((issue) => issue.code === 'M3-GAP'),
+    ).toBe(true);
+    expect(report.issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: 'M3-GAP',
+          location: 'm3.quests.legendaryMythical',
+          expected: 1,
+          actual: 0,
+        }),
+        expect.objectContaining({
+          code: 'M3-GAP',
+          location: 'm3.league.opponents',
+          expected: 1,
+          actual: 0,
+        }),
+        expect.objectContaining({
+          code: 'M3-GAP',
+          location: 'm3.rivals.battles',
+          expected: 1,
+          actual: 0,
+        }),
+      ]),
+    );
+  });
 });
 
 describe('M3 corpus expectations', () => {
