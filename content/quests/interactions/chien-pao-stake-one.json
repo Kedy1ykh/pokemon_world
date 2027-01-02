@@ -1,0 +1,19 @@
+{
+  "id": "chien-pao-stake-one",
+  "target": {
+    "kind": "object",
+    "objectId": "chien-pao-stake-one",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.chien-pao",
+    "status": "active",
+    "beatId": "four-shrine-stakes"
+  },
+  "handlerId": "legendary.chien-pao.hundred-ton-snow-play",
+  "scriptId": "chien-pao-stake-one-script"
+}

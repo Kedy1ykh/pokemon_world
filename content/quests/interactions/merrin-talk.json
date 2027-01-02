@@ -33,6 +33,12 @@
     },
     {
       "setFlag": "world.xerneas.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.orchard-keeper-heard"
     }
   ]
 }

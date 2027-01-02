@@ -1,0 +1,17 @@
+{
+  "id": "ting-lu-fresh-fissure-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fresh fissure splits the ground under the old shafts, widening toward the mine’s heart."
+        },
+        {
+          "kind": "line",
+          "text": "Four old stakes stand along the crack."
+        }
+      ]
+    }
+  ]
+}

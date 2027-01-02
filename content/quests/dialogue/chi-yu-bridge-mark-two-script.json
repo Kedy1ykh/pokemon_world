@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-bridge-mark-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.bridge-mark-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bridge cools under the beads’ light."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cool current slips away; you are returned to the shore."
+        }
+      ]
+    }
+  ]
+}

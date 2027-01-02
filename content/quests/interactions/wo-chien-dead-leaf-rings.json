@@ -1,0 +1,21 @@
+{
+  "id": "wo-chien-dead-leaf-rings",
+  "target": {
+    "kind": "object",
+    "objectId": "wo-chien-dead-leaf-rings",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "wo-chien-dead-leaf-rings-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.dead-leaf-rings-read"
+    }
+  ]
+}

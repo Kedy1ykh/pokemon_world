@@ -1,0 +1,30 @@
+{
+  "id": "chien-pao-slide-path-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chien-pao.slide-path-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chien-pao"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second slide follows the fence and settles in the bowl."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate is mistimed; the slide spills over the empty outer slope and the path resets."
+        }
+      ]
+    }
+  ]
+}

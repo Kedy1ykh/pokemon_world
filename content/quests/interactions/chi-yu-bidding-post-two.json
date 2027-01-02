@@ -1,0 +1,19 @@
+{
+  "id": "chi-yu-bidding-post-two",
+  "target": {
+    "kind": "object",
+    "objectId": "chi-yu-bidding-post-two",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.chi-yu",
+    "status": "active",
+    "beatId": "cooled-auction"
+  },
+  "handlerId": "legendary.chi-yu.jade-swim",
+  "scriptId": "chi-yu-bidding-post-two-script"
+}

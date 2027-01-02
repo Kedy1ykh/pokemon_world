@@ -1,0 +1,30 @@
+{
+  "id": "ting-lu-stake-four-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ting-lu.stake-four-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ting-lu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth pit-prop frees the last stake and opens the outer seal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The prop slips; the stake settles back and the fault resets."
+        }
+      ]
+    }
+  ]
+}

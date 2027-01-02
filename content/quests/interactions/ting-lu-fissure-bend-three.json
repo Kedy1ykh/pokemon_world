@@ -1,0 +1,19 @@
+{
+  "id": "ting-lu-fissure-bend-three",
+  "target": {
+    "kind": "object",
+    "objectId": "ting-lu-fissure-bend-three",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ting-lu",
+    "status": "active",
+    "beatId": "fissure-walk"
+  },
+  "handlerId": "legendary.ting-lu.fissure-walk",
+  "scriptId": "ting-lu-fissure-bend-three-script"
+}

@@ -541,6 +541,7 @@ describe('The Fair Copy (Request)', () => {
       'legendary.regigigas': { status: 'active', beatId: 'makers-stanza' },
       'legendary.reshiram': { status: 'active', beatId: 'court-forgot-verdict' },
       'legendary.terapagos': { status: 'active', beatId: 'crystal-choir' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
       'mythical.arceus': { status: 'active', beatId: 'unwritten-stanza' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
@@ -652,6 +653,23 @@ describe('The Fair Copy (Request)', () => {
       }),
       expect.objectContaining({
         kind: 'quest',
+        id: 'legendary.wo-chien',
+        category: 'legendary-mythical',
+        title: "The Scribe's Last Line",
+        status: 'active',
+        beatId: 'withering-rings',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: false }),
+          expect.objectContaining({ id: 'read-dead-leaf-rings', done: false }),
+          expect.objectContaining({ id: 'recover-wither-tablet', done: false }),
+          expect.objectContaining({
+            id: 'read-deeds-with-epigrapher',
+            done: true,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
         id: 'mythical.arceus',
         category: 'legendary-mythical',
         title: 'The Seventeen Judgments',
@@ -659,7 +677,10 @@ describe('The Fair Copy (Request)', () => {
         beatId: 'unwritten-stanza',
         objectives: [
           expect.objectContaining({ id: 'hear-epigrapher', done: true }),
-          expect.objectContaining({ id: 'examine-stanza-and-reliefs', done: false }),
+          expect.objectContaining({
+            id: 'examine-stanza-and-reliefs',
+            done: false,
+          }),
         ],
       }),
     ]);
@@ -1019,6 +1040,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.articuno',
       'legendary.azelf',
       'legendary.calyrex',
+      'legendary.chi-yu',
+      'legendary.chien-pao',
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
@@ -1071,11 +1094,13 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.terapagos',
       'legendary.terrakion',
       'legendary.thundurus',
+      'legendary.ting-lu',
       'legendary.tornadus',
       'legendary.type-null',
       'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.wo-chien',
       'legendary.xerneas',
       'legendary.yveltal',
       'legendary.zacian',

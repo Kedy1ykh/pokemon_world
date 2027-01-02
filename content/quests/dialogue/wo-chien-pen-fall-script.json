@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-pen-fall-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.pen-fall-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third leaf-pen seals the kingdom’s fall, and the missing last line writes itself true."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last pen slips; the line erases and the ink resets."
+        }
+      ]
+    }
+  ]
+}

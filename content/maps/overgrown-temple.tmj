@@ -14046,6 +14046,533 @@
           "x": 432,
           "y": 336,
           "id": 223
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-dead-leaf-rings",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The rings of dead leaves"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-dead-leaf-rings"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "bush"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 272,
+          "id": 224
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-wither-tablet",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The buried wither-tablet"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-wither-tablet"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 272,
+          "id": 225
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-grasswither-shrine-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "overgrown-temple-grasswither-shrine"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "grasswither-shrine-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Grasswither Shrine"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.wo-chien.grasswither-shrine-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 160,
+          "id": 226
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-grasswither-shrine-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "overgrown-temple-grasswither-shrine-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 160,
+          "id": 227
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-deed-greed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Relief of the king's greed"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-deed-greed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 304,
+          "id": 228
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-deed-warning",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Relief of the scribe's warning"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-deed-warning"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 304,
+          "id": 229
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-deed-fall",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Relief of the kingdom's fall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-deed-fall"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 304,
+          "id": 230
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-stake-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First shrine-stake ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-stake-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 400,
+          "id": 231
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-stake-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second shrine-stake ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-stake-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 400,
+          "id": 232
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-stake-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third shrine-stake ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-stake-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 400,
+          "id": 233
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-stake-four",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fourth shrine-stake ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-stake-four"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 400,
+          "id": 234
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-pen-greed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Leaf-pen of greed"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-pen-greed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 480,
+          "id": 235
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-pen-warning",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Leaf-pen of warning"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-pen-warning"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 480,
+          "id": 236
+        },
+        {
+          "height": 16,
+          "name": "wo-chien-pen-fall",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Leaf-pen of fall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wo-chien-pen-fall"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 480,
+          "id": 237
         }
       ],
       "opacity": 1,
@@ -14056,7 +14583,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 197,
+  "nextobjectid": 238,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -6899,6 +6899,120 @@
           "x": 336,
           "y": 320,
           "id": 77
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-bidding-post-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First bidding-post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-bidding-post-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 144,
+          "id": 78
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-bidding-post-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second bidding-post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-bidding-post-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 144,
+          "id": 79
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-bidding-post-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third bidding-post"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-bidding-post-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 144,
+          "id": 80
         }
       ],
       "opacity": 1,
@@ -6909,7 +7023,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 78,
+  "nextobjectid": 81,
   "orientation": "orthogonal",
   "properties": [
     {

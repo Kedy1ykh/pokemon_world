@@ -1,0 +1,18 @@
+{
+  "id": "wo-chien-wither-tablet",
+  "target": {
+    "kind": "object",
+    "objectId": "wo-chien-wither-tablet",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "wo-chien-wither-tablet-script",
+  "effects": [
+    {
+      "setFlag": "world.wo-chien.wither-tablet-recovered"
+    }
+  ]
+}

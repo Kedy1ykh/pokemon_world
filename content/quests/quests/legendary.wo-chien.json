@@ -1,0 +1,217 @@
+{
+  "id": "legendary.wo-chien",
+  "kind": "legendary-mythical",
+  "speciesId": "wo-chien",
+  "title": "The Scribe's Last Line",
+  "journal": {
+    "lead": "The orchard-keeper says the Overgrown Temple's canopy is withering in perfect rings. At the rings' center lies a buried tablet of the Gilded King's deeds — and its last line has been gnawed away. The dig-camp epigrapher reads the three lines and says the old Grasswither Shrine lies beneath the temple, its outer seal held by four shrine-stakes."
+  },
+  "leads": [
+    {
+      "id": "merrin-talk-social-lead",
+      "kind": "social",
+      "source": {
+        "interactionId": "merrin-talk"
+      }
+    },
+    {
+      "id": "quill-talk-social-lead",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "wo-chien-dead-leaf-rings-environmental-lead",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "wo-chien-dead-leaf-rings"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "withering-rings",
+      "role": "lead",
+      "title": "The Withering Rings",
+      "goal": "Learn why the Overgrown Temple's canopy is withering in rings.",
+      "objectives": [
+        {
+          "id": "hear-orchard-keeper",
+          "text": "Hear the Canopy Reach orchard-keeper",
+          "doneWhen": {
+            "flag": "world.wo-chien.orchard-keeper-heard"
+          }
+        },
+        {
+          "id": "read-dead-leaf-rings",
+          "text": "Follow the dead-leaf rings to the temple heart",
+          "doneWhen": {
+            "flag": "world.wo-chien.dead-leaf-rings-read"
+          }
+        },
+        {
+          "id": "recover-wither-tablet",
+          "text": "Dig out the buried wither-tablet",
+          "doneWhen": {
+            "flag": "world.wo-chien.wither-tablet-recovered"
+          }
+        },
+        {
+          "id": "read-deeds-with-epigrapher",
+          "text": "Take the tablet to the dig-camp epigrapher",
+          "doneWhen": {
+            "flag": "world.wo-chien.deeds-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scribes-deeds",
+      "role": "trial",
+      "title": "The Scribe's Deeds",
+      "goal": "Match the tablet to the temple's reliefs and learn the shrine's road.",
+      "objectives": [
+        {
+          "id": "match-three-deeds",
+          "text": "Match the tablet's three readable lines to the deed-reliefs",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.wo-chien.deed-greed-held",
+                "legendary.wo-chien.deed-warning-held",
+                "legendary.wo-chien.deed-fall-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.wo-chien.deed-greed-held",
+              "legendary.wo-chien.deed-warning-held",
+              "legendary.wo-chien.deed-fall-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.wo-chien.outer-court-revealed"
+        }
+      ]
+    },
+    {
+      "id": "four-shrine-stakes",
+      "role": "trial",
+      "title": "The Four Shrine-Stakes",
+      "goal": "Free the Grasswither Shrine's outer seal.",
+      "objectives": [
+        {
+          "id": "replant-four-saplings",
+          "text": "Replant the four saplings in their leaf-marked rings",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.wo-chien.stake-one-held",
+                "legendary.wo-chien.stake-two-held",
+                "legendary.wo-chien.stake-three-held",
+                "legendary.wo-chien.stake-four-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.wo-chien.stake-one-held",
+              "legendary.wo-chien.stake-two-held",
+              "legendary.wo-chien.stake-three-held",
+              "legendary.wo-chien.stake-four-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.wo-chien.outer-seal-open"
+        }
+      ]
+    },
+    {
+      "id": "scribes-last-line",
+      "role": "trial",
+      "title": "The Scribe's Last Line",
+      "goal": "Complete the tablet's broken last line and open the inner shrine.",
+      "signatureId": "legendary.wo-chien.scribes-last-line",
+      "objectives": [
+        {
+          "id": "write-the-last-line",
+          "text": "Write the last line with the leaf-pens in ring order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.wo-chien.pen-greed-held",
+                "legendary.wo-chien.pen-warning-held",
+                "legendary.wo-chien.pen-fall-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.wo-chien.pen-greed-held",
+              "legendary.wo-chien.pen-warning-held",
+              "legendary.wo-chien.pen-fall-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.wo-chien.scribes-last-line"
+        },
+        {
+          "setFlag": "legendary.wo-chien.grasswither-shrine-open"
+        }
+      ]
+    },
+    {
+      "id": "grasswither-shrine",
+      "role": "confrontation",
+      "title": "The Grasswither Shrine",
+      "goal": "Meet and capture Wo-Chien in the Grasswither Shrine.",
+      "objectives": [
+        {
+          "id": "capture-wo-chien",
+          "text": "Capture Wo-Chien",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "wo-chien",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "wo-chien"
+          }
+        },
+        {
+          "setFlag": "legendary.wo-chien.canopy-regrows"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "wo-chien",
+    "site": {
+      "lairId": "overgrown-temple-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

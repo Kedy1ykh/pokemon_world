@@ -1,0 +1,19 @@
+{
+  "id": "chien-pao-second-half",
+  "target": {
+    "kind": "object",
+    "objectId": "chien-pao-second-half",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.chien-pao",
+    "status": "active",
+    "beatId": "other-half"
+  },
+  "handlerId": "legendary.chien-pao.hundred-ton-snow-play",
+  "scriptId": "chien-pao-second-half-script"
+}

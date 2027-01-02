@@ -1,0 +1,30 @@
+{
+  "id": "chien-pao-stake-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chien-pao.stake-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chien-pao"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second brake turns the slide and exposes its stake."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The snow-brake spills the slide over the empty outer slope; the burrow resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-stake-four-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.stake-four-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth sapling takes root, the stakes fall free, and the outer seal opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sapling withers in the wrong ring. The ring resets."
+        }
+      ]
+    }
+  ]
+}

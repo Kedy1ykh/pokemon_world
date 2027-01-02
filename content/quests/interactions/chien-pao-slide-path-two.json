@@ -1,0 +1,19 @@
+{
+  "id": "chien-pao-slide-path-two",
+  "target": {
+    "kind": "object",
+    "objectId": "chien-pao-slide-path-two",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.chien-pao",
+    "status": "active",
+    "beatId": "hundred-ton-snow-play"
+  },
+  "handlerId": "legendary.chien-pao.hundred-ton-snow-play",
+  "scriptId": "chien-pao-slide-path-two-script"
+}

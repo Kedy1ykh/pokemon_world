@@ -12374,6 +12374,495 @@
      "x": 560,
      "y": 96,
      "id": 192
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-seal-stone",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Cracked seal-stone and first sword-half"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-seal-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 144,
+     "id": 193
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-slide-scars",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The slide-scars across the snow-field"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-slide-scars"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 656,
+     "y": 160,
+     "id": 194
+    },
+    {
+     "height": 16,
+     "name": "ice-caves-icerend-shrine-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "frostveil"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "ice-caves-icerend-shrine"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "icerend-shrine-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Icerend Shrine"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.chien-pao.icerend-shrine-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 544,
+     "y": 96,
+     "id": 195
+    },
+    {
+     "height": 16,
+     "name": "ice-caves-icerend-shrine-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "ice-caves-icerend-shrine-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 560,
+     "y": 96,
+     "id": 196
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-second-half",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The second sword-half at the old battlefield mark"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-second-half"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 192,
+     "id": 197
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-blade-memory",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The old battlefield mark"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-blade-memory"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 192,
+     "id": 198
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-stake-one",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First stake-burrow"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-stake-one"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 336,
+     "id": 199
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-stake-two",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second stake-burrow"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-stake-two"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 336,
+     "id": 200
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-stake-three",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third stake-burrow"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-stake-three"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 352,
+     "id": 201
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-stake-four",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Fourth stake-burrow"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-stake-four"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 368,
+     "id": 202
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-slide-path-one",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First slide-path above town"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-slide-path-one"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 368,
+     "id": 203
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-slide-path-two",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second slide-path above town"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-slide-path-two"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 384,
+     "id": 204
+    },
+    {
+     "height": 16,
+     "name": "chien-pao-slide-path-three",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:frostveil-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third slide-path above town"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "chien-pao-slide-path-three"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 608,
+     "y": 400,
+     "id": 205
     }
    ],
    "opacity": 1,

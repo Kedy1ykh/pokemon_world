@@ -1,0 +1,19 @@
+{
+  "id": "wo-chien-stake-three",
+  "target": {
+    "kind": "object",
+    "objectId": "wo-chien-stake-three",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.wo-chien",
+    "status": "active",
+    "beatId": "four-shrine-stakes"
+  },
+  "handlerId": "legendary.wo-chien.scribes-last-line",
+  "scriptId": "wo-chien-stake-three-script"
+}

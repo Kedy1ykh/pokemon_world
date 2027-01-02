@@ -7785,6 +7785,419 @@
           "x": 528,
           "y": 336,
           "id": 101
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-lava-lake",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The old lake running lava"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-lava-lake"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 192,
+          "id": 102
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-jade-glint",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The jade glint at the shore"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-jade-glint"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 192,
+          "id": 103
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-stake-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First lava-bound stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-stake-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 256,
+          "id": 104
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-stake-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second lava-bound stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-stake-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 256,
+          "id": 105
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-stake-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third lava-bound stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-stake-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 256,
+          "id": 106
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-stake-four",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fourth lava-bound stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-stake-four"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 256,
+          "id": 107
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-bridge-mark-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First lava bridge-mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-bridge-mark-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 288,
+          "id": 108
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-bridge-mark-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second lava bridge-mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-bridge-mark-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 288,
+          "id": 109
+        },
+        {
+          "height": 16,
+          "name": "chi-yu-bridge-mark-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third lava bridge-mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "chi-yu-bridge-mark-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 288,
+          "id": 110
+        },
+        {
+          "height": 16,
+          "name": "lava-tubes-firescourge-shrine-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "lava-tubes-firescourge-shrine"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "firescourge-shrine-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Firescourge Shrine"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.chi-yu.firescourge-shrine-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 336,
+          "id": 111
+        },
+        {
+          "height": 16,
+          "name": "lava-tubes-firescourge-shrine-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "lava-tubes-firescourge-shrine-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 336,
+          "id": 112
         }
       ],
       "opacity": 1,

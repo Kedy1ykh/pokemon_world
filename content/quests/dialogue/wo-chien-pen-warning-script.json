@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-pen-warning-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.pen-warning-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second leaf-pen adds the scribe’s warning above the tablet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Out of order, the warning smears and the ink resets."
+        }
+      ]
+    }
+  ]
+}

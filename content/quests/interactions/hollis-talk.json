@@ -30,6 +30,12 @@
     },
     {
       "setFlag": "world.regieleki.engineer-heard"
+    },
+    {
+      "discoverQuest": "legendary.ting-lu"
+    },
+    {
+      "setFlag": "world.ting-lu.works-engineer-heard"
     }
   ]
 }

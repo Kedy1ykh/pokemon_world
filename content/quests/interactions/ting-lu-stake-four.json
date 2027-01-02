@@ -1,0 +1,19 @@
+{
+  "id": "ting-lu-stake-four",
+  "target": {
+    "kind": "object",
+    "objectId": "ting-lu-stake-four",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ting-lu",
+    "status": "active",
+    "beatId": "four-shrine-stakes"
+  },
+  "handlerId": "legendary.ting-lu.fissure-walk",
+  "scriptId": "ting-lu-stake-four-script"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ting-lu-fissure-vessel-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A cracked ritual vessel is wedged in the wall of the newest fault."
+        },
+        {
+          "kind": "line",
+          "text": "Its three broken sides look almost like ears — or mouths."
+        }
+      ]
+    }
+  ]
+}
