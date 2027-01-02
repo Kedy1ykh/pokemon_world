@@ -155,6 +155,7 @@ function sceneState(
       revealRequested: false,
       committed: false,
       uniqueSlotFilled: false,
+      companions: [],
       done: false,
       skipRequested: false,
       ...overrides,

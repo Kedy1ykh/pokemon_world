@@ -106,6 +106,16 @@ is written through the production save service. No save field is added.
   must match; `validateAcceptanceManifest` accepts `requirePlanHash: true`
   for the planner's blocking gate.
 
+An add-on evolution outcome is never a separate plan step. The main
+evolution step that triggers it covers the add-on's target and absorbs its
+item use, so the plan neither materializes a second source instance nor asks
+the pilot to select the add-on outcome directly. The Shedinja companion of
+the Ninjask evolution is the current case: the Ninjask step covers both
+species and consumes the Poké Ball. The add-on's own content conditions still
+apply at execution: the pilot must leave a free party slot and hold the item
+when it confirms the host evolution, then verify the companion instance and
+the autosaved snapshot.
+
 The manifest is not baked into the production build. Its content version is
 pinned; a content change that changes the plan updates the manifest as a
 reviewable change. `validateAcceptanceManifest` reports

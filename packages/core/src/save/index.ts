@@ -143,6 +143,7 @@ export {
 export {
   acquire,
   markSpeciesSeen,
+  type AcquiredCompanion,
   type AcquiredSummary,
   type AcquisitionFailure,
   type AcquisitionFailureResult,

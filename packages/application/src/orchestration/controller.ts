@@ -2493,6 +2493,9 @@ export function createAppController(
             uniqueSlotFilled: committed.ok
               ? committed.acquired.uniqueSlotFilled
               : false,
+            companions: committed.ok
+              ? (committed.acquired.companions ?? [])
+              : [],
             ...(committed.ok ? {} : { reason: committed.reason }),
           });
           return;

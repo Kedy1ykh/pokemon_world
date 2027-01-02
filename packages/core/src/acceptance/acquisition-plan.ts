@@ -3,6 +3,7 @@ import { canonicalJson } from '../canonical-json';
 import type {
   EvolutionCondition,
   EvolutionItemUse,
+  EvolutionMethod,
 } from '../content/records/evolutions';
 import type { FormDesignRule } from '../content/records/forms';
 import type {
@@ -142,6 +143,7 @@ export interface AcquisitionPlanEvolution {
   readonly id: string;
   readonly sourceFormKey: string;
   readonly targetFormKey: string;
+  readonly method: EvolutionMethod;
   readonly conditions: readonly EvolutionCondition[];
   readonly itemUse?: EvolutionItemUse;
 }
@@ -572,6 +574,48 @@ export function deriveAcquisitionPlan(
     variantFormTargets.add(formKey);
   }
 
+  // An add-on outcome is an evolution that joins as an extra instance beside
+  // a main evolution from the same source, never as a selected target of its
+  // own. It is represented as a companion of the main step: the main step
+  // covers the add-on's target and absorbs its item use, and no standalone
+  // step or extra source instance is planned for the add-on.
+  const isAddOnEvolution = (outcome: AcquisitionPlanEvolution): boolean =>
+    outcome.method !== 'use-item' && outcome.itemUse !== undefined;
+  const admittedEvolutionOutcome = (
+    outcome: AcquisitionPlanEvolution,
+  ): boolean =>
+    scopeEvolutionIds.has(outcome.id) &&
+    reachableForms.has(outcome.sourceFormKey) &&
+    formsById.has(outcome.targetFormKey) &&
+    (outcome.itemUse === undefined ||
+      scopeItemIds.has(outcome.itemUse.itemId));
+  const addOnOutcomes = input.evolutions
+    .filter(
+      (outcome) =>
+        isAddOnEvolution(outcome) && admittedEvolutionOutcome(outcome),
+    )
+    .sort((left, right) => compare(left.id, right.id));
+  const hostOutcomesFor = (
+    addOn: AcquisitionPlanEvolution,
+  ): AcquisitionPlanEvolution[] =>
+    input.evolutions
+      .filter(
+        (outcome) =>
+          !isAddOnEvolution(outcome) &&
+          outcome.sourceFormKey === addOn.sourceFormKey &&
+          admittedEvolutionOutcome(outcome),
+      )
+      .sort((left, right) => compare(left.id, right.id));
+  const companionTargetSpecies = new Set<string>();
+  const companionTargetVariantForms = new Set<string>();
+  for (const addOn of addOnOutcomes) {
+    const targetForm = formsById.get(addOn.targetFormKey);
+    if (targetForm === undefined) continue;
+    if (hostOutcomesFor(addOn).length === 0) continue;
+    companionTargetSpecies.add(targetForm.speciesId);
+    if (targetForm.variantFlag) companionTargetVariantForms.add(targetForm.id);
+  }
+
   const alternativesBySpecies = new Map<string, AcquisitionPlanForm[]>();
   for (const rule of [...input.forms].sort((left, right) =>
     compare(left.id, right.id),
@@ -691,6 +735,7 @@ export function deriveAcquisitionPlan(
           if (outcome.targetFormKey !== formKey) continue;
           if (!scopeEvolutionIds.has(outcome.id)) continue;
           if (!reachableForms.has(outcome.sourceFormKey)) continue;
+          if (isAddOnEvolution(outcome)) continue;
           if (
             outcome.itemUse !== undefined &&
             !scopeItemIds.has(outcome.itemUse.itemId)
@@ -833,6 +878,14 @@ export function deriveAcquisitionPlan(
       );
       continue;
     }
+    if (
+      companionTargetSpecies.has(speciesId) &&
+      speciesId !== starterSpeciesId
+    ) {
+      // Covered by the main evolution step the add-on joins; selecting a
+      // second route here would materialize an unnecessary source instance.
+      continue;
+    }
     const alternatives = alternativesBySpecies.get(speciesId);
     if (alternatives !== undefined && alternatives.length > 1) continue;
     let candidateForms: string[];
@@ -915,7 +968,12 @@ export function deriveAcquisitionPlan(
       .map(([, selected]) => selected.formKey),
   );
   for (const formKey of [...variantFormTargets].sort(compare)) {
-    if (coveredVariantForms.has(formKey)) continue;
+    if (
+      coveredVariantForms.has(formKey) ||
+      companionTargetVariantForms.has(formKey)
+    ) {
+      continue;
+    }
     const rule = formsById.get(formKey);
     const species = rule === undefined ? undefined : speciesById.get(rule.speciesId);
     if (rule === undefined || species === undefined) {
@@ -964,6 +1022,80 @@ export function deriveAcquisitionPlan(
       sourceFormKey: route.sourceFormKey,
       baseFormKey: route.baseFormKey,
     });
+  }
+
+  for (const addOn of addOnOutcomes) {
+    const targetForm = formsById.get(addOn.targetFormKey);
+    if (targetForm === undefined) continue;
+    const hostOutcomes = hostOutcomesFor(addOn);
+    const host = steps
+      .filter(
+        (step) =>
+          step.kind === 'evolution' &&
+          hostOutcomes.some((outcome) => outcome.id === step.routeId),
+      )
+      .sort((left, right) => compare(left.id, right.id))[0];
+    if (host === undefined) {
+      addIssue(
+        'ACQUISITION-PLAN-UNOBTAINABLE',
+        `acquisition-plan.species.${targetForm.speciesId}`,
+        `Add-on evolution "${addOn.id}" has no selected main evolution step from "${addOn.sourceFormKey}" to join.`,
+        'a selected main evolution step from the same source form',
+        addOn.id,
+      );
+      continue;
+    }
+    if (
+      !host.covers.some(
+        (cover) =>
+          cover.kind === 'species' && cover.id === targetForm.speciesId,
+      )
+    ) {
+      host.covers.push({ kind: 'species', id: targetForm.speciesId });
+    }
+    if (
+      targetForm.variantFlag &&
+      !host.covers.some(
+        (cover) =>
+          cover.kind === 'variant-form' && cover.id === targetForm.id,
+      )
+    ) {
+      host.covers.push({ kind: 'variant-form', id: targetForm.id });
+    }
+    const coinCondition = addOn.conditions.find(
+      (
+        condition,
+      ): condition is Extract<EvolutionCondition, { kind: 'coins' }> =>
+        condition.kind === 'coins' &&
+        condition.itemId === addOn.itemUse?.itemId,
+    );
+    if (addOn.itemUse !== undefined) {
+      host.consumes.splice(
+        0,
+        host.consumes.length,
+        ...normalizeItemUses([
+          ...host.consumes,
+          {
+            itemId: addOn.itemUse.itemId,
+            quantity: coinCondition?.minimum ?? 1,
+          },
+        ]),
+      );
+    }
+    const requires: AcquisitionPlanItemUse[] = [];
+    for (const condition of addOn.conditions) {
+      if (condition.kind !== 'coins') continue;
+      if (!scopeItemIds.has(condition.itemId)) continue;
+      requires.push({ itemId: condition.itemId, quantity: condition.minimum });
+    }
+    if (requires.length > 0) {
+      host.requires.splice(
+        0,
+        host.requires.length,
+        ...normalizeItemUses([...host.requires, ...requires]),
+      );
+    }
+    speciesStepIds.set(targetForm.speciesId, host.id);
   }
 
   for (const quest of [...input.quests].sort((left, right) => compare(left.id, right.id))) {

@@ -1,4 +1,4 @@
-import type { EvolutionOffer } from '@pokeworld/core';
+import type { AcquiredCompanion, EvolutionOffer } from '@pokeworld/core';
 
 /**
  * Transient #44 evolution/runtime state. It is never written to a save:
@@ -27,6 +27,8 @@ export interface EvolutionSceneState {
   /** Set by the internal commit result. */
   readonly committed: boolean;
   readonly uniqueSlotFilled: boolean;
+  /** Extra instances that joined beside the selected evolution target. */
+  readonly companions: readonly AcquiredCompanion[];
   /** True once the final beat is due to advance. */
   readonly done: boolean;
   /** Esc/Back skips the rest of the scene once the commit resolves. */
