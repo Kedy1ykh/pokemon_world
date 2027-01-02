@@ -389,6 +389,10 @@ describe('production dialogue and interaction content', () => {
       variantId: 'request',
     });
     expect(controller.store.getState().save?.quests).toEqual({
+      'legendary.tornadus': {
+        status: 'active',
+        beatId: 'wind-out-of-season',
+      },
       'side.orchard-second-harvest': {
         status: 'active',
         beatId: 'recover-crates',
@@ -476,6 +480,10 @@ describe('production dialogue and interaction content', () => {
     expect(view).toMatchObject({ kind: 'prompt' });
     controller.dispatch({ type: 'dialogue.choose', optionIndex: 0 });
     expect(controller.store.getState().save?.quests).toEqual({
+      'legendary.tornadus': {
+        status: 'active',
+        beatId: 'wind-out-of-season',
+      },
       'side.orchard-second-harvest': {
         status: 'complete',
         beatId: 'return-crates',
@@ -583,6 +591,10 @@ describe('production dialogue and interaction content', () => {
     });
     expect(view?.text).toContain('The storm scattered the new orchard');
     expect(controller.store.getState().save?.quests).toEqual({
+      'legendary.tornadus': {
+        status: 'active',
+        beatId: 'wind-out-of-season',
+      },
       'side.orchard-second-harvest': {
         status: 'active',
         beatId: 'recover-crates',

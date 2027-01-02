@@ -1,0 +1,21 @@
+{
+  "id": "reshiram-witness-stones",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-witness-stones",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "reshiram-witness-stones-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.reshiram"
+    },
+    {
+      "setFlag": "world.reshiram.witness-stones-read"
+    }
+  ]
+}

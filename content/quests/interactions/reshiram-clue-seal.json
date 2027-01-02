@@ -1,0 +1,18 @@
+{
+  "id": "reshiram-clue-seal",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-clue-seal",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "reshiram-clue-seal-script",
+  "effects": [
+    {
+      "setFlag": "world.reshiram.clue-seal-read"
+    }
+  ]
+}

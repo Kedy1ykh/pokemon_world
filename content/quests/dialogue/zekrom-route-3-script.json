@@ -1,0 +1,30 @@
+{
+  "id": "zekrom-route-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zekrom.route-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zekrom"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You route the third line from the dynamo's distribution board. A street lights; the field-lamp stays steady."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A route that darkens the field resets the board; the third line must follow the Dark Shard's facets."
+        }
+      ]
+    }
+  ]
+}

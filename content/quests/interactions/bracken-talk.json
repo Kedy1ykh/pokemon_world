@@ -7,9 +7,23 @@
   "event": "interact",
   "scriptId": "bracken-talk-script",
   "effects": [
-    { "discoverQuest": "side.moss-clock" },
-    { "discoverQuest": "side.high-walk" },
-    { "discoverQuest": "legendary.virizion" },
-    { "setFlag": "world.virizion.grove-keeper-heard" }
+    {
+      "discoverQuest": "side.moss-clock"
+    },
+    {
+      "discoverQuest": "side.high-walk"
+    },
+    {
+      "discoverQuest": "legendary.thundurus"
+    },
+    {
+      "setFlag": "world.thundurus.keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.virizion"
+    },
+    {
+      "setFlag": "world.virizion.grove-keeper-heard"
+    }
   ]
 }

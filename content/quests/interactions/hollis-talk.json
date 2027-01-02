@@ -7,7 +7,17 @@
   "event": "interact",
   "scriptId": "hollis-talk-script",
   "effects": [
-    { "discoverQuest": "side.cold-joint" },
-    { "setFlag": "world.cinderworks.cold-joint-heard" }
+    {
+      "discoverQuest": "side.cold-joint"
+    },
+    {
+      "setFlag": "world.cinderworks.cold-joint-heard"
+    },
+    {
+      "discoverQuest": "legendary.zekrom"
+    },
+    {
+      "setFlag": "world.zekrom.engineer-heard"
+    }
   ]
 }

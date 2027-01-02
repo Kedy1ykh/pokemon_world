@@ -1,0 +1,30 @@
+{
+  "id": "zekrom-dynamo-niche-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zekrom.niche-set"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zekrom"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the Dark Shard in the dynamo's niche. The dynamo settles, and the inner vault grinds open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dynamo's niche waits for the relit Dark Shard."
+        }
+      ]
+    }
+  ]
+}

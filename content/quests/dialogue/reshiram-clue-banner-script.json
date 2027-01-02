@@ -1,0 +1,13 @@
+{
+  "id": "reshiram-clue-banner-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A scorched banner lies folded in the court. Its burn is one-sided, and the side it favours is the elder heir's."
+        }
+      ]
+    }
+  ]
+}
