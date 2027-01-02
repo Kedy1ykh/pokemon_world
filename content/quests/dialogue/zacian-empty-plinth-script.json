@@ -1,0 +1,13 @@
+{
+  "id": "zacian-empty-plinth-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The empty sword-statue plinth is worn smooth. Something stood here for a very long time, and something has recently left it."
+        }
+      ]
+    }
+  ]
+}

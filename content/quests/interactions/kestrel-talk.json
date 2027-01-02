@@ -1,7 +1,32 @@
 {
   "id": "kestrel-talk",
-  "target": { "kind": "npc", "castId": "kestrel" },
+  "target": {
+    "kind": "npc",
+    "castId": "kestrel"
+  },
   "event": "interact",
   "scriptId": "kestrel-talk-script",
-  "effects": [{ "discoverQuest": "side.pass-way-cairn" }]
+  "effects": [
+    {
+      "discoverQuest": "side.pass-way-cairn"
+    },
+    {
+      "discoverQuest": "legendary.urshifu"
+    },
+    {
+      "setFlag": "world.urshifu.dojo-master-heard"
+    },
+    {
+      "discoverQuest": "legendary.zamazenta"
+    },
+    {
+      "setFlag": "world.zamazenta.gate-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.kubfu"
+    },
+    {
+      "setFlag": "world.kubfu.dojo-master-heard"
+    }
+  ]
 }

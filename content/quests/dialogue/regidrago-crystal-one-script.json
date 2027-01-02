@@ -1,0 +1,30 @@
+{
+  "id": "regidrago-crystal-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regidrago.crystal-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regidrago"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first dragon-crystal into the head's core; one facet completes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first facet resets; the crystal is wrong."
+        }
+      ]
+    }
+  ]
+}

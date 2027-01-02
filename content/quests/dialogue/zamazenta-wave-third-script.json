@@ -1,0 +1,30 @@
+{
+  "id": "zamazenta-wave-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zamazenta.wave-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zamazenta"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You shelter the stragglers through the third wave. The shield-relic wakes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third wave breaks the wrong watch and resets."
+        }
+      ]
+    }
+  ]
+}

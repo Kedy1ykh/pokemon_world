@@ -1,0 +1,23 @@
+{
+  "id": "zamazenta-gate-tablet",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-gate-tablet",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zamazenta",
+    "status": "active",
+    "beatId": "wardens-tale"
+  },
+  "scriptId": "zamazenta-gate-tablet-script",
+  "effects": [
+    {
+      "setFlag": "world.zamazenta.tablet-read"
+    }
+  ]
+}

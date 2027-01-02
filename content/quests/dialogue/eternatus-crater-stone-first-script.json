@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-crater-stone-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.crater-stone-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first crater-stone yields a seal-stone. The old record marks its place."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first seal-stone slips from the order and resets into the crater-stone."
+        }
+      ]
+    }
+  ]
+}

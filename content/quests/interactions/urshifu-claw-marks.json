@@ -1,0 +1,21 @@
+{
+  "id": "urshifu-claw-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "urshifu-claw-marks",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "scriptId": "urshifu-claw-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.urshifu"
+    },
+    {
+      "setFlag": "world.urshifu.claw-marks-read"
+    }
+  ]
+}

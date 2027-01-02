@@ -1,0 +1,13 @@
+{
+  "id": "zamazenta-gate-tablet-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate-tablet's full tale reads: the shield-wolf delayed the storm so the wards could strike; it did not flee."
+        }
+      ]
+    }
+  ]
+}

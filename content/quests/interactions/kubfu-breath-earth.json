@@ -1,0 +1,19 @@
+{
+  "id": "kubfu-breath-earth",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-breath-earth",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kubfu",
+    "status": "active",
+    "beatId": "three-breaths"
+  },
+  "handlerId": "legendary.kubfu.three-breaths",
+  "scriptId": "kubfu-breath-earth-script"
+}

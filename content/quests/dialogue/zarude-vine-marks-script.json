@@ -1,0 +1,13 @@
+{
+  "id": "zarude-vine-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Vine-marks wind through the grove in three stations. The pack's sentries watch from each."
+        }
+      ]
+    }
+  ]
+}

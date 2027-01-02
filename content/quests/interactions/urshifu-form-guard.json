@@ -1,0 +1,19 @@
+{
+  "id": "urshifu-form-guard",
+  "target": {
+    "kind": "object",
+    "objectId": "urshifu-form-guard",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.urshifu",
+    "status": "active",
+    "beatId": "dojo-champion-form"
+  },
+  "handlerId": "legendary.urshifu.champion-form",
+  "scriptId": "urshifu-form-guard-script"
+}

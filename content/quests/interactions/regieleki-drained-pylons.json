@@ -1,0 +1,21 @@
+{
+  "id": "regieleki-drained-pylons",
+  "target": {
+    "kind": "object",
+    "objectId": "regieleki-drained-pylons",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regieleki-drained-pylons-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regieleki"
+    },
+    {
+      "setFlag": "world.regieleki.drained-pylons-read"
+    }
+  ]
+}

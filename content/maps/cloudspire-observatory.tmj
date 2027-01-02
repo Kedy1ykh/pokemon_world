@@ -6772,6 +6772,44 @@
           "x": 352,
           "y": 208,
           "id": 73
+        },
+        {
+          "height": 16,
+          "name": "eternatus-star-record",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old star-record"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-star-record"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 224,
+          "id": 74
         }
       ],
       "opacity": 1,
@@ -6782,7 +6820,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 74,
+  "nextobjectid": 75,
   "orientation": "orthogonal",
   "properties": [
     {

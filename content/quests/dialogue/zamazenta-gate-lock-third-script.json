@@ -1,0 +1,30 @@
+{
+  "id": "zamazenta-gate-lock-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zamazenta.gate-lock-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zamazenta"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third gate-post takes its band. The gate is armed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong gate-band springs loose. The third gate-post resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "zarude-boundary-stone-two",
+  "target": {
+    "kind": "object",
+    "objectId": "zarude-boundary-stone-two",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.zarude",
+    "status": "active",
+    "beatId": "green-pact"
+  },
+  "handlerId": "mythical.zarude.green-pact",
+  "scriptId": "zarude-boundary-stone-two-script"
+}

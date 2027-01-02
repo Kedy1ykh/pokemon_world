@@ -1,0 +1,13 @@
+{
+  "id": "regieleki-sealed-vault-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ringed vault is sealed in blue insulating rings; the old records say a later stanza names its giant."
+        }
+      ]
+    }
+  ]
+}

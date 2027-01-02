@@ -1,0 +1,30 @@
+{
+  "id": "zacian-illusion-mark-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zacian.illusion-mark-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zacian"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first mist-veil parts under the first illusion-mark. A weald-token rests in your palm."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first veil rejects the token order and closes again."
+        }
+      ]
+    }
+  ]
+}

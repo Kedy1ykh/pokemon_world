@@ -1,0 +1,13 @@
+{
+  "id": "zacian-altar-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A sword-mark is cut into the old altar. Its edge is still bright through the night-mist."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "zamazenta-gate-lock-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zamazenta.gate-lock-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zamazenta"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second gate-post takes its band and locks the second arm of the gate."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong gate-band springs loose. The second gate-post resets."
+        }
+      ]
+    }
+  ]
+}

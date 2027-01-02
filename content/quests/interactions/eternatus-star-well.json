@@ -1,0 +1,21 @@
+{
+  "id": "eternatus-star-well",
+  "target": {
+    "kind": "object",
+    "objectId": "eternatus-star-well",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "eternatus-star-well-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.eternatus"
+    },
+    {
+      "setFlag": "world.eternatus.star-well-read"
+    }
+  ]
+}

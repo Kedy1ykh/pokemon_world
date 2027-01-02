@@ -1,0 +1,21 @@
+{
+  "id": "kubfu-breath-board",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-breath-board",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kubfu-breath-board-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kubfu"
+    },
+    {
+      "setFlag": "world.kubfu.breath-board-read"
+    }
+  ]
+}

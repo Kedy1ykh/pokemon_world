@@ -1,0 +1,9 @@
+{
+  "id": "regieleki-later-stanza",
+  "title": "The Later Ringed Stanza of the Giant Testament",
+  "prose": "The Giant Testament's later ringed stanza, read at the Testament Chamber beneath the Written Stair: the Maker set the current giant in the ringed vault, and the Wayfarers bound its surge in blue insulating rings. The rings are a seal, not a gift; only the ring-order can wake the ringed giant and steady the works' grid.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "written-stair"
+  }
+}

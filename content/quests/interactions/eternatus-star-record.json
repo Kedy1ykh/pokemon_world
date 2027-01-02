@@ -1,0 +1,23 @@
+{
+  "id": "eternatus-star-record",
+  "target": {
+    "kind": "object",
+    "objectId": "eternatus-star-record",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire-observatory"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.eternatus",
+    "status": "active",
+    "beatId": "star-wardens-seal"
+  },
+  "scriptId": "eternatus-star-record-script",
+  "effects": [
+    {
+      "setFlag": "world.eternatus.star-record-read"
+    }
+  ]
+}

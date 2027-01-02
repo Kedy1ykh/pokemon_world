@@ -1,0 +1,30 @@
+{
+  "id": "kubfu-breath-air-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kubfu.breath-air-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You match the air-breath. The trial bell rings and the Two Fists open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong breath breaks the rhythm. The air stage resets."
+        }
+      ]
+    }
+  ]
+}

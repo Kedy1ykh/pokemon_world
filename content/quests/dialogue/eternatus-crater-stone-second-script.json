@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-crater-stone-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.crater-stone-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second crater-stone yields its seal-stone."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second seal-stone slips from the order and resets into the crater-stone."
+        }
+      ]
+    }
+  ]
+}

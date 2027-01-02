@@ -1,0 +1,21 @@
+{
+  "id": "regieleki-sealed-vault",
+  "target": {
+    "kind": "object",
+    "objectId": "regieleki-sealed-vault",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regieleki-sealed-vault-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regieleki"
+    },
+    {
+      "setFlag": "world.regieleki.sealed-vault-read"
+    }
+  ]
+}

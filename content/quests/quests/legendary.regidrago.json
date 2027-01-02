@@ -1,0 +1,206 @@
+{
+  "id": "legendary.regidrago",
+  "kind": "legendary-mythical",
+  "speciesId": "regidrago",
+  "title": "The Humming Burial Ground",
+  "journal": {
+    "lead": "The apprentice says the Bone Quarry's dragon burial ground has begun to hum and the old bones are losing their crystals. Three seams run dry around a giant head of stone, and the dragon-script on its crown says a later stanza names the unfinished one."
+  },
+  "leads": [
+    {
+      "id": "fossil-apprentice-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "tobin-talk"
+      }
+    },
+    {
+      "id": "head-core-and-crystal-seams",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "regidrago-head-core"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "humming-burial-ground",
+      "role": "lead",
+      "title": "The Humming Burial Ground",
+      "goal": "Learn why the Bone Quarry's dragon burial ground is humming and the bones are losing their crystals.",
+      "objectives": [
+        {
+          "id": "hear-fossil-apprentice",
+          "text": "Hear the Sunscar Fossil Lab's apprentice",
+          "doneWhen": {
+            "flag": "world.regidrago.fossil-apprentice-heard"
+          }
+        },
+        {
+          "id": "read-head-and-seams",
+          "text": "Examine the giant's empty head core, the three drained crystal seams, and the dragon-script marks",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.regidrago.head-core-read",
+                "world.regidrago.drained-seams-read",
+                "world.regidrago.dragon-script-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.regidrago.head-core-read",
+              "world.regidrago.drained-seams-read",
+              "world.regidrago.dragon-script-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-crystal-seams",
+      "role": "trial",
+      "title": "The Three Crystal Seams",
+      "goal": "Learn the crystal-order and gather the three dragon-crystals at the Bone Quarry's seams.",
+      "objectives": [
+        {
+          "id": "gather-three-crystals",
+          "text": "Read each dragon-mark and take its crystal in the crystal-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regidrago.seam-one-held",
+                "legendary.regidrago.seam-two-held",
+                "legendary.regidrago.seam-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regidrago.seam-one-held",
+              "legendary.regidrago.seam-two-held",
+              "legendary.regidrago.seam-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regidrago.crystals-gathered"
+        },
+        {
+          "setFlag": "legendary.regidrago.crystal-order-learned"
+        },
+        {
+          "setFlag": "legendary.regidrago.dragon-head-vault-open"
+        }
+      ]
+    },
+    {
+      "id": "unfinished-head",
+      "role": "trial",
+      "title": "The Unfinished Head",
+      "goal": "Complete the giant's head with the three dragon-crystals in the Dragon-Head Vault.",
+      "signatureId": "legendary.regidrago.unfinished-head",
+      "objectives": [
+        {
+          "id": "complete-three-facets",
+          "text": "Set the three crystals in the crystal-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regidrago.crystal-one-held",
+                "legendary.regidrago.crystal-two-held",
+                "legendary.regidrago.crystal-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regidrago.crystal-one-held",
+              "legendary.regidrago.crystal-two-held",
+              "legendary.regidrago.crystal-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regidrago.unfinished-head"
+        },
+        {
+          "setFlag": "legendary.regidrago.head-completed"
+        },
+        {
+          "setFlag": "legendary.regidrago.giant-awakened"
+        }
+      ]
+    },
+    {
+      "id": "later-stanza",
+      "role": "trial",
+      "title": "The Later Stanza",
+      "goal": "Read the Giant Testament's later stanza at the Testament Chamber and release the dragon-head seal.",
+      "objectives": [
+        {
+          "id": "read-later-stanza",
+          "text": "Carry the dragon rubbing to the Wayfarer Ruins dig-camp epigrapher and read the later stanza",
+          "doneWhen": {
+            "flag": "legendary.regidrago.testament-read"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regidrago.seal-released"
+        },
+        {
+          "recordDiscovery": "regidrago-later-stanza"
+        }
+      ]
+    },
+    {
+      "id": "dragon-head-vault",
+      "role": "confrontation",
+      "title": "The Dragon-Head Vault",
+      "goal": "Meet and capture Regidrago in the Dragon-Head Vault.",
+      "objectives": [
+        {
+          "id": "capture-regidrago",
+          "text": "Capture Regidrago",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "regidrago",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "regidrago"
+          }
+        },
+        {
+          "setFlag": "legendary.regidrago.burial-ground-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "regidrago",
+    "site": {
+      "lairId": "bone-quarry-lair"
+    },
+    "level": 26,
+    "acquisition": "capture"
+  }
+}

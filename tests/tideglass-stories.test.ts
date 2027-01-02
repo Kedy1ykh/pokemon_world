@@ -226,6 +226,7 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'gather-offerings' },
+      'legendary.tapu-fini': { status: 'active', beatId: 'shrouded-shrine' },
       'mythical.manaphy': { status: 'active', beatId: 'singing-egg' },
       'mythical.phione': { status: 'active', beatId: 'cold-shallows' },
     });
@@ -248,6 +249,18 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.tapu-fini',
+        category: 'legendary-mythical',
+        title: 'The Shrouded Shrine',
+        status: 'active',
+        beatId: 'shrouded-shrine',
+        objectives: [
+          expect.objectContaining({ id: 'hear-shrine-keeper', done: true }),
+          expect.objectContaining({ id: 'read-mist-and-lantern', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -372,6 +385,7 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = relit.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'restore-offerings' },
+      'legendary.tapu-fini': { status: 'active', beatId: 'shrouded-shrine' },
       'mythical.manaphy': { status: 'active', beatId: 'singing-egg' },
       'mythical.phione': { status: 'active', beatId: 'cold-shallows' },
     });
@@ -882,12 +896,14 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
       'legendary.koraidon',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
@@ -904,6 +920,8 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -921,8 +939,11 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.type-null',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
       'mythical.arceus',
@@ -946,6 +967,7 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zarude',
       'mythical.zeraora',
 ]);
     expect(

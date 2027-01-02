@@ -1,0 +1,19 @@
+{
+  "id": "eternatus-shaft-seal-first",
+  "target": {
+    "kind": "object",
+    "objectId": "eternatus-shaft-seal-first",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.eternatus",
+    "status": "active",
+    "beatId": "star-rain-descent"
+  },
+  "handlerId": "legendary.eternatus.star-rain-descent",
+  "scriptId": "eternatus-shaft-seal-first-script"
+}

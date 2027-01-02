@@ -284,6 +284,8 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(TRAIL_FLAG);
@@ -310,6 +312,33 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
           expect.objectContaining({ id: 'read-the-outer-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.tapu-bulu',
+        category: 'legendary-mythical',
+        title: 'The Barren Terraces',
+        status: 'active',
+        beatId: 'barren-terraces',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({ id: 'read-cold-courts', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.zarude',
+        category: 'legendary-mythical',
+        title: 'The Withering Grove',
+        status: 'active',
+        beatId: 'withering-grove',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({
+            id: 'read-the-grove-and-shrine',
+            done: false,
+          }),
         ],
       }),
     ]);
@@ -384,6 +413,8 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -421,6 +452,8 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).not.toContain('side.planters-promise.promise-read');
     expect(state.save?.player.money).toBe(moneyBefore + 1500);
@@ -960,12 +993,14 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
       'legendary.koraidon',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
@@ -982,6 +1017,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -999,8 +1036,11 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.type-null',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
       'mythical.arceus',
@@ -1024,6 +1064,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zarude',
       'mythical.zeraora',
 ]);
     expect(

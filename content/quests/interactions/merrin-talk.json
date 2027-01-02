@@ -21,6 +21,12 @@
     },
     {
       "setFlag": "world.tapu-bulu.orchard-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.zarude"
+    },
+    {
+      "setFlag": "world.zarude.orchard-keeper-heard"
     }
   ]
 }

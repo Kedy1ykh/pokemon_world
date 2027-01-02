@@ -357,7 +357,15 @@ describe('Spireward stories content', () => {
       target: { kind: 'npc', castId: 'kestrel' },
       event: 'interact',
       scriptId: 'kestrel-talk-script',
-      effects: [{ discoverQuest: REQUEST }],
+      effects: [
+        { discoverQuest: REQUEST },
+        { discoverQuest: 'legendary.urshifu' },
+        { setFlag: 'world.urshifu.dojo-master-heard' },
+        { discoverQuest: 'legendary.zamazenta' },
+        { setFlag: 'world.zamazenta.gate-warden-heard' },
+        { discoverQuest: 'legendary.kubfu' },
+        { setFlag: 'world.kubfu.dojo-master-heard' },
+      ],
     });
     expect(await interaction('pass-warden-bell')).toMatchObject({
       target: {
@@ -668,6 +676,15 @@ describe('The Pass Way-Cairn (Request)', () => {
     let state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'recover-waystones' },
+      'legendary.urshifu': { status: 'active', beatId: 'rival-schools-claim' },
+      'legendary.kubfu': {
+        status: 'active',
+        beatId: 'dojos-trial-bell',
+      },
+      'legendary.zamazenta': {
+        status: 'active',
+        beatId: 'gate-that-would-not-yield',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.progress.badges).toEqual([]);

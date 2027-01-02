@@ -762,6 +762,20 @@
       "scriptId": "volcanion-spring-keeper-script"
     },
     {
+      "id": "rival-school-master",
+      "name": "Rival school's master",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "rival-school-master-talk-script"
+    },
+    {
+      "id": "meteor-field-star-prospector",
+      "name": "Meteor Field star-prospector",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meteor-field-star-prospector-talk-script"
+    },
+    {
       "id": "antique-shop-keeper",
       "name": "Antique-shop keeper",
       "kind": "one-off",

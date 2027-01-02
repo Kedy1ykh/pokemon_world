@@ -1,0 +1,13 @@
+{
+  "id": "eternatus-star-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Star-fall marks score the crater rim, newest at the center."
+        }
+      ]
+    }
+  ]
+}

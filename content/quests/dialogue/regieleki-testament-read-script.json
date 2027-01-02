@@ -1,0 +1,36 @@
+{
+  "id": "regieleki-testament-read-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.regieleki.testament-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regieleki"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ringed rubbing matches the chamber wall. The later stanza reads: the current that has no bounds is bound by the blue rings; the ring-order opens the ringed vault.",
+          "speakerId": "quill"
+        },
+        {
+          "kind": "line",
+          "text": "The Wayfarers keyed the seal to the ring-order. The Ringed Vault's cradle will wake now.",
+          "speakerId": "quill"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ringed rubbing is blank to the chamber light; there is nothing to read yet."
+        }
+      ]
+    }
+  ]
+}

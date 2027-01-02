@@ -1,0 +1,21 @@
+{
+  "id": "zacian-empty-plinth",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-empty-plinth",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zacian-empty-plinth-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zacian"
+    },
+    {
+      "setFlag": "world.zacian.empty-plinth-read"
+    }
+  ]
+}

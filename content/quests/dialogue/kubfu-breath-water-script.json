@@ -1,0 +1,30 @@
+{
+  "id": "kubfu-breath-water-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kubfu.breath-water-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You match the water-breath. The lower-abdomen focus fills further."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong breath breaks the rhythm. The water stage resets."
+        }
+      ]
+    }
+  ]
+}

@@ -10845,6 +10845,1216 @@
       "initial": false
     },
     {
+      "id": "world.urshifu.dojo-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.urshifu.rival-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.urshifu.challenge-board-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.urshifu.claw-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.watch-post-one-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-watch-post-one"
+    },
+    {
+      "id": "legendary.urshifu.watch-post-one-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-watch-post-one"
+    },
+    {
+      "id": "legendary.urshifu.watch-post-two-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-watch-post-two"
+    },
+    {
+      "id": "legendary.urshifu.watch-post-two-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-watch-post-two"
+    },
+    {
+      "id": "legendary.urshifu.watch-post-three-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-watch-post-three"
+    },
+    {
+      "id": "legendary.urshifu.watch-post-three-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-watch-post-three"
+    },
+    {
+      "id": "legendary.urshifu.form-advance-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-form-advance"
+    },
+    {
+      "id": "legendary.urshifu.form-advance-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-form-advance"
+    },
+    {
+      "id": "legendary.urshifu.form-guard-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-form-guard"
+    },
+    {
+      "id": "legendary.urshifu.form-guard-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-form-guard"
+    },
+    {
+      "id": "legendary.urshifu.form-strike-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-form-strike"
+    },
+    {
+      "id": "legendary.urshifu.form-strike-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-form-strike"
+    },
+    {
+      "id": "legendary.urshifu.cliff-gate-one-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-cliff-gate-one"
+    },
+    {
+      "id": "legendary.urshifu.cliff-gate-one-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-cliff-gate-one"
+    },
+    {
+      "id": "legendary.urshifu.cliff-gate-two-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-cliff-gate-two"
+    },
+    {
+      "id": "legendary.urshifu.cliff-gate-two-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-cliff-gate-two"
+    },
+    {
+      "id": "legendary.urshifu.cliff-gate-three-held",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-cliff-gate-three"
+    },
+    {
+      "id": "legendary.urshifu.cliff-gate-three-unheld",
+      "owner": "legendary.urshifu",
+      "initial": false,
+      "group": "urshifu-cliff-gate-three"
+    },
+    {
+      "id": "legendary.urshifu.watch-posts-answered",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.rival-school-yields",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.cloudspire-path-open",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.champion-form-learned",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.cliff-path-open",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.cliff-race",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.urshifu-at-summit",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.fists-aerie-open",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "legendary.urshifu.cloudspire-cliffs-clear",
+      "owner": "legendary.urshifu",
+      "initial": false
+    },
+    {
+      "id": "world.zarude.orchard-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zarude.blighted-grove-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zarude.vine-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zarude.celebi-shrine-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.vine-station-one-held",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-vine-station-one"
+    },
+    {
+      "id": "mythical.zarude.vine-station-one-unheld",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-vine-station-one"
+    },
+    {
+      "id": "mythical.zarude.vine-station-two-held",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-vine-station-two"
+    },
+    {
+      "id": "mythical.zarude.vine-station-two-unheld",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-vine-station-two"
+    },
+    {
+      "id": "mythical.zarude.vine-station-three-held",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-vine-station-three"
+    },
+    {
+      "id": "mythical.zarude.vine-station-three-unheld",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-vine-station-three"
+    },
+    {
+      "id": "mythical.zarude.boundary-stone-one-held",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-boundary-stone-one"
+    },
+    {
+      "id": "mythical.zarude.boundary-stone-one-unheld",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-boundary-stone-one"
+    },
+    {
+      "id": "mythical.zarude.boundary-stone-two-held",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-boundary-stone-two"
+    },
+    {
+      "id": "mythical.zarude.boundary-stone-two-unheld",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-boundary-stone-two"
+    },
+    {
+      "id": "mythical.zarude.boundary-stone-three-held",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-boundary-stone-three"
+    },
+    {
+      "id": "mythical.zarude.boundary-stone-three-unheld",
+      "owner": "mythical.zarude",
+      "initial": false,
+      "group": "zarude-boundary-stone-three"
+    },
+    {
+      "id": "mythical.zarude.stations-tended",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.pack-trust",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.healing-rite-learned",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.green-pact",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.grove-healed",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.boundary-set",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.celebi-shrine-restored",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.vine-court-open",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "mythical.zarude.terraces-recovered",
+      "owner": "mythical.zarude",
+      "initial": false
+    },
+    {
+      "id": "world.regieleki.engineer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regieleki.drained-pylons-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regieleki.ring-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regieleki.sealed-vault-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.pylon-one-held",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-pylon-one"
+    },
+    {
+      "id": "legendary.regieleki.pylon-one-unheld",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-pylon-one"
+    },
+    {
+      "id": "legendary.regieleki.pylon-two-held",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-pylon-two"
+    },
+    {
+      "id": "legendary.regieleki.pylon-two-unheld",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-pylon-two"
+    },
+    {
+      "id": "legendary.regieleki.pylon-three-held",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-pylon-three"
+    },
+    {
+      "id": "legendary.regieleki.pylon-three-unheld",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-pylon-three"
+    },
+    {
+      "id": "legendary.regieleki.ring-one-held",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-ring-one"
+    },
+    {
+      "id": "legendary.regieleki.ring-one-unheld",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-ring-one"
+    },
+    {
+      "id": "legendary.regieleki.ring-two-held",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-ring-two"
+    },
+    {
+      "id": "legendary.regieleki.ring-two-unheld",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-ring-two"
+    },
+    {
+      "id": "legendary.regieleki.ring-three-held",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-ring-three"
+    },
+    {
+      "id": "legendary.regieleki.ring-three-unheld",
+      "owner": "legendary.regieleki",
+      "initial": false,
+      "group": "regieleki-ring-three"
+    },
+    {
+      "id": "legendary.regieleki.pylons-grounded",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.vault-current-steadied",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.ringed-vault-open",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.ringed-current",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.giant-awakened",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.testament-read",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.seal-released",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "legendary.regieleki.grid-steadied",
+      "owner": "legendary.regieleki",
+      "initial": false
+    },
+    {
+      "id": "world.regidrago.fossil-apprentice-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regidrago.head-core-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regidrago.drained-seams-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regidrago.dragon-script-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.seam-one-held",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-seam-one"
+    },
+    {
+      "id": "legendary.regidrago.seam-one-unheld",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-seam-one"
+    },
+    {
+      "id": "legendary.regidrago.seam-two-held",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-seam-two"
+    },
+    {
+      "id": "legendary.regidrago.seam-two-unheld",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-seam-two"
+    },
+    {
+      "id": "legendary.regidrago.seam-three-held",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-seam-three"
+    },
+    {
+      "id": "legendary.regidrago.seam-three-unheld",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-seam-three"
+    },
+    {
+      "id": "legendary.regidrago.crystal-one-held",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-crystal-one"
+    },
+    {
+      "id": "legendary.regidrago.crystal-one-unheld",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-crystal-one"
+    },
+    {
+      "id": "legendary.regidrago.crystal-two-held",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-crystal-two"
+    },
+    {
+      "id": "legendary.regidrago.crystal-two-unheld",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-crystal-two"
+    },
+    {
+      "id": "legendary.regidrago.crystal-three-held",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-crystal-three"
+    },
+    {
+      "id": "legendary.regidrago.crystal-three-unheld",
+      "owner": "legendary.regidrago",
+      "initial": false,
+      "group": "regidrago-crystal-three"
+    },
+    {
+      "id": "legendary.regidrago.crystals-gathered",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.crystal-order-learned",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.dragon-head-vault-open",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.unfinished-head",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.head-completed",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.giant-awakened",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.testament-read",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.seal-released",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "legendary.regidrago.burial-ground-settled",
+      "owner": "legendary.regidrago",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.weald-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.empty-plinth-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.altar-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.illusion-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.sword-heir-stands",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.shield-heir-stands",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zacian.weald-threat-shown",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zamazenta.gate-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zamazenta.empty-pedestal-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zamazenta.gate-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zamazenta.star-wind-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zamazenta.tablet-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zamazenta.heir-told",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.star-counter-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.star-prospector-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.star-well-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.ring-wells-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.star-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.crew-rigs-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.eternatus.star-record-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.dojo-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.breath-board-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.trial-bell-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.dark-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.water-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.dark-scroll-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.kubfu.water-scroll-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.zacian.illusion-mark-first-held",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-mark-first"
+    },
+    {
+      "id": "legendary.zacian.illusion-mark-first-unheld",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-mark-first"
+    },
+    {
+      "id": "legendary.zacian.illusion-mark-second-held",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-mark-second"
+    },
+    {
+      "id": "legendary.zacian.illusion-mark-second-unheld",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-mark-second"
+    },
+    {
+      "id": "legendary.zacian.illusion-mark-third-held",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-mark-third"
+    },
+    {
+      "id": "legendary.zacian.illusion-mark-third-unheld",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-mark-third"
+    },
+    {
+      "id": "legendary.zacian.illusion-court-first-held",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-court-first"
+    },
+    {
+      "id": "legendary.zacian.illusion-court-first-unheld",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-court-first"
+    },
+    {
+      "id": "legendary.zacian.illusion-court-second-held",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-court-second"
+    },
+    {
+      "id": "legendary.zacian.illusion-court-second-unheld",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-court-second"
+    },
+    {
+      "id": "legendary.zacian.illusion-court-third-held",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-court-third"
+    },
+    {
+      "id": "legendary.zacian.illusion-court-third-unheld",
+      "owner": "legendary.zacian",
+      "initial": false,
+      "group": "zacian-illusion-court-third"
+    },
+    {
+      "id": "legendary.zacian.test-order-learned",
+      "owner": "legendary.zacian",
+      "initial": false
+    },
+    {
+      "id": "legendary.zacian.weald-path-open",
+      "owner": "legendary.zacian",
+      "initial": false
+    },
+    {
+      "id": "legendary.zacian.weald-of-illusions",
+      "owner": "legendary.zacian",
+      "initial": false
+    },
+    {
+      "id": "legendary.zacian.mist-dispelled",
+      "owner": "legendary.zacian",
+      "initial": false
+    },
+    {
+      "id": "legendary.zacian.true-altar-open",
+      "owner": "legendary.zacian",
+      "initial": false
+    },
+    {
+      "id": "legendary.zacian.night-mist-breaks",
+      "owner": "legendary.zacian",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.gate-lock-first-held",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-gate-lock-first"
+    },
+    {
+      "id": "legendary.zamazenta.gate-lock-first-unheld",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-gate-lock-first"
+    },
+    {
+      "id": "legendary.zamazenta.gate-lock-second-held",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-gate-lock-second"
+    },
+    {
+      "id": "legendary.zamazenta.gate-lock-second-unheld",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-gate-lock-second"
+    },
+    {
+      "id": "legendary.zamazenta.gate-lock-third-held",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-gate-lock-third"
+    },
+    {
+      "id": "legendary.zamazenta.gate-lock-third-unheld",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-gate-lock-third"
+    },
+    {
+      "id": "legendary.zamazenta.wave-first-held",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-wave-first"
+    },
+    {
+      "id": "legendary.zamazenta.wave-first-unheld",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-wave-first"
+    },
+    {
+      "id": "legendary.zamazenta.wave-second-held",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-wave-second"
+    },
+    {
+      "id": "legendary.zamazenta.wave-second-unheld",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-wave-second"
+    },
+    {
+      "id": "legendary.zamazenta.wave-third-held",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-wave-third"
+    },
+    {
+      "id": "legendary.zamazenta.wave-third-unheld",
+      "owner": "legendary.zamazenta",
+      "initial": false,
+      "group": "zamazenta-wave-third"
+    },
+    {
+      "id": "legendary.zamazenta.gate-armed",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.held-gate",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.pass-folk-safe",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.shield-relic-woken",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.tale-completed",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.heir-doubt-resolved",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.heirs-keep-watch",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.gate-open",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.zamazenta.storm-breaks",
+      "owner": "legendary.zamazenta",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.ring-well-first-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-ring-well-first"
+    },
+    {
+      "id": "legendary.eternatus.ring-well-first-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-ring-well-first"
+    },
+    {
+      "id": "legendary.eternatus.ring-well-second-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-ring-well-second"
+    },
+    {
+      "id": "legendary.eternatus.ring-well-second-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-ring-well-second"
+    },
+    {
+      "id": "legendary.eternatus.ring-well-third-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-ring-well-third"
+    },
+    {
+      "id": "legendary.eternatus.ring-well-third-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-ring-well-third"
+    },
+    {
+      "id": "legendary.eternatus.crater-stone-first-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-crater-stone-first"
+    },
+    {
+      "id": "legendary.eternatus.crater-stone-first-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-crater-stone-first"
+    },
+    {
+      "id": "legendary.eternatus.crater-stone-second-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-crater-stone-second"
+    },
+    {
+      "id": "legendary.eternatus.crater-stone-second-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-crater-stone-second"
+    },
+    {
+      "id": "legendary.eternatus.crater-stone-third-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-crater-stone-third"
+    },
+    {
+      "id": "legendary.eternatus.crater-stone-third-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-crater-stone-third"
+    },
+    {
+      "id": "legendary.eternatus.shaft-seal-first-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-shaft-seal-first"
+    },
+    {
+      "id": "legendary.eternatus.shaft-seal-first-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-shaft-seal-first"
+    },
+    {
+      "id": "legendary.eternatus.shaft-seal-second-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-shaft-seal-second"
+    },
+    {
+      "id": "legendary.eternatus.shaft-seal-second-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-shaft-seal-second"
+    },
+    {
+      "id": "legendary.eternatus.shaft-seal-third-held",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-shaft-seal-third"
+    },
+    {
+      "id": "legendary.eternatus.shaft-seal-third-unheld",
+      "owner": "legendary.eternatus",
+      "initial": false,
+      "group": "eternatus-shaft-seal-third"
+    },
+    {
+      "id": "legendary.eternatus.star-rain-thins",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.rigs-idle",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.sealing-order-learned",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.seal-stones-recovered",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.star-rain-descent",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.star-core-capped",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.star-rain-stilled",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.star-core-open",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.eternatus.star-rain-ends",
+      "owner": "legendary.eternatus",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.breath-earth-held",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-breath-earth"
+    },
+    {
+      "id": "legendary.kubfu.breath-earth-unheld",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-breath-earth"
+    },
+    {
+      "id": "legendary.kubfu.breath-water-held",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-breath-water"
+    },
+    {
+      "id": "legendary.kubfu.breath-water-unheld",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-breath-water"
+    },
+    {
+      "id": "legendary.kubfu.breath-air-held",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-breath-air"
+    },
+    {
+      "id": "legendary.kubfu.breath-air-unheld",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-breath-air"
+    },
+    {
+      "id": "legendary.kubfu.trail-breath-held",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-trail-breath"
+    },
+    {
+      "id": "legendary.kubfu.trail-breath-unheld",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-trail-breath"
+    },
+    {
+      "id": "legendary.kubfu.trail-stance-held",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-trail-stance"
+    },
+    {
+      "id": "legendary.kubfu.trail-stance-unheld",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-trail-stance"
+    },
+    {
+      "id": "legendary.kubfu.trail-strike-held",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-trail-strike"
+    },
+    {
+      "id": "legendary.kubfu.trail-strike-unheld",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-trail-strike"
+    },
+    {
+      "id": "legendary.kubfu.scroll-darkness",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-scroll-choice"
+    },
+    {
+      "id": "legendary.kubfu.scroll-waters",
+      "owner": "legendary.kubfu",
+      "initial": false,
+      "group": "kubfu-scroll-choice"
+    },
+    {
+      "id": "legendary.kubfu.three-breaths",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.trial-bell-rung",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.two-fists-open",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.cub-trail-open",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.trail-followed",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.first-marker-stair-open",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.trial-post-open",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
+      "id": "legendary.kubfu.dojo-cubs-return",
+      "owner": "legendary.kubfu",
+      "initial": false
+    },
+    {
       "id": "mythical.pecharunt.bowl-first-held",
       "owner": "mythical.pecharunt",
       "initial": false,

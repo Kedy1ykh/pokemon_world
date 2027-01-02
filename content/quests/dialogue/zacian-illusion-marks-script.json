@@ -1,0 +1,13 @@
+{
+  "id": "zacian-illusion-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three illusion-marks ring the weald's edge. The mist gathers where they point."
+        }
+      ]
+    }
+  ]
+}

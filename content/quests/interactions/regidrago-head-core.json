@@ -1,0 +1,21 @@
+{
+  "id": "regidrago-head-core",
+  "target": {
+    "kind": "object",
+    "objectId": "regidrago-head-core",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regidrago-head-core-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regidrago"
+    },
+    {
+      "setFlag": "world.regidrago.head-core-read"
+    }
+  ]
+}

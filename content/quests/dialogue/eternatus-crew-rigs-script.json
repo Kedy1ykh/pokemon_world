@@ -1,0 +1,13 @@
+{
+  "id": "eternatus-crew-rigs-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-prospecting crew's rigs draw light from the old wells. They have been drawing the buried core."
+        }
+      ]
+    }
+  ]
+}
