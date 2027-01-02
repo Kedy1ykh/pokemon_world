@@ -538,6 +538,18 @@ describe('The Fair Copy (Request)', () => {
         status: 'active',
         beatId: 'same-noon',
       },
+      'legendary.giratina': {
+        status: 'active',
+        beatId: 'wrong-shadow',
+      },
+      'legendary.palkia': {
+        status: 'active',
+        beatId: 'wrong-street',
+      },
+      'legendary.regigigas': {
+        status: 'active',
+        beatId: 'makers-stanza',
+      },
       'legendary.reshiram': {
         status: 'active',
         beatId: 'court-forgot-verdict',
@@ -572,6 +584,43 @@ describe('The Fair Copy (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-epigrapher', done: true }),
           expect.objectContaining({ id: 'read-the-stair', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.giratina',
+        category: 'legendary-mythical',
+        title: 'The Mirror Step',
+        status: 'active',
+        beatId: 'wrong-shadow',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-stair-foot', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.palkia',
+        category: 'legendary-mythical',
+        title: 'The Folded Districts',
+        status: 'active',
+        beatId: 'wrong-street',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-threshold', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.regigigas',
+        category: 'legendary-mythical',
+        title: 'The Seven-Eyed Pattern',
+        status: 'active',
+        beatId: 'makers-stanza',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-maker-stanza', done: false }),
+          expect.objectContaining({ id: 'read-seven-eye-seal', done: false }),
         ],
       }),
       expect.objectContaining({
