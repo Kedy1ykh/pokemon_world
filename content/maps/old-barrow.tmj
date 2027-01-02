@@ -7867,6 +7867,72 @@
      "x": 640,
      "y": 464,
      "id": 97
+    },
+    {
+     "height": 16,
+     "id": 98,
+     "name": "old-barrow-to-starter-town",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "starter-town"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "starter-town-from-old-barrow"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Starter Town"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 0,
+     "y": 416
+    },
+    {
+     "height": 16,
+     "id": 99,
+     "name": "old-barrow-from-starter-town",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "old-barrow-from-starter-town"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "right"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 16,
+     "y": 416
     }
    ],
    "opacity": 1,
@@ -7877,7 +7943,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 98,
+ "nextobjectid": 100,
  "orientation": "orthogonal",
  "properties": [
   {
