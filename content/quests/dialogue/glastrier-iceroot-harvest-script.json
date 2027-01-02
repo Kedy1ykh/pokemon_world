@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-iceroot-harvest-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.harvest-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the frost-melt hour the ice-root comes free of its bed, unbroken."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ice-root will not come free at this hour; its bed re-frosts."
+        }
+      ]
+    }
+  ]
+}

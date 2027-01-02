@@ -534,13 +534,12 @@ describe('The Fair Copy (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'take-rubbings' },
+      'legendary.dialga': { status: 'active', beatId: 'same-noon' },
       'legendary.giratina': { status: 'active', beatId: 'wrong-shadow' },
       'legendary.palkia': { status: 'active', beatId: 'wrong-street' },
       'legendary.regigigas': { status: 'active', beatId: 'makers-stanza' },
-      'legendary.reshiram': {
-        status: 'active',
-        beatId: 'court-forgot-verdict',
-      },
+      'legendary.reshiram': { status: 'active', beatId: 'court-forgot-verdict' },
+      'mythical.arceus': { status: 'active', beatId: 'unwritten-stanza' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain('world.wayfarer.fair-copy-fitted');
@@ -559,6 +558,18 @@ describe('The Fair Copy (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.dialga',
+        category: 'legendary-mythical',
+        title: 'The Repeating Noon',
+        status: 'active',
+        beatId: 'same-noon',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-the-stair', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -608,6 +619,18 @@ describe('The Fair Copy (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-epigrapher', done: true }),
           expect.objectContaining({ id: 'read-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.arceus',
+        category: 'legendary-mythical',
+        title: 'The Seventeen Judgments',
+        status: 'active',
+        beatId: 'unwritten-stanza',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'examine-stanza-and-reliefs', done: false }),
         ],
       }),
     ]);
@@ -965,10 +988,15 @@ describe('Wayfarer ticket boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
+      'legendary.calyrex',
       'legendary.cobalion',
       'legendary.cresselia',
+      'legendary.dialga',
+      'legendary.enamorus',
       'legendary.entei',
       'legendary.giratina',
+      'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
@@ -978,6 +1006,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.latias',
       'legendary.latios',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.palkia',
@@ -988,14 +1017,18 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.regirock',
       'legendary.registeel',
       'legendary.reshiram',
+      'legendary.spectrier',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -1005,6 +1038,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.phione',
+      'mythical.shaymin',
       'mythical.victini',
     ]);
     expect(

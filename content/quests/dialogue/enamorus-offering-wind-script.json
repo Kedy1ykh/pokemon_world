@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-offering-wind-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.offering-wind-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warm wind joins the niche; the fourth line reads further: 'And the Herald...'"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth niche rejects the order; the second part of the line clears."
+        }
+      ]
+    }
+  ]
+}

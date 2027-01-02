@@ -1,0 +1,57 @@
+{
+  "id": "azelf-gate-first-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.azelf.refusal-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first gate stands open. The voice has nothing more to offer."
+        }
+      ]
+    },
+    {
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the first rim gate, a voice offers to calm the caldera's heat if you turn back."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "How do you answer the voice?",
+          "options": [
+            {
+              "label": "Refuse the offer and climb on",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.refusal-first-held"
+                }
+              ]
+            },
+            {
+              "label": "Accept the calm and turn back",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.refusal-first-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

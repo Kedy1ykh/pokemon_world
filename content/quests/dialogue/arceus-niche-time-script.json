@@ -1,0 +1,18 @@
+{
+  "id": "arceus-niche-time-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the time-niche, the first stanza reads:\nFirst came the breath that set the hours in motion."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

@@ -401,6 +401,10 @@ describe('production dialogue and interaction content', () => {
         status: 'active',
         beatId: 'free-signal-box',
       },
+      'legendary.enamorus': {
+        status: 'active',
+        beatId: 'blank-fourth-line',
+      },
       'legendary.landorus': {
         status: 'active',
         beatId: 'hard-fields',
@@ -491,6 +495,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.enamorus': {
+        status: 'active',
+        beatId: 'blank-fourth-line',
       },
       'legendary.landorus': {
         status: 'active',
@@ -602,6 +610,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.enamorus': {
+        status: 'active',
+        beatId: 'blank-fourth-line',
       },
       'legendary.landorus': {
         status: 'active',

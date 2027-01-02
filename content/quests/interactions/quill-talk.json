@@ -33,6 +33,18 @@
     },
     {
       "setFlag": "world.giratina.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.dialga"
+    },
+    {
+      "setFlag": "world.dialga.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "mythical.arceus"
+    },
+    {
+      "setFlag": "world.arceus.epigrapher-heard"
     }
   ]
 }

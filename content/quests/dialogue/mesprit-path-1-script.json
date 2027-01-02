@@ -1,0 +1,30 @@
+{
+  "id": "mesprit-path-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mesprit.path-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mesprit"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bowl lights the first step, and the path holds. Mesprit's trace flits ahead and waits."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step off the lit path. The nearest bowl dims, and you find yourself back at the last marker, unharmed."
+        }
+      ]
+    }
+  ]
+}

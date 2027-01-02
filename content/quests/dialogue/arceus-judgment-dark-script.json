@@ -1,0 +1,110 @@
+{
+  "id": "arceus-judgment-dark-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-dark-lit"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fifteenth relief shines. Its judgment is answered."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-dark-dark"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fifteenth relief stays dark. Its question can be answered again."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is immune to Psychic and super effective against Ghost?",
+          "options": [
+            {
+              "label": "Fighting",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dark-dark"
+                }
+              ]
+            },
+            {
+              "label": "Bug",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dark-dark"
+                }
+              ]
+            },
+            {
+              "label": "Dark",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dark-lit"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fifteenth relief waits in the dark."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is immune to Psychic and super effective against Ghost?",
+          "options": [
+            {
+              "label": "Fighting",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dark-dark"
+                }
+              ]
+            },
+            {
+              "label": "Bug",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dark-dark"
+                }
+              ]
+            },
+            {
+              "label": "Dark",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dark-lit"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

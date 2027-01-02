@@ -1,0 +1,18 @@
+{
+  "id": "arceus-judgment-fighting",
+  "target": {
+    "kind": "object",
+    "objectId": "arceus-judgment-fighting",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.arceus",
+    "status": "active",
+    "beatId": "seventeen-judgments"
+  },
+  "scriptId": "arceus-judgment-fighting-script"
+}

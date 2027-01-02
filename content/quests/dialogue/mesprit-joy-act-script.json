@@ -1,0 +1,17 @@
+{
+  "id": "mesprit-joy-act-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the Stilt Hamlet square, a festival ribbon has been kept too long by a hand that stopped feeling its weight. You hang it back where the festival can find it."
+        },
+        {
+          "kind": "line",
+          "text": "A laugh catches somewhere above the boardwalk, and the joy-bowl at the sinkhole fills."
+        }
+      ]
+    }
+  ]
+}

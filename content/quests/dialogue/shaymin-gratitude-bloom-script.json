@@ -1,0 +1,34 @@
+{
+  "id": "shaymin-gratitude-bloom-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.shaymin.bloom"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The three-petal bud opens in the garden's heart at dawn.\nThe ash lifts, the garden blooms, and the inner gate unlatches."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The three-petal bud waits above the dried garden beds.\nThe old mark says the flower opens only for thanks freely given."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    }
+  ]
+}

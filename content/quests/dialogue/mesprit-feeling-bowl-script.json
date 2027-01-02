@@ -1,0 +1,13 @@
+{
+  "id": "mesprit-feeling-bowl-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A feeling-bowl sits dry on the Bog Sinkhole's rim. The reeds beside it lean toward the bog, as if waiting for something to be returned."
+        }
+      ]
+    }
+  ]
+}

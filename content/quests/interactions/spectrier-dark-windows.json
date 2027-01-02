@@ -1,0 +1,21 @@
+{
+  "id": "spectrier-dark-windows",
+  "target": {
+    "kind": "object",
+    "objectId": "spectrier-dark-windows",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "spectrier-dark-windows-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.spectrier"
+    },
+    {
+      "setFlag": "world.spectrier.dark-windows-read"
+    }
+  ]
+}

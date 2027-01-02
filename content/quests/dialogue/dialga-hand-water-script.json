@@ -1,0 +1,30 @@
+{
+  "id": "dialga-hand-water-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.hand-water-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The water's hand settles last. The sand falls, and the Hourglass's inner door opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hands spring back. The hour-stone reads: set them in reverse — the shadow, the bell, the drop."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "glastrier-frozen-beds-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ice-root beds lie frozen over, their green shoots blackened. The old winter legend says only a root grown in frost and planted at the steed's threshold will draw it out."
+        }
+      ]
+    }
+  ]
+}

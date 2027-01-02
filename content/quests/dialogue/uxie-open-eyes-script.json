@@ -1,0 +1,13 @@
+{
+  "id": "uxie-open-eyes-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You open your eyes. The tags slide back to the last niche, and you stand again at the pool's edge, unharmed."
+        }
+      ]
+    }
+  ]
+}

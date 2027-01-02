@@ -1,0 +1,17 @@
+{
+  "id": "mesprit-pain-act-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the bog's reed-bed, a loss is shared out of the one who carried it alone. You help hold its weight until it can be carried."
+        },
+        {
+          "kind": "line",
+          "text": "Pain runs through the reeds and away, and the pain-bowl fills."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "azelf-stepping-stone-2-script",
+  "variants": [
+    {
+      "id": "offered",
+      "condition": {
+        "flag": "legendary.azelf.crossing-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second stepping-stone holds under your feet."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "The voice offers to hold this stone in place. Accept its help, or refuse and cross unaided.",
+          "options": [
+            {
+              "label": "Refuse the help and step on",
+              "effects": []
+            },
+            {
+              "label": "Let the voice hold the stone",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.crossing-1-unheld"
+                },
+                {
+                  "choose": "legendary.azelf.crossing-2-unheld"
+                },
+                {
+                  "choose": "legendary.azelf.crossing-3-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone shivers and sinks away. The crossing resets behind you, and the voice's offer fades."
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,15 @@
     },
     {
       "setFlag": "world.cresselia.observatory-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.darkrai"
+    },
+    {
+      "setFlag": "world.darkrai.observatory-keeper-heard"
+    },
+    {
+      "setFlag": "world.darkrai.newmoon-card-given"
     }
   ]
 }
