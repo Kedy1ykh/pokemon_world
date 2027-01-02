@@ -176,6 +176,10 @@ describe('Seam layers and the Deepreach entrance', () => {
     expect(seamLayers.map((record) => record.id).sort()).toEqual(
       LAYERS.map((layer) => layer.id).sort(),
     );
+    // R24 is the sealed-ruin Seam portal entrance, not an overworld map:
+    // the Seam's three instanced layers above are the accepted entrance and
+    // no seam/entrance sub-area is authored.
+    expect(seamMaps.some((record) => record.subAreaId === 'entrance')).toBe(false);
     // Wave-3 Legendary/Mythical quests add distinct confrontation-room
     // interiors inside the Seam; they are interior maps with their own
     // room-specific sub-area and a unique spawn, never additional layers.

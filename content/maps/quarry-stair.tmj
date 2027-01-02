@@ -6320,6 +6320,72 @@
           "width": 16,
           "x": 368,
           "y": 224
+        },
+        {
+          "height": 16,
+          "id": 75,
+          "name": "quarry-stair-to-starter-town",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "hearthplain"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "starter-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "starter-town-from-quarry-stair"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Starter Town"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 0,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 76,
+          "name": "quarry-stair-from-starter-town",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "quarry-stair-from-starter-town"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 16,
+          "y": 320
         }
       ],
       "opacity": 1,
@@ -6330,7 +6396,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 60,
+  "nextobjectid": 77,
   "orientation": "orthogonal",
   "properties": [
     {

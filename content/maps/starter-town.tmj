@@ -3965,6 +3965,138 @@
      "width": 16,
      "x": 240,
      "y": 160
+    },
+    {
+     "height": 16,
+     "id": 68,
+     "name": "starter-town-to-quarry-stair",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "quarry-stair"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "quarry-stair-from-starter-town"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Quarry Stair"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 0
+    },
+    {
+     "height": 16,
+     "id": 69,
+     "name": "starter-town-from-quarry-stair",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "starter-town-from-quarry-stair"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 16
+    },
+    {
+     "height": 16,
+     "id": 70,
+     "name": "starter-town-to-old-barrow",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "old-barrow"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "old-barrow-from-starter-town"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Old Barrow"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 304
+    },
+    {
+     "height": 16,
+     "id": 71,
+     "name": "starter-town-from-old-barrow",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "starter-town-from-old-barrow"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 288
     }
    ],
    "opacity": 1,
@@ -3975,7 +4107,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 66,
+ "nextobjectid": 72,
  "orientation": "orthogonal",
  "properties": [
   {
