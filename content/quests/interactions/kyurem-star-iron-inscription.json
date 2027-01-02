@@ -1,0 +1,21 @@
+{
+  "id": "kyurem-star-iron-inscription",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-star-iron-inscription",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kyurem-star-iron-inscription-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kyurem"
+    },
+    {
+      "setFlag": "world.kyurem.star-iron-inscription-read"
+    }
+  ]
+}

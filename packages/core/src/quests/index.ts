@@ -79,6 +79,12 @@ export {
   GENESECT_FOUR_HUNTER_MOLTS_HANDLER_ID,
 } from './genesect-handlers';
 export {
+  KELDEO_PLEDGE_BASIN_HANDLER_ID,
+  KYUREM_UNFILLED_SEAT_HANDLER_ID,
+  LANDORUS_REVEAL_GLASS_HANDLER_ID,
+  LANDORUS_TAILS_FURROW_HANDLER_ID,
+} from './gen5c-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

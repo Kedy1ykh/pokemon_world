@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 46,
+        quests: 49,
         cast: 86,
-        flags: 701,
-        dialogue: 415,
+        flags: 759,
+        dialogue: 446,
         discoveries: 20,
-        interactions: 554,
+        interactions: 591,
       },
     });
   });
@@ -1048,6 +1048,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
+      'legendary.landorus.tails-furrow',
+      'legendary.landorus.reveal-glass',
+      'legendary.kyurem.unfilled-seat',
+      'mythical.keldeo.pledge-basin',
       'mythical.victini.given-victory',
       'legendary.cobalion.still-command',
       'legendary.cobalion.vigil-read',
@@ -1111,6 +1115,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
       ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
       ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['legendary.landorus.tails-furrow', 'legendary.landorus', 'M3'],
+      ['legendary.landorus.reveal-glass', 'legendary.landorus', 'M3'],
+      ['legendary.kyurem.unfilled-seat', 'legendary.kyurem', 'M3'],
+      ['mythical.keldeo.pledge-basin', 'mythical.keldeo', 'M3'],
       ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
       ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
       ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
@@ -1129,7 +1137,15 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
       ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 25)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.landorus',
+        'legendary.kyurem',
+        'mythical.keldeo',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(21, 29)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
@@ -1138,7 +1154,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25, 30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 34)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
@@ -1146,7 +1162,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(34)) {
       expect(declaration.milestone).toBe('M3');
       expect(['mythical.meloetta', 'mythical.genesect']).toContain(
         declaration.scope,

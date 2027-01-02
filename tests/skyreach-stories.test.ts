@@ -648,6 +648,10 @@ describe('The Standing Stars (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'read-the-drift' },
+      'legendary.kyurem': {
+        status: 'active',
+        beatId: 'crater-that-should-not-be',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain('world.skyreach.tally-reset');
@@ -666,6 +670,18 @@ describe('The Standing Stars (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.kyurem',
+        category: 'legendary-mythical',
+        title: 'The Unfilled Seat',
+        status: 'active',
+        beatId: 'crater-that-should-not-be',
+        objectives: [
+          expect.objectContaining({ id: 'hear-star-reader', done: true }),
+          expect.objectContaining({ id: 'read-inscriptions', done: false }),
         ],
       }),
     ]);
@@ -770,6 +786,10 @@ describe('The Standing Stars (Request)', () => {
     state = tallyController.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'set-the-tally' },
+      'legendary.kyurem': {
+        status: 'active',
+        beatId: 'crater-that-should-not-be',
+      },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).toEqual(
@@ -1310,6 +1330,8 @@ describe('Skyreach story boundaries', () => {
       'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.kyurem',
+      'legendary.landorus',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
@@ -1319,6 +1341,7 @@ describe('Skyreach story boundaries', () => {
       'legendary.zapdos',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',

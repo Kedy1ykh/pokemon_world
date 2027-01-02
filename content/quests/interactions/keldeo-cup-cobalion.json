@@ -1,0 +1,19 @@
+{
+  "id": "keldeo-cup-cobalion",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-cup-cobalion",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.keldeo",
+    "status": "active",
+    "beatId": "pledge-basin"
+  },
+  "handlerId": "mythical.keldeo.pledge-basin",
+  "scriptId": "keldeo-cup-cobalion-script"
+}

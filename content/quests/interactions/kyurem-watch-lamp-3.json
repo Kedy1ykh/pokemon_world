@@ -1,0 +1,19 @@
+{
+  "id": "kyurem-watch-lamp-3",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-watch-lamp-3",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyurem",
+    "status": "active",
+    "beatId": "cold-watch"
+  },
+  "handlerId": "legendary.kyurem.unfilled-seat",
+  "scriptId": "kyurem-watch-lamp-3-script"
+}

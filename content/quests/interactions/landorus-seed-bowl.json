@@ -1,0 +1,19 @@
+{
+  "id": "landorus-seed-bowl",
+  "target": {
+    "kind": "object",
+    "objectId": "landorus-seed-bowl",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.landorus",
+    "status": "active",
+    "beatId": "seed-bowl"
+  },
+  "handlerId": "legendary.landorus.tails-furrow",
+  "scriptId": "landorus-seed-bowl-script"
+}

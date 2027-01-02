@@ -1,0 +1,194 @@
+{
+  "id": "legendary.kyurem",
+  "kind": "legendary-mythical",
+  "speciesId": "kyurem",
+  "title": "The Unfilled Seat",
+  "journal": {
+    "lead": "The star-reader says a cold crater has opened in the Meteor Field where the old charts show only scorched rock, and the shell-carvers say it was always there. Two inscriptions stand at the crater's mouth, one of star-iron and one of shed shell; the old line beneath them reads: what was left waits."
+  },
+  "leads": [
+    {
+      "id": "star-reader-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "nim-talk"
+      }
+    },
+    {
+      "id": "crater-inscriptions",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "kyurem-star-iron-inscription"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "crater-that-should-not-be",
+      "role": "lead",
+      "title": "The Crater That Should Not Be",
+      "goal": "Learn why a cold crater has opened in the Meteor Field.",
+      "objectives": [
+        {
+          "id": "hear-star-reader",
+          "text": "Hear Cloudspire Observatory's star-reader",
+          "doneWhen": {
+            "flag": "world.kyurem.star-reader-heard"
+          }
+        },
+        {
+          "id": "read-inscriptions",
+          "text": "Read the star-iron and shed-shell inscriptions and the old line beneath them",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.kyurem.star-iron-inscription-read",
+                "world.kyurem.shed-shell-inscription-read",
+                "world.kyurem.old-line-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.kyurem.star-iron-inscription-read",
+              "world.kyurem.shed-shell-inscription-read",
+              "world.kyurem.old-line-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-testaments",
+      "role": "trial",
+      "title": "The Two Testaments",
+      "goal": "Recover the star-iron from the rim and the shed shell-scale from the inner wall.",
+      "objectives": [
+        {
+          "id": "recover-testaments",
+          "text": "Take the star-iron and the shed dragon-scale, not the living crystal or the false shard",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kyurem.testament-star-iron-held",
+                "legendary.kyurem.testament-shed-scale-held"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kyurem.testament-star-iron-held",
+              "legendary.kyurem.testament-shed-scale-held"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "unfilled-seat",
+      "role": "trial",
+      "title": "The Unfilled Seat",
+      "goal": "Weigh both tellings at the crater's three scales and leave the third scale empty.",
+      "objectives": [
+        {
+          "id": "weigh-scales",
+          "text": "Place the star-iron on the first scale, the shed shell-scale on the second, and leave the third empty",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kyurem.scale-star-iron-held",
+                "legendary.kyurem.scale-shed-scale-held",
+                "legendary.kyurem.scale-third-empty-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kyurem.scale-star-iron-held",
+              "legendary.kyurem.scale-shed-scale-held",
+              "legendary.kyurem.scale-third-empty-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.kyurem.unfilled-seat"
+    },
+    {
+      "id": "cold-watch",
+      "role": "trial",
+      "title": "The Cold Watch",
+      "goal": "Light the three watch-lamps with the empty scale's cold flame along the passage.",
+      "objectives": [
+        {
+          "id": "light-watch-lamps",
+          "text": "Light the three watch-lamps with the empty scale's cold flame",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kyurem.watch-lamp-1-held",
+                "legendary.kyurem.watch-lamp-2-held",
+                "legendary.kyurem.watch-lamp-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kyurem.watch-lamp-1-held",
+              "legendary.kyurem.watch-lamp-2-held",
+              "legendary.kyurem.watch-lamp-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.kyurem.inner-door-open"
+        }
+      ]
+    },
+    {
+      "id": "unfilled-seat-confrontation",
+      "role": "confrontation",
+      "title": "The Unfilled Seat",
+      "goal": "Enter the Unfilled Seat and capture Kyurem.",
+      "objectives": [
+        {
+          "id": "capture-kyurem",
+          "text": "Capture Kyurem",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "kyurem",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "kyurem"
+          }
+        },
+        {
+          "setFlag": "legendary.kyurem.crater-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "kyurem",
+    "site": {
+      "lairId": "meteor-field-lair"
+    },
+    "level": 58,
+    "acquisition": "capture"
+  }
+}
