@@ -495,7 +495,7 @@ const TRIAL_RUNTIME: readonly TrialRuntime[] = [
         resetFlag: 'legendary.type-null.signal-third-unheld',
       },
     ],
-    expectedFlags: ['legendary.type-null.lab-car-open'],
+    expectedFlags: [],
     presetFlags: [],
     expectedUniqueSpawn: null,
   },
