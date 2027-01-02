@@ -1,0 +1,30 @@
+{
+  "id": "suicune-stain-sunken-lock-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.suicune.stain-sluice-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The jammed sluice gives way, and clean river water flushes the branch. Old Wayfarer ford-stones show through the murk."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Black water pushes you back to the last clear stone. The stain does not clear."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "moltres-lair-sealed",
+  "target": {
+    "kind": "object",
+    "objectId": "boiling-crown-lair",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "legendary.moltres.spring-caldera-open"
+    }
+  },
+  "scriptId": "moltres-spring-caldera-sealed-script"
+}

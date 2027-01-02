@@ -1,0 +1,21 @@
+{
+  "id": "articuno-keystone-ring-read",
+  "target": {
+    "kind": "object",
+    "objectId": "articuno-keystone-ring",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "scriptId": "articuno-keystone-ring-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.articuno"
+    },
+    {
+      "setFlag": "world.articuno.keystone-ring-read"
+    }
+  ]
+}

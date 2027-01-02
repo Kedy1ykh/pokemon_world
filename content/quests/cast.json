@@ -541,6 +541,27 @@
       "scriptId": "kett-talk-script"
     },
     {
+      "id": "winter-guide",
+      "name": "Winter guide",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "articuno-winter-guide-script"
+    },
+    {
+      "id": "storm-watch-researcher",
+      "name": "Storm-watch researcher",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "zapdos-storm-watch-script"
+    },
+    {
+      "id": "hot-springs-keeper-moltres",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "moltres-hot-springs-keeper-script"
+    },
+    {
       "id": "hale",
       "name": "Hale",
       "kind": "battle",
@@ -574,6 +595,27 @@
       "kind": "battle",
       "overworldSpriteRow": 4,
       "scriptId": "league-tarn-script"
+    },
+    {
+      "id": "cinderworks-engineer",
+      "name": "Cinderworks engineer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "cinderworks-engineer-talk-script"
+    },
+    {
+      "id": "hot-springs-keeper",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "hot-springs-keeper-talk-script"
+    },
+    {
+      "id": "mirewood-fen-warden",
+      "name": "Fen-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "mirewood-fen-warden-talk-script"
     },
     {
       "id": "director",

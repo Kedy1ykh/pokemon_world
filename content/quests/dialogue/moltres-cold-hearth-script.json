@@ -1,0 +1,13 @@
+{
+  "id": "moltres-cold-hearth-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The festival hearth is cold. The Wayfarer mark cut into its rim reads: when the crown is cold, carry the last ember to the rim."
+        }
+      ]
+    }
+  ]
+}

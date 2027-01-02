@@ -10897,6 +10897,92 @@
           "width": 16,
           "x": 192,
           "y": 464
+        },
+        {
+          "height": 16,
+          "name": "articuno-keystone-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frost-keystone at the fjord shore"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "articuno-keystone-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.articuno.keystone-second-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 480,
+          "id": 154
+        },
+        {
+          "height": 16,
+          "name": "articuno-keystone-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frost-keystone at the boreal treeline"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "articuno-keystone-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.articuno.keystone-third-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 368,
+          "id": 155
         }
       ],
       "opacity": 1,
@@ -10907,7 +10993,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 154,
+  "nextobjectid": 156,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,18 @@
+{
+  "id": "zapdos-two-songs",
+  "target": {
+    "kind": "object",
+    "objectId": "zapdos-two-songs",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zapdos",
+    "status": "active",
+    "beatId": "two-songs"
+  },
+  "scriptId": "zapdos-two-songs-script"
+}

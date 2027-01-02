@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 39,
-        cast: 80,
-        flags: 574,
-        dialogue: 359,
-        discoveries: 18,
-        interactions: 489,
+        quests: 45,
+        cast: 86,
+        flags: 662,
+        dialogue: 397,
+        discoveries: 21,
+        interactions: 535,
       },
     });
   });
@@ -1043,6 +1043,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.field-lead',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.articuno.whiteout-passage',
+      'legendary.zapdos.struck-spire',
+      'legendary.moltres.borrowed-ember',
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
@@ -1054,6 +1057,11 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.raikou.earthing-circuit',
+      'legendary.raikou.crown-unmade',
+      'legendary.entei.mountains-throat',
+      'legendary.entei.summer-beacon',
+      'legendary.suicune.cleansed-walk',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1094,32 +1102,33 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(12, 15)).toMatchObject([
-      {
-        id: 'legendary.mewtwo.creators-echo',
-        scope: 'legendary.mewtwo',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.mewtwo.quiet-descent',
-        scope: 'legendary.mewtwo',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.mew.mirage-census',
-        scope: 'mythical.mew',
-        milestone: 'M3',
-      },
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(12).map((declaration) => [
+        declaration.id,
+        declaration.scope,
+        declaration.milestone,
+      ]),
+    ).toEqual([
+      ['legendary.articuno.whiteout-passage', 'legendary.articuno', 'M3'],
+      ['legendary.zapdos.struck-spire', 'legendary.zapdos', 'M3'],
+      ['legendary.moltres.borrowed-ember', 'legendary.moltres', 'M3'],
+      ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
+      ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
+      ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
+      ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
+      ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
+      ['legendary.terrakion.shielded-small', 'legendary.terrakion', 'M3'],
+      ['legendary.terrakion.escape-gate', 'legendary.terrakion', 'M3'],
+      ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
+      ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
+      ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
+      ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
+      ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(15)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'mythical.victini',
-        'legendary.cobalion',
-        'legendary.terrakion',
-        'legendary.virizion',
-      ]).toContain(declaration.scope);
-    }
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

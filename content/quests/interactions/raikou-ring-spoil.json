@@ -1,0 +1,19 @@
+{
+  "id": "raikou-ring-spoil",
+  "target": {
+    "kind": "object",
+    "objectId": "raikou-ring-spoil",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.raikou",
+    "status": "active",
+    "beatId": "earthing-circuit"
+  },
+  "handlerId": "legendary.raikou.earthing-circuit",
+  "scriptId": "raikou-ring-spoil-script"
+}

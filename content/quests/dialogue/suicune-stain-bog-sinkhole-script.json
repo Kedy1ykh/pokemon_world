@@ -1,0 +1,30 @@
+{
+  "id": "suicune-stain-bog-sinkhole-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.suicune.stain-spring-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.suicune"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The choked spring-mouth opens, and the pure spring wells up. The murk below it thins and more ford-stones show."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Black water pushes you back. The spring-mouth does not clear."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "raikou-engineer-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "cinderworks-engineer"
+  },
+  "event": "interact",
+  "scriptId": "cinderworks-engineer-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.raikou"
+    },
+    {
+      "setFlag": "world.raikou.engineer-heard"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "legendary.articuno",
+  "kind": "legendary-mythical",
+  "speciesId": "articuno",
+  "title": "The Whiteout Guide",
+  "journal": {
+    "lead": "The winter guide says the blue wing leads the faithful home through the whiteout, but no one has seen it since the pass began to drip. Three keystones are missing from the ring at the Aurora Spire's foot; the old mark says the far cold carries those who keep faith, not those who demand passage."
+  },
+  "leads": [
+    {
+      "id": "winter-guide-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "articuno-winter-guide-talk"
+      }
+    },
+    {
+      "id": "keystone-ring-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "articuno-keystone-ring-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "wing-in-whiteout",
+      "role": "lead",
+      "title": "A Wing in the Whiteout",
+      "goal": "Find the guide the winter folk say leads the lost home.",
+      "objectives": [
+        {
+          "id": "hear-winter-guide",
+          "text": "Hear the winter guide's account",
+          "doneWhen": {
+            "flag": "world.articuno.winter-guide-heard"
+          }
+        },
+        {
+          "id": "read-keystone-ring",
+          "text": "Examine the empty keystone ring at the Aurora Spire's foot",
+          "doneWhen": {
+            "flag": "world.articuno.keystone-ring-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "whiteout-passage",
+      "role": "trial",
+      "signatureId": "legendary.articuno.whiteout-passage",
+      "title": "The Whiteout Passage",
+      "goal": "Follow the frost-feather traces to the three frost-keystones and return them to the ring.",
+      "objectives": [
+        {
+          "id": "recover-frost-keystones",
+          "text": "Recover the three frost-keystones from the glacier shelves, fjord coast, and boreal forest edge",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.articuno.keystone-first-held",
+                "legendary.articuno.keystone-second-held",
+                "legendary.articuno.keystone-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.articuno.keystone-first-held",
+              "legendary.articuno.keystone-second-held",
+              "legendary.articuno.keystone-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.articuno.whiteout-passage"
+        }
+      ]
+    },
+    {
+      "id": "two-roosts",
+      "role": "trial",
+      "title": "The Two Roosts",
+      "goal": "Choose which roost-song reopens the Spire, knowing the choice is permanent for this save.",
+      "objectives": [
+        {
+          "id": "choose-roost-song",
+          "text": "Sing the Old Frost or the Far Flight at the Spire's threshold",
+          "doneWhen": {
+            "any": [
+              {
+                "flag": "legendary.articuno.form-base"
+              },
+              {
+                "flag": "legendary.articuno.form-galar"
+              }
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.articuno.long-winter-nave-open"
+        }
+      ]
+    },
+    {
+      "id": "long-winter-nave",
+      "role": "confrontation",
+      "title": "The Long-Winter Nave",
+      "goal": "Meet and capture the whiteout guide in the Long-Winter Nave.",
+      "objectives": [
+        {
+          "id": "capture-articuno",
+          "text": "Capture Articuno",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "articuno",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "articuno"
+          }
+        },
+        {
+          "setFlag": "legendary.articuno.roost-reopened"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "articuno",
+    "site": {
+      "lairId": "aurora-spire-lair"
+    },
+    "level": 36,
+    "formChoice": {
+      "groupId": "articuno-roost-form",
+      "options": [
+        {
+          "formKey": "articuno",
+          "flagId": "legendary.articuno.form-base"
+        },
+        {
+          "formKey": "articuno-galar",
+          "flagId": "legendary.articuno.form-galar"
+        }
+      ]
+    },
+    "acquisition": "capture"
+  }
+}

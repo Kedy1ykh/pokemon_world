@@ -1,0 +1,81 @@
+{
+  "id": "moltres-borrowed-ember-script",
+  "variants": [
+    {
+      "id": "fire-bowl-lit-held",
+      "condition": {
+        "flag": "legendary.moltres.fire-bowl-lit-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last ember catches in the fire-bowl. The springs begin to steam, and the roost path opens."
+        }
+      ]
+    },
+    {
+      "id": "upper-sheltered-held",
+      "condition": {
+        "flag": "legendary.moltres.ember-sheltered-upper-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The upper wind-shelter holds the ember against the gust. It brightens again."
+        }
+      ]
+    },
+    {
+      "id": "lower-sheltered-held",
+      "condition": {
+        "flag": "legendary.moltres.ember-sheltered-lower-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lower wind-shelter holds the ember against the gust. It rekindles."
+        }
+      ]
+    },
+    {
+      "id": "ember-taken-held",
+      "condition": {
+        "flag": "legendary.moltres.ember-taken-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.moltres"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You lift the last live coal from the old vent in the firepot. It glows against your hands."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A gust dims the ember. It rekindles at the last shelter; nothing is lost."
+        }
+      ]
+    }
+  ]
+}

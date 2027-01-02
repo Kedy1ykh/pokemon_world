@@ -69,8 +69,10 @@ describe('authored map sources compile to runtime scene data', () => {
       'academy-library-sealed-annex',
       'ash-shrine',
       'aurora-spire',
+      'aurora-spire-long-winter-nave',
       'bog-sinkhole',
       'boiling-crown',
+      'boiling-crown-spring-caldera',
       'bone-quarry',
       'bram-gym',
       'canopy-cave',
@@ -79,6 +81,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'cloudspire-observatory',
       'cloudspire-observatory-healing',
       'cloudspire-observatory-shop',
+      'cloudspire-thunderhead-roost',
       'crown',
       'crown-champion-room',
       'crown-healing',
@@ -91,6 +94,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'dig-camp-healing',
       'dig-camp-shop',
       'drowned-bell',
+      'drowned-bell-clear-spring',
       'entrance-post',
       'entrance-post-healing',
       'entrance-post-shop',
@@ -117,6 +121,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'island-shrines-ninth-island',
       'kett-gym',
       'lava-tubes',
+      'lava-tubes-cradle-vent',
       'lunar-solar-observatory',
       'maren-gym',
       'market-port',
@@ -172,6 +177,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'underground-lake',
       'underthroat',
       'upper-range',
+      'works-tunnels-storm-vault',
       'written-stair'
     ];
     const outDir = makeTempDir('map-build');
