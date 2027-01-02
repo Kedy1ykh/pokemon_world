@@ -1,0 +1,18 @@
+{
+  "id": "shaymin-gratitude-bed-2-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second gratitude-bed is empty, its soil grey with ash.\nA worn mark at its edge reads: the flower opens only for thanks freely given."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    }
+  ]
+}

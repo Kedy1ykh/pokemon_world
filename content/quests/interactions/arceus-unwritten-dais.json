@@ -1,0 +1,19 @@
+{
+  "id": "arceus-unwritten-dais",
+  "target": {
+    "kind": "object",
+    "objectId": "arceus-unwritten-dais",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.arceus",
+    "status": "active",
+    "beatId": "unwritten-type"
+  },
+  "handlerId": "mythical.arceus.unwritten-type",
+  "scriptId": "arceus-unwritten-dais-script"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "arceus-niche-space",
+  "target": {
+    "kind": "object",
+    "objectId": "arceus-niche-space",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.arceus",
+    "status": "active",
+    "beatId": "six-stanzas"
+  },
+  "handlerId": "mythical.arceus.six-stanzas",
+  "scriptId": "arceus-niche-space-script"
+}

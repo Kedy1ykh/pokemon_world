@@ -1,0 +1,18 @@
+{
+  "id": "arceus-niche-antimatter-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the antimatter-niche, the third stanza reads:\nThird came the breath that turned the world's other face."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

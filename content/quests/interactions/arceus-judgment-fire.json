@@ -1,0 +1,18 @@
+{
+  "id": "arceus-judgment-fire",
+  "target": {
+    "kind": "object",
+    "objectId": "arceus-judgment-fire",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.arceus",
+    "status": "active",
+    "beatId": "seventeen-judgments"
+  },
+  "scriptId": "arceus-judgment-fire-script"
+}
