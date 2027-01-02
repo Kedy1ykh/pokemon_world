@@ -1,0 +1,19 @@
+{
+  "id": "hoopa-ring-gate-oasis",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-ring-gate-oasis",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "inverse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.hoopa",
+    "status": "active",
+    "beatId": "ringed-hoard"
+  },
+  "handlerId": "mythical.hoopa.ringed-hoard",
+  "scriptId": "hoopa-ring-gate-oasis-script"
+}

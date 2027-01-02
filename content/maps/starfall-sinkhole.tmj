@@ -10304,6 +10304,49 @@
           "width": 16,
           "x": 480,
           "y": 192
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-anchor-sinkhole",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring-anchor at the Sinkhole rim"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-anchor-sinkhole"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.riddle-learned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 208,
+          "id": 126
         }
       ],
       "opacity": 1,
@@ -10314,7 +10357,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 126,
+  "nextobjectid": 127,
   "orientation": "orthogonal",
   "properties": [
     {

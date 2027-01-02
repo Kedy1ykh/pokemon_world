@@ -1,0 +1,213 @@
+{
+  "id": "mythical.hoopa",
+  "kind": "legendary-mythical",
+  "speciesId": "hoopa",
+  "title": "The Vanishing Hoard",
+  "journal": {
+    "lead": "The vault-keeper says the oasis vault has been emptying through golden rings, and a djinn's laughter comes from the old ring-stand in the dunes. Three ring-marks glow on the vault door; the riddle cut beside them reads: take in the order given, return in the order taken."
+  },
+  "leads": [
+    {
+      "id": "vault-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "hoopa-vault-keeper-talk"
+      }
+    },
+    {
+      "id": "vault-marks-and-ring-stand",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "hoopa-vault-marks-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "vanishing-hoard",
+      "role": "lead",
+      "title": "The Vanishing Hoard",
+      "goal": "Learn where the oasis town's treasures are going.",
+      "objectives": [
+        {
+          "id": "hear-vault-keeper",
+          "text": "Hear the Sunscar Oasis Town vault-keeper",
+          "doneWhen": {
+            "flag": "world.hoopa.vault-keeper-heard"
+          }
+        },
+        {
+          "id": "read-vault-and-dunes",
+          "text": "Examine the three golden ring-marks on the vault door and the old ring-stand in the dunes",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.hoopa.vault-marks-read",
+                "world.hoopa.dune-ring-stand-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.hoopa.vault-marks-read",
+              "world.hoopa.dune-ring-stand-read"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.hoopa.riddle-learned"
+        }
+      ]
+    },
+    {
+      "id": "three-ring-marks",
+      "role": "trial",
+      "title": "The Three Ring-Marks",
+      "goal": "Touch the three ring-anchors in the riddle's order and attune the way to the Inverse.",
+      "objectives": [
+        {
+          "id": "touch-three-ring-anchors",
+          "text": "Touch the Starfall Sinkhole rim, the Sun-Tombs gate, and the old Dead Line spur ring-anchors in the riddle's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.hoopa.anchor-sinkhole-held",
+                "mythical.hoopa.anchor-tombs-held",
+                "mythical.hoopa.anchor-deadline-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.hoopa.anchor-sinkhole-held",
+              "mythical.hoopa.anchor-tombs-held",
+              "mythical.hoopa.anchor-deadline-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.hoopa.inverse-gate-attuned"
+        }
+      ]
+    },
+    {
+      "id": "ringed-hoard",
+      "role": "trial",
+      "signatureId": "mythical.hoopa.ringed-hoard",
+      "title": "The Ringed Hoard",
+      "goal": "Cross the three ring-gates in the Inverse's riddle order and take the three seal-pieces.",
+      "objectives": [
+        {
+          "id": "recover-three-seal-pieces",
+          "text": "Take the oasis-vault, works-hall, and port seal-pieces from the ring-gates in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.hoopa.seal-piece-oasis",
+                "mythical.hoopa.seal-piece-works",
+                "mythical.hoopa.seal-piece-port"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.hoopa.seal-piece-oasis",
+              "mythical.hoopa.seal-piece-works",
+              "mythical.hoopa.seal-piece-port"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoard-returned",
+      "role": "trial",
+      "title": "The Hoard Returned",
+      "goal": "Return the stolen treasures through their rings in the riddle's reverse order and close them.",
+      "objectives": [
+        {
+          "id": "close-three-rings",
+          "text": "Send the port, works-hall, and oasis-vault treasures back through their rings in reverse order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.hoopa.treasure-port-held",
+                "mythical.hoopa.treasure-works-held",
+                "mythical.hoopa.treasure-oasis-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.hoopa.treasure-port-held",
+              "mythical.hoopa.treasure-works-held",
+              "mythical.hoopa.treasure-oasis-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.hoopa.bottle-formed"
+        },
+        {
+          "setFlag": "mythical.hoopa.hoard-heart-open"
+        }
+      ]
+    },
+    {
+      "id": "hoards-heart",
+      "role": "confrontation",
+      "title": "The Hoard's Heart",
+      "goal": "Meet and capture Hoopa in the Hoard's Heart.",
+      "objectives": [
+        {
+          "id": "capture-hoopa",
+          "text": "Capture Hoopa",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "hoopa",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "hoopa"
+          }
+        },
+        {
+          "setFlag": "mythical.hoopa.rings-closed"
+        },
+        {
+          "grantItem": {
+            "itemId": "prison-bottle",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "hoopa",
+    "site": {
+      "seamLayer": "inverse"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

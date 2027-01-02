@@ -8774,6 +8774,49 @@
           "x": 128,
           "y": 192,
           "id": 92
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-anchor-tombs",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring-anchor at the Sun-Tombs gate"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-anchor-tombs"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.riddle-learned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 192,
+          "id": 93
         }
       ],
       "opacity": 1,
@@ -8784,7 +8827,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 93,
+  "nextobjectid": 94,
   "orientation": "orthogonal",
   "properties": [
     {

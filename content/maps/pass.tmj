@@ -11274,6 +11274,530 @@
      "width": 16,
      "x": 32,
      "y": 416
+    },
+    {
+     "height": 16,
+     "name": "spireward-spring-keeper",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Spring-keeper"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-spring-keeper-talk"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 224,
+     "id": 181
+    },
+    {
+     "height": 16,
+     "name": "volcanion-cave-rockfall",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Cave-mouth rockfall"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock-pair"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-rockfall-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 192,
+     "id": 182
+    },
+    {
+     "height": 16,
+     "name": "volcanion-survey-marks",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Survey-marks on the pass wall"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-survey-marks-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 192,
+     "id": 183
+    },
+    {
+     "height": 16,
+     "name": "volcanion-high-marker",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Pass high marker survey socket"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-survey-high-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.survey-identified"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 704,
+     "y": 256,
+     "id": 184
+    },
+    {
+     "height": 16,
+     "name": "volcanion-cave-rim",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Cave-rim survey socket"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-survey-cave-rim"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.survey-identified"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 192,
+     "id": 185
+    },
+    {
+     "height": 16,
+     "name": "volcanion-vent-channel-south-foot",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Vent-channel: South Foot seam"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "fence-post"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-vent-channel-south-foot"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.vent-order"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 208,
+     "id": 186
+    },
+    {
+     "height": 16,
+     "name": "volcanion-vent-channel-high-marker",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Vent-channel: high-marker seam"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "fence-post"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-vent-channel-high-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.vent-order"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 208,
+     "id": 187
+    },
+    {
+     "height": 16,
+     "name": "volcanion-vent-channel-cave-rim",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Vent-channel: cave-rim seam"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "fence-post"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-vent-channel-cave-rim"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.vent-order"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 208,
+     "id": 188
+    },
+    {
+     "height": 16,
+     "name": "volcanion-spring-gate-south-foot",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Spring-gate: South Foot mouth"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-spring-gate-south-foot"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.inner-chamber-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 320,
+     "id": 189
+    },
+    {
+     "height": 16,
+     "name": "volcanion-spring-gate-high-marker",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Spring-gate: high-marker mouth"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-spring-gate-high-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.inner-chamber-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 320,
+     "id": 190
+    },
+    {
+     "height": 16,
+     "name": "volcanion-spring-gate-cave-rim",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Spring-gate: cave-rim mouth"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "volcanion-spring-gate-cave-rim"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.inner-chamber-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 320,
+     "id": 191
+    },
+    {
+     "height": 16,
+     "name": "pass-caves-vents-heart-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "spireward"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "pass-caves-vents-heart"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "vents-heart-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Vent's Heart"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.volcanion.inner-chamber-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 192,
+     "id": 192
+    },
+    {
+     "height": 16,
+     "name": "pass-caves-vents-heart-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "pass-caves-vents-heart-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 192,
+     "id": 193
     }
    ],
    "opacity": 1,
@@ -11284,7 +11808,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 181,
+ "nextobjectid": 194,
  "orientation": "orthogonal",
  "properties": [
   {

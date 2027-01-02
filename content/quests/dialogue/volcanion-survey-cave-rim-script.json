@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-survey-cave-rim-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.survey-cave-rim-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cave-rim socket takes its peg. The last survey-mark wakes, and the whole vent-order stands clear."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The peg sits wrong in the cave-rim socket; the survey-mark dims."
+        }
+      ]
+    }
+  ]
+}

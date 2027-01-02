@@ -8768,6 +8768,49 @@
           "x": 336,
           "y": 192,
           "id": 93
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-anchor-deadline",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring-anchor at the old Dead Line spur"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-anchor-deadline"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.riddle-learned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 128,
+          "id": 94
         }
       ],
       "opacity": 1,
@@ -8778,7 +8821,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 94,
+  "nextobjectid": 95,
   "orientation": "orthogonal",
   "properties": [
     {

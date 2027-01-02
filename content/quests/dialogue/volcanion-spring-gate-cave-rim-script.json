@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-spring-gate-cave-rim-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.spring-gate-cave-rim-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cave-rim spring-gate swings open, and the last spring runs hot. The pass is safe."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cave-rim gate backs up, and the spring stays cold."
+        }
+      ]
+    }
+  ]
+}

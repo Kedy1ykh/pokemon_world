@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 67,
-        cast: 100,
-        flags: 1104,
-        dialogue: 619,
+        quests: 69,
+        cast: 102,
+        flags: 1161,
+        dialogue: 643,
         discoveries: 33,
-        interactions: 767,
+        interactions: 791,
       },
     });
   });
@@ -1109,6 +1109,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.jirachi.thousand-year-song',
       'mythical.deoxys.aurora-gate',
       'mythical.deoxys.four-faces',
+      'mythical.hoopa.three-ring-marks',
+      'mythical.hoopa.ringed-hoard',
+      'mythical.hoopa.hoard-returned',
+      'mythical.volcanion.three-survey-marks',
+      'mythical.volcanion.level-ground-vent',
+      'mythical.volcanion.springs-return',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1222,6 +1228,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
       ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
+      ['mythical.hoopa.three-ring-marks', 'mythical.hoopa', 'M3'],
+      ['mythical.hoopa.ringed-hoard', 'mythical.hoopa', 'M3'],
+      ['mythical.hoopa.hoard-returned', 'mythical.hoopa', 'M3'],
+      ['mythical.volcanion.three-survey-marks', 'mythical.volcanion', 'M3'],
+      ['mythical.volcanion.level-ground-vent', 'mythical.volcanion', 'M3'],
+      ['mythical.volcanion.springs-return', 'mythical.volcanion', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

@@ -725,6 +725,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "deoxys-geologist-script"
+    },
+    {
+      "id": "sunscar-vault-keeper",
+      "name": "Vault-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "hoopa-vault-keeper-script"
+    },
+    {
+      "id": "spireward-spring-keeper",
+      "name": "Spring-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "volcanion-spring-keeper-script"
     }
   ]
 }

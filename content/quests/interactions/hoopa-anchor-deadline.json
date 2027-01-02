@@ -1,0 +1,19 @@
+{
+  "id": "hoopa-anchor-deadline",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-ring-anchor-deadline",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.hoopa",
+    "status": "active",
+    "beatId": "three-ring-marks"
+  },
+  "handlerId": "mythical.hoopa.three-ring-marks",
+  "scriptId": "hoopa-anchor-deadline-script"
+}

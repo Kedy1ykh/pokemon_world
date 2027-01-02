@@ -1,0 +1,17 @@
+{
+  "id": "volcanion-rockfall-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A rockfall seals the Pass Caves' mouth, and cold air leaks from the cracks instead of steam."
+        },
+        {
+          "kind": "line",
+          "text": "Through the stone you can see three old seam-points where a vent-channel once sat."
+        }
+      ]
+    }
+  ]
+}

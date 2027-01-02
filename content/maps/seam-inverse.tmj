@@ -2282,6 +2282,335 @@
           "width": 16,
           "x": 32,
           "y": 32
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-gate-oasis",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring-gate: the oasis vault"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-ring-gate-oasis"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.inverse-gate-attuned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 96,
+          "id": 20
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-gate-works",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring-gate: a Cinderworks works-hall"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-ring-gate-works"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.inverse-gate-attuned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 96,
+          "id": 21
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-gate-port",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ring-gate: the Harborline port"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-ring-gate-port"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.inverse-gate-attuned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 96,
+          "id": 22
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-return-oasis",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Return ring: the oasis vault"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-ring-return-oasis"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.inverse-gate-attuned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 192,
+          "id": 23
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-return-works",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Return ring: the works-hall"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-ring-return-works"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.inverse-gate-attuned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 192,
+          "id": 24
+        },
+        {
+          "height": 16,
+          "name": "hoopa-ring-return-port",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Return ring: the port"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "hoopa-ring-return-port"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.inverse-gate-attuned"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 192,
+          "id": 25
+        },
+        {
+          "height": 16,
+          "name": "seam-inverse-hoards-heart-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "seam"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "seam-inverse-hoards-heart"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "hoards-heart-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Hoard's Heart"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.hoopa.hoard-heart-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 224,
+          "id": 26
+        },
+        {
+          "height": 16,
+          "name": "seam-inverse-hoards-heart-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "seam-inverse-hoards-heart-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 224,
+          "id": 27
         }
       ],
       "opacity": 1,
@@ -2292,7 +2621,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 20,
+  "nextobjectid": 28,
   "orientation": "orthogonal",
   "properties": [
     {

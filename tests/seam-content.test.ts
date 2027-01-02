@@ -131,6 +131,9 @@ describe('Seam layers and the Deepreach entrance', () => {
         // Deoxys's Star-Core is a zone-seam interior whose subAreaId is the
         // room id; it is not a fourth layer.
         'seam-rift-star-core',
+        // Hoopa's Hoard's Heart is a zone-seam interior whose subAreaId is the
+        // room id; it is not a fourth layer.
+        'seam-inverse-hoards-heart',
       ].sort(),
     );
 
@@ -529,6 +532,12 @@ describe('Seam gates and services', () => {
       'deoxys-face-speed',
       'deoxys-face-wit',
       'deoxys-signal-array-seat',
+      'hoopa-ring-gate-oasis',
+      'hoopa-ring-gate-port',
+      'hoopa-ring-gate-works',
+      'hoopa-ring-return-oasis',
+      'hoopa-ring-return-port',
+      'hoopa-ring-return-works',
       POD_INTERACTION_ID,
     ]);
   });

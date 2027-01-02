@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-anchor-tombs-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.anchor-tombs-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate anchor answers. Its ring shows a Cinderworks works-hall and the second seal-piece."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gate anchor dims; the riddle wants its middle ring-mark next."
+        }
+      ]
+    }
+  ]
+}

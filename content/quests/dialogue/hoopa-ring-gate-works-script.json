@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-ring-gate-works-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.gate-works-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The works-hall gate parts. The second seal-piece drops into your hand, and the last gate stirs."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The works-hall gate holds fast; the riddle wants the first seal-piece taken before this one."
+        }
+      ]
+    }
+  ]
+}
