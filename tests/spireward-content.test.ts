@@ -1003,11 +1003,14 @@ describe('Spireward supporting cast', () => {
     expect(npcSetIds).toEqual([
       'crown-healer',
       'crown-shopkeeper',
+      'crown-shrine-keeper',
       'hale',
       'kestrel',
       'linnet',
       'oriel',
       'rook',
+      'spireward-harvest-keeper',
+      'storm-warden',
       'tarn',
     ]);
   });
