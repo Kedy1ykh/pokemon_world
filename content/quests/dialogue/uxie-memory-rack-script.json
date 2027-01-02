@@ -1,0 +1,17 @@
+{
+  "id": "uxie-memory-rack-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A rack of memory-crystals stands in the frosted antechamber. Three of its hooks hang empty, and the crystals still on it flicker with names that are not the town's."
+        },
+        {
+          "kind": "line",
+          "text": "The memory-keeper's warning is plain: three memories are missing, and the ice is already giving them back to the wrong hands."
+        }
+      ]
+    }
+  ]
+}

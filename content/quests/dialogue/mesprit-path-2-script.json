@@ -1,0 +1,30 @@
+{
+  "id": "mesprit-path-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mesprit.path-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mesprit"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bowl lights the next step, and the path holds. Mesprit's trace darts toward the sinkhole's heart."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step off the lit path. The nearest bowl dims, and you find yourself back at the last marker, unharmed."
+        }
+      ]
+    }
+  ]
+}

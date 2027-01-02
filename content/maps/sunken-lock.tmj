@@ -9190,6 +9190,44 @@
           "id": 104
         },
         {
+          "name": "mesprit-sorrow-act",
+          "type": "prop",
+          "x": 256,
+          "y": 320,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The old ford"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "log"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mesprit-sorrow-act"
+            }
+          ],
+          "id": 105
+        },
+        {
           "height": 16,
           "name": "magearna-sunken-lock-gate",
           "properties": [
@@ -9225,7 +9263,7 @@
           "width": 16,
           "x": 400,
           "y": 176,
-          "id": 105
+          "id": 106
         },
         {
           "height": 16,
@@ -9263,7 +9301,7 @@
           "width": 16,
           "x": 432,
           "y": 176,
-          "id": 106
+          "id": 107
         },
         {
           "height": 16,
@@ -9301,7 +9339,7 @@
           "width": 16,
           "x": 448,
           "y": 176,
-          "id": 107
+          "id": 108
         },
         {
           "height": 16,
@@ -9339,7 +9377,7 @@
           "width": 16,
           "x": 464,
           "y": 176,
-          "id": 108
+          "id": 109
         },
         {
           "height": 16,
@@ -9377,7 +9415,7 @@
           "width": 16,
           "x": 384,
           "y": 176,
-          "id": 109
+          "id": 110
         },
         {
           "height": 16,
@@ -9420,7 +9458,7 @@
           "width": 16,
           "x": 448,
           "y": 240,
-          "id": 110
+          "id": 111
         },
         {
           "height": 16,
@@ -9448,7 +9486,7 @@
           "width": 16,
           "x": 464,
           "y": 240,
-          "id": 111
+          "id": 112
         }
       ],
       "opacity": 1,
@@ -9459,7 +9497,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 112,
+  "nextobjectid": 113,
   "orientation": "orthogonal",
   "properties": [
     {

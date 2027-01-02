@@ -35,6 +35,12 @@
       "setFlag": "world.giratina.epigrapher-heard"
     },
     {
+      "discoverQuest": "legendary.dialga"
+    },
+    {
+      "setFlag": "world.dialga.epigrapher-heard"
+    },
+    {
       "discoverQuest": "legendary.necrozma"
     },
     {
