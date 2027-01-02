@@ -9325,6 +9325,419 @@
      "width": 16,
      "x": 736,
      "y": 320
+    },
+    {
+     "height": 16,
+     "name": "meltan-gnawed-iron",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Gnawed millrace iron"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-gnawed-iron"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 464,
+     "y": 416,
+     "id": 108
+    },
+    {
+     "height": 16,
+     "name": "meltan-tide-screw-1",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First tide-screw"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-tide-screw-1"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 432,
+     "y": 384,
+     "id": 109
+    },
+    {
+     "height": 16,
+     "name": "meltan-tide-screw-2",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second tide-screw"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-tide-screw-2"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 384,
+     "id": 110
+    },
+    {
+     "height": 16,
+     "name": "meltan-tide-screw-3",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third tide-screw"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-tide-screw-3"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 384,
+     "id": 111
+    },
+    {
+     "height": 16,
+     "name": "meltan-sluice-box",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The old Sluice-Box"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "well"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-sluice-box"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 96,
+     "id": 112
+    },
+    {
+     "height": 16,
+     "name": "meltan-seal-key-1",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First Sluice-Box seal-key"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-seal-key-1"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 624,
+     "y": 96,
+     "id": 113
+    },
+    {
+     "height": 16,
+     "name": "meltan-seal-key-2",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second Sluice-Box seal-key"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-seal-key-2"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 624,
+     "y": 112,
+     "id": 114
+    },
+    {
+     "height": 16,
+     "name": "meltan-seal-key-3",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third Sluice-Box seal-key"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "meltan-seal-key-3"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 112,
+     "id": 115
+    },
+    {
+     "height": 16,
+     "name": "meltan-iron-returned",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The millrace's iron has returned"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.meltan.iron-returns"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 400,
+     "id": 116
+    },
+    {
+     "height": 16,
+     "name": "millrace-run-sluice-box-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "millrace-run-sluice-box"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "sluice-box-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Sluice-Box"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.meltan.sluice-box-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 688,
+     "y": 96,
+     "id": 117
+    },
+    {
+     "height": 16,
+     "name": "millrace-run-sluice-box-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "millrace-run-sluice-box-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 704,
+     "y": 96,
+     "id": 118
     }
    ],
    "opacity": 1,
@@ -9335,7 +9748,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 108,
+ "nextobjectid": 119,
  "orientation": "orthogonal",
  "properties": [
   {

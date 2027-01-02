@@ -15,6 +15,18 @@
     },
     {
       "setFlag": "world.tapu-fini.shrine-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.phione"
+    },
+    {
+      "setFlag": "world.phione.tide-priest-heard"
+    },
+    {
+      "discoverQuest": "mythical.manaphy"
+    },
+    {
+      "setFlag": "world.manaphy.tide-priest-heard"
     }
   ]
 }

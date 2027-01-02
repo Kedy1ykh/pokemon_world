@@ -1,0 +1,19 @@
+{
+  "id": "regidrago-crystal-two",
+  "target": {
+    "kind": "object",
+    "objectId": "regidrago-crystal-two",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry-dragon-head-vault"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regidrago",
+    "status": "active",
+    "beatId": "unfinished-head"
+  },
+  "handlerId": "legendary.regidrago.unfinished-head",
+  "scriptId": "regidrago-crystal-two-script"
+}

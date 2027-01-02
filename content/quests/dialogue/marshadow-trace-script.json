@@ -1,0 +1,65 @@
+{
+  "id": "marshadow-trace-script",
+  "variants": [
+    {
+      "id": "trace-3-held",
+      "condition": {
+        "flag": "mythical.marshadow.trace-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stance draws the last layer of shadow away. A small figure stands inside the ring, copying the player's pose in reply."
+        }
+      ]
+    },
+    {
+      "id": "trace-2-held",
+      "condition": {
+        "flag": "mythical.marshadow.trace-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second stance peels another layer from the shade. The echo's outline sharpens."
+        }
+      ]
+    },
+    {
+      "id": "trace-1-held",
+      "condition": {
+        "flag": "mythical.marshadow.trace-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first stance pushes back the outer shadow. Something small waits in the deeper dark."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shadow-echo does not answer that stance. The layers fall back into place."
+        }
+      ]
+    }
+  ]
+}

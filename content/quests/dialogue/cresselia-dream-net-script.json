@@ -1,0 +1,30 @@
+{
+  "id": "cresselia-dream-net-script",
+  "variants": [
+    {
+      "id": "mended",
+      "condition": {
+        "flag": "legendary.cresselia.dream-net"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You mend the fisher's empty net. The knot holds, and a moon-bud opens one petal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fisher's empty net lies tangled in the dream-grass, its knots pulled loose."
+        }
+      ]
+    }
+  ]
+}

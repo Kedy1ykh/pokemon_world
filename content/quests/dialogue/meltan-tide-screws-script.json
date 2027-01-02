@@ -1,0 +1,65 @@
+{
+  "id": "meltan-tide-screws-script",
+  "variants": [
+    {
+      "id": "tide-screw-3-held",
+      "condition": {
+        "flag": "mythical.meltan.tide-screw-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third tide-screw turns. Its seal-key seats with a soft clank and the water in the channel steadies."
+        }
+      ]
+    },
+    {
+      "id": "tide-screw-2-held",
+      "condition": {
+        "flag": "mythical.meltan.tide-screw-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second tide-screw turns. Its seal-mark lines up with the first."
+        }
+      ]
+    },
+    {
+      "id": "tide-screw-1-held",
+      "condition": {
+        "flag": "mythical.meltan.tide-screw-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.meltan"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first tide-screw turns. A thin hum answers from the Sluice-Box."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seal-key slips off the screw. That tide-screw resets with a hollow knock."
+        }
+      ]
+    }
+  ]
+}

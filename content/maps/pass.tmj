@@ -11831,6 +11831,568 @@
      "x": 448,
      "y": 384,
      "id": 194
+    },
+    {
+     "height": 16,
+     "name": "storm-warden",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Storm-warden"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "storm-warden-talk"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 288,
+     "id": 195
+    },
+    {
+     "height": 16,
+     "name": "zeraora-charred-edge",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Charred pass edge"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zeraora-charred-edge"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 496,
+     "y": 288,
+     "id": 196
+    },
+    {
+     "height": 16,
+     "name": "zeraora-lightning-marks",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Lightning-marks"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zeraora-lightning-marks"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 512,
+     "y": 288,
+     "id": 197
+    },
+    {
+     "height": 16,
+     "name": "zeraora-pass-safe",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The pass is calm"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.zeraora.pass-safe"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 528,
+     "y": 288,
+     "id": 198
+    },
+    {
+     "height": 16,
+     "name": "urshifu-challenge-board",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The rival school's challenge-board"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-challenge-board"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.rival-school-yields"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 160,
+     "id": 199
+    },
+    {
+     "height": 16,
+     "name": "urshifu-challenge-board-answered",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The rival school's challenge-board, answered"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.rival-school-yields"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 160,
+     "id": 200
+    },
+    {
+     "height": 16,
+     "name": "rival-school-master",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Rival school's master"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "rival-school-master-talk"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.cloudspire-cliffs-clear"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 400,
+     "y": 176,
+     "id": 201
+    },
+    {
+     "height": 16,
+     "name": "urshifu-rival-school-departed",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The rival school has left the Pass"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.cloudspire-cliffs-clear"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 400,
+     "y": 176,
+     "id": 202
+    },
+    {
+     "height": 16,
+     "name": "urshifu-watch-post-one",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First old watch-post"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-watch-post-one"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.watch-post-one-held"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 176,
+     "id": 203
+    },
+    {
+     "height": 16,
+     "name": "urshifu-watch-post-two",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second old watch-post"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-watch-post-two"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.watch-post-two-held"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 416,
+     "y": 240,
+     "id": 204
+    },
+    {
+     "height": 16,
+     "name": "urshifu-watch-post-three",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third old watch-post"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-watch-post-three"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.watch-post-three-held"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 480,
+     "y": 192,
+     "id": 205
+    },
+    {
+     "height": 16,
+     "name": "urshifu-form-advance",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Champion-form: advance"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-form-advance"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.form-advance-held"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 176,
+     "id": 206
+    },
+    {
+     "height": 16,
+     "name": "urshifu-form-guard",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Champion-form: guard"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-form-guard"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.form-guard-held"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 176,
+     "id": 207
+    },
+    {
+     "height": 16,
+     "name": "urshifu-form-strike",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Champion-form: strike"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "urshifu-form-strike"
+      },
+      {
+       "name": "hiddenWhenFlag",
+       "type": "string",
+       "value": "legendary.urshifu.form-strike-held"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 176,
+     "id": 208
     }
    ],
    "opacity": 1,
@@ -11841,7 +12403,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 195,
+ "nextobjectid": 209,
  "orientation": "orthogonal",
  "properties": [
   {

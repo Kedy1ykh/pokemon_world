@@ -921,7 +921,7 @@ describe('Wayfarer ordinary trainers', () => {
 });
 
 describe('Wayfarer ticket boundaries', () => {
-  it('carries only the accepted Wayfarer stories, no gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Wayfarer stories, no gym, field task, zone-local rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -940,7 +940,12 @@ describe('Wayfarer ticket boundaries', () => {
       (await session.listGyms()).every((gym) => gym.zoneId !== 'wayfarer'),
     ).toBe(true);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'wayfarer',
+      ),
+    ).toEqual([]);
     expect(await session.listRecordIds('wild-entries')).toHaveLength(487);
 
     const fieldTaskIds = [...session.listRecordIds(FIELD_TASKS_FAMILY_ID)];

@@ -1,0 +1,168 @@
+{
+  "id": "mythical.marshadow",
+  "kind": "legendary-mythical",
+  "speciesId": "marshadow",
+  "title": "The Shadow Trace",
+  "journal": {
+    "lead": "The shadow-boxer says someone has been copying their forms in the dark, and three fresh shadow-marks lie along the Haunted Grove's paths. A ring of shade in the Grove answers when a stance is mirrored."
+  },
+  "leads": [
+    {
+      "id": "copied-moves-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "nettle-talk"
+      }
+    },
+    {
+      "id": "copied-moves-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "marshadow-shadow-mark-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "copied-moves",
+      "role": "lead",
+      "title": "The Copied Moves",
+      "goal": "Learn why the Haunted Grove's shadow-boxers have had their moves copied.",
+      "objectives": [
+        {
+          "id": "hear-shadow-boxer",
+          "text": "Hear the Hollowheart shadow-boxer's account",
+          "doneWhen": {
+            "flag": "world.marshadow.shadow-boxer-heard"
+          }
+        },
+        {
+          "id": "read-shadow-marks",
+          "text": "Examine the three shadow-marks on the Haunted Grove's paths and the shadow-ring",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.marshadow.shadow-mark-1-read",
+                "world.marshadow.shadow-mark-2-read",
+                "world.marshadow.shadow-mark-3-read",
+                "world.marshadow.shadow-ring-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.marshadow.shadow-mark-1-read",
+              "world.marshadow.shadow-mark-2-read",
+              "world.marshadow.shadow-mark-3-read",
+              "world.marshadow.shadow-ring-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-shadow-stances",
+      "role": "trial",
+      "title": "The Three Shadow-Stances",
+      "goal": "Learn the three shadow-stances at the shadow-marks and mimic them in the shadow-ring.",
+      "objectives": [
+        {
+          "id": "learn-stances",
+          "text": "Watch the shadow-echo's stances and mimic them in the shadow-ring",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.marshadow.stance-1-held",
+                "mythical.marshadow.stance-2-held",
+                "mythical.marshadow.stance-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.marshadow.stance-1-held",
+              "mythical.marshadow.stance-2-held",
+              "mythical.marshadow.stance-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "shadow-trace",
+      "role": "trial",
+      "signatureId": "mythical.marshadow.shadow-trace",
+      "title": "The Shadow Trace",
+      "goal": "Trace the three stances in order in the Shadow Ring to draw Marshadow out of the shade.",
+      "objectives": [
+        {
+          "id": "trace-stances",
+          "text": "Trace the three shadow-stances in order against the shadow-echo",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.marshadow.trace-1-held",
+                "mythical.marshadow.trace-2-held",
+                "mythical.marshadow.trace-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.marshadow.trace-1-held",
+              "mythical.marshadow.trace-2-held",
+              "mythical.marshadow.trace-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.marshadow.shadow-ring-open"
+        }
+      ]
+    },
+    {
+      "id": "shadow-ring",
+      "role": "confrontation",
+      "title": "The Shadow Ring",
+      "goal": "Enter the Shadow Ring and capture Marshadow.",
+      "objectives": [
+        {
+          "id": "capture-marshadow",
+          "text": "Capture Marshadow",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "marshadow",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "marshadow"
+          }
+        },
+        {
+          "setFlag": "mythical.marshadow.moves-returned"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "marshadow",
+    "site": {
+      "lairId": "haunted-grove-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

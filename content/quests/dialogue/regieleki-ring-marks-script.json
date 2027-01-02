@@ -1,0 +1,13 @@
+{
+  "id": "regieleki-ring-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Blue ring-marks circle the vault door and the pylons in an older order."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "regieleki-testament-read",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-regieleki-stanza",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regieleki",
+    "status": "active",
+    "beatId": "later-stanza"
+  },
+  "handlerId": "legendary.regieleki.later-stanza",
+  "scriptId": "regieleki-testament-read-script"
+}

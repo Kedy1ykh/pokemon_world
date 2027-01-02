@@ -521,7 +521,12 @@ describe('Mirewood Basin field content', () => {
       true,
     );
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'mirewood',
+      ),
+    ).toEqual([]);
     // The field ticket authors no quest: every Mirewood interaction it adds
     // is a service, waypoint, route-stone, or field-task interaction. The
     // story ticket (#170) re-keys Sedge and Fenwick separately, so those two

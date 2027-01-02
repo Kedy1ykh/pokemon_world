@@ -1,0 +1,21 @@
+{
+  "id": "meltan-gnawed-iron",
+  "target": {
+    "kind": "object",
+    "objectId": "meltan-gnawed-iron",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "interact",
+  "scriptId": "meltan-millrace-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.meltan"
+    },
+    {
+      "setFlag": "world.meltan.gnawed-iron-read"
+    }
+  ]
+}

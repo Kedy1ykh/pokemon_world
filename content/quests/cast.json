@@ -67,6 +67,13 @@
       "scriptId": "dabney-siding-script"
     },
     {
+      "id": "storm-warden",
+      "name": "Storm-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "storm-warden-talk-script"
+    },
+    {
       "id": "bracken",
       "name": "Bracken",
       "kind": "supporting",
@@ -753,6 +760,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "volcanion-spring-keeper-script"
+    },
+    {
+      "id": "rival-school-master",
+      "name": "Rival school's master",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "rival-school-master-talk-script"
     }
   ]
 }

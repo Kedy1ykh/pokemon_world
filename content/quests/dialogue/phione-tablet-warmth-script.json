@@ -1,0 +1,47 @@
+{
+  "id": "phione-tablet-warmth-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.phione.tablet-warmth-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warm-current tablet answers the returning tide. Its figures lean toward the three tide-altars."
+        }
+      ]
+    },
+    {
+      "id": "unread",
+      "condition": {
+        "flag": "mythical.phione.tablet-warmth-unheld"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warm-current tablet stays cool in your hands. The reading has not reached it yet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warm-current tablet stands second in the tide-priest's reading: the current follows the returned tide."
+        }
+      ]
+    }
+  ]
+}

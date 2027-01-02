@@ -1,0 +1,65 @@
+{
+  "id": "melmetal-forge-script",
+  "variants": [
+    {
+      "id": "forge-3-held",
+      "condition": {
+        "flag": "mythical.melmetal.forge-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third forge-heart returns iron to the crucible. A limb of the rusted giant re-forms, and Melmetal wakes."
+        }
+      ]
+    },
+    {
+      "id": "forge-2-held",
+      "condition": {
+        "flag": "mythical.melmetal.forge-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second forge-heart returns iron to the crucible. Another limb draws itself out of the slag."
+        }
+      ]
+    },
+    {
+      "id": "forge-1-held",
+      "condition": {
+        "flag": "mythical.melmetal.forge-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first forge-heart returns iron to the crucible. The crucible glows, and a shape begins to rise."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The forge-heart sinks back into the slag. The crucible cools around it."
+        }
+      ]
+    }
+  ]
+}

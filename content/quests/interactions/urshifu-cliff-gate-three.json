@@ -1,0 +1,19 @@
+{
+  "id": "urshifu-cliff-gate-three",
+  "target": {
+    "kind": "object",
+    "objectId": "urshifu-cliff-gate-three",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.urshifu",
+    "status": "active",
+    "beatId": "cliff-race"
+  },
+  "handlerId": "legendary.urshifu.cliff-race",
+  "scriptId": "urshifu-cliff-gate-three-script"
+}

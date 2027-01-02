@@ -1,0 +1,47 @@
+{
+  "id": "cresselia-dream-pool-script",
+  "variants": [
+    {
+      "id": "dreamers-rest",
+      "condition": {
+        "flag": "legendary.cresselia.dreamers-rest"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dream-pool reflects a full moon, and the dreamers sleep quietly around it. The way to the Fullmoon Bower is open."
+        }
+      ]
+    },
+    {
+      "id": "bower-open",
+      "condition": {
+        "flag": "legendary.cresselia.bower-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cresselia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dream-pool is still and silver. The full moon stands in it, and the way to the Fullmoon Bower is open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dream-pool is dark. Where the moon should be, only a closed, sleeping shape remains."
+        }
+      ]
+    }
+  ]
+}

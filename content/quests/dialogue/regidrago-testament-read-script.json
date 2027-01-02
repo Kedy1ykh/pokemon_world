@@ -1,0 +1,36 @@
+{
+  "id": "regidrago-testament-read-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.regidrago.testament-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regidrago"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dragon rubbing matches the chamber wall. The later stanza reads: the head that was never finished waits for its crystals; the crystal-order wakes the dragon-head vault.",
+          "speakerId": "quill"
+        },
+        {
+          "kind": "line",
+          "text": "The Wayfarers keyed the seal to the crystal-order. The Dragon-Head Vault's core will wake now.",
+          "speakerId": "quill"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dragon rubbing is blank to the chamber light; there is nothing to read yet."
+        }
+      ]
+    }
+  ]
+}

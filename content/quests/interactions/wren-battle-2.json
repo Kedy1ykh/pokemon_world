@@ -1,0 +1,15 @@
+{
+  "id": "wren-battle-2",
+  "target": { "kind": "npc", "castId": "wren" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "badgeAtLeast": 2 },
+      {
+        "subArea": { "zoneId": "harborline", "subAreaId": "market-port" }
+      }
+    ]
+  },
+  "handlerId": "world.rival",
+  "scriptId": "wren-battle-2-script"
+}

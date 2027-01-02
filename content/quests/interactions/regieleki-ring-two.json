@@ -1,0 +1,19 @@
+{
+  "id": "regieleki-ring-two",
+  "target": {
+    "kind": "object",
+    "objectId": "regieleki-ring-two",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "works-tunnels-ringed-vault"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regieleki",
+    "status": "active",
+    "beatId": "ringed-current"
+  },
+  "handlerId": "legendary.regieleki.ringed-current",
+  "scriptId": "regieleki-ring-two-script"
+}

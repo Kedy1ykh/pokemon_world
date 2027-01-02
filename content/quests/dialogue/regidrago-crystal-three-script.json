@@ -1,0 +1,30 @@
+{
+  "id": "regidrago-crystal-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regidrago.crystal-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regidrago"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third dragon-crystal; the head completes and the giant's dragon-energy glows while the seal still holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third facet resets; the crystal is wrong."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "marshadow-shadow-ring",
+  "target": {
+    "kind": "object",
+    "objectId": "marshadow-shadow-ring",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "scriptId": "marshadow-shadow-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.marshadow"
+    },
+    {
+      "setFlag": "world.marshadow.shadow-ring-read"
+    }
+  ]
+}

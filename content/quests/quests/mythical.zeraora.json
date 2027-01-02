@@ -1,0 +1,173 @@
+{
+  "id": "mythical.zeraora",
+  "kind": "legendary-mythical",
+  "speciesId": "zeraora",
+  "title": "The Lightning Redirection",
+  "journal": {
+    "lead": "The storm-warden says a lightning-cat has been blamed for the burn on the pass edge, though the storm still gathers above the First Marker. Three storm-rods stand dark along the wall, and fresh bolt-marks climb the old stone."
+  },
+  "leads": [
+    {
+      "id": "blamed-storm-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "storm-warden-talk"
+      }
+    },
+    {
+      "id": "blamed-storm-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "zeraora-charred-edge"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "blamed-storm",
+      "role": "lead",
+      "title": "The Blamed Storm",
+      "goal": "Learn why the Spireward Pass is being blamed for a wildfire and why the storm-rods have gone dark.",
+      "objectives": [
+        {
+          "id": "hear-storm-warden",
+          "text": "Hear the Spireward Pass's storm-warden",
+          "doneWhen": {
+            "flag": "world.zeraora.storm-warden-heard"
+          }
+        },
+        {
+          "id": "read-storm-marks",
+          "text": "Examine the charred pass edge, the three dark storm-rods, and Zeraora's lightning-marks",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zeraora.charred-edge-read",
+                "world.zeraora.lightning-marks-read",
+                "world.zeraora.storm-rod-1-read",
+                "world.zeraora.storm-rod-2-read",
+                "world.zeraora.storm-rod-3-read"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zeraora.charred-edge-read",
+              "world.zeraora.lightning-marks-read",
+              "world.zeraora.storm-rod-1-read",
+              "world.zeraora.storm-rod-2-read",
+              "world.zeraora.storm-rod-3-read"
+            ],
+            "target": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-storm-rods",
+      "role": "trial",
+      "title": "The Three Storm-Rods",
+      "goal": "Read the redirection order and set the three storm-rods at the First Marker's wall.",
+      "objectives": [
+        {
+          "id": "set-rod-keys",
+          "text": "Read the storm-rod marks and set each rod-key in the redirection order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.zeraora.rod-key-1-held",
+                "mythical.zeraora.rod-key-2-held",
+                "mythical.zeraora.rod-key-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.zeraora.rod-key-1-held",
+              "mythical.zeraora.rod-key-2-held",
+              "mythical.zeraora.rod-key-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lightning-redirection",
+      "role": "trial",
+      "signatureId": "mythical.zeraora.lightning-redirection",
+      "title": "The Lightning Redirection",
+      "goal": "Raise the three rods at the First Marker's lightning-post to draw the storm's bolts away from the pass.",
+      "objectives": [
+        {
+          "id": "raise-rods",
+          "text": "Raise the three rods in the redirection order at the lightning-post",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.zeraora.redirection-1-held",
+                "mythical.zeraora.redirection-2-held",
+                "mythical.zeraora.redirection-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.zeraora.redirection-1-held",
+              "mythical.zeraora.redirection-2-held",
+              "mythical.zeraora.redirection-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.zeraora.lightning-post-open"
+        }
+      ]
+    },
+    {
+      "id": "first-marker",
+      "role": "confrontation",
+      "title": "The First Marker",
+      "goal": "Meet and capture Zeraora at the lightning-post.",
+      "objectives": [
+        {
+          "id": "capture-zeraora",
+          "text": "Capture Zeraora",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "zeraora",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "zeraora"
+          }
+        },
+        {
+          "setFlag": "mythical.zeraora.pass-safe"
+        },
+        {
+          "setFlag": "mythical.zeraora.name-cleared"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zeraora",
+    "site": {
+      "lairId": "first-marker-lair"
+    },
+    "level": 50,
+    "acquisition": "capture"
+  }
+}

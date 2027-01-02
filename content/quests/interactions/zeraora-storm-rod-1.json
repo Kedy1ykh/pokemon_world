@@ -1,0 +1,21 @@
+{
+  "id": "zeraora-storm-rod-1",
+  "target": {
+    "kind": "object",
+    "objectId": "zeraora-storm-rod-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zeraora-storm-rods-read-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.zeraora"
+    },
+    {
+      "setFlag": "world.zeraora.storm-rod-1-read"
+    }
+  ]
+}

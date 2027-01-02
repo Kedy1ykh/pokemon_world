@@ -1,0 +1,30 @@
+{
+  "id": "phione-pink-shell-script",
+  "variants": [
+    {
+      "id": "gathered",
+      "condition": {
+        "flag": "world.phione.pink-shell"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A pink shell lies wedged between two reef stones. You work it free; it is warm from the sun."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pink shell is already tucked safely in your pack."
+        }
+      ]
+    }
+  ]
+}

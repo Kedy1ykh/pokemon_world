@@ -10173,6 +10173,320 @@
           "width": 16,
           "x": 656,
           "y": 288
+        },
+        {
+          "height": 16,
+          "name": "regieleki-drained-pylons",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The three drained pylons"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regieleki-drained-pylons"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 144,
+          "id": 135
+        },
+        {
+          "height": 16,
+          "name": "regieleki-ring-marks",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Blue ring-marks"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regieleki-ring-marks"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 144,
+          "id": 136
+        },
+        {
+          "height": 16,
+          "name": "regieleki-sealed-vault",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sealed ringed vault"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regieleki-sealed-vault"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 176,
+          "id": 137
+        },
+        {
+          "height": 16,
+          "name": "regieleki-pylon-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First pylon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regieleki-pylon-one"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.regieleki.pylon-one-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 160,
+          "id": 138
+        },
+        {
+          "height": 16,
+          "name": "regieleki-pylon-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second pylon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regieleki-pylon-two"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.regieleki.pylon-two-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 192,
+          "id": 139
+        },
+        {
+          "height": 16,
+          "name": "regieleki-pylon-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third pylon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regieleki-pylon-three"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.regieleki.pylon-three-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 176,
+          "id": 140
+        },
+        {
+          "height": 16,
+          "name": "steamheart-ringed-vault-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "works-tunnels-ringed-vault"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "ringed-vault-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Ringed Vault"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.regieleki.ringed-vault-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 128,
+          "id": 141
+        },
+        {
+          "height": 16,
+          "name": "steamheart-ringed-vault-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "steamheart-ringed-vault-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 128,
+          "id": 142
         }
       ],
       "opacity": 1,

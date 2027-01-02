@@ -1115,6 +1115,11 @@ describe('Skyreach Spires ticket boundaries', () => {
       ),
     ).toBe(true);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'skyreach',
+      ),
+    ).toEqual([]);
   });
 });

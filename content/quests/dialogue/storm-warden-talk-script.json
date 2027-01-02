@@ -1,0 +1,88 @@
+{
+  "id": "storm-warden-talk-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "mythical.zeraora",
+        "status": "active",
+        "beatId": "blamed-storm"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A lightning-cat has been blamed for the burn on the pass edge. I don't believe it, but the storm is still building above the First Marker.",
+          "speakerId": "storm-warden"
+        },
+        {
+          "kind": "line",
+          "text": "Three storm-rods on the marker wall went dark the same night. Read the wall; the old order is cut there.",
+          "speakerId": "storm-warden"
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "mythical.zeraora",
+            "status": "active",
+            "beatId": "three-storm-rods"
+          },
+          {
+            "questStatus": "mythical.zeraora",
+            "status": "active",
+            "beatId": "lightning-redirection"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rods are the only thing between the pass and the storm. Set the keys, then raise them from the lightning-post.",
+          "speakerId": "storm-warden"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "questStatus": "mythical.zeraora",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pass is quiet, and the name is cleared. The lightning-cat landed without hurting anything but the iron.",
+          "speakerId": "storm-warden"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The First Marker has stood through worse storms. Mind the rods.",
+          "speakerId": "storm-warden"
+        }
+      ]
+    }
+  ]
+}

@@ -5,5 +5,13 @@
     "castId": "nettle"
   },
   "event": "interact",
-  "scriptId": "nettle-talk-script"
+  "scriptId": "nettle-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.marshadow"
+    },
+    {
+      "setFlag": "world.marshadow.shadow-boxer-heard"
+    }
+  ]
 }

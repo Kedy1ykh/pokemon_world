@@ -1,0 +1,30 @@
+{
+  "id": "urshifu-cliff-gate-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.urshifu.cliff-gate-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the second cliff-gate at the Urshifu's stride, keeping to the marked path."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wrong step on the second cliff-gate resets the gate."
+        }
+      ]
+    }
+  ]
+}

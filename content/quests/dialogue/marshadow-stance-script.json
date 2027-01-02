@@ -1,0 +1,65 @@
+{
+  "id": "marshadow-stance-script",
+  "variants": [
+    {
+      "id": "stance-3-held",
+      "condition": {
+        "flag": "mythical.marshadow.stance-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stance settles. The shadow-echo bows to the mirrored form and steps back into the shade."
+        }
+      ]
+    },
+    {
+      "id": "stance-2-held",
+      "condition": {
+        "flag": "mythical.marshadow.stance-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second stance falls in behind the first. The shadow-echo leans in, already reaching for the last."
+        }
+      ]
+    },
+    {
+      "id": "stance-1-held",
+      "condition": {
+        "flag": "mythical.marshadow.stance-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.marshadow"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first stance takes hold in the ring. A second echo shifts at the far mark."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shade breaks the mirror. The ring resets, and the echo waits for the first stance again."
+        }
+      ]
+    }
+  ]
+}
