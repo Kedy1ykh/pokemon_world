@@ -1,0 +1,30 @@
+{
+  "id": "type-null-signal-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.type-null.signal-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.type-null"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third signal post answers. Its mark names the last key in the release order, and the key drops free."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third signal post rejects the key out of turn. The signal dies and resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arceus-broken-stanza",
+  "target": {
+    "kind": "object",
+    "objectId": "arceus-broken-stanza",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "arceus-broken-stanza-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.arceus"
+    },
+    {
+      "setFlag": "world.arceus.broken-stanza-read"
+    }
+  ]
+}

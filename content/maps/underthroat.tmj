@@ -8308,7 +8308,534 @@
           "y": 176
         },
         {
-          "id": 90,
+          "height": 16,
+          "name": "silvally-beast-sign-plaque-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First beast-sign plaque"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-beast-sign-plaque-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 352,
+          "id": 90
+        },
+        {
+          "height": 16,
+          "name": "silvally-beast-sign-plaque-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second beast-sign plaque"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-beast-sign-plaque-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 352,
+          "id": 91
+        },
+        {
+          "height": 16,
+          "name": "silvally-beast-sign-plaque-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third beast-sign plaque"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-beast-sign-plaque-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 352,
+          "id": 92
+        },
+        {
+          "height": 16,
+          "name": "silvally-memory-cradle-dim",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The dim Memory Cradle"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-memory-cradle-dim"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 352,
+          "id": 93
+        },
+        {
+          "height": 16,
+          "name": "silvally-cradle-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First station cradle"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-cradle-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 384,
+          "id": 94
+        },
+        {
+          "height": 16,
+          "name": "silvally-cradle-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second station cradle"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-cradle-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 384,
+          "id": 95
+        },
+        {
+          "height": 16,
+          "name": "silvally-cradle-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third station cradle"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-cradle-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 384,
+          "id": 96
+        },
+        {
+          "height": 16,
+          "name": "silvally-memory-cradle-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First Memory-shard socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-memory-cradle-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 416,
+          "id": 97
+        },
+        {
+          "height": 16,
+          "name": "silvally-memory-cradle-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second Memory-shard socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-memory-cradle-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 416,
+          "id": 98
+        },
+        {
+          "height": 16,
+          "name": "silvally-memory-cradle-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third Memory-shard socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "silvally-memory-cradle-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 416,
+          "id": 99
+        },
+        {
+          "height": 16,
+          "name": "underthroat-beast-killer-station-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "deepreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "underthroat-beast-killer-station"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "beast-killer-station-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Beast-Killer Station"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.silvally.station-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 384,
+          "id": 100
+        },
+        {
+          "height": 16,
+          "name": "underthroat-beast-killer-station-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "underthroat-beast-killer-station-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 384,
+          "id": 101
+        },
+        {
+          "height": 16,
+          "name": "silvally-rks-light",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The station's RKS light"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.silvally.rks-light-wakes"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 384,
+          "id": 102
+        },
+        {
+          "height": 16,
+          "name": "silvally-deep-stair",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The deep stair to the Seam"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.silvally.deep-stair-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 384,
+          "id": 103
+        },
+        {
+          "id": 104,
           "name": "underthroat-dim-cell-caches",
           "type": "prop",
           "visible": true,
@@ -8346,7 +8873,7 @@
           ]
         },
         {
-          "id": 91,
+          "id": 105,
           "name": "underthroat-balance-script",
           "type": "prop",
           "visible": true,
@@ -8384,7 +8911,7 @@
           ]
         },
         {
-          "id": 92,
+          "id": 106,
           "name": "underthroat-cell-cache",
           "type": "prop",
           "visible": true,
@@ -8430,7 +8957,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 93,
+  "nextobjectid": 107,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,19 @@
+{
+  "id": "shaymin-seed-pack",
+  "target": {
+    "kind": "object",
+    "objectId": "shaymin-seed-pack",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.shaymin",
+    "status": "active",
+    "beatId": "three-thanks"
+  },
+  "handlerId": "mythical.shaymin.three-thanks",
+  "scriptId": "shaymin-seed-pack-script"
+}

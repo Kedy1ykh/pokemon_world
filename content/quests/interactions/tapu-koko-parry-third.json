@@ -1,0 +1,19 @@
+{
+  "id": "tapu-koko-parry-third",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-koko-parry-third",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-koko",
+    "status": "active",
+    "beatId": "storm-duel"
+  },
+  "handlerId": "legendary.tapu-koko.storm-duel",
+  "scriptId": "tapu-koko-parry-third-script"
+}

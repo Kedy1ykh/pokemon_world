@@ -1,0 +1,50 @@
+{
+  "id": "darkrai-watch-fire-2-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.darkrai.watch-two-held"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second watch-fire holds against the dark. The night's second watch is kept."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.darkrai.watch-two-unheld"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A nightmare shade floods the second watch-fire and it gutters out before the watch is kept."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second watch-fire is cold. Its ash has not been disturbed since the moon went out."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    }
+  ]
+}

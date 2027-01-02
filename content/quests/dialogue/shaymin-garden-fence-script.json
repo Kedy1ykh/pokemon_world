@@ -1,0 +1,34 @@
+{
+  "id": "shaymin-garden-fence-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.shaymin.petal-two"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You mend the garden fence at the flower glade, and its keeper thanks you.\nThe live bud opens its second petal."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A garden fence at the flower glade has come loose from its posts.\nThe gardener waits with a spool of twine."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "type-null-array-first",
+  "target": {
+    "kind": "object",
+    "objectId": "type-null-array-first",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.type-null",
+    "status": "active",
+    "beatId": "suppression-array"
+  },
+  "handlerId": "legendary.type-null.suppression-array",
+  "scriptId": "type-null-array-first-script"
+}

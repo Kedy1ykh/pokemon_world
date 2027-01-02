@@ -11,6 +11,12 @@
       "discoverQuest": "side.tremor-log"
     },
     {
+      "discoverQuest": "legendary.silvally"
+    },
+    {
+      "setFlag": "world.silvally.beast-watcher-heard"
+    },
+    {
       "discoverQuest": "legendary.zygarde"
     },
     {

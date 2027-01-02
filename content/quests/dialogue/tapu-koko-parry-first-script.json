@@ -1,0 +1,30 @@
+{
+  "id": "tapu-koko-parry-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-koko.parry-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-koko"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You raise the restored statue and turn the first lightning strike aside. The conflict-light flickers."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first strike slips past the statue and grounds at your feet. The trial resets the strike; no harm is done."
+        }
+      ]
+    }
+  ]
+}

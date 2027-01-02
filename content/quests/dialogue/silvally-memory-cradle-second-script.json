@@ -1,0 +1,30 @@
+{
+  "id": "silvally-memory-cradle-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.silvally.crest-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second Memory-shard seats. A second face of Silvally's crest lights, and another Memory-type burns."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second shard slips out of the cradle out of turn. Its crest face goes dark and the cradle resets."
+        }
+      ]
+    }
+  ]
+}

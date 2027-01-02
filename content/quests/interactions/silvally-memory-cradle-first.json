@@ -1,0 +1,19 @@
+{
+  "id": "silvally-memory-cradle-first",
+  "target": {
+    "kind": "object",
+    "objectId": "silvally-memory-cradle-first",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.silvally",
+    "status": "active",
+    "beatId": "memory-cradle"
+  },
+  "handlerId": "legendary.silvally.memory-cradle",
+  "scriptId": "silvally-memory-cradle-first-script"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "shaymin-gracidea-bud-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ash-dusted Gracidea bud sits closed in the garden's heart.\nYou lift the live bud from its bed to carry it through Glimmerwood."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    }
+  ]
+}
