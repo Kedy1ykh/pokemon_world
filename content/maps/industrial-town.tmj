@@ -8549,6 +8549,39 @@
           "x": 352,
           "y": 320,
           "id": 128
+        },
+        {
+          "height": 16,
+          "name": "wren",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wren"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wren-battle-4"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 320,
+          "id": 129
         }
       ],
       "opacity": 1,
@@ -8559,7 +8592,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 129,
+  "nextobjectid": 130,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -931,7 +931,7 @@ describe('The Planters’ Promise content', () => {
 });
 
 describe('Canopy Reach story boundaries', () => {
-  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or rival content', async () => {
+  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or zone-local rival content', async () => {
     const canopyQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'canopy',
     );
@@ -1044,7 +1044,12 @@ describe('Canopy Reach story boundaries', () => {
       'gym-hearthplain',
       'gym-sunscar',
     ]);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'canopy',
+      ),
+    ).toEqual([]);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(
       12,
     );

@@ -1069,7 +1069,7 @@ describe('Cinder Caldera ordinary trainers', () => {
 });
 
 describe('Cinder Caldera ticket boundaries', () => {
-  it('carries only the accepted Cinder Caldera stories, gym, field tasks, rivals, and trainer classes', async () => {
+  it("carries only the accepted Cinder Caldera stories, gym, field tasks, Wren's 6-badge rival, and trainer classes", async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) => session.getRecord(QUEST_FAMILY_IDS.quests, id, questSchema)),
@@ -1093,6 +1093,11 @@ describe('Cinder Caldera ticket boundaries', () => {
       ),
     ).toBe(true);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles())
+        .filter((battle) => battle.zoneId === 'cinder-caldera')
+        .map((battle) => battle.id),
+    ).toEqual(['rival-wren-6']);
   });
 });

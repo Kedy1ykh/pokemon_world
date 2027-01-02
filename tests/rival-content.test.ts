@@ -3,6 +3,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import {
   RIVAL_BATTLE_MILESTONES,
   QUEST_FAMILY_IDS,
+  castEntrySchema,
   interactionSchema,
   replaceSaveBody,
   resolveRivalBattleRoster,
@@ -15,6 +16,7 @@ import {
   findRivalAt,
   loadDialogueCatalog,
   loadGameplayContent,
+  loadLeagueCatalog,
   loadQuestCatalog,
   loadRivalCatalog,
 } from '@pokeworld/application';
@@ -34,6 +36,227 @@ afterAll(cleanupTempDirs);
 
 const RIVAL_FILE = 'design/rival-battles.json';
 const WEN_FLAG = 'world.rival.wren-0.won';
+const WREN_PRE_LINE = "Hey, neighbor! Let's see who's kept up.";
+const WREN_POST_LINE = "Ha! You're still ahead of me. I'll catch up.";
+
+/**
+ * Wren's remaining four battles from the accepted #40 rival rows. The rolled
+ * starter is the appended ace and is never authored in these records.
+ */
+const WREN_LATER_BATTLES = [
+  {
+    interactionId: 'wren-battle-2',
+    scriptId: 'wren-battle-2-script',
+    record: {
+      id: 'rival-wren-2',
+      castId: 'wren',
+      trainerName: 'Wren',
+      badgeCount: 2,
+      level: 16,
+      zoneId: 'harborline',
+      subAreaId: 'market-port',
+      objectId: 'wren',
+      winFlag: 'world.rival.wren-2.won',
+      ai: { tier: 'trainer' },
+      partners: [
+        {
+          speciesId: 'pidgey',
+          formKey: 'pidgey',
+          level: 16,
+          abilityId: 'keen-eye',
+          natureId: 'jolly',
+          moves: ['gust', 'quick-attack', 'sand-attack', 'tackle'],
+        },
+        {
+          speciesId: 'herdier',
+          formKey: 'herdier',
+          level: 16,
+          abilityId: 'intimidate',
+          natureId: 'adamant',
+          moves: ['retaliate', 'bite', 'leer', 'tackle'],
+        },
+      ],
+    },
+  },
+  {
+    interactionId: 'wren-battle-4',
+    scriptId: 'wren-battle-4-script',
+    record: {
+      id: 'rival-wren-4',
+      castId: 'wren',
+      trainerName: 'Wren',
+      badgeCount: 4,
+      level: 27,
+      zoneId: 'cinderworks',
+      subAreaId: 'industrial-town',
+      objectId: 'wren',
+      winFlag: 'world.rival.wren-4.won',
+      ai: { tier: 'trainer' },
+      partners: [
+        {
+          speciesId: 'pidgeotto',
+          formKey: 'pidgeotto',
+          level: 27,
+          abilityId: 'keen-eye',
+          natureId: 'jolly',
+          heldItemId: 'eviolite',
+          moves: ['wing-attack', 'quick-attack', 'whirlwind', 'u-turn'],
+        },
+        {
+          speciesId: 'herdier',
+          formKey: 'herdier',
+          level: 27,
+          abilityId: 'intimidate',
+          natureId: 'adamant',
+          heldItemId: 'eviolite',
+          moves: ['retaliate', 'play-rough', 'bite', 'baby-doll-eyes'],
+        },
+        {
+          speciesId: 'dubwool',
+          formKey: 'dubwool',
+          level: 27,
+          abilityId: 'fluffy',
+          natureId: 'impish',
+          heldItemId: 'sitrus-berry',
+          moves: ['headbutt', 'double-kick', 'take-down', 'guard-split'],
+        },
+      ],
+    },
+  },
+  {
+    interactionId: 'wren-battle-6',
+    scriptId: 'wren-battle-6-script',
+    record: {
+      id: 'rival-wren-6',
+      castId: 'wren',
+      trainerName: 'Wren',
+      badgeCount: 6,
+      level: 39,
+      zoneId: 'cinder-caldera',
+      subAreaId: 'hot-springs-town',
+      objectId: 'wren',
+      winFlag: 'world.rival.wren-6.won',
+      ai: { tier: 'trainer' },
+      partners: [
+        {
+          speciesId: 'pidgeot',
+          formKey: 'pidgeot',
+          level: 39,
+          abilityId: 'keen-eye',
+          natureId: 'jolly',
+          heldItemId: 'sharp-beak',
+          moves: ['air-slash', 'wing-attack', 'u-turn', 'roost'],
+        },
+        {
+          speciesId: 'stoutland',
+          formKey: 'stoutland',
+          level: 39,
+          abilityId: 'intimidate',
+          natureId: 'adamant',
+          heldItemId: 'silk-scarf',
+          moves: ['retaliate', 'play-rough', 'crunch', 'thunder-fang'],
+        },
+        {
+          speciesId: 'dubwool',
+          formKey: 'dubwool',
+          level: 39,
+          abilityId: 'fluffy',
+          natureId: 'impish',
+          heldItemId: 'sitrus-berry',
+          moves: ['headbutt', 'double-kick', 'take-down', 'reversal'],
+        },
+        {
+          speciesId: 'talonflame',
+          formKey: 'talonflame',
+          level: 39,
+          abilityId: 'flame-body',
+          natureId: 'jolly',
+          heldItemId: 'sharp-beak',
+          moves: ['aerial-ace', 'flame-charge', 'acrobatics', 'agility'],
+        },
+      ],
+    },
+  },
+  {
+    interactionId: 'wren-battle-8',
+    scriptId: 'wren-battle-8-script',
+    record: {
+      id: 'rival-wren-8',
+      castId: 'wren',
+      trainerName: 'Wren',
+      badgeCount: 8,
+      level: 55,
+      zoneId: 'spireward',
+      subAreaId: 'crown',
+      objectId: 'wren',
+      winFlag: 'world.rival.wren-8.won',
+      ai: { tier: 'trainer' },
+      partners: [
+        {
+          speciesId: 'pidgeot',
+          formKey: 'pidgeot',
+          level: 55,
+          abilityId: 'keen-eye',
+          natureId: 'jolly',
+          heldItemId: 'sharp-beak',
+          moves: ['air-slash', 'heat-wave', 'u-turn', 'roost'],
+        },
+        {
+          speciesId: 'stoutland',
+          formKey: 'stoutland',
+          level: 55,
+          abilityId: 'intimidate',
+          natureId: 'adamant',
+          heldItemId: 'silk-scarf',
+          moves: ['retaliate', 'play-rough', 'crunch', 'thunder-fang'],
+        },
+        {
+          speciesId: 'dubwool',
+          formKey: 'dubwool',
+          level: 55,
+          abilityId: 'fluffy',
+          natureId: 'impish',
+          heldItemId: 'leftovers',
+          moves: ['double-edge', 'headbutt', 'double-kick', 'cotton-guard'],
+        },
+        {
+          speciesId: 'talonflame',
+          formKey: 'talonflame',
+          level: 55,
+          abilityId: 'flame-body',
+          natureId: 'jolly',
+          heldItemId: 'sharp-beak',
+          moves: ['brave-bird', 'flare-blitz', 'u-turn', 'roost'],
+        },
+        {
+          speciesId: 'diggersby',
+          formKey: 'diggersby',
+          level: 55,
+          abilityId: 'huge-power',
+          natureId: 'adamant',
+          heldItemId: 'life-orb',
+          moves: ['earthquake', 'facade', 'swords-dance', 'quick-attack'],
+        },
+      ],
+    },
+  },
+] as const;
+
+const WREN_WIN_FLAGS = [
+  WEN_FLAG,
+  ...WREN_LATER_BATTLES.map((battle) => battle.record.winFlag),
+] as const;
+
+const BADGE_IDS = [
+  'hearthplain-badge',
+  'glimmerwood-badge',
+  'sunscar-badge',
+  'frostveil-badge',
+  'skyreach-badge',
+  'harborline-badge',
+  'cinder-caldera-badge',
+  'cinderworks-badge',
+] as const;
 
 function validateCopy(
   mutate: (rivals: any) => void,
@@ -50,10 +273,10 @@ describe('rival battle content family', () => {
   it("authors Wren's 0-badge battle from the accepted rival data", async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.rivalBattles).toBe(1);
+    expect(report.counts.rivalBattles).toBe(5);
 
     const { session } = await loadProductionSaveContent();
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
     const rival = await session.getRivalBattle('rival-wren-0');
     expect(rival).toEqual({
       id: 'rival-wren-0',
@@ -84,6 +307,191 @@ describe('rival battle content family', () => {
       level: 5,
       teamSize: 2,
     });
+  });
+
+  it("authors Wren's remaining four battles from the accepted rival data", async () => {
+    const { session } = await loadProductionSaveContent();
+    expect(
+      (await session.listRivalBattles()).map((battle) => battle.id).sort(),
+    ).toEqual([
+      'rival-wren-0',
+      'rival-wren-2',
+      'rival-wren-4',
+      'rival-wren-6',
+      'rival-wren-8',
+    ]);
+    for (const battle of WREN_LATER_BATTLES) {
+      expect(await session.getRivalBattle(battle.record.id)).toEqual(
+        battle.record,
+      );
+    }
+  });
+
+  it('places Wren at each accepted hub site with a milestone-gated battle, the accepted lines, and no duplicate cast entry', async () => {
+    const { session } = await loadProductionSaveContent();
+    const dialogue = await loadDialogueCatalog(session);
+    for (const battle of WREN_LATER_BATTLES) {
+      const record = battle.record;
+      const map = await session.getMap(record.subAreaId);
+      expect(map.objects).toContainEqual(
+        expect.objectContaining({
+          kind: 'npc',
+          id: 'wren',
+          label: 'Wren',
+          assetId: 'sprite:npc-set',
+          interactionId: battle.interactionId,
+        }),
+      );
+
+      const interaction = await session.getRecord(
+        QUEST_FAMILY_IDS.interactions,
+        battle.interactionId,
+        interactionSchema,
+      );
+      expect(interaction).toMatchObject({
+        target: { kind: 'npc', castId: 'wren' },
+        event: 'interact',
+        condition: {
+          all: [
+            { badgeAtLeast: record.badgeCount },
+            {
+              subArea: {
+                zoneId: record.zoneId,
+                subAreaId: record.subAreaId,
+              },
+            },
+          ],
+        },
+        handlerId: 'world.rival',
+        scriptId: battle.scriptId,
+      });
+      // The milestone is the only gate; a prior rival win is never required.
+      expect(JSON.stringify(interaction.condition)).not.toContain('world.rival.');
+
+      const script = await dialogue.getScript(battle.scriptId);
+      const afterWin = script.variants.find(
+        (variant) => variant.id === 'after-win',
+      );
+      expect(afterWin?.condition).toEqual({ flag: record.winFlag });
+      expect(afterWin?.statements).toEqual([
+        { kind: 'line', speakerId: 'wren', text: WREN_POST_LINE },
+      ]);
+      const preBattle = script.variants.find(
+        (variant) => variant.condition === undefined,
+      );
+      expect(preBattle?.statements).toEqual([
+        { kind: 'line', speakerId: 'wren', text: WREN_PRE_LINE },
+      ]);
+    }
+
+    // Wren stays one core-cast identity; no supporting or battle duplicate.
+    const castIds = session.listRecordIds(QUEST_FAMILY_IDS.cast);
+    const cast = await Promise.all(
+      castIds.map((id) =>
+        session.getRecord(QUEST_FAMILY_IDS.cast, id, castEntrySchema),
+      ),
+    );
+    expect(cast.filter((entry) => entry.name === 'Wren')).toEqual([
+      expect.objectContaining({ id: 'wren', name: 'Wren', kind: 'core' }),
+    ]);
+  });
+
+  it('resolves each later battle to its fixed partners plus the rolled starter ace at the accepted level', async () => {
+    const { session } = await loadProductionSaveContent();
+    const [rivalCatalog, game] = await Promise.all([
+      loadRivalCatalog(session),
+      loadGameplayContent(session),
+    ]);
+    const bulbasaur: RivalStarter = {
+      speciesId: 'bulbasaur',
+      formKey: 'bulbasaur',
+      abilityId: 'overgrow',
+      nature: 'modest',
+      gender: 'male',
+      level: 5,
+    };
+    for (const battle of WREN_LATER_BATTLES) {
+      const rival = rivalCatalog.rivals[battle.record.id]!;
+      const team = resolveRivalBattleRoster(rival, bulbasaur, game.progression);
+      expect(team).toHaveLength(rival.partners.length + 1);
+      expect(team.slice(0, -1)).toEqual(rival.partners);
+      const ace = team.at(-1)!;
+      const expectedAce =
+        battle.record.level >= 32 ? 'venusaur' : 'ivysaur';
+      expect(ace).toMatchObject({
+        speciesId: expectedAce,
+        formKey: expectedAce,
+        level: battle.record.level,
+        abilityId: bulbasaur.abilityId,
+        natureId: bulbasaur.nature,
+        gender: bulbasaur.gender,
+      });
+      expect(ace.heldItemId).toBeUndefined();
+      expect(ace.moves).toEqual(
+        startingMoveIds(
+          game.progression.forms[expectedAce]!.learnsetEntries,
+          battle.record.level,
+        ),
+      );
+    }
+  });
+
+  it('makes each later battle optional, milestone-gated, and closed only by its own win', async () => {
+    const content = await loadProductionSaveContent();
+    const { session } = content;
+    const base = buildSaveFixture(content);
+    for (const battle of WREN_LATER_BATTLES) {
+      const rival = await session.getRivalBattle(battle.record.id);
+      expect(rivalBattleState(base, rival)).toEqual({
+        available: false,
+        won: false,
+        badgesMet: false,
+        starterReady: true,
+      });
+      const ready = replaceSaveBody(base, {
+        progress: {
+          ...base.progress,
+          badges: BADGE_IDS.slice(0, battle.record.badgeCount),
+        },
+      });
+      expect(rivalBattleState(ready, rival)).toEqual({
+        available: true,
+        won: false,
+        badgesMet: true,
+        starterReady: true,
+      });
+      expect(
+        rivalBattleState(
+          replaceSaveBody(ready, {
+            flags: [...ready.flags, battle.record.winFlag],
+          }),
+          rival,
+        ),
+      ).toEqual({
+        available: false,
+        won: true,
+        badgesMet: true,
+        starterReady: true,
+      });
+      expect(rivalBattleState({ ...ready, rivalStarter: null }, rival)).toEqual(
+        {
+          available: false,
+          won: false,
+          badgesMet: true,
+          starterReady: false,
+        },
+      );
+      const below = replaceSaveBody(base, {
+        progress: {
+          ...base.progress,
+          badges: BADGE_IDS.slice(0, battle.record.badgeCount - 1),
+        },
+      });
+      expect(rivalBattleState(below, rival)).toMatchObject({
+        available: false,
+        badgesMet: false,
+      });
+    }
   });
 
   it('places Wren in Starter Town after the handoff with the accepted pre/post battle lines', async () => {
@@ -172,10 +580,16 @@ describe('rival battle content family', () => {
     });
   });
 
-  it('does not gate any quest, badge, or completion condition on the rival win', async () => {
+  it('does not gate any quest, League, badge, or completion condition on a rival win', async () => {
     const { session } = await loadProductionSaveContent();
     const quests = await loadQuestCatalog(session);
-    expect(JSON.stringify(quests.quests)).not.toContain(WEN_FLAG);
+    const league = await loadLeagueCatalog(session);
+    const questText = JSON.stringify(quests.quests);
+    const leagueText = JSON.stringify(league.records);
+    for (const winFlag of WREN_WIN_FLAGS) {
+      expect(questText, winFlag).not.toContain(winFlag);
+      expect(leagueText, winFlag).not.toContain(winFlag);
+    }
     const rival = await session.getRivalBattle('rival-wren-0');
     expect(rival.badgeCount).toBe(0);
   });
@@ -401,7 +815,7 @@ describe('rival battle validation', () => {
       const member = rivals.records[0].partners[0];
       member.abilityId = 'adaptability';
       member.natureId = 'not-a-nature';
-      member.moves[1] = 'gust';
+      member.moves[1] = 'blizzard';
       member.heldItemId = 'silk-scarf';
     });
     expectIssue(
@@ -491,6 +905,94 @@ describe('rival battle validation', () => {
       report,
       'RIVAL-WIN-FLAG',
       `${RIVAL_FILE}.records.rival-wren-0.winFlag`,
+    );
+  });
+
+  it('rejects wrong badge counts, levels, and team sizes on the later battles', () => {
+    const report = validateCopy((rivals) => {
+      rivals.records[1].badgeCount = 3;
+      rivals.records[2].level = 28;
+      rivals.records[3].partners.push({ ...rivals.records[3].partners[0] });
+    }).report;
+    expectIssue(
+      report,
+      'RIVAL-BADGE-COUNT',
+      `${RIVAL_FILE}.records.rival-wren-2.badgeCount`,
+    );
+    expectIssue(
+      report,
+      'RIVAL-LEVEL',
+      `${RIVAL_FILE}.records.rival-wren-4.level`,
+    );
+    expectIssue(
+      report,
+      'RIVAL-TEAM-SIZE',
+      `${RIVAL_FILE}.records.rival-wren-6.partners`,
+    );
+  });
+
+  it('rejects item-rule and duplicate milestone/win-flag mistakes on the later battles', () => {
+    const report = validateCopy((rivals) => {
+      rivals.records[1].partners[0].heldItemId = 'silk-scarf';
+      delete rivals.records[2].partners[0].heldItemId;
+      rivals.records.push({
+        ...rivals.records[1],
+        id: 'rival-wren-2b',
+        winFlag: 'world.rival.wren-2.won',
+      });
+    }).report;
+    expectIssue(
+      report,
+      'RIVAL-ITEM-RULE',
+      `${RIVAL_FILE}.records.rival-wren-2.partners[0].heldItemId`,
+    );
+    expectIssue(
+      report,
+      'RIVAL-ITEM-RULE',
+      `${RIVAL_FILE}.records.rival-wren-4.partners[0].heldItemId`,
+    );
+    expectIssue(
+      report,
+      'RIVAL-MILESTONE-DUPLICATE',
+      `${RIVAL_FILE}.records.rival-wren-2b.badgeCount`,
+    );
+    expectIssue(
+      report,
+      'RIVAL-WIN-FLAG-DUPLICATE',
+      `${RIVAL_FILE}.records.rival-wren-2b.winFlag`,
+    );
+  });
+
+  it('binds each later battle to its own site interaction', () => {
+    const contentDir = copyProductionContent();
+    const questsDir = path.dirname(contentDir);
+    editJson(
+      path.join(questsDir, 'quests/interactions/wren-battle-2.json'),
+      (interaction) => {
+        delete interaction.handlerId;
+      },
+    );
+    editJson(
+      path.join(questsDir, 'quests/interactions/wren-battle-4.json'),
+      (interaction) => {
+        interaction.condition.all[1].subArea = {
+          zoneId: 'cinderworks',
+          subAreaId: 'steamheart',
+        };
+      },
+    );
+    const result = runCli('validate', ['--content-dir', contentDir]);
+    expect(result.status).toBe(1);
+    const report = JSON.parse(result.stdout);
+    expectIssue(
+      report,
+      'RIVAL-BINDING',
+      `${RIVAL_FILE}.records.rival-wren-2.objectId`,
+    );
+    expectIssue(
+      report,
+      'RIVAL-BINDING',
+      `${RIVAL_FILE}.records.rival-wren-4.objectId`,
     );
   });
 

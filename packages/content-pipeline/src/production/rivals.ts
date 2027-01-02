@@ -31,7 +31,8 @@ import {
   type FamilyRecords,
   type RawRecord,
 } from './familyRecords';
-import { knownLearnsetMove, targetMatchesSite } from './gyms';
+import { targetMatchesSite } from './gyms';
+import { knownLeagueLearnsetMove } from './league';
 import { isOrdinarySpecies, legalAtLevel } from './rosterLegality';
 
 const RIVALS_DESIGN_FILE = 'design/rival-battles.json';
@@ -72,6 +73,39 @@ function readRivalDesignFile(
     return null;
   }
   return parsed.data;
+}
+
+/**
+ * An NPC-target interaction is shared by every battle fought against that
+ * cast, so the interaction's condition must name the rival's site to bind to
+ * one record. Object-target interactions already carry their own site.
+ */
+function conditionNamesRivalSite(
+  condition: Interaction['condition'],
+  zoneId: string,
+  subAreaId: string,
+): boolean {
+  if (condition === undefined) return false;
+  const matches = (node: unknown): boolean => {
+    if (typeof node !== 'object' || node === null) return false;
+    const record = node as Record<string, unknown>;
+    const site = record['subArea'];
+    if (typeof site === 'object' && site !== null) {
+      const reference = site as Record<string, unknown>;
+      if (
+        reference['zoneId'] === zoneId &&
+        reference['subAreaId'] === subAreaId
+      ) {
+        return true;
+      }
+    }
+    for (const key of ['all', 'any'] as const) {
+      const group = record[key];
+      if (Array.isArray(group) && group.some(matches)) return true;
+    }
+    return false;
+  };
+  return matches(condition);
 }
 
 function validateRival(
@@ -437,13 +471,17 @@ function validateRival(
         );
         continue;
       }
-      if (!knownLearnsetMove(forms, learnsets, partner, moveId)) {
+      // The accepted #40 rival fixed partners carry authored moves from the
+      // form's latest canonical learnset by any admitted method, the same
+      // rule the accepted League rosters use. The rolled starter ace keeps
+      // its derived level-up-only moveset.
+      if (!knownLeagueLearnsetMove(forms, learnsets, partner, moveId)) {
         issues.push(
           validationIssue(
             'RIVAL-MOVE-ILLEGAL',
             `${location}.moves[${moveIndex}]`,
-            `Move "${moveId}" is not a level-up move at or below level ${partner.level} for form "${partner.formKey}".`,
-            'a level-up move at or below the member level',
+            `Move "${moveId}" is not in the latest learnset for form "${partner.formKey}".`,
+            'a latest-generation learnset move',
             moveId,
           ),
         );
@@ -460,7 +498,13 @@ function validateRival(
         rival.zoneId,
         rival.subAreaId,
         rival.objectId,
-      ),
+      ) &&
+      (interaction.target.kind !== 'npc' ||
+        conditionNamesRivalSite(
+          interaction.condition,
+          rival.zoneId,
+          rival.subAreaId,
+        )),
   );
   if (bound.length !== 1) {
     issues.push(

@@ -16,6 +16,26 @@
       "initial": false
     },
     {
+      "id": "world.rival.wren-2.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rival.wren-4.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rival.wren-6.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.rival.wren-8.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
       "id": "world.bike-dash.crank-pin",
       "owner": "world",
       "initial": false
