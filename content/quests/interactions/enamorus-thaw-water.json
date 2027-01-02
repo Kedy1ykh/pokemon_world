@@ -1,0 +1,19 @@
+{
+  "id": "enamorus-thaw-water",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-thaw-water",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.enamorus",
+    "status": "active",
+    "beatId": "three-thaws"
+  },
+  "handlerId": "legendary.enamorus.three-thaws",
+  "scriptId": "enamorus-thaw-water-script"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "calyrex-vessel-word-crown",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-vessel-word-crown",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.calyrex",
+    "status": "active",
+    "beatId": "borrowed-vessel"
+  },
+  "handlerId": "legendary.calyrex.borrowed-vessel",
+  "scriptId": "calyrex-vessel-word-crown-script"
+}

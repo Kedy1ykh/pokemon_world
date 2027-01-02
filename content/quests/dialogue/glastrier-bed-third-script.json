@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-bed-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.ice-root-bed-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bed sprouts; the ice-root is ripening under the frost."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bed re-frosts at the wrong tending; the winter-order resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-vessel-word-crown-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.word-crown-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The king speaks through you: the crown word. The first festival hearth catches."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first hearth will not take the wrong word; it falls cold again."
+        }
+      ]
+    }
+  ]
+}

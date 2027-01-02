@@ -1,0 +1,19 @@
+{
+  "id": "spectrier-shade-bed-first",
+  "target": {
+    "kind": "object",
+    "objectId": "spectrier-shade-bed-first",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.spectrier",
+    "status": "active",
+    "beatId": "shade-root-bed"
+  },
+  "handlerId": "legendary.spectrier.shade-root-bed",
+  "scriptId": "spectrier-shade-bed-first-script"
+}

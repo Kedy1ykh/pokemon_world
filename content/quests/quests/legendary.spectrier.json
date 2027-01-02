@@ -1,0 +1,202 @@
+{
+  "id": "legendary.spectrier",
+  "kind": "legendary-mythical",
+  "speciesId": "spectrier",
+  "title": "The Stolen Sleep",
+  "journal": {
+    "lead": "The night-watch says sleepers have begun waking without their dreams and a ghost horse runs the old night road to the Snowbound Ruins. The night-bells have gone dark, and the shade-root bed at the ruin's foot is still unripe."
+  },
+  "leads": [
+    {
+      "id": "night-watch-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "frostveil-night-watch-talk"
+      }
+    },
+    {
+      "id": "dark-windows-and-hoof-marks",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "spectrier-hoof-marks"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "stolen-sleep",
+      "role": "lead",
+      "title": "The Stolen Sleep",
+      "goal": "Learn why the Frostveil's sleepers are losing their dreams and the night road has gone cold.",
+      "objectives": [
+        {
+          "id": "hear-the-night-watch",
+          "text": "Hear the Frostveil ice-fishing town's night-watch",
+          "doneWhen": {
+            "flag": "world.spectrier.night-watch-heard"
+          }
+        },
+        {
+          "id": "read-the-sleeping-signs",
+          "text": "Examine the sleeping town's dark windows, the hoof-marks on the night road, and the shade-root bed at the Snowbound Ruins' foot",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.spectrier.dark-windows-read",
+                "world.spectrier.hoof-marks-read",
+                "world.spectrier.shade-root-bed-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.spectrier.dark-windows-read",
+              "world.spectrier.hoof-marks-read",
+              "world.spectrier.shade-root-bed-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-night-bells",
+      "role": "trial",
+      "title": "The Three Night-Bells",
+      "goal": "Set the night-bells and lanterns at the town's three night-ways in the night-order.",
+      "objectives": [
+        {
+          "id": "ward-the-night-ways",
+          "text": "Set the three night-bells and lanterns in the night-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.spectrier.night-bell-first-held",
+                "legendary.spectrier.night-bell-second-held",
+                "legendary.spectrier.night-bell-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.spectrier.night-bell-first-held",
+              "legendary.spectrier.night-bell-second-held",
+              "legendary.spectrier.night-bell-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "shade-root-bed",
+      "role": "trial",
+      "title": "The Shade-Root Bed",
+      "goal": "Tend the shade-root bed at the Snowbound Ruins' foot in the night-order.",
+      "objectives": [
+        {
+          "id": "tend-the-shade-root-bed",
+          "text": "Tend the shade-root bed in the night-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.spectrier.shade-bed-first-held",
+                "legendary.spectrier.shade-bed-second-held",
+                "legendary.spectrier.shade-bed-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.spectrier.shade-bed-first-held",
+              "legendary.spectrier.shade-bed-second-held",
+              "legendary.spectrier.shade-bed-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "midnight-ride",
+      "role": "trial",
+      "signatureId": "legendary.spectrier.midnight-ride",
+      "title": "The Midnight Ride",
+      "goal": "Carry the shade-root along the night road and keep the three road-stones lit as the ghost horse's shadow passes.",
+      "objectives": [
+        {
+          "id": "keep-the-night-road",
+          "text": "Shelter a sleeper's dream at each of the three road-stones in the night-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.spectrier.road-stone-first-held",
+                "legendary.spectrier.road-stone-second-held",
+                "legendary.spectrier.road-stone-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.spectrier.road-stone-first-held",
+              "legendary.spectrier.road-stone-second-held",
+              "legendary.spectrier.road-stone-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.spectrier.midnight-ride"
+        },
+        {
+          "setFlag": "legendary.spectrier.dreams-safe"
+        },
+        {
+          "setFlag": "legendary.spectrier.night-ruin-open"
+        }
+      ]
+    },
+    {
+      "id": "night-steeds-ruin",
+      "role": "confrontation",
+      "title": "The Night-Steed's Ruin",
+      "goal": "Meet and capture Spectrier in the Night-Steed's Ruin.",
+      "objectives": [
+        {
+          "id": "capture-spectrier",
+          "text": "Capture Spectrier",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "spectrier",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "spectrier"
+          }
+        },
+        {
+          "setFlag": "legendary.spectrier.night-quiet"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "spectrier",
+    "site": {
+      "lairId": "snowbound-ruins-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-vessel-consent-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.vessel-consent-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You consent to be the king's vessel. A calm, old voice settles behind your thoughts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The king's voice falls silent; the vessel rite must begin again from the first word."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "legendary.enamorus",
+  "kind": "legendary-mythical",
+  "speciesId": "enamorus",
+  "title": "The Blank Fourth Line",
+  "handlerId": "legendary.enamorus.reveal-glass",
+  "journal": {
+    "lead": "The orchard-warden says the Hearthplain has not turned green this year and the Field-Shrine's season-almanac has a blank fourth line. The three old offerings stand in their niches, but the spring niche is empty and the old spring-marks name three thaws."
+  },
+  "leads": [
+    {
+      "id": "orchard-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "orris-talk"
+      }
+    },
+    {
+      "id": "blank-fourth-line",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "enamorus-almanac"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "blank-fourth-line",
+      "role": "lead",
+      "title": "The Blank Fourth Line",
+      "goal": "Learn why the Hearthplain's spring has not come and the Field-Shrine's season-almanac has a blank fourth line.",
+      "objectives": [
+        {
+          "id": "hear-orchard-warden",
+          "text": "Hear the Old Barrow orchard-warden",
+          "doneWhen": {
+            "flag": "world.enamorus.orchard-warden-heard"
+          }
+        },
+        {
+          "id": "read-the-blank-fourth-line",
+          "text": "Examine the season-almanac, the empty fourth offering-niche, and the old spring-marks",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.enamorus.almanac-line-read",
+                "world.enamorus.spring-niche-read",
+                "world.enamorus.spring-marks-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.enamorus.almanac-line-read",
+              "world.enamorus.spring-niche-read",
+              "world.enamorus.spring-marks-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-thaws",
+      "role": "trial",
+      "title": "The Three Thaws",
+      "goal": "Learn the season-order and gather the three thaws at the Drowned Bell, the hot-springs town, and the Hollowheart.",
+      "objectives": [
+        {
+          "id": "gather-the-three-thaws",
+          "text": "Gather the first thaw-water, the first warm wind, and the first bloom in the season-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.enamorus.thaw-water-held",
+                "legendary.enamorus.thaw-wind-held",
+                "legendary.enamorus.thaw-bloom-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.enamorus.thaw-water-held",
+              "legendary.enamorus.thaw-wind-held",
+              "legendary.enamorus.thaw-bloom-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "fourth-offering",
+      "role": "trial",
+      "title": "The Fourth Offering",
+      "goal": "Set the three thaws in the fourth offering-niche and fill the almanac's fourth line.",
+      "objectives": [
+        {
+          "id": "fill-the-fourth-line",
+          "text": "Set the thaws in the season-order to complete the fourth line",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.enamorus.offering-water-held",
+                "legendary.enamorus.offering-wind-held",
+                "legendary.enamorus.offering-bloom-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.enamorus.offering-water-held",
+              "legendary.enamorus.offering-wind-held",
+              "legendary.enamorus.offering-bloom-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.enamorus.fourth-line-filled"
+        },
+        {
+          "setFlag": "legendary.enamorus.field-spring-wakes"
+        }
+      ]
+    },
+    {
+      "id": "thaw-rite",
+      "role": "trial",
+      "signatureId": "legendary.enamorus.thaw-rite",
+      "title": "The Thaw Rite",
+      "goal": "Perform the spring-court rite in the season-order and wake the spring.",
+      "objectives": [
+        {
+          "id": "keep-the-thaw-rite",
+          "text": "Pour the thaw-water, set the first bloom, and light the spring hearth in the season-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.enamorus.rite-pour-held",
+                "legendary.enamorus.rite-bloom-held",
+                "legendary.enamorus.rite-hearth-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.enamorus.rite-pour-held",
+              "legendary.enamorus.rite-bloom-held",
+              "legendary.enamorus.rite-hearth-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.enamorus.thaw-rite"
+        },
+        {
+          "setFlag": "legendary.enamorus.spring-returned"
+        },
+        {
+          "setFlag": "legendary.enamorus.spring-court-open"
+        }
+      ]
+    },
+    {
+      "id": "spring-court",
+      "role": "confrontation",
+      "title": "The Spring-Court",
+      "goal": "Meet and capture Enamorus in the Spring-Court.",
+      "objectives": [
+        {
+          "id": "capture-enamorus",
+          "text": "Capture Enamorus",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "enamorus",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "enamorus"
+          }
+        },
+        {
+          "setFlag": "legendary.enamorus.hearthplain-spring"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "enamorus",
+    "site": {
+      "lairId": "old-barrow-lair"
+    },
+    "level": 10,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-frost-gate-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.frost-gate-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second frost-gate's marks line up; you slide on to the next gate."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second frost-gate re-forms at the wrong turn; the winter-order resets."
+        }
+      ]
+    }
+  ]
+}

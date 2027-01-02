@@ -1,0 +1,21 @@
+{
+  "id": "glastrier-frozen-beds",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-frozen-beds",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "glastrier-frozen-beds-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.glastrier"
+    },
+    {
+      "setFlag": "world.glastrier.ice-root-beds-read"
+    }
+  ]
+}
