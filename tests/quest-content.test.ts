@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 56,
+        quests: 60,
         cast: 90,
-        flags: 902,
-        dialogue: 520,
-        discoveries: 22,
-        interactions: 668,
+        flags: 991,
+        dialogue: 540,
+        discoveries: 25,
+        interactions: 714,
       },
     });
   });
@@ -1081,6 +1081,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
       'mythical.celebi.threefold-grove',
+      'legendary.palkia.folded-districts',
+      'legendary.heatran.magma-tide',
+      'legendary.regigigas.seven-eyed-pattern',
+      'legendary.giratina.mirror-step',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1160,6 +1164,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
       ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
       ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
+      ['legendary.palkia.folded-districts', 'legendary.palkia', 'M3'],
+      ['legendary.heatran.magma-tide', 'legendary.heatran', 'M3'],
+      [
+        'legendary.regigigas.seven-eyed-pattern',
+        'legendary.regigigas',
+        'M3',
+      ],
+      ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
       expect(declaration.milestone).toBe('M3');
@@ -1201,7 +1213,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         declaration.scope,
       );
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46, 50)).toMatchObject([
       {
         id: 'legendary.lugia.partners-bell',
         scope: 'legendary.lugia',
@@ -1220,6 +1232,28 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       {
         id: 'mythical.celebi.threefold-grove',
         scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(50)).toMatchObject([
+      {
+        id: 'legendary.palkia.folded-districts',
+        scope: 'legendary.palkia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.heatran.magma-tide',
+        scope: 'legendary.heatran',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.regigigas.seven-eyed-pattern',
+        scope: 'legendary.regigigas',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.giratina.mirror-step',
+        scope: 'legendary.giratina',
         milestone: 'M3',
       },
     ]);

@@ -1,0 +1,19 @@
+{
+  "id": "regigigas-pattern-5",
+  "target": {
+    "kind": "object",
+    "objectId": "regigigas-pattern-5",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regigigas",
+    "status": "active",
+    "beatId": "seven-eyed-pattern"
+  },
+  "handlerId": "legendary.regigigas.seven-eyed-pattern",
+  "scriptId": "regigigas-pattern-script"
+}

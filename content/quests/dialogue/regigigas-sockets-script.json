@@ -1,0 +1,65 @@
+{
+  "id": "regigigas-sockets-script",
+  "variants": [
+    {
+      "id": "lamps-iron",
+      "condition": {
+        "flag": "legendary.regigigas.eye-lamp-5"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The iron token seats in its socket. The third pair of lamps and the center lamp wake."
+        }
+      ]
+    },
+    {
+      "id": "lamps-ice",
+      "condition": {
+        "flag": "legendary.regigigas.eye-lamp-3"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ice token seats in its socket. The second pair of lamps and the center lamp wake."
+        }
+      ]
+    },
+    {
+      "id": "lamps-stone",
+      "condition": {
+        "flag": "legendary.regigigas.eye-lamp-1"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone token seats in its socket. The first pair of lamps and the center lamp wake."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The socket waits for its maker-token."
+        }
+      ]
+    }
+  ]
+}

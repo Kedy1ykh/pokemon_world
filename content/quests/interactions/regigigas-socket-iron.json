@@ -1,0 +1,19 @@
+{
+  "id": "regigigas-socket-iron",
+  "target": {
+    "kind": "object",
+    "objectId": "regigigas-socket-iron",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regigigas",
+    "status": "active",
+    "beatId": "seven-sleepers"
+  },
+  "handlerId": "legendary.regigigas.seven-eyed-pattern",
+  "scriptId": "regigigas-sockets-script"
+}
