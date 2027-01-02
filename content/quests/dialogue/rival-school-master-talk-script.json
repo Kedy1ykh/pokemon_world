@@ -1,0 +1,92 @@
+{
+  "id": "rival-school-master-talk-script",
+  "variants": [
+    {
+      "id": "urshifu-lead",
+      "condition": {
+        "questStatus": "legendary.urshifu",
+        "status": "active",
+        "beatId": "rival-schools-claim"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wild Urshifu has claimed these cliffs, and your Dojo coddles its cubs instead of forging them. The secret armor is a weapon. The board names our three watch-posts \u2014 answer them.",
+          "speakerId": "rival-school-master"
+        },
+        {
+          "kind": "line",
+          "text": "The champion-form and the cliff-race will decide the rest.",
+          "speakerId": "rival-school-master"
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.urshifu",
+            "status": "active",
+            "beatId": "armors-purpose"
+          },
+          {
+            "questStatus": "legendary.urshifu",
+            "status": "active",
+            "beatId": "dojo-champion-form"
+          },
+          {
+            "questStatus": "legendary.urshifu",
+            "status": "active",
+            "beatId": "cliff-race"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The watch-posts are answered, and the champion-form is sound. The cliffs will decide the rest.",
+          "speakerId": "rival-school-master"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "questStatus": "legendary.urshifu",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cliffs are clear. The rival school leaves the Pass to the Dojo.",
+          "speakerId": "rival-school-master"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rival school's master watches the Pass, arms folded. The challenge-board stands beside the way.",
+          "speakerId": "rival-school-master"
+        }
+      ]
+    }
+  ]
+}

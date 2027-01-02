@@ -1,0 +1,189 @@
+{
+  "id": "mythical.zarude",
+  "kind": "legendary-mythical",
+  "speciesId": "zarude",
+  "title": "The Withering Grove",
+  "journal": {
+    "lead": "The orchard-keeper says the temple grove has been withering since the troop drove the tenders off the terraces, and the old Celebi-shrine stands empty. The troop's vines mark three stations through the grove, and the pack's alpha keeps the boundary-stones."
+  },
+  "leads": [
+    {
+      "id": "orchard-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "merrin-talk"
+      }
+    },
+    {
+      "id": "blighted-grove-and-vine-marks",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "zarude-blighted-grove"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "withering-grove",
+      "role": "lead",
+      "title": "The Withering Grove",
+      "goal": "Learn why the Overgrown Temple's grove is withering and the camp's tenders have been driven off.",
+      "objectives": [
+        {
+          "id": "hear-orchard-keeper",
+          "text": "Hear the Canopy Reach terraced camp's orchard-keeper",
+          "doneWhen": {
+            "flag": "world.zarude.orchard-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-grove-and-shrine",
+          "text": "Examine the blighted grove, the troop's vine-marks, and the empty Celebi-shrine",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zarude.blighted-grove-read",
+                "world.zarude.vine-marks-read",
+                "world.zarude.celebi-shrine-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zarude.blighted-grove-read",
+              "world.zarude.vine-marks-read",
+              "world.zarude.celebi-shrine-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "packs-trust",
+      "role": "trial",
+      "title": "The Pack's Trust",
+      "goal": "Earn the Zarude troop's trust at the grove's three vine-stations and learn the healing rite.",
+      "objectives": [
+        {
+          "id": "tend-three-vine-stations",
+          "text": "Return the camp's taken fruit and tend the blight in the order the vine-marks show",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.zarude.vine-station-one-held",
+                "mythical.zarude.vine-station-two-held",
+                "mythical.zarude.vine-station-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.zarude.vine-station-one-held",
+              "mythical.zarude.vine-station-two-held",
+              "mythical.zarude.vine-station-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.zarude.stations-tended"
+        },
+        {
+          "setFlag": "mythical.zarude.pack-trust"
+        },
+        {
+          "setFlag": "mythical.zarude.healing-rite-learned"
+        }
+      ]
+    },
+    {
+      "id": "green-pact",
+      "role": "trial",
+      "title": "The Green Pact",
+      "goal": "Heal the grove and set the living boundary at the Celebi-shrine's three boundary-stones.",
+      "signatureId": "mythical.zarude.green-pact",
+      "objectives": [
+        {
+          "id": "plant-three-boundary-cuttings",
+          "text": "Plant the three healing-vine cuttings in the order the troop's alpha shows",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.zarude.boundary-stone-one-held",
+                "mythical.zarude.boundary-stone-two-held",
+                "mythical.zarude.boundary-stone-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.zarude.boundary-stone-one-held",
+              "mythical.zarude.boundary-stone-two-held",
+              "mythical.zarude.boundary-stone-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.zarude.green-pact"
+        },
+        {
+          "setFlag": "mythical.zarude.grove-healed"
+        },
+        {
+          "setFlag": "mythical.zarude.boundary-set"
+        },
+        {
+          "setFlag": "mythical.zarude.celebi-shrine-restored"
+        },
+        {
+          "setFlag": "mythical.zarude.vine-court-open"
+        }
+      ]
+    },
+    {
+      "id": "vine-court",
+      "role": "confrontation",
+      "title": "The Vine Court",
+      "goal": "Meet and capture Zarude in the Vine Court.",
+      "objectives": [
+        {
+          "id": "capture-zarude",
+          "text": "Capture Zarude",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "zarude",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "zarude"
+          }
+        },
+        {
+          "setFlag": "mythical.zarude.terraces-recovered"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zarude",
+    "site": {
+      "lairId": "overgrown-temple-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

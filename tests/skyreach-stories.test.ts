@@ -648,6 +648,7 @@ describe('The Standing Stars (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'read-the-drift' },
+      'legendary.cosmoem': { status: 'active', beatId: 'heavy-star' },
       'legendary.kyurem': {
         status: 'active',
         beatId: 'crater-that-should-not-be',
@@ -670,6 +671,18 @@ describe('The Standing Stars (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.cosmoem',
+        category: 'legendary-mythical',
+        title: 'The Heavy Star',
+        status: 'active',
+        beatId: 'heavy-star',
+        objectives: [
+          expect.objectContaining({ id: 'hear-star-counter', done: true }),
+          expect.objectContaining({ id: 'read-mirrors-and-cocoon', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -786,6 +799,7 @@ describe('The Standing Stars (Request)', () => {
     state = tallyController.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'set-the-tally' },
+      'legendary.cosmoem': { status: 'active', beatId: 'heavy-star' },
       'legendary.kyurem': {
         status: 'active',
         beatId: 'crater-that-should-not-be',
@@ -1357,6 +1371,8 @@ describe('Skyreach story boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -1373,6 +1389,7 @@ describe('Skyreach story boundaries', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.type-null',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
@@ -1397,6 +1414,7 @@ describe('Skyreach story boundaries', () => {
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zarude',
       'mythical.zeraora',
 ]);
     expect(

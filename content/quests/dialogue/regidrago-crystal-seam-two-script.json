@@ -1,0 +1,30 @@
+{
+  "id": "regidrago-crystal-seam-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regidrago.seam-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regidrago"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the second dragon-crystal from its seam in the crystal-order; the crystal line sings."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second crystal seam resets; the order is wrong."
+        }
+      ]
+    }
+  ]
+}

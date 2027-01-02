@@ -1017,6 +1017,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -1033,6 +1035,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.type-null',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
@@ -1057,6 +1060,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zarude',
       'mythical.zeraora',
 ]);
     expect(

@@ -1,0 +1,13 @@
+{
+  "id": "zarude-blighted-grove-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The temple grove withers from the roots up. The troop's vines mark three stations through the trees."
+        }
+      ]
+    }
+  ]
+}

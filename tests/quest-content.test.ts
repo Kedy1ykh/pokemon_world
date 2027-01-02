@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 103,
-        cast: 105,
-        flags: 1986,
-        dialogue: 970,
-        discoveries: 40,
-        interactions: 1188,
+        quests: 107,
+        cast: 106,
+        flags: 2091,
+        dialogue: 1011,
+        discoveries: 42,
+        interactions: 1229,
       },
     });
   });
@@ -1170,6 +1170,17 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.zeraora.lightning-redirection',
       'mythical.meltan.sluice-box',
       'mythical.melmetal.living-forge',
+      'legendary.urshifu.armors-purpose',
+      'legendary.urshifu.champion-form',
+      'legendary.urshifu.cliff-race',
+      'mythical.zarude.packs-trust',
+      'mythical.zarude.green-pact',
+      'legendary.regieleki.three-pylons',
+      'legendary.regieleki.ringed-current',
+      'legendary.regieleki.later-stanza',
+      'legendary.regidrago.three-crystal-seams',
+      'legendary.regidrago.unfinished-head',
+      'legendary.regidrago.later-stanza',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1344,6 +1355,17 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.zeraora.lightning-redirection', 'mythical.zeraora', 'M3'],
       ['mythical.meltan.sluice-box', 'mythical.meltan', 'M3'],
       ['mythical.melmetal.living-forge', 'mythical.melmetal', 'M3'],
+      ['legendary.urshifu.armors-purpose', 'legendary.urshifu', 'M3'],
+      ['legendary.urshifu.champion-form', 'legendary.urshifu', 'M3'],
+      ['legendary.urshifu.cliff-race', 'legendary.urshifu', 'M3'],
+      ['mythical.zarude.packs-trust', 'mythical.zarude', 'M3'],
+      ['mythical.zarude.green-pact', 'mythical.zarude', 'M3'],
+      ['legendary.regieleki.three-pylons', 'legendary.regieleki', 'M3'],
+      ['legendary.regieleki.ringed-current', 'legendary.regieleki', 'M3'],
+      ['legendary.regieleki.later-stanza', 'legendary.regieleki', 'M3'],
+      ['legendary.regidrago.three-crystal-seams', 'legendary.regidrago', 'M3'],
+      ['legendary.regidrago.unfinished-head', 'legendary.regidrago', 'M3'],
+      ['legendary.regidrago.later-stanza', 'legendary.regidrago', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

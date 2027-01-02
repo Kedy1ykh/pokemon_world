@@ -13428,6 +13428,82 @@
      "x": 224,
      "y": 112,
      "id": 248
+    },
+    {
+     "height": 16,
+     "name": "written-stair-regieleki-stanza",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Testament Chamber: ringed stanza"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "regieleki-testament-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 432,
+     "id": 249
+    },
+    {
+     "height": 16,
+     "name": "written-stair-regidrago-stanza",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:wayfarer-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Testament Chamber: dragon stanza"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "regidrago-testament-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 432,
+     "id": 250
     }
    ],
    "opacity": 1,

@@ -1,0 +1,30 @@
+{
+  "id": "zarude-vine-station-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.zarude.vine-station-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zarude"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You return the camp's taken fruit and tend the first vine-station; its sentry calms."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vine-station reseals; the order is wrong."
+        }
+      ]
+    }
+  ]
+}

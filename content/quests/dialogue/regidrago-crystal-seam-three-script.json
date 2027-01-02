@@ -1,0 +1,30 @@
+{
+  "id": "regidrago-crystal-seam-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regidrago.seam-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regidrago"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the third dragon-crystal from its seam in the crystal-order; the crystal-order is learned."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third crystal seam resets; the order is wrong."
+        }
+      ]
+    }
+  ]
+}

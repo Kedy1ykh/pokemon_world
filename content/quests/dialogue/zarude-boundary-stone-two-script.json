@@ -1,0 +1,30 @@
+{
+  "id": "zarude-boundary-stone-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.zarude.boundary-stone-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zarude"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You plant the second healing-vine cutting at the boundary-stone; a ring of blight clears."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cutting withers; the boundary-stone resets."
+        }
+      ]
+    }
+  ]
+}

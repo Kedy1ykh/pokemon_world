@@ -1,0 +1,19 @@
+{
+  "id": "regieleki-pylon-two",
+  "target": {
+    "kind": "object",
+    "objectId": "regieleki-pylon-two",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regieleki",
+    "status": "active",
+    "beatId": "three-pylons"
+  },
+  "handlerId": "legendary.regieleki.three-pylons",
+  "scriptId": "regieleki-pylon-two-script"
+}
