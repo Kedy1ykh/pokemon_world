@@ -1,0 +1,10 @@
+{
+  "id": "field-lead-battle",
+  "target": {
+    "kind": "npc",
+    "castId": "concord-field-lead"
+  },
+  "event": "interact",
+  "handlerId": "world.field-lead",
+  "scriptId": "concord-field-lead-script"
+}

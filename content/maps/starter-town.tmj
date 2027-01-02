@@ -3894,6 +3894,77 @@
      "width": 16,
      "x": 368,
      "y": 272
+    },
+    {
+     "height": 16,
+     "id": 66,
+     "name": "hearthmark-renewal-flowers",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Renewed flowers"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "main.unfinished-bargain.renewed-bargain"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 160
+    },
+    {
+     "height": 16,
+     "id": 67,
+     "name": "hearthmark-renewal-planter",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Renewed planter"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "main.unfinished-bargain.renewed-bargain"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 160
     }
    ],
    "opacity": 1,

@@ -660,6 +660,17 @@
       "scriptId": "canopy-grove-keeper-talk-script"
     },
     {
+      "id": "director",
+      "name": "The Concord Director",
+      "kind": "core"
+    },
+    {
+      "id": "concord-field-lead",
+      "name": "The Concord field lead",
+      "kind": "core",
+      "overworldSpriteRow": 4
+    },
+    {
       "id": "sunscar-lamplighter",
       "name": "Sunscar lamplighter",
       "kind": "one-off",

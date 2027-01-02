@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 58,
-        cast: 92,
-        flags: 935,
-        dialogue: 536,
-        discoveries: 24,
-        interactions: 684,
+        quests: 59,
+        cast: 94,
+        flags: 943,
+        dialogue: 538,
+        discoveries: 25,
+        interactions: 686,
       },
     });
   });
@@ -299,7 +299,7 @@ describe('quest content family registration', () => {
     editJson(
       path.join(fourLineBox, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[0].text = 'one\ntwo\nthree\nfour';
+        value.variants[2].statements[0].text = 'one\ntwo\nthree\nfour';
       },
     );
     const fourLineResult = validateQuests(fourLineBox);
@@ -307,14 +307,14 @@ describe('quest content family registration', () => {
     expectIssue(
       fourLineResult.report,
       'QST-DIALOGUE',
-      'dialogue/starter-handoff.json.variants[1].statements[0].text',
+      'dialogue/starter-handoff.json.variants[2].statements[0].text',
     );
 
     const unknownItem = copyProductionQuests();
     editJson(
       path.join(unknownItem, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects[0].grantItem.itemId =
+        value.variants[2].statements[4].options[0].effects[0].grantItem.itemId =
           'not-an-item';
       },
     );
@@ -324,7 +324,7 @@ describe('quest content family registration', () => {
       expect.objectContaining({
         code: 'QST-ID',
         location: expect.stringContaining(
-          'dialogue/starter-handoff.json.variants[1].statements[4].options[0].effects[0].grantItem.itemId',
+          'dialogue/starter-handoff.json.variants[2].statements[4].options[0].effects[0].grantItem.itemId',
         ),
       }),
     );
@@ -333,8 +333,8 @@ describe('quest content family registration', () => {
     editJson(
       path.join(missingProducer, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects =
-          value.variants[1].statements[4].options[0].effects.slice(0, 2);
+        value.variants[2].statements[4].options[0].effects =
+          value.variants[2].statements[4].options[0].effects.slice(0, 2);
       },
     );
     const missingProducerResult = validateQuests(missingProducer);
@@ -1040,6 +1040,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.mini-boss',
       'world.trainer',
       'world.league',
+      'world.field-lead',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
       'legendary.articuno.whiteout-passage',
@@ -1114,12 +1115,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(9, 11)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[9],
+    ).toMatchObject({
+      id: 'world.field-lead',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10, 12)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
     expect(
-      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11).map((declaration) => [
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(12).map((declaration) => [
         declaration.id,
         declaration.scope,
         declaration.milestone,
@@ -1168,88 +1176,6 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
       ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
-    ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.landorus',
-        'legendary.kyurem',
-        'mythical.keldeo',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(21, 29)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'mythical.victini',
-        'legendary.cobalion',
-        'legendary.terrakion',
-        'legendary.virizion',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 37)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.tornadus',
-        'legendary.thundurus',
-        'legendary.reshiram',
-        'legendary.zekrom',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(37, 42)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.raikou',
-        'legendary.entei',
-        'legendary.suicune',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42, 46)) {
-      expect(declaration.milestone).toBe('M3');
-      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
-        declaration.scope,
-      );
-    }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
-      {
-        id: 'legendary.lugia.partners-bell',
-        scope: 'legendary.lugia',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.ho-oh.rite-of-seven-colors',
-        scope: 'legendary.ho-oh',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.ho-oh.quill-returned',
-        scope: 'legendary.ho-oh',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.celebi.threefold-grove',
-        scope: 'mythical.celebi',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.jirachi.three-true-wishes',
-        scope: 'mythical.jirachi',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.jirachi.thousand-year-song',
-        scope: 'mythical.jirachi',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.deoxys.aurora-gate',
-        scope: 'mythical.deoxys',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.deoxys.four-faces',
-        scope: 'mythical.deoxys',
-        milestone: 'M3',
-      },
     ]);
 
     const dir = copyQuestCorpus();

@@ -603,6 +603,13 @@ export const PRODUCTION_QUEST_HANDLER_REGISTRY: readonly QuestHandlerDeclaration
     allowedEffectKinds: [],
   },
   {
+    id: 'world.field-lead',
+    scope: 'world',
+    milestone: 'M3',
+    allowedFlagWrites: [],
+    allowedEffectKinds: [],
+  },
+  {
     id: 'mythical.diancie.carbink-dance',
     scope: 'mythical.diancie',
     milestone: 'M1',
