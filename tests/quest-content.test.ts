@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 48,
-        cast: 86,
-        flags: 727,
-        dialogue: 432,
+        quests: 53,
+        cast: 88,
+        flags: 832,
+        dialogue: 483,
         discoveries: 24,
-        interactions: 570,
+        interactions: 628,
       },
     });
   });
@@ -1048,6 +1048,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
+      'legendary.landorus.tails-furrow',
+      'legendary.landorus.reveal-glass',
+      'legendary.kyurem.unfilled-seat',
+      'mythical.keldeo.pledge-basin',
       'mythical.victini.given-victory',
       'legendary.cobalion.still-command',
       'legendary.cobalion.vigil-read',
@@ -1061,6 +1065,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.entei.mountains-throat',
       'legendary.entei.summer-beacon',
       'legendary.suicune.cleansed-walk',
+      'mythical.meloetta.three-verses',
+      'mythical.meloetta.three-part-round',
+      'mythical.genesect.survey-notes',
+      'mythical.genesect.four-hunter-molts',
       'legendary.regirock.three-borrowed-stones',
       'legendary.regirock.stonewrought-body',
       'legendary.regirock.testament-read',
@@ -1107,7 +1115,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.scope).toBe('mythical.diancie');
     }
     expect(
-      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 25).map((declaration) => [
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11).map((declaration) => [
         declaration.id,
         declaration.scope,
         declaration.milestone,
@@ -1119,6 +1127,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
       ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
       ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['legendary.landorus.tails-furrow', 'legendary.landorus', 'M3'],
+      ['legendary.landorus.reveal-glass', 'legendary.landorus', 'M3'],
+      ['legendary.kyurem.unfilled-seat', 'legendary.kyurem', 'M3'],
+      ['mythical.keldeo.pledge-basin', 'mythical.keldeo', 'M3'],
       ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
       ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
       ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
@@ -1127,8 +1139,37 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
       ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
       ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
+      ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
+      ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
+      ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
+      ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
+      ['mythical.meloetta.three-verses', 'mythical.meloetta', 'M3'],
+      ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
+      ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
+      ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.regirock.three-borrowed-stones', 'legendary.regirock', 'M3'],
+      ['legendary.regirock.stonewrought-body', 'legendary.regirock', 'M3'],
+      ['legendary.regirock.testament-read', 'legendary.regirock', 'M3'],
+      ['legendary.regice.three-melt-veins', 'legendary.regice', 'M3'],
+      ['legendary.regice.everlasting-ice', 'legendary.regice', 'M3'],
+      ['legendary.regice.cold-socket', 'legendary.regice', 'M3'],
+      ['legendary.regice.testament-read', 'legendary.regice', 'M3'],
+      ['legendary.registeel.ringing-shaft', 'legendary.registeel', 'M3'],
+      ['legendary.registeel.ringing-hammers', 'legendary.registeel', 'M3'],
+      ['legendary.registeel.testament-read', 'legendary.registeel', 'M3'],
+      ['legendary.latias.collectors-net', 'legendary.latias', 'M3'],
+      ['legendary.latias.freely-given-down', 'legendary.latias', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 25)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.landorus',
+        'legendary.kyurem',
+        'mythical.keldeo',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(21, 29)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
@@ -1137,7 +1178,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25, 30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 34)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
@@ -1145,7 +1186,13 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(34, 38)) {
+      expect(declaration.milestone).toBe('M3');
+      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
+        declaration.scope,
+      );
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(38)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.regirock',

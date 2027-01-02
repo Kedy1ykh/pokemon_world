@@ -10042,6 +10042,462 @@
           "width": 16,
           "x": 48,
           "y": 192
+        },
+        {
+          "height": 16,
+          "name": "bone-quarry-deep-cradle-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "bone-quarry-deep-cradle"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "deep-cradle-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Deep Cradle"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.genesect.lift-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 208,
+          "id": 119
+        },
+        {
+          "height": 16,
+          "name": "bone-quarry-deep-cradle-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "bone-quarry-deep-cradle-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 208,
+          "id": 120
+        },
+        {
+          "height": 16,
+          "name": "genesect-amber-seam",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The ancient amber seam"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-amber-seam"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 176,
+          "id": 121
+        },
+        {
+          "height": 16,
+          "name": "genesect-sealed-lift",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The old sealed lift"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-sealed-lift"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.genesect.seam-sealed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 176,
+          "id": 122
+        },
+        {
+          "height": 16,
+          "name": "genesect-sealed-lift-cold",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sealed lift has gone cold"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.genesect.seam-sealed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 176,
+          "id": 123
+        },
+        {
+          "height": 16,
+          "name": "genesect-survey-note-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Torn survey note"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-survey-note-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 192,
+          "id": 124
+        },
+        {
+          "height": 16,
+          "name": "genesect-survey-note-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Torn survey note"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-survey-note-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 192,
+          "id": 125
+        },
+        {
+          "height": 16,
+          "name": "genesect-survey-note-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Torn survey note"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-survey-note-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 192,
+          "id": 126
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-douse",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (douse)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-douse"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 176,
+          "id": 127
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-burn",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (burn)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-burn"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 176,
+          "id": 128
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-shock",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (shock)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-shock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 176,
+          "id": 129
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-chill",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (chill)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-chill"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 176,
+          "id": 130
         }
       ],
       "opacity": 1,
@@ -10052,7 +10508,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 119,
+  "nextobjectid": 131,
   "orientation": "orthogonal",
   "properties": [
     {

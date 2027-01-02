@@ -1,0 +1,13 @@
+{
+  "id": "keldeo-pledge-basin-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pledge basin below the falls is dry. Three hoof-cups stand empty along its rim, scoured clean by old water."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "meloetta-tune-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "meloetta-tune-keeper"
+  },
+  "event": "interact",
+  "scriptId": "meloetta-tune-keeper-script",
+  "effects": [
+    { "setFlag": "world.meloetta.tune-keeper-heard" }
+  ]
+}

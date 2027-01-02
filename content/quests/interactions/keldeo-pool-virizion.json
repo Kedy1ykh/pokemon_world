@@ -1,0 +1,19 @@
+{
+  "id": "keldeo-pool-virizion",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-pool-virizion",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.keldeo",
+    "status": "active",
+    "beatId": "three-teacher-pools"
+  },
+  "handlerId": "mythical.keldeo.pledge-basin",
+  "scriptId": "keldeo-pool-virizion-script"
+}

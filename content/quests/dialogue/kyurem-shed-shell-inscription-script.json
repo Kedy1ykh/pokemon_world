@@ -1,0 +1,14 @@
+{
+  "id": "kyurem-shed-shell-inscription-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rival inscription reads: the cold was left when the great dragon shed its shell. The shell-carvers still say the crater was always here.",
+          "speakerId": "mica"
+        }
+      ]
+    }
+  ]
+}

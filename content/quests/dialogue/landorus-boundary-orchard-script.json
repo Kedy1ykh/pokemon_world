@@ -1,0 +1,30 @@
+{
+  "id": "landorus-boundary-orchard-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.boundary-orchard-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the orchard stone back to the almanac's old pitch. One boundary quarrel goes quiet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The orchard stone turns to the wrong pitch. It scrapes back to the shifted line; the quarrel goes on."
+        }
+      ]
+    }
+  ]
+}

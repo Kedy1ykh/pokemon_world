@@ -1,0 +1,17 @@
+{
+  "id": "meloetta-bell-stand-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide-worn bell-stand below the Island Shrines hums with a tune no one knows."
+        },
+        {
+          "kind": "line",
+          "text": "A tide-chime hangs from its crossbar, still bright. You take it down."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-scale-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.scale-third-empty-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You leave the third scale empty. The central seat weighs the emptiness and opens the way to the Unfilled Seat."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Something set on the third scale tips every pan. The scales reset, and the empty remainder waits again."
+        }
+      ]
+    }
+  ]
+}

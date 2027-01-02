@@ -1,0 +1,35 @@
+{
+  "id": "meloetta-round-three-script",
+  "variants": [
+    {
+      "id": "sunken-choir-open",
+      "condition": { "flag": "mythical.meloetta.sunken-choir-open" },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Bells one, two, and three ring as one round. The third niche lights, the tide answers, and the Sunken Choir opens."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.meloetta.round-three-held" },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third call is answered. The third niche begins to glow."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The three bells fall out of round. The third round resets."
+        }
+      ]
+    }
+  ]
+}

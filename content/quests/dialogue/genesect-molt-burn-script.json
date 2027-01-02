@@ -1,0 +1,24 @@
+{
+  "id": "genesect-molt-burn-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.molt-burn-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The burn cutter softens the amber. The second hunter-molt slides free and a second lift-plate lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong cutter cracks the amber. The second molt resets."
+        }
+      ]
+    }
+  ]
+}

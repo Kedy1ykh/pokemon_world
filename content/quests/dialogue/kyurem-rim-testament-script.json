@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-rim-testament-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.testament-star-iron-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You lift the true star-iron from the crater rim. It rings faintly, cold in your palm."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The living crystal crumbles to grey dross at your touch. The rim's evidence is false; the station resets."
+        }
+      ]
+    }
+  ]
+}
