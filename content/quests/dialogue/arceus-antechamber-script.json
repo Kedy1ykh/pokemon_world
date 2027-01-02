@@ -1,0 +1,18 @@
+{
+  "id": "arceus-antechamber-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Seventeen type-reliefs line the Hall's antechamber, all of them dark.\nEach relief is carved with a different sign."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

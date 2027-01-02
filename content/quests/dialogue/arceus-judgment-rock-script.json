@@ -1,0 +1,110 @@
+{
+  "id": "arceus-judgment-rock-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-rock-lit"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The twelfth relief shines. Its judgment is answered."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-rock-dark"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The twelfth relief stays dark. Its question can be answered again."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Fire, Ice, Flying, and Bug?",
+          "options": [
+            {
+              "label": "Water",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-rock-dark"
+                }
+              ]
+            },
+            {
+              "label": "Ground",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-rock-dark"
+                }
+              ]
+            },
+            {
+              "label": "Rock",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-rock-lit"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A twelfth relief waits in the dark."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Fire, Ice, Flying, and Bug?",
+          "options": [
+            {
+              "label": "Water",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-rock-dark"
+                }
+              ]
+            },
+            {
+              "label": "Ground",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-rock-dark"
+                }
+              ]
+            },
+            {
+              "label": "Rock",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-rock-lit"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "darkrai-dreamers-fear-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.darkrai.fear-faced"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dreamer's fear loosens its hold and the nightmare thins.\nThe room's guardian was only protecting itself."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A shape of fear rises in the dream, all teeth and shadow.\nIt is not Darkrai; it waits to be acknowledged."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    }
+  ]
+}

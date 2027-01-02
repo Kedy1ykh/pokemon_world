@@ -1,0 +1,19 @@
+{
+  "id": "shaymin-garden-fence",
+  "target": {
+    "kind": "object",
+    "objectId": "shaymin-garden-fence",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "hollowheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.shaymin",
+    "status": "active",
+    "beatId": "three-thanks"
+  },
+  "handlerId": "mythical.shaymin.three-thanks",
+  "scriptId": "shaymin-garden-fence-script"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "mythical.shaymin",
+  "kind": "legendary-mythical",
+  "speciesId": "shaymin",
+  "title": "The Gratitude Bloom",
+  "journal": {
+    "lead": "The garden-keeper says the Moss Shrines' flower garden has not bloomed since the ash came, and the Gracidea bud in its heart is closed. Three gratitude-beds stand empty; the old mark says the flower opens only for thanks freely given."
+  },
+  "leads": [
+    {
+      "id": "shaymin-garden-keeper",
+      "kind": "social",
+      "source": {
+        "interactionId": "bracken-talk"
+      }
+    },
+    {
+      "id": "shaymin-gracidea-bud",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "shaymin-gracidea-bud"
+      }
+    },
+    {
+      "id": "shaymin-gratitude-beds",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "shaymin-gratitude-bed-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "withered-garden",
+      "role": "lead",
+      "title": "The Withered Garden",
+      "goal": "Learn why the Moss Shrines' garden has withered and take up the live Gracidea bud.",
+      "objectives": [
+        {
+          "id": "hear-garden-keeper",
+          "text": "Hear Hollowheart's garden-keeper",
+          "doneWhen": {
+            "flag": "world.shaymin.garden-keeper-heard"
+          }
+        },
+        {
+          "id": "examine-bud-and-beds",
+          "text": "Examine the ash-dusted Gracidea bud and the three empty gratitude-beds",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.shaymin.bud-examined",
+                "world.shaymin.gratitude-bed.1",
+                "world.shaymin.gratitude-bed.2",
+                "world.shaymin.gratitude-bed.3"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.shaymin.bud-examined",
+              "world.shaymin.gratitude-bed.1",
+              "world.shaymin.gratitude-bed.2",
+              "world.shaymin.gratitude-bed.3"
+            ],
+            "target": 4
+          }
+        },
+        {
+          "id": "take-live-bud",
+          "text": "Take the live Gracidea bud",
+          "doneWhen": {
+            "flag": "world.shaymin.live-bud-taken"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-thanks",
+      "role": "trial",
+      "title": "The Three Thanks",
+      "goal": "Earn three acts of gratitude in Glimmerwood while carrying the live bud.",
+      "objectives": [
+        {
+          "id": "earn-three-thanks",
+          "text": "Return the lost seed-pack, mend the garden fence, and clear the choked spring",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.shaymin.petal-one",
+                "mythical.shaymin.petal-two",
+                "mythical.shaymin.petal-three"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.shaymin.petal-one",
+              "mythical.shaymin.petal-two",
+              "mythical.shaymin.petal-three"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "gratitude-bloom",
+      "role": "trial",
+      "signatureId": "mythical.shaymin.gratitude-bloom",
+      "title": "The Gratitude Bloom",
+      "goal": "Bring the three-petal bud to the Moss Shrines' garden and wake the bloom.",
+      "objectives": [
+        {
+          "id": "wake-the-bloom",
+          "text": "Bring the three-petal bud to the garden and let it bloom",
+          "doneWhen": {
+            "flag": "mythical.shaymin.bloom"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.shaymin.garden-open"
+        }
+      ]
+    },
+    {
+      "id": "gratitude-garden",
+      "role": "confrontation",
+      "title": "The Gratitude Garden",
+      "goal": "Enter the Gratitude Garden and capture Shaymin.",
+      "objectives": [
+        {
+          "id": "capture-shaymin",
+          "text": "Capture Shaymin",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "shaymin",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "shaymin"
+          }
+        },
+        {
+          "grantItem": {
+            "itemId": "gracidea",
+            "quantity": 1
+          }
+        },
+        {
+          "setFlag": "mythical.shaymin.air-clears"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "shaymin",
+    "site": {
+      "lairId": "moss-shrines-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}
