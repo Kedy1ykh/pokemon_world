@@ -1,0 +1,102 @@
+{
+  "id": "tideglass-boatwright-talk-script",
+  "variants": [
+    {
+      "id": "lugia-lead",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.lugia",
+            "status": "active",
+            "beatId": "three-fronts"
+          },
+          {
+            "not": {
+              "flag": "legendary.lugia.lead-complete"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lugia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tideglass-boatwright",
+          "text": "Three storm-fronts have closed on the islands. The sea has risen a hand's breadth since the shrines went quiet."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tideglass-boatwright",
+          "text": "The old warning says: no one calms the sea alone. Take the twin tide-bells; I will ring them with you."
+        }
+      ]
+    },
+    {
+      "id": "lugia-trial",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.lugia",
+            "status": "active",
+            "beatId": "partners-bell"
+          },
+          {
+            "not": {
+              "flag": "legendary.lugia.still-eye-open"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lugia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tideglass-boatwright",
+          "text": "Two storm-shrines stand on the Island Shrines, and one at the Storm-Wreck bell-frame."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tideglass-boatwright",
+          "text": "Ring first and I will answer. Each wind-chime shows the call-and-response order."
+        }
+      ]
+    },
+    {
+      "id": "lugia-world",
+      "condition": {
+        "questStatus": "legendary.lugia",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lugia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tideglass-boatwright",
+          "text": "The fronts have broken. The sea is settling, and the bells will come home to hamlet and shrine."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tideglass-boatwright",
+          "text": "The sea is never still for long. Mind the swell."
+        }
+      ],
+      "id": "base"
+    }
+  ]
+}

@@ -9,6 +9,12 @@
   "effects": [
     {
       "discoverQuest": "side.harborline-vow-post"
+    },
+    {
+      "discoverQuest": "mythical.meloetta"
+    },
+    {
+      "setFlag": "world.meloetta.festival-master-heard"
     }
   ]
 }

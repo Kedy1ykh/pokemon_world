@@ -1,0 +1,21 @@
+{
+  "id": "zekrom-dark-shard-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "zekrom-dark-shard-niche",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zekrom-dark-shard-niche-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zekrom"
+    },
+    {
+      "setFlag": "world.zekrom.shard-niche-read"
+    }
+  ]
+}

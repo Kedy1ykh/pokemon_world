@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-wall-testament-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.testament-shed-scale-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the shed dragon-scale from the inner wall. It is hollow, and it hums with old cold."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The false shard dissolves into ash at your touch. The inner wall's evidence is false; the station resets."
+        }
+      ]
+    }
+  ]
+}

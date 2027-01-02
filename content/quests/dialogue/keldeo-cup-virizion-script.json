@@ -1,0 +1,30 @@
+{
+  "id": "keldeo-cup-virizion-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.keldeo.cup-virizion-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.keldeo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You pour the third gourd into the third hoof-cup. The basin fills, and a fourth hoof-mark appears on its rim."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cup waits on the first two. Its water spills and the cups reset."
+        }
+      ]
+    }
+  ]
+}

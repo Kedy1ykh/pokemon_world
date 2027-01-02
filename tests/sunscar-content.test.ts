@@ -438,6 +438,7 @@ describe('Sunscar maps, sites, and internal links', () => {
     const gatedConfrontationEntrances: Record<string, string> = {
       'starfall-sinkhole-sleeping-star-entrance':
         'mythical.jirachi.sleeping-star-open',
+      'bone-quarry-deep-cradle-entrance': 'mythical.genesect.lift-open',
     };
     for (const record of records) {
       for (const object of record.objects) {

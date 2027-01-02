@@ -1,0 +1,12 @@
+{
+  "id": "meloetta-boat-song-singer-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "meloetta-boat-song-singer"
+  },
+  "event": "interact",
+  "scriptId": "meloetta-boat-song-singer-script",
+  "effects": [
+    { "setFlag": "world.meloetta.boat-song-singer-heard" }
+  ]
+}

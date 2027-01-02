@@ -1,0 +1,30 @@
+{
+  "id": "zekrom-substation-field-greedy-script",
+  "variants": [
+    {
+      "id": "reset",
+      "condition": {
+        "flag": "legendary.zekrom.substation-field-unbalanced"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zekrom"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You throw the field substation to the greedy notch. The street lights, but the Dark Shard and the field-lamp dim. The substation resets."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The field substation can still be set to the balanced notch."
+        }
+      ]
+    }
+  ]
+}

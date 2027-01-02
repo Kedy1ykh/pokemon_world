@@ -1,0 +1,30 @@
+{
+  "id": "reshiram-witness-stone-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.reshiram.testimony-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.reshiram"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You weigh the second stone's two accounts against the broken seal. The clue bears one of them out, and the stone resolves."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second stone will not resolve without its physical clue; the two accounts remain tangled."
+        }
+      ]
+    }
+  ]
+}

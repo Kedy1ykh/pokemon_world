@@ -1,0 +1,30 @@
+{
+  "id": "thundurus-mark-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.thundurus.dead-target-1"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.thundurus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You mark the first dead heartwood with storm-bait. It is ready for the bolt."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-bait will not hold on living wood; the first ring resets."
+        }
+      ]
+    }
+  ]
+}

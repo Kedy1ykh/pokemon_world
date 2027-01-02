@@ -1,0 +1,19 @@
+{
+  "id": "keldeo-cup-terrakion",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-cup-terrakion",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.keldeo",
+    "status": "active",
+    "beatId": "pledge-basin"
+  },
+  "handlerId": "mythical.keldeo.pledge-basin",
+  "scriptId": "keldeo-cup-terrakion-script"
+}

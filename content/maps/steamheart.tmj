@@ -9350,6 +9350,495 @@
         },
         {
           "height": 16,
+          "id": 113,
+          "name": "steamheart-dark-dynamo-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "steamheart-dark-dynamo"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "dark-dynamo-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Dark Dynamo"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.zekrom.dynamo-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 114,
+          "name": "steamheart-dark-dynamo-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "steamheart-dark-dynamo-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 80,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 115,
+          "name": "zekrom-dark-shard-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dark Shard's niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-dark-shard-niche"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 48,
+          "y": 96
+        },
+        {
+          "height": 16,
+          "id": 116,
+          "name": "zekrom-substation-city-balanced",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "City substation, balanced feed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-substation-city-balanced"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 32,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 117,
+          "name": "zekrom-substation-city-greedy",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "City substation, greedy feed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-substation-city-greedy"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 32,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 118,
+          "name": "zekrom-substation-works-balanced",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Works substation, balanced feed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-substation-works-balanced"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 48,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 119,
+          "name": "zekrom-substation-works-greedy",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Works substation, greedy feed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-substation-works-greedy"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 48,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 120,
+          "name": "zekrom-substation-field-balanced",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Field substation, balanced feed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-substation-field-balanced"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 128
+        },
+        {
+          "height": 16,
+          "id": 121,
+          "name": "zekrom-substation-field-greedy",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Field substation, greedy feed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-substation-field-greedy"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 122,
+          "name": "zekrom-route-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First distribution line"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-route-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 123,
+          "name": "zekrom-route-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second distribution line"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-route-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 176
+        },
+        {
+          "height": 16,
+          "id": 124,
+          "name": "zekrom-route-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third distribution line"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-route-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 125,
+          "name": "zekrom-dynamo-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dynamo niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zekrom-dynamo-niche"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 160
+        },
+        {
+          "height": 16,
           "name": "raikou-lightning-crown",
           "properties": [
             {
@@ -9384,7 +9873,7 @@
           "width": 16,
           "x": 576,
           "y": 192,
-          "id": 113
+          "id": 126
         },
         {
           "height": 16,
@@ -9422,7 +9911,7 @@
           "width": 16,
           "x": 608,
           "y": 192,
-          "id": 114
+          "id": 127
         },
         {
           "height": 16,
@@ -9460,7 +9949,7 @@
           "width": 16,
           "x": 560,
           "y": 176,
-          "id": 115
+          "id": 128
         },
         {
           "height": 16,
@@ -9498,7 +9987,7 @@
           "width": 16,
           "x": 592,
           "y": 176,
-          "id": 116
+          "id": 129
         },
         {
           "height": 16,
@@ -9536,7 +10025,7 @@
           "width": 16,
           "x": 624,
           "y": 176,
-          "id": 117
+          "id": 130
         },
         {
           "height": 16,
@@ -9579,7 +10068,7 @@
           "width": 16,
           "x": 96,
           "y": 128,
-          "id": 118
+          "id": 131
         },
         {
           "height": 16,
@@ -9607,7 +10096,7 @@
           "width": 16,
           "x": 112,
           "y": 128,
-          "id": 119
+          "id": 132
         }
       ],
       "opacity": 1,
@@ -9618,7 +10107,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 120,
+  "nextobjectid": 133,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -6547,6 +6547,875 @@
      "width": 16,
      "x": 272,
      "y": 512
+    },
+    {
+     "height": 16,
+     "name": "landorus-furrows",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Three unplowed furrows"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-furrows"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 144,
+     "id": 63
+    },
+    {
+     "height": 16,
+     "name": "landorus-cracked-stones",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Cracked boundary stones"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-cracked-stones"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock-pair"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 144,
+     "id": 64
+    },
+    {
+     "height": 16,
+     "name": "landorus-almanac",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine almanac"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-almanac"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 144,
+     "id": 65
+    },
+    {
+     "height": 16,
+     "name": "landorus-claimants",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary-quarrel records"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-claimants"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 144,
+     "id": 66
+    },
+    {
+     "height": 16,
+     "name": "landorus-boundary-orchard-old",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary stone, old orchard line"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-boundary-orchard-old"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 144,
+     "id": 67
+    },
+    {
+     "height": 16,
+     "name": "landorus-boundary-orchard-shifted",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary stone, shifted orchard line"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-boundary-orchard-shifted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 160,
+     "id": 68
+    },
+    {
+     "height": 16,
+     "name": "landorus-boundary-terrace-old",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary stone, old terrace line"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-boundary-terrace-old"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 208,
+     "id": 69
+    },
+    {
+     "height": 16,
+     "name": "landorus-boundary-terrace-shifted",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary stone, shifted terrace line"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-boundary-terrace-shifted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 224,
+     "id": 70
+    },
+    {
+     "height": 16,
+     "name": "landorus-boundary-barrow-old",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary stone, old barrow line"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-boundary-barrow-old"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 416,
+     "id": 71
+    },
+    {
+     "height": 16,
+     "name": "landorus-boundary-barrow-shifted",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Boundary stone, shifted barrow line"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-boundary-barrow-shifted"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 432,
+     "id": 72
+    },
+    {
+     "height": 16,
+     "name": "landorus-furrow-wind",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First orchard furrow, wind turn"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-furrow-wind"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 144,
+     "id": 73
+    },
+    {
+     "height": 16,
+     "name": "landorus-furrow-bolt",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second orchard furrow, bolt turn"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-furrow-bolt"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 144,
+     "id": 74
+    },
+    {
+     "height": 16,
+     "name": "landorus-furrow-seed",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third orchard furrow, seed turn"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-furrow-seed"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 160,
+     "id": 75
+    },
+    {
+     "height": 16,
+     "name": "landorus-seed-bowl",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine seed bowl"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "landorus-seed-bowl"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 144,
+     "id": 76
+    },
+    {
+     "height": 16,
+     "name": "landorus-seed-bowl-filled",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine seed bowl filled"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.landorus.seed-bowl-filled"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 160,
+     "id": 77
+    },
+    {
+     "height": 16,
+     "name": "landorus-fields-flowered",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Barrow fields in flower"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.landorus.fields-flowered"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "flower-clump-rose"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 160,
+     "id": 78
+    },
+    {
+     "height": 16,
+     "name": "old-barrow-under-barrow-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "hearthplain"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "old-barrow-under-barrow"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "under-barrow-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Under-Barrow"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.landorus.under-barrow-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 624,
+     "y": 464,
+     "id": 79
+    },
+    {
+     "height": 16,
+     "name": "old-barrow-under-barrow-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "old-barrow-under-barrow-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 640,
+     "y": 464,
+     "id": 80
+    },
+    {
+     "height": 16,
+     "id": 81,
+     "name": "tornadus-season-wheels",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Backward-turning season-wheels"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "log"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "tornadus-season-wheels"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 82,
+     "name": "tornadus-shrine-mark",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine mark"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "tornadus-shrine-mark"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 83,
+     "name": "tornadus-wind-vane-restored",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Restored wind-vane"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.tornadus.wind-vane-restored"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 84,
+     "name": "thundurus-ash-bowl",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Field-shrine ash bowl"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "thundurus-ash-bowl"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 85,
+     "name": "thundurus-ash-bowl-filled",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:hearthplain-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Ash bowl filled with enriched ash"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "barrel"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.thundurus.ash-bowl-filled"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 144
     }
    ],
    "opacity": 1,
@@ -6557,7 +7426,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 63,
+ "nextobjectid": 86,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -1,0 +1,13 @@
+{
+  "id": "lugia-bell-frame-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Storm-Wreck bell-frame has snapped in two. A warning is scratched across its foot: no one calms the sea alone."
+        }
+      ]
+    }
+  ]
+}

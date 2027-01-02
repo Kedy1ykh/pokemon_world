@@ -1,0 +1,19 @@
+{
+  "id": "ho-oh-dais-blue",
+  "target": {
+    "kind": "object",
+    "objectId": "ho-oh-dais-blue",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ho-oh",
+    "status": "active",
+    "beatId": "rite-of-seven-colors"
+  },
+  "handlerId": "legendary.ho-oh.rite-of-seven-colors",
+  "scriptId": "ho-oh-dais-blue-script"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "thundurus-ash-bowl-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.thundurus.ash-bowl-filled"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.thundurus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You carry a measure of the enriched ash to the Old Barrow field-shrine and set it in the ash bowl. The almanac marks the lightning's season."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ash bowl waits for the enriched ash from the Charred Heart's grove."
+        }
+      ]
+    }
+  ]
+}

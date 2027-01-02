@@ -1,0 +1,17 @@
+{
+  "id": "canopy-grove-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "canopy-grove-keeper"
+  },
+  "event": "interact",
+  "scriptId": "canopy-grove-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.celebi"
+    },
+    {
+      "setFlag": "world.celebi.grove-keeper-heard"
+    }
+  ]
+}

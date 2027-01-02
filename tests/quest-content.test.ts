@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 46,
-        cast: 86,
-        flags: 687,
-        dialogue: 411,
-        discoveries: 22,
-        interactions: 549,
+        quests: 58,
+        cast: 92,
+        flags: 935,
+        dialogue: 536,
+        discoveries: 24,
+        interactions: 684,
       },
     });
   });
@@ -1048,6 +1048,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
+      'legendary.landorus.tails-furrow',
+      'legendary.landorus.reveal-glass',
+      'legendary.kyurem.unfilled-seat',
+      'mythical.keldeo.pledge-basin',
       'mythical.victini.given-victory',
       'legendary.cobalion.still-command',
       'legendary.cobalion.vigil-read',
@@ -1056,11 +1060,27 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.tornadus.turning-gale',
+      'legendary.tornadus.reveal-glass',
+      'legendary.thundurus.enriching-bolt',
+      'legendary.thundurus.reveal-glass',
+      'legendary.reshiram.three-testimonies',
+      'legendary.reshiram.ringing-testimony',
+      'legendary.zekrom.three-substations',
+      'legendary.zekrom.unlit-district',
       'legendary.raikou.earthing-circuit',
       'legendary.raikou.crown-unmade',
       'legendary.entei.mountains-throat',
       'legendary.entei.summer-beacon',
       'legendary.suicune.cleansed-walk',
+      'mythical.meloetta.three-verses',
+      'mythical.meloetta.three-part-round',
+      'mythical.genesect.survey-notes',
+      'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
       'mythical.jirachi.three-true-wishes',
       'mythical.jirachi.thousand-year-song',
       'mythical.deoxys.aurora-gate',
@@ -1111,6 +1131,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
       ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
       ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['legendary.landorus.tails-furrow', 'legendary.landorus', 'M3'],
+      ['legendary.landorus.reveal-glass', 'legendary.landorus', 'M3'],
+      ['legendary.kyurem.unfilled-seat', 'legendary.kyurem', 'M3'],
+      ['mythical.keldeo.pledge-basin', 'mythical.keldeo', 'M3'],
       ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
       ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
       ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
@@ -1119,17 +1143,41 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
       ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
       ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.tornadus.turning-gale', 'legendary.tornadus', 'M3'],
+      ['legendary.tornadus.reveal-glass', 'legendary.tornadus', 'M3'],
+      ['legendary.thundurus.enriching-bolt', 'legendary.thundurus', 'M3'],
+      ['legendary.thundurus.reveal-glass', 'legendary.thundurus', 'M3'],
+      ['legendary.reshiram.three-testimonies', 'legendary.reshiram', 'M3'],
+      ['legendary.reshiram.ringing-testimony', 'legendary.reshiram', 'M3'],
+      ['legendary.zekrom.three-substations', 'legendary.zekrom', 'M3'],
+      ['legendary.zekrom.unlit-district', 'legendary.zekrom', 'M3'],
       ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
       ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
       ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
       ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
       ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
+      ['mythical.meloetta.three-verses', 'mythical.meloetta', 'M3'],
+      ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
+      ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
+      ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
       ['mythical.jirachi.three-true-wishes', 'mythical.jirachi', 'M3'],
       ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
       ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 25)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.landorus',
+        'legendary.kyurem',
+        'mythical.keldeo',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(21, 29)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
@@ -1138,7 +1186,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25, 30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 37)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.tornadus',
+        'legendary.thundurus',
+        'legendary.reshiram',
+        'legendary.zekrom',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(37, 42)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
@@ -1146,12 +1203,54 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42, 46)) {
       expect(declaration.milestone).toBe('M3');
-      expect(['mythical.jirachi', 'mythical.deoxys']).toContain(
+      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
         declaration.scope,
       );
     }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.jirachi.three-true-wishes',
+        scope: 'mythical.jirachi',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.jirachi.thousand-year-song',
+        scope: 'mythical.jirachi',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.deoxys.aurora-gate',
+        scope: 'mythical.deoxys',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.deoxys.four-faces',
+        scope: 'mythical.deoxys',
+        milestone: 'M3',
+      },
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

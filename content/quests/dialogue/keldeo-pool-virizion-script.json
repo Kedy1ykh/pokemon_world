@@ -1,0 +1,30 @@
+{
+  "id": "keldeo-pool-virizion-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.keldeo.pool-virizion"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.keldeo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You draw Virizion's swift water into the third gourd. The lesson is speed that keeps its footing."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The swift pool waits at the falls' edge."
+        }
+      ]
+    }
+  ]
+}

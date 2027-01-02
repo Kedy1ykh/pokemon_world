@@ -1,0 +1,19 @@
+{
+  "id": "tornadus-lock-sun",
+  "target": {
+    "kind": "object",
+    "objectId": "tornadus-lock-sun",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tornadus",
+    "status": "active",
+    "beatId": "eyes-threshold"
+  },
+  "handlerId": "legendary.tornadus.turning-gale",
+  "scriptId": "tornadus-lock-sun-script"
+}

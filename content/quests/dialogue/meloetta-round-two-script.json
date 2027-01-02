@@ -1,0 +1,24 @@
+{
+  "id": "meloetta-round-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.meloetta.round-two-held" },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Bells one and two ring together. The second tide-mark answers and a second choir-niche lights."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second call goes unanswered. The second round resets."
+        }
+      ]
+    }
+  ]
+}

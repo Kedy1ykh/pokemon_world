@@ -1,0 +1,24 @@
+{
+  "id": "genesect-survey-note-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.note-two-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second note describes the ancient hunter and the cancelled project. The second cutter is burn."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The survey note is incomplete here. Reading the cuts in order will recover its sequence."
+        }
+      ]
+    }
+  ]
+}

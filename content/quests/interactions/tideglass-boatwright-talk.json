@@ -1,0 +1,23 @@
+{
+  "id": "tideglass-boatwright-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "tideglass-boatwright"
+  },
+  "event": "interact",
+  "scriptId": "tideglass-boatwright-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.lugia"
+    },
+    {
+      "setFlag": "world.lugia.boatwright-heard"
+    },
+    {
+      "setFlag": "world.lugia.partner-joined"
+    },
+    {
+      "setFlag": "world.lugia.twin-tide-bells"
+    }
+  ]
+}

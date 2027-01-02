@@ -1,0 +1,13 @@
+{
+  "id": "celebi-remembering-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The remembering stone is dark. Old marks spiral across it, and one word is still legible: remembers."
+        }
+      ]
+    }
+  ]
+}

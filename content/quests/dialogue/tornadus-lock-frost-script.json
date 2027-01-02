@@ -1,0 +1,30 @@
+{
+  "id": "tornadus-lock-frost-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tornadus.lock-frost-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tornadus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first-frost emblem seats in its lock as the growing year turns."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first-frost emblem slides back; the Eye's locks take the growing year's order."
+        }
+      ]
+    }
+  ]
+}

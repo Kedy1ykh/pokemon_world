@@ -1,0 +1,14 @@
+{
+  "id": "genesect-amber-seam",
+  "target": {
+    "kind": "object",
+    "objectId": "genesect-amber-seam",
+    "site": { "zoneId": "sunscar", "subAreaId": "bone-quarry" }
+  },
+  "event": "interact",
+  "scriptId": "genesect-amber-seam-script",
+  "effects": [
+    { "discoverQuest": "mythical.genesect" },
+    { "setFlag": "world.genesect.amber-seam-read" }
+  ]
+}

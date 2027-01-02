@@ -1,0 +1,30 @@
+{
+  "id": "tornadus-wheel-thaw-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tornadus.wheel-thaw-turned"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tornadus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The thaw wheel catches its notch as the gale pauses."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The thaw wheel will not turn while the gale is blowing. Wait for the pause between gusts."
+        }
+      ]
+    }
+  ]
+}

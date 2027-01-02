@@ -11503,7 +11503,648 @@
         },
         {
           "height": 16,
-          "id": 148,
+          "name": "kyurem-star-iron-inscription",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-iron inscription"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-star-iron-inscription"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 320,
+          "id": 148
+        },
+        {
+          "height": 16,
+          "name": "kyurem-shed-shell-inscription",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shed-shell inscription"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-shed-shell-inscription"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 320,
+          "id": 149
+        },
+        {
+          "height": 16,
+          "name": "kyurem-old-line",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old line beneath the inscriptions"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-old-line"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 304,
+          "id": 150
+        },
+        {
+          "height": 16,
+          "name": "kyurem-rim-star-iron",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-iron at the crater rim"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-rim-star-iron"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 288,
+          "id": 151
+        },
+        {
+          "height": 16,
+          "name": "kyurem-rim-living-crystal",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Living crystal at the crater rim"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-rim-living-crystal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 304,
+          "id": 152
+        },
+        {
+          "height": 16,
+          "name": "kyurem-wall-shed-scale",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Shed dragon-scale on the inner wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-wall-shed-scale"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 288,
+          "id": 153
+        },
+        {
+          "height": 16,
+          "name": "kyurem-wall-false-shard",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "False shard on the inner wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-wall-false-shard"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 304,
+          "id": 154
+        },
+        {
+          "height": 16,
+          "name": "kyurem-scale-star-iron",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First scale"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-scale-star-iron"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 336,
+          "id": 155
+        },
+        {
+          "height": 16,
+          "name": "kyurem-scale-shed-scale",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second scale"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-scale-shed-scale"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 336,
+          "id": 156
+        },
+        {
+          "height": 16,
+          "name": "kyurem-scale-third-empty",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third scale, leave it empty"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-scale-third-empty"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 336,
+          "id": 157
+        },
+        {
+          "height": 16,
+          "name": "kyurem-scale-third-fill",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third scale, fill it"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-scale-third-fill"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 352,
+          "id": 158
+        },
+        {
+          "height": 16,
+          "name": "kyurem-crater-settled",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The crater at rest"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.kyurem.crater-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 320,
+          "id": 159
+        },
+        {
+          "height": 16,
+          "name": "kyurem-watch-lamp-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First watch-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-watch-lamp-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 160,
+          "id": 160
+        },
+        {
+          "height": 16,
+          "name": "kyurem-watch-lamp-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second watch-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-watch-lamp-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 176,
+          "id": 161
+        },
+        {
+          "height": 16,
+          "name": "kyurem-watch-lamp-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third watch-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyurem-watch-lamp-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 176,
+          "id": 162
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-unfilled-seat-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "skyreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "meteor-field-unfilled-seat"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "unfilled-seat-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Unfilled Seat"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.kyurem.inner-door-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 96,
+          "id": 163
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-unfilled-seat-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "meteor-field-unfilled-seat-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 96,
+          "id": 164
+        },
+        {
+          "height": 16,
+          "id": 165,
           "name": "deoxys-star-scar",
           "properties": [
             {
@@ -11548,7 +12189,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 149,
+  "nextobjectid": 166,
   "orientation": "orthogonal",
   "properties": [
     {

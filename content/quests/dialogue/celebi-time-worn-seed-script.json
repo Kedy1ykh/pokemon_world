@@ -1,0 +1,13 @@
+{
+  "id": "celebi-time-worn-seed-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The time-worn seed is warm in your palm, as if it had been waiting a long while."
+        }
+      ]
+    }
+  ]
+}

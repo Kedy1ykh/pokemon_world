@@ -618,6 +618,48 @@
       "scriptId": "mirewood-fen-warden-talk-script"
     },
     {
+      "id": "meloetta-boat-song-singer",
+      "name": "Retired boat-song singer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-boat-song-singer-script"
+    },
+    {
+      "id": "meloetta-tune-keeper",
+      "name": "Dockside tune-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-tune-keeper-script"
+    },
+    {
+      "id": "tideglass-boatwright",
+      "name": "Tideglass boatwright",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "tideglass-boatwright-talk-script"
+    },
+    {
+      "id": "hollowheart-forest-keeper",
+      "name": "Hollowheart forest-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hollowheart-forest-keeper-talk-script"
+    },
+    {
+      "id": "crown-shrine-keeper",
+      "name": "Crown Shrine keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-shrine-keeper-talk-script"
+    },
+    {
+      "id": "canopy-grove-keeper",
+      "name": "Canopy Reach grove-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "canopy-grove-keeper-talk-script"
+    },
+    {
       "id": "sunscar-lamplighter",
       "name": "Sunscar lamplighter",
       "kind": "one-off",

@@ -1,0 +1,19 @@
+{
+  "id": "thundurus-ash-bowl",
+  "target": {
+    "kind": "object",
+    "objectId": "thundurus-ash-bowl",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.thundurus",
+    "status": "active",
+    "beatId": "field-shrines-ash"
+  },
+  "handlerId": "legendary.thundurus.enriching-bolt",
+  "scriptId": "thundurus-ash-bowl-script"
+}

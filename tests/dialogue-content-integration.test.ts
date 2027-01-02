@@ -389,6 +389,10 @@ describe('production dialogue and interaction content', () => {
       variantId: 'request',
     });
     expect(controller.store.getState().save?.quests).toEqual({
+      'legendary.tornadus': {
+        status: 'active',
+        beatId: 'wind-out-of-season',
+      },
       'side.orchard-second-harvest': {
         status: 'active',
         beatId: 'recover-crates',
@@ -396,6 +400,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.landorus': {
+        status: 'active',
+        beatId: 'hard-fields',
       },
     });
     for (let guard = 0; guard < 4; guard += 1) {
@@ -472,6 +480,10 @@ describe('production dialogue and interaction content', () => {
     expect(view).toMatchObject({ kind: 'prompt' });
     controller.dispatch({ type: 'dialogue.choose', optionIndex: 0 });
     expect(controller.store.getState().save?.quests).toEqual({
+      'legendary.tornadus': {
+        status: 'active',
+        beatId: 'wind-out-of-season',
+      },
       'side.orchard-second-harvest': {
         status: 'complete',
         beatId: 'return-crates',
@@ -479,6 +491,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.landorus': {
+        status: 'active',
+        beatId: 'hard-fields',
       },
     });
     expect(controller.store.getState().save?.flags).toEqual(
@@ -575,6 +591,10 @@ describe('production dialogue and interaction content', () => {
     });
     expect(view?.text).toContain('The storm scattered the new orchard');
     expect(controller.store.getState().save?.quests).toEqual({
+      'legendary.tornadus': {
+        status: 'active',
+        beatId: 'wind-out-of-season',
+      },
       'side.orchard-second-harvest': {
         status: 'active',
         beatId: 'recover-crates',
@@ -582,6 +602,10 @@ describe('production dialogue and interaction content', () => {
       'side.siding-signal': {
         status: 'active',
         beatId: 'free-signal-box',
+      },
+      'legendary.landorus': {
+        status: 'active',
+        beatId: 'hard-fields',
       },
     });
     controller.dispatch({ type: 'dialogue.advance' });

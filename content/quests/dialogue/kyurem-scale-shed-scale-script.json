@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-scale-shed-scale-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.scale-shed-scale-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You place the shed shell-scale on the second scale. It balances the star-iron exactly."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second scale cannot be set before the first. The pan tips and the weighing resets."
+        }
+      ]
+    }
+  ]
+}

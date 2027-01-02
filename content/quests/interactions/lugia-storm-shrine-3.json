@@ -1,0 +1,19 @@
+{
+  "id": "lugia-storm-shrine-3",
+  "target": {
+    "kind": "object",
+    "objectId": "lugia-storm-shrine-3",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.lugia",
+    "status": "active",
+    "beatId": "partners-bell"
+  },
+  "handlerId": "legendary.lugia.partners-bell",
+  "scriptId": "lugia-storm-shrine-3-script"
+}

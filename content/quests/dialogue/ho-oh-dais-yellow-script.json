@@ -1,0 +1,30 @@
+{
+  "id": "ho-oh-dais-yellow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ho-oh.dais-yellow-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The yellow dais lights. One color of the rainbow settles into place."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dais flares and goes dark. The seven daises reset."
+        }
+      ]
+    }
+  ]
+}

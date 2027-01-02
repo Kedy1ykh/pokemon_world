@@ -1,0 +1,194 @@
+{
+  "id": "legendary.zekrom",
+  "kind": "legendary-mythical",
+  "speciesId": "zekrom",
+  "title": "The Unlit District",
+  "journal": {
+    "lead": "The works' engineer says the new ideal district has stood dark since the grid began drawing too hard, and the wild fields beyond the works have gone dim. Three street-lamps stand unlit above the district; the mark over the tunnels says: an ideal that darkens the field is not yet an ideal."
+  },
+  "leads": [
+    {
+      "id": "engineer-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "hollis-talk"
+      }
+    },
+    {
+      "id": "dark-shard-niche",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "zekrom-dark-shard-niche"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dark-district",
+      "role": "lead",
+      "title": "The Dark District",
+      "goal": "Find why the ideal district stands dark.",
+      "objectives": [
+        {
+          "id": "hear-engineer",
+          "text": "Hear Cinderworks' engineer's account",
+          "doneWhen": {
+            "flag": "world.zekrom.engineer-heard"
+          }
+        },
+        {
+          "id": "read-district",
+          "text": "Examine the three unlit street-lamps and the Dark Shard's niche",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zekrom.lamp-1-read",
+                "world.zekrom.lamp-2-read",
+                "world.zekrom.lamp-3-read",
+                "world.zekrom.shard-niche-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zekrom.lamp-1-read",
+              "world.zekrom.lamp-2-read",
+              "world.zekrom.lamp-3-read",
+              "world.zekrom.shard-niche-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-substations",
+      "role": "trial",
+      "title": "The Three Substations",
+      "goal": "Set each substation feed to its balanced notch.",
+      "objectives": [
+        {
+          "id": "balance-substations",
+          "text": "Set the city, works, and field substations to their balanced notches",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zekrom.substation-city-balanced",
+                "legendary.zekrom.substation-works-balanced",
+                "legendary.zekrom.substation-field-balanced"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zekrom.substation-city-balanced",
+              "legendary.zekrom.substation-works-balanced",
+              "legendary.zekrom.substation-field-balanced"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "unlit-district",
+      "role": "trial",
+      "signatureId": "legendary.zekrom.unlit-district",
+      "title": "The Unlit District",
+      "goal": "Route the three lines in the Dark Shard's order while the field-lamp stays lit.",
+      "objectives": [
+        {
+          "id": "route-streets",
+          "text": "Route the three streets in the Dark Shard's facet order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zekrom.route-1-held",
+                "legendary.zekrom.route-2-held",
+                "legendary.zekrom.route-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zekrom.route-1-held",
+              "legendary.zekrom.route-2-held",
+              "legendary.zekrom.route-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zekrom.streets-lit"
+        },
+        {
+          "setFlag": "legendary.zekrom.field-lamp-steady"
+        }
+      ]
+    },
+    {
+      "id": "dark-shard",
+      "role": "trial",
+      "title": "The Dark Shard",
+      "goal": "Set the relit Dark Shard in the dynamo's niche.",
+      "objectives": [
+        {
+          "id": "set-niche",
+          "text": "Place the Dark Shard in the dynamo's niche",
+          "doneWhen": {
+            "flag": "legendary.zekrom.niche-set"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zekrom.dynamo-open"
+        },
+        {
+          "recordDiscovery": "cinderworks-split-dragon-ideals"
+        }
+      ]
+    },
+    {
+      "id": "dark-dynamo",
+      "role": "confrontation",
+      "title": "The Dark Dynamo",
+      "goal": "Enter the Dark Dynamo and capture Zekrom.",
+      "objectives": [
+        {
+          "id": "capture-zekrom",
+          "text": "Capture Zekrom",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "zekrom",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "zekrom"
+          }
+        },
+        {
+          "setFlag": "legendary.zekrom.district-lit"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zekrom",
+    "site": {
+      "lairId": "works-tunnels-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

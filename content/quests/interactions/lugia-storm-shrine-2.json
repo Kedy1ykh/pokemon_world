@@ -1,0 +1,19 @@
+{
+  "id": "lugia-storm-shrine-2",
+  "target": {
+    "kind": "object",
+    "objectId": "lugia-storm-shrine-2",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.lugia",
+    "status": "active",
+    "beatId": "partners-bell"
+  },
+  "handlerId": "legendary.lugia.partners-bell",
+  "scriptId": "lugia-storm-shrine-2-script"
+}

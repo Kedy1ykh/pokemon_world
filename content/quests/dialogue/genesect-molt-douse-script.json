@@ -1,0 +1,24 @@
+{
+  "id": "genesect-molt-douse-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.molt-douse-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The douse cutter hisses through the amber. The first hunter-molt slides free and a lift-plate lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong cutter cracks the amber. The first molt resets."
+        }
+      ]
+    }
+  ]
+}

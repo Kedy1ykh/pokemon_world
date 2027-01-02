@@ -1,0 +1,13 @@
+{
+  "id": "zekrom-street-lamp-2-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second unlit street-lamp above the district has gone dark. Its feed is drawing from the wild field instead of the works."
+        }
+      ]
+    }
+  ]
+}

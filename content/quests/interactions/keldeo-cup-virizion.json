@@ -1,0 +1,19 @@
+{
+  "id": "keldeo-cup-virizion",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-cup-virizion",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.keldeo",
+    "status": "active",
+    "beatId": "pledge-basin"
+  },
+  "handlerId": "mythical.keldeo.pledge-basin",
+  "scriptId": "keldeo-cup-virizion-script"
+}

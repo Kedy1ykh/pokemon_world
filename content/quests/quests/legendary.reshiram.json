@@ -1,0 +1,187 @@
+{
+  "id": "legendary.reshiram",
+  "kind": "legendary-mythical",
+  "speciesId": "reshiram",
+  "title": "The Ringing Testimony",
+  "journal": {
+    "lead": "The epigrapher says the court in the Tombs has not rung true since the Light Shard dimmed, and the three witness-stones still hold two accounts of the heirs' quarrel apiece. The Shard's niche is dark; the carved lintel says: truth is what the bell can bear."
+  },
+  "leads": [
+    {
+      "id": "epigrapher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "light-shard-niche",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "reshiram-light-shard-niche"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "court-forgot-verdict",
+      "role": "lead",
+      "title": "The Court That Forgot Its Verdict",
+      "goal": "Find why the Tombs' court has gone silent.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the Wayfarer Ruins dig-camp epigrapher's account",
+          "doneWhen": {
+            "flag": "world.reshiram.epigrapher-heard"
+          }
+        },
+        {
+          "id": "read-court",
+          "text": "Examine the dimmed Light Shard's niche and the three witness-stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.reshiram.shard-niche-read",
+                "world.reshiram.witness-stones-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.reshiram.shard-niche-read",
+              "world.reshiram.witness-stones-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-testimonies",
+      "role": "trial",
+      "title": "The Three Testimonies",
+      "goal": "Resolve the three conflicting accounts at the witness-stones.",
+      "objectives": [
+        {
+          "id": "resolve-testimonies",
+          "text": "Read the physical clues and resolve the three witness-stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.reshiram.testimony-1-held",
+                "legendary.reshiram.testimony-2-held",
+                "legendary.reshiram.testimony-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.reshiram.testimony-1-held",
+              "legendary.reshiram.testimony-2-held",
+              "legendary.reshiram.testimony-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ringing-testimony",
+      "role": "trial",
+      "signatureId": "legendary.reshiram.ringing-testimony",
+      "title": "The Ringing Testimony",
+      "goal": "Ring the judgment-bell once for each proven account in the Light Shard's order.",
+      "objectives": [
+        {
+          "id": "ring-true",
+          "text": "Ring true for the three proven accounts in the facets' order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.reshiram.ring-1-held",
+                "legendary.reshiram.ring-2-held",
+                "legendary.reshiram.ring-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.reshiram.ring-1-held",
+              "legendary.reshiram.ring-2-held",
+              "legendary.reshiram.ring-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.reshiram.light-shard-relit"
+        },
+        {
+          "recordDiscovery": "wayfarer-split-dragon-truth"
+        }
+      ]
+    },
+    {
+      "id": "light-shards-niche",
+      "role": "trial",
+      "title": "The Light Shard's Niche",
+      "goal": "Set the relit Light Shard in the hall's undivided niche.",
+      "objectives": [
+        {
+          "id": "set-niche",
+          "text": "Place the Light Shard in the undivided niche",
+          "doneWhen": {
+            "flag": "legendary.reshiram.niche-set"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.reshiram.hall-open"
+        }
+      ]
+    },
+    {
+      "id": "hall-of-true-testimony",
+      "role": "confrontation",
+      "title": "The Hall of True Testimony",
+      "goal": "Enter the Hall of True Testimony and capture Reshiram.",
+      "objectives": [
+        {
+          "id": "capture-reshiram",
+          "text": "Capture Reshiram",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "reshiram",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "reshiram"
+          }
+        },
+        {
+          "setFlag": "legendary.reshiram.chronicle-whole"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "reshiram",
+    "site": {
+      "lairId": "tombs-lair"
+    },
+    "level": 44,
+    "acquisition": "capture"
+  }
+}

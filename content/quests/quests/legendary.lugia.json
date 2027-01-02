@@ -1,0 +1,146 @@
+{
+  "id": "legendary.lugia",
+  "kind": "legendary-mythical",
+  "speciesId": "lugia",
+  "title": "The Partner's Bell",
+  "journal": {
+    "lead": "The boatwright says three storm-fronts have closed on the islands and the sea has risen a hand's breadth since the shrines went quiet. The storm-shrines' gauges all point to the same mark; the old warning says: no one calms the sea alone."
+  },
+  "leads": [
+    {
+      "id": "three-fronts-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "tideglass-boatwright-talk"
+      }
+    },
+    {
+      "id": "three-fronts-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "lugia-tide-gauge-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "three-fronts",
+      "role": "lead",
+      "title": "The Three Fronts",
+      "goal": "Learn why the sea is rising and the storm-shrines are out of balance.",
+      "objectives": [
+        {
+          "id": "hear-boatwright",
+          "text": "Hear the Tideglass boatwright's account",
+          "doneWhen": {
+            "flag": "world.lugia.boatwright-heard"
+          }
+        },
+        {
+          "id": "read-the-shrines",
+          "text": "Read the storm-shrines' tide-gauges, the broken bell-frame, and the old warning",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.lugia.tide-gauge.1",
+                "world.lugia.tide-gauge.2",
+                "world.lugia.bell-frame-read",
+                "world.lugia.old-mark-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.lugia.tide-gauge.1",
+              "world.lugia.tide-gauge.2",
+              "world.lugia.bell-frame-read",
+              "world.lugia.old-mark-read"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.lugia.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "partners-bell",
+      "role": "trial",
+      "signatureId": "legendary.lugia.partners-bell",
+      "title": "The Partner's Bell",
+      "goal": "With the boatwright, ring the twin tide-bells at the three storm-shrines and open the Still-Eye.",
+      "objectives": [
+        {
+          "id": "calm-the-fronts",
+          "text": "Ring the twin tide-bells at the three storm-shrines in their wind-chime orders",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.lugia.front-island-1-held",
+                "legendary.lugia.front-island-2-held",
+                "legendary.lugia.front-storm-wreck-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.lugia.front-island-1-held",
+              "legendary.lugia.front-island-2-held",
+              "legendary.lugia.front-storm-wreck-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.lugia.still-eye-open"
+        },
+        {
+          "setFlag": "legendary.lugia.deep-gate-open"
+        }
+      ]
+    },
+    {
+      "id": "drowned-bellows",
+      "role": "confrontation",
+      "title": "The Drowned Bellows",
+      "goal": "Dive through the Still-Eye and capture Lugia in the Drowned Bellows.",
+      "objectives": [
+        {
+          "id": "capture-lugia",
+          "text": "Capture Lugia",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "lugia",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "lugia"
+          }
+        },
+        {
+          "setFlag": "legendary.lugia.sea-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "lugia",
+    "site": {
+      "lairId": "tideglass-deep-lair"
+    },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}
