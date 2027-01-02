@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-valve-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.valve-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second tide-valve turns and the hold drains further. The stair is nearly clear."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second valve holds shut; the tide-mark points to another first."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-vent-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.vent-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vent opens and the pressure against the shrine door eases."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vent holds shut; the tide-mark's sequence points elsewhere."
+        }
+      ]
+    }
+  ]
+}

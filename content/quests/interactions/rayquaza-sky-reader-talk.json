@@ -1,0 +1,17 @@
+{
+  "id": "rayquaza-sky-reader-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "cloudspire-sky-reader"
+  },
+  "event": "interact",
+  "scriptId": "cloudspire-sky-reader-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.rayquaza"
+    },
+    {
+      "setFlag": "world.rayquaza.sky-reader-heard"
+    }
+  ]
+}

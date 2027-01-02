@@ -1,0 +1,30 @@
+{
+  "id": "groudon-pulse-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.groudon.pulse-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second land-nail seats, and another stretch of the fault steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second pulse shudders and the nail will not seat; the heat-shimmer shows another pulse first."
+        }
+      ]
+    }
+  ]
+}

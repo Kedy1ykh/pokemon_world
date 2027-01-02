@@ -1,0 +1,19 @@
+{
+  "id": "rayquaza-cord-three",
+  "target": {
+    "kind": "object",
+    "objectId": "rayquaza-cord-three",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.rayquaza",
+    "status": "active",
+    "beatId": "sky-knot"
+  },
+  "handlerId": "legendary.rayquaza.sky-knot",
+  "scriptId": "rayquaza-cord-three-script"
+}

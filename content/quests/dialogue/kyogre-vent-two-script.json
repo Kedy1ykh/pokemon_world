@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-vent-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.vent-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second vent opens, and the pulsing at the shrine door slows."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second vent holds shut; the tide-mark's sequence points elsewhere."
+        }
+      ]
+    }
+  ]
+}

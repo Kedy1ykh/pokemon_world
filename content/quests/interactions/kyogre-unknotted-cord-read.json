@@ -1,0 +1,21 @@
+{
+  "id": "kyogre-unknotted-cord-read",
+  "target": {
+    "kind": "object",
+    "objectId": "kyogre-unknotted-cord",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kyogre-unknotted-cord-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kyogre"
+    },
+    {
+      "setFlag": "world.kyogre.unknotted-cord-read"
+    }
+  ]
+}

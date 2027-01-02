@@ -1,0 +1,19 @@
+{
+  "id": "groudon-cord-one",
+  "target": {
+    "kind": "object",
+    "objectId": "groudon-cord-one",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.groudon",
+    "status": "active",
+    "beatId": "ash-knot"
+  },
+  "handlerId": "legendary.groudon.ash-knot",
+  "scriptId": "groudon-cord-one-script"
+}
