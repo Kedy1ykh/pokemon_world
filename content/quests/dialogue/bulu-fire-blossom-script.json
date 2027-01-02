@@ -1,0 +1,30 @@
+{
+  "id": "bulu-fire-blossom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.fire-blossom-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bowl takes the blossom seed. A second growth-court opens along the temple's bough."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bowl will not kindle before the first-fruit's fire."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "cosmoem-star-mirrors-read",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmoem-star-mirrors",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cosmoem-star-mirrors-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.cosmoem"
+    },
+    {
+      "setFlag": "world.cosmoem.star-mirrors-read"
+    }
+  ]
+}

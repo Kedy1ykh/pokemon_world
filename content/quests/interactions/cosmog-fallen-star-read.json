@@ -1,0 +1,21 @@
+{
+  "id": "cosmog-fallen-star-read",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-fallen-star",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cosmog-fallen-star-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.cosmog"
+    },
+    {
+      "setFlag": "world.cosmog.fallen-star-read"
+    }
+  ]
+}

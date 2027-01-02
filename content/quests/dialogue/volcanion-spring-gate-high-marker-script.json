@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-spring-gate-high-marker-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.spring-gate-high-marker-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The high-marker spring-gate swings open, and the pass steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The high-marker gate backs up, and the spring stays cold."
+        }
+      ]
+    }
+  ]
+}

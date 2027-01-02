@@ -9809,6 +9809,922 @@
       "id": "world.magearna.mount-core-read",
       "owner": "world",
       "initial": false
+    },
+    {
+      "id": "world.tapu-bulu.orchard-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-bulu.fire-bowls-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-bulu.blessing-stone-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-bulu.seed-first-fruit-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-seed-first-fruit"
+    },
+    {
+      "id": "legendary.tapu-bulu.seed-first-fruit-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-seed-first-fruit"
+    },
+    {
+      "id": "legendary.tapu-bulu.seed-blossom-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-seed-blossom"
+    },
+    {
+      "id": "legendary.tapu-bulu.seed-blossom-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-seed-blossom"
+    },
+    {
+      "id": "legendary.tapu-bulu.seed-grain-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-seed-grain"
+    },
+    {
+      "id": "legendary.tapu-bulu.seed-grain-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-seed-grain"
+    },
+    {
+      "id": "legendary.tapu-bulu.offering-first-fruit-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-offering-first-fruit"
+    },
+    {
+      "id": "legendary.tapu-bulu.offering-first-fruit-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-offering-first-fruit"
+    },
+    {
+      "id": "legendary.tapu-bulu.offering-blossom-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-offering-blossom"
+    },
+    {
+      "id": "legendary.tapu-bulu.offering-blossom-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-offering-blossom"
+    },
+    {
+      "id": "legendary.tapu-bulu.offering-grain-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-offering-grain"
+    },
+    {
+      "id": "legendary.tapu-bulu.offering-grain-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-offering-grain"
+    },
+    {
+      "id": "legendary.tapu-bulu.fire-first-fruit-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-fire-first-fruit"
+    },
+    {
+      "id": "legendary.tapu-bulu.fire-first-fruit-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-fire-first-fruit"
+    },
+    {
+      "id": "legendary.tapu-bulu.fire-blossom-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-fire-blossom"
+    },
+    {
+      "id": "legendary.tapu-bulu.fire-blossom-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-fire-blossom"
+    },
+    {
+      "id": "legendary.tapu-bulu.fire-grain-held",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-fire-grain"
+    },
+    {
+      "id": "legendary.tapu-bulu.fire-grain-unheld",
+      "owner": "legendary.tapu-bulu",
+      "initial": false,
+      "group": "tapu-bulu-fire-grain"
+    },
+    {
+      "id": "legendary.tapu-bulu.kindling-order-learned",
+      "owner": "legendary.tapu-bulu",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-bulu.offerings-set",
+      "owner": "legendary.tapu-bulu",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-bulu.blessing-stone-awake",
+      "owner": "legendary.tapu-bulu",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-bulu.festival-kindling",
+      "owner": "legendary.tapu-bulu",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-bulu.harvest-court-open",
+      "owner": "legendary.tapu-bulu",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-bulu.harvest-returns",
+      "owner": "legendary.tapu-bulu",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-fini.shrine-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-fini.mist-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-fini.hope-lantern-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-fini.soul-lantern-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.tide-ebb",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.tide-slack",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.tide-flood",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.tide-order-learned",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.veil-ebb-held",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-veil-ebb"
+    },
+    {
+      "id": "legendary.tapu-fini.veil-ebb-unheld",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-veil-ebb"
+    },
+    {
+      "id": "legendary.tapu-fini.veil-slack-held",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-veil-slack"
+    },
+    {
+      "id": "legendary.tapu-fini.veil-slack-unheld",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-veil-slack"
+    },
+    {
+      "id": "legendary.tapu-fini.veil-flood-held",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-veil-flood"
+    },
+    {
+      "id": "legendary.tapu-fini.veil-flood-unheld",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-veil-flood"
+    },
+    {
+      "id": "legendary.tapu-fini.tide-stone-ebb-held",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-tide-stone-ebb"
+    },
+    {
+      "id": "legendary.tapu-fini.tide-stone-ebb-unheld",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-tide-stone-ebb"
+    },
+    {
+      "id": "legendary.tapu-fini.tide-stone-slack-held",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-tide-stone-slack"
+    },
+    {
+      "id": "legendary.tapu-fini.tide-stone-slack-unheld",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-tide-stone-slack"
+    },
+    {
+      "id": "legendary.tapu-fini.tide-stone-flood-held",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-tide-stone-flood"
+    },
+    {
+      "id": "legendary.tapu-fini.tide-stone-flood-unheld",
+      "owner": "legendary.tapu-fini",
+      "initial": false,
+      "group": "tapu-fini-tide-stone-flood"
+    },
+    {
+      "id": "legendary.tapu-fini.veils-parted",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.mist-thinning",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.mist-parted",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.soul-crossed",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.hope-spring-open",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-fini.shrine-road-clear",
+      "owner": "legendary.tapu-fini",
+      "initial": false
+    },
+    {
+      "id": "world.cosmog.star-reader-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cosmog.fallen-star-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cosmog.wormhole-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.star-sign-light",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.star-sign-warmth",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.star-sign-stillness",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.calming-order-learned",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.offering-light-held",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-offering-light"
+    },
+    {
+      "id": "legendary.cosmog.offering-light-unheld",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-offering-light"
+    },
+    {
+      "id": "legendary.cosmog.offering-warmth-held",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-offering-warmth"
+    },
+    {
+      "id": "legendary.cosmog.offering-warmth-unheld",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-offering-warmth"
+    },
+    {
+      "id": "legendary.cosmog.offering-stillness-held",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-offering-stillness"
+    },
+    {
+      "id": "legendary.cosmog.offering-stillness-unheld",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-offering-stillness"
+    },
+    {
+      "id": "legendary.cosmog.lamp-light-held",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-lamp-light"
+    },
+    {
+      "id": "legendary.cosmog.lamp-light-unheld",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-lamp-light"
+    },
+    {
+      "id": "legendary.cosmog.lamp-warmth-held",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-lamp-warmth"
+    },
+    {
+      "id": "legendary.cosmog.lamp-warmth-unheld",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-lamp-warmth"
+    },
+    {
+      "id": "legendary.cosmog.lamp-stillness-held",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-lamp-stillness"
+    },
+    {
+      "id": "legendary.cosmog.lamp-stillness-unheld",
+      "owner": "legendary.cosmog",
+      "initial": false,
+      "group": "cosmog-lamp-stillness"
+    },
+    {
+      "id": "legendary.cosmog.cradle-calm",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.wormhole-closed",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.nebula-cradle-open",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.oasis-lamps-lit",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.oasis-steady",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmog.oasis-stabilized",
+      "owner": "legendary.cosmog",
+      "initial": false
+    },
+    {
+      "id": "world.cosmoem.star-counter-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cosmoem.star-mirrors-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.cosmoem.cocoon-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.mirror-first-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-mirror-first"
+    },
+    {
+      "id": "legendary.cosmoem.mirror-first-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-mirror-first"
+    },
+    {
+      "id": "legendary.cosmoem.mirror-second-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-mirror-second"
+    },
+    {
+      "id": "legendary.cosmoem.mirror-second-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-mirror-second"
+    },
+    {
+      "id": "legendary.cosmoem.mirror-third-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-mirror-third"
+    },
+    {
+      "id": "legendary.cosmoem.mirror-third-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-mirror-third"
+    },
+    {
+      "id": "legendary.cosmoem.tithe-first-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-tithe-first"
+    },
+    {
+      "id": "legendary.cosmoem.tithe-first-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-tithe-first"
+    },
+    {
+      "id": "legendary.cosmoem.tithe-second-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-tithe-second"
+    },
+    {
+      "id": "legendary.cosmoem.tithe-second-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-tithe-second"
+    },
+    {
+      "id": "legendary.cosmoem.tithe-third-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-tithe-third"
+    },
+    {
+      "id": "legendary.cosmoem.tithe-third-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-tithe-third"
+    },
+    {
+      "id": "legendary.cosmoem.ward-first-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-ward-first"
+    },
+    {
+      "id": "legendary.cosmoem.ward-first-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-ward-first"
+    },
+    {
+      "id": "legendary.cosmoem.ward-second-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-ward-second"
+    },
+    {
+      "id": "legendary.cosmoem.ward-second-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-ward-second"
+    },
+    {
+      "id": "legendary.cosmoem.ward-third-held",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-ward-third"
+    },
+    {
+      "id": "legendary.cosmoem.ward-third-unheld",
+      "owner": "legendary.cosmoem",
+      "initial": false,
+      "group": "cosmoem-ward-third"
+    },
+    {
+      "id": "legendary.cosmoem.mirrors-aimed",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.constellation-order-learned",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.starlight-tithe",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.cocoon-fed",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.star-cocoon-open",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.meteor-wards-set",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.field-calm",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "legendary.cosmoem.mirrors-shine",
+      "owner": "legendary.cosmoem",
+      "initial": false
+    },
+    {
+      "id": "world.hoopa.vault-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.hoopa.vault-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.hoopa.dune-ring-stand-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.riddle-learned",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.anchor-sinkhole-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-sinkhole"
+    },
+    {
+      "id": "mythical.hoopa.anchor-sinkhole-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-sinkhole"
+    },
+    {
+      "id": "mythical.hoopa.anchor-tombs-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-tombs"
+    },
+    {
+      "id": "mythical.hoopa.anchor-tombs-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-tombs"
+    },
+    {
+      "id": "mythical.hoopa.anchor-deadline-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-deadline"
+    },
+    {
+      "id": "mythical.hoopa.anchor-deadline-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-anchor-deadline"
+    },
+    {
+      "id": "mythical.hoopa.inverse-gate-attuned",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.gate-oasis-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-oasis"
+    },
+    {
+      "id": "mythical.hoopa.gate-oasis-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-oasis"
+    },
+    {
+      "id": "mythical.hoopa.gate-works-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-works"
+    },
+    {
+      "id": "mythical.hoopa.gate-works-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-works"
+    },
+    {
+      "id": "mythical.hoopa.gate-port-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-port"
+    },
+    {
+      "id": "mythical.hoopa.gate-port-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-gate-port"
+    },
+    {
+      "id": "mythical.hoopa.seal-piece-oasis",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.seal-piece-works",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.seal-piece-port",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.treasure-oasis-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-oasis"
+    },
+    {
+      "id": "mythical.hoopa.treasure-oasis-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-oasis"
+    },
+    {
+      "id": "mythical.hoopa.treasure-works-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-works"
+    },
+    {
+      "id": "mythical.hoopa.treasure-works-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-works"
+    },
+    {
+      "id": "mythical.hoopa.treasure-port-held",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-port"
+    },
+    {
+      "id": "mythical.hoopa.treasure-port-unheld",
+      "owner": "mythical.hoopa",
+      "initial": false,
+      "group": "hoopa-treasure-port"
+    },
+    {
+      "id": "mythical.hoopa.bottle-formed",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.hoard-heart-open",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "mythical.hoopa.rings-closed",
+      "owner": "mythical.hoopa",
+      "initial": false
+    },
+    {
+      "id": "world.volcanion.spring-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.volcanion.rockfall-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.volcanion.survey-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.survey-identified",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.survey-south-foot-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.survey-south-foot-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.survey-high-marker-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.survey-high-marker-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.survey-cave-rim-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.survey-cave-rim-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-survey-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.vent-order",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-south-foot-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-south-foot-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-high-marker-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-high-marker-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-cave-rim-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.vent-channel-cave-rim-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-vent-channel-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.rockfall-cleared",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.inner-chamber-open",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-south-foot-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-south-foot-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-south-foot"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-high-marker-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-high-marker-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-high-marker"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-cave-rim-held",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.spring-gate-cave-rim-unheld",
+      "owner": "mythical.volcanion",
+      "initial": false,
+      "group": "volcanion-spring-gate-cave-rim"
+    },
+    {
+      "id": "mythical.volcanion.springs-restored",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.pass-safe",
+      "owner": "mythical.volcanion",
+      "initial": false
+    },
+    {
+      "id": "mythical.volcanion.springs-run-hot",
+      "owner": "mythical.volcanion",
+      "initial": false
     }
   ]
 }

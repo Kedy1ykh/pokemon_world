@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-vent-channel-south-foot-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.vent-channel-south-foot-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The South Foot channel seats true. Steam answers from the deep vent, and the rockfall shifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Steam hisses back into the pass, and the South Foot channel resets itself."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cosmog-lamp-stillness",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-lamp-stillness",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmog",
+    "status": "active",
+    "beatId": "oasis-lamps"
+  },
+  "handlerId": "legendary.cosmog.oasis-lamps",
+  "scriptId": "cosmog-lamp-stillness-script"
+}

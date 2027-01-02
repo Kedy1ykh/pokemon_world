@@ -1,0 +1,17 @@
+{
+  "id": "fini-sealed-mist-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wall of grey mist lies across the shrine road, so thick the far shore has vanished. The air tastes of salt and old grief."
+        },
+        {
+          "kind": "line",
+          "text": "Three standing stones show through the mist. Their tide-marks read: ebb, slack, flood."
+        }
+      ]
+    }
+  ]
+}

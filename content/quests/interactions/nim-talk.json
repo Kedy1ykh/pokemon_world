@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.kyurem.star-reader-heard"
+    },
+    {
+      "discoverQuest": "legendary.cosmoem"
+    },
+    {
+      "setFlag": "world.cosmoem.star-counter-heard"
     }
   ]
 }

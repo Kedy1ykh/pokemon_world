@@ -1,0 +1,215 @@
+{
+  "id": "mythical.volcanion",
+  "kind": "legendary-mythical",
+  "speciesId": "volcanion",
+  "title": "The Sealed Pass Cave",
+  "journal": {
+    "lead": "The spring-keeper says the Pass Caves' steam stopped and the hot springs have gone lukewarm since the rockfall. Three old survey-marks sit on the pass wall; the first line reads: steer the vent, or the mountain keeps the road."
+  },
+  "leads": [
+    {
+      "id": "spring-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "volcanion-spring-keeper-talk"
+      }
+    },
+    {
+      "id": "rockfall-and-survey-marks",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "volcanion-rockfall-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sealed-pass-cave",
+      "role": "lead",
+      "title": "The Sealed Pass Cave",
+      "goal": "Learn why the Pass Caves' steam has stopped and the springs are drying.",
+      "objectives": [
+        {
+          "id": "hear-spring-keeper",
+          "text": "Hear the Spireward Pass spring-keeper",
+          "doneWhen": {
+            "flag": "world.volcanion.spring-keeper-heard"
+          }
+        },
+        {
+          "id": "read-rockfall-and-survey",
+          "text": "Examine the cave-mouth rockfall and the three survey-marks on the pass wall",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.volcanion.rockfall-read",
+                "world.volcanion.survey-marks-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.volcanion.rockfall-read",
+              "world.volcanion.survey-marks-read"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.volcanion.survey-identified"
+        }
+      ]
+    },
+    {
+      "id": "three-survey-marks",
+      "role": "trial",
+      "title": "The Three Survey-Marks",
+      "goal": "Set the matching vent-pegs in the three survey sockets in the survey order and read the vent-order.",
+      "objectives": [
+        {
+          "id": "set-three-survey-pegs",
+          "text": "Set the vent-pegs at the South Foot spring, the pass high marker, and the cave rim in the survey order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.volcanion.survey-south-foot-held",
+                "mythical.volcanion.survey-high-marker-held",
+                "mythical.volcanion.survey-cave-rim-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.volcanion.survey-south-foot-held",
+              "mythical.volcanion.survey-high-marker-held",
+              "mythical.volcanion.survey-cave-rim-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.volcanion.vent-order"
+        }
+      ]
+    },
+    {
+      "id": "level-ground-vent",
+      "role": "trial",
+      "signatureId": "mythical.volcanion.level-ground-vent",
+      "title": "The Level-Ground Vent",
+      "goal": "Set the vent-channels at the rockfall's three seam-points in the survey order and let Volcanion's steam lift the rockfall clear.",
+      "objectives": [
+        {
+          "id": "set-three-vent-channels",
+          "text": "Set the South Foot, high-marker, and cave-rim vent-channels at the rockfall's seams in the survey order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.volcanion.vent-channel-south-foot-held",
+                "mythical.volcanion.vent-channel-high-marker-held",
+                "mythical.volcanion.vent-channel-cave-rim-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.volcanion.vent-channel-south-foot-held",
+              "mythical.volcanion.vent-channel-high-marker-held",
+              "mythical.volcanion.vent-channel-cave-rim-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.volcanion.rockfall-cleared"
+        },
+        {
+          "setFlag": "mythical.volcanion.inner-chamber-open"
+        }
+      ]
+    },
+    {
+      "id": "springs-return",
+      "role": "trial",
+      "title": "The Springs' Return",
+      "goal": "Open the pass's three spring-gates in the survey order and bring the hot springs back.",
+      "objectives": [
+        {
+          "id": "open-three-spring-gates",
+          "text": "Open the South Foot, high-marker, and cave-rim spring-gates in the survey order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.volcanion.spring-gate-south-foot-held",
+                "mythical.volcanion.spring-gate-high-marker-held",
+                "mythical.volcanion.spring-gate-cave-rim-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.volcanion.spring-gate-south-foot-held",
+              "mythical.volcanion.spring-gate-high-marker-held",
+              "mythical.volcanion.spring-gate-cave-rim-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.volcanion.springs-restored"
+        },
+        {
+          "setFlag": "mythical.volcanion.pass-safe"
+        }
+      ]
+    },
+    {
+      "id": "vents-heart",
+      "role": "confrontation",
+      "title": "The Vent's Heart",
+      "goal": "Meet and capture Volcanion in the Vent's Heart.",
+      "objectives": [
+        {
+          "id": "capture-volcanion",
+          "text": "Capture Volcanion",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "volcanion",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "volcanion"
+          }
+        },
+        {
+          "setFlag": "mythical.volcanion.springs-run-hot"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "volcanion",
+    "site": {
+      "lairId": "pass-caves-lair"
+    },
+    "level": 50,
+    "acquisition": "capture"
+  }
+}

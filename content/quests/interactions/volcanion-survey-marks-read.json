@@ -1,0 +1,18 @@
+{
+  "id": "volcanion-survey-marks-read",
+  "target": {
+    "kind": "object",
+    "objectId": "volcanion-survey-marks",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "volcanion-survey-marks-script",
+  "effects": [
+    {
+      "setFlag": "world.volcanion.survey-marks-read"
+    }
+  ]
+}

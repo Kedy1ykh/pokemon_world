@@ -1,0 +1,30 @@
+{
+  "id": "fini-tide-stone-flood-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-fini.tide-stone-flood-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flood-stone takes the lantern. The last mist parts, the waiting soul crosses, and the Hope-Spring opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flood-stone waits for the ebb and slack rings."
+        }
+      ]
+    }
+  ]
+}

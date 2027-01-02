@@ -1,0 +1,30 @@
+{
+  "id": "bulu-offering-first-fruit-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.offering-first-fruit-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first-fruit in the first niche. A terrace beyond the court stirs and greens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The blessing-stone refuses the offering out of turn. The first-fruit belongs in the first niche."
+        }
+      ]
+    }
+  ]
+}

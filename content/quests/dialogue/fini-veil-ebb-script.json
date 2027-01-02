@@ -1,0 +1,30 @@
+{
+  "id": "fini-veil-ebb-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-fini.veil-ebb-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the soul-lantern at the ebb-station. The grey veil thins, and the road beyond shows clear."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The veil thickens at the wrong station. Set the lantern at ebb first."
+        }
+      ]
+    }
+  ]
+}

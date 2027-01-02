@@ -1,0 +1,13 @@
+{
+  "id": "cosmog-wormhole-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wormhole shimmers in a tight ring above the sinkhole. It is not yet wide, but every flicker of the star makes it breathe."
+        }
+      ]
+    }
+  ]
+}

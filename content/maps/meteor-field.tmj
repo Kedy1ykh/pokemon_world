@@ -12179,6 +12179,495 @@
           "width": 16,
           "x": 336,
           "y": 352
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-star-cocoon-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "skyreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "meteor-field-star-cocoon"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "star-cocoon-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Star-Cocoon"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.cosmoem.star-cocoon-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 96,
+          "id": 166
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-star-cocoon-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "meteor-field-star-cocoon-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 96,
+          "id": 167
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-star-mirrors",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The dark star-mirrors"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-star-mirrors-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 320,
+          "id": 168
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-cocoon",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The cocoon's faint glow"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-cocoon-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 320,
+          "id": 169
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-mirror-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-mirror: first"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-mirror-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 384,
+          "id": 170
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-mirror-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-mirror: second"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-mirror-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 384,
+          "id": 171
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-mirror-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-mirror: third"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-mirror-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 384,
+          "id": 172
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-tithe-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tithe mirror: first"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-tithe-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 352,
+          "id": 173
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-tithe-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tithe mirror: second"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-tithe-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 352,
+          "id": 174
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-tithe-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tithe mirror: third"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-tithe-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 352,
+          "id": 175
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-ward-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Meteor-ward: first"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-ward-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 448,
+          "id": 176
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-ward-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Meteor-ward: second"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-ward-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 448,
+          "id": 177
+        },
+        {
+          "height": 16,
+          "name": "cosmoem-ward-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Meteor-ward: third"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "cosmoem-ward-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 448,
+          "id": 178
         }
       ],
       "opacity": 1,

@@ -1,0 +1,19 @@
+{
+  "id": "fini-tide-stone-slack",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-tide-stone-slack",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "mist-passage"
+  },
+  "handlerId": "legendary.tapu-fini.mist-passage",
+  "scriptId": "fini-tide-stone-slack-script"
+}

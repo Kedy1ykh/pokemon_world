@@ -1,0 +1,58 @@
+{
+  "id": "hoopa-vault-keeper-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "mythical.hoopa",
+        "status": "active",
+        "beatId": "vanishing-hoard"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The oasis vault is emptying through golden rings, and that djinn's laughter comes from the old ring-stand in the dunes.",
+          "speakerId": "sunscar-vault-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "Three ring-marks glow on the vault door. The riddle cut beside them reads: take in the order given, return in the order taken.",
+          "speakerId": "sunscar-vault-keeper"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "condition": {
+        "questStatus": "mythical.hoopa",
+        "status": "active"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vault still hums with ring-light. The riddle's order is the only way to the Inverse's hoard.",
+          "speakerId": "sunscar-vault-keeper"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vault-keeper keeps the oasis vault and listens for the ring-light at night.",
+          "speakerId": "sunscar-vault-keeper"
+        }
+      ]
+    }
+  ]
+}

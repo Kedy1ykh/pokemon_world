@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-star-sign-stillness-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.cosmog.star-sign-stillness"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third star-sign shows the stillness-mark: the third calm."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-sign is blank in this light."
+        }
+      ]
+    }
+  ]
+}
