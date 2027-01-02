@@ -1,0 +1,17 @@
+{
+  "id": "urshifu-challenge-board-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rival school's challenge-board names three watch-posts around the Pass: protect the travellers, shelter the school's cubs, and turn the champion away without harm."
+        },
+        {
+          "kind": "line",
+          "text": "Fresh claw-marks climb the Cloudspire's stone above the board."
+        }
+      ]
+    }
+  ]
+}

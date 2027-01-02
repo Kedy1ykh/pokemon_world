@@ -1,0 +1,1344 @@
+{
+  "compressionlevel": -1,
+  "height": 12,
+  "infinite": false,
+  "layers": [
+    {
+      "data": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "height": 12,
+      "id": 1,
+      "name": "ground",
+      "opacity": 1,
+      "type": "tilelayer",
+      "visible": true,
+      "width": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 12,
+      "id": 2,
+      "name": "detail",
+      "opacity": 1,
+      "type": "tilelayer",
+      "visible": true,
+      "width": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 12,
+      "id": 3,
+      "name": "overhead",
+      "opacity": 1,
+      "type": "tilelayer",
+      "visible": true,
+      "width": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "draworder": "topdown",
+      "id": 4,
+      "name": "objects",
+      "objects": [
+        {
+          "height": 16,
+          "name": "sea-crown-start",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "player-start"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sea-crown-start"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 160,
+          "id": 1
+        },
+        {
+          "height": 16,
+          "name": "sea-crown-entry",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sea-crown-entry"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 160,
+          "id": 2
+        },
+        {
+          "height": 16,
+          "name": "sea-crown-exit",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tideglass-deep"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "tideglass-deep-sea-crown-exit"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tideglass Deep"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 176,
+          "id": 3
+        },
+        {
+          "height": 16,
+          "name": "sea-crown-manaphy",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "unique"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sea-crown-manaphy"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "referenceId",
+              "type": "string",
+              "value": "manaphy"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 64,
+          "id": 4
+        },
+        {
+          "height": 16,
+          "name": "sea-crown-rock-west",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crown rock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 64,
+          "id": 5
+        },
+        {
+          "height": 16,
+          "name": "sea-crown-rock-east",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Crown rock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 64,
+          "id": 6
+        },
+        {
+          "height": 16,
+          "name": "manaphy-petal-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first crown-petal chamber"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-petal-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 96,
+          "id": 7
+        },
+        {
+          "height": 16,
+          "name": "manaphy-petal-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second crown-petal chamber"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-petal-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 96,
+          "id": 8
+        },
+        {
+          "height": 16,
+          "name": "manaphy-petal-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third crown-petal chamber"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-petal-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 112,
+          "id": 9
+        },
+        {
+          "height": 16,
+          "name": "manaphy-crown-heart",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The crown's heart"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-crown-heart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 80,
+          "id": 10
+        },
+        {
+          "height": 16,
+          "name": "manaphy-central-altar",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The central altar"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "manaphy-central-altar"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.manaphy.central-altar"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 48,
+          "id": 11
+        },
+        {
+          "height": 16,
+          "name": "sea-crown-settled",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The quiet Sea Crown"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.manaphy.crown-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 32,
+          "id": 12
+        },
+        {
+          "height": 0,
+          "name": "sea-crown-light",
+          "point": true,
+          "properties": [
+            {
+              "name": "radius",
+              "type": "float",
+              "value": 96
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "value": "#a8dcff"
+            },
+            {
+              "name": "intensity",
+              "type": "float",
+              "value": 0.5
+            }
+          ],
+          "rotation": 0,
+          "type": "light",
+          "visible": true,
+          "width": 0,
+          "x": 128,
+          "y": 16,
+          "id": 13
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "nextlayerid": 5,
+  "nextobjectid": 14,
+  "orientation": "orthogonal",
+  "properties": [
+    {
+      "name": "id",
+      "type": "string",
+      "value": "tideglass-deep-sea-crown"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "value": "The Sea Crown"
+    },
+    {
+      "name": "zoneId",
+      "type": "string",
+      "value": "tideglass"
+    },
+    {
+      "name": "subAreaId",
+      "type": "string",
+      "value": "tideglass-deep-sea-crown"
+    },
+    {
+      "name": "environment",
+      "type": "string",
+      "value": "interior"
+    },
+    {
+      "name": "fastTravel",
+      "type": "string",
+      "value": "disabled"
+    },
+    {
+      "name": "fastTravelReason",
+      "type": "string",
+      "value": "The Sea Crown closes behind you; fast travel is disabled in the Sea Crown."
+    }
+  ],
+  "renderorder": "right-down",
+  "tiledversion": "1.12.2",
+  "tileheight": 16,
+  "tilesets": [
+    {
+      "columns": 4,
+      "firstgid": 1,
+      "image": "tideglass-tileset.png",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "tideglass-deep-sea-crown-tiles",
+      "properties": [
+        {
+          "name": "assetId",
+          "type": "string",
+          "value": "env:tideglass-tileset"
+        },
+        {
+          "name": "placeholder",
+          "type": "bool",
+          "value": true
+        }
+      ],
+      "spacing": 0,
+      "tilecount": 16,
+      "tiledversion": "1.12.2",
+      "tileheight": 16,
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "grass"
+        },
+        {
+          "id": 1,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "path"
+        },
+        {
+          "id": 2,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "plaza"
+        },
+        {
+          "id": 3,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": false
+            }
+          ],
+          "type": "water"
+        },
+        {
+          "id": 4,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "bridge"
+        },
+        {
+          "id": 5,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "floor"
+        },
+        {
+          "id": 6,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "rug"
+        },
+        {
+          "id": 7,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": false
+            }
+          ],
+          "type": "wall"
+        },
+        {
+          "id": 8,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "door"
+        },
+        {
+          "id": 9,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "lane"
+        },
+        {
+          "id": 10,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "flowers"
+        },
+        {
+          "id": 11,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "stone"
+        },
+        {
+          "id": 12,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": false
+            }
+          ],
+          "type": "counter"
+        },
+        {
+          "id": 13,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": false
+            }
+          ],
+          "type": "shelf"
+        },
+        {
+          "id": 14,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "type": "leaf"
+        },
+        {
+          "id": 15,
+          "properties": [
+            {
+              "name": "walkable",
+              "type": "bool",
+              "value": false
+            }
+          ],
+          "type": "rail"
+        }
+      ],
+      "tilewidth": 16,
+      "type": "tileset",
+      "version": "1.10"
+    }
+  ],
+  "tilewidth": 16,
+  "type": "map",
+  "version": "1.10",
+  "width": 16
+}

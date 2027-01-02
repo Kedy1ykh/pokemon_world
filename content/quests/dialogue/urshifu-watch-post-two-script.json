@@ -1,0 +1,30 @@
+{
+  "id": "urshifu-watch-post-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.urshifu.watch-post-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You stand the Dojo's answer at the second watch-post: shelter the school's cubs."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second watch-post rejects the wrong deed and resets."
+        }
+      ]
+    }
+  ]
+}

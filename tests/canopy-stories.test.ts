@@ -284,14 +284,9 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
-      'legendary.tapu-bulu': {
-        status: 'active',
-        beatId: 'barren-terraces',
-      },
-      'legendary.wo-chien': {
-        status: 'active',
-        beatId: 'withering-rings',
-      },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(TRAIL_FLAG);
@@ -345,6 +340,21 @@ describe('The Mist Trail (Request)', () => {
           expect.objectContaining({ id: 'recover-wither-tablet', done: false }),
           expect.objectContaining({
             id: 'read-deeds-with-epigrapher',
+            done: false,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.zarude',
+        category: 'legendary-mythical',
+        title: 'The Withering Grove',
+        status: 'active',
+        beatId: 'withering-grove',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({
+            id: 'read-the-grove-and-shrine',
             done: false,
           }),
         ],
@@ -421,6 +431,9 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -458,6 +471,9 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).not.toContain('side.planters-promise.promise-read');
     expect(state.save?.player.money).toBe(moneyBefore + 1500);
@@ -968,7 +984,7 @@ describe('The Planters’ Promise content', () => {
 });
 
 describe('Canopy Reach story boundaries', () => {
-  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or rival content', async () => {
+  it('adds no Site trial, gym, field task, Legendary/Mythical, League, or zone-local rival content', async () => {
     const canopyQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'canopy',
     );
@@ -995,6 +1011,7 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -1018,6 +1035,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -1035,6 +1054,7 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.ting-lu',
       'legendary.tornadus',
       'legendary.type-null',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.wo-chien',
@@ -1050,11 +1070,18 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zarude',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
@@ -1078,7 +1105,12 @@ describe('Canopy Reach story boundaries', () => {
       'gym-hearthplain',
       'gym-sunscar',
     ]);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'canopy',
+      ),
+    ).toEqual([]);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(
       12,
     );

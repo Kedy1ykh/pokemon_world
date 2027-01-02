@@ -1,0 +1,30 @@
+{
+  "id": "regieleki-pylon-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regieleki.pylon-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regieleki"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third pylon's ground-band in the ring-order; the vault's current steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third pylon's band slips and resets."
+        }
+      ]
+    }
+  ]
+}

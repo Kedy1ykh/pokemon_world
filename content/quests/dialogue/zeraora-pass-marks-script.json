@@ -1,0 +1,48 @@
+{
+  "id": "zeraora-pass-marks-script",
+  "variants": [
+    {
+      "id": "charred-edge-read",
+      "condition": {
+        "flag": "world.zeraora.charred-edge-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pass edge is scorched in a long, clean line: lightning work, not a wildfire's crawl."
+        }
+      ]
+    },
+    {
+      "id": "lightning-marks-read",
+      "condition": {
+        "flag": "world.zeraora.lightning-marks-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Fresh bolt-marks climb the old stone, branching in a feline leap. Whatever made these moved faster than the storm."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The charred edge and the bolt-marks point to the First Marker."
+        }
+      ]
+    }
+  ]
+}

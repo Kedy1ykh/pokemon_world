@@ -1,0 +1,30 @@
+{
+  "id": "manaphy-petal-3-script",
+  "variants": [
+    {
+      "id": "reunited",
+      "condition": {
+        "flag": "mythical.manaphy.reunion-3"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.manaphy"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third pair drifts together as the egg's light passes. The third crown-petal opens with a soft chime."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Inside the third petal chamber, a pair of ordinary sea Pokemon loop around each other without meeting, caught in an old Heart Swap."
+        }
+      ]
+    }
+  ]
+}

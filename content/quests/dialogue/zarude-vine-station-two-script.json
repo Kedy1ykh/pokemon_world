@@ -1,0 +1,30 @@
+{
+  "id": "zarude-vine-station-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.zarude.vine-station-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zarude"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You tend the second vine-station with the troop's vines; its sentry calms."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second vine-station reseals; the order is wrong."
+        }
+      ]
+    }
+  ]
+}

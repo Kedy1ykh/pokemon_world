@@ -1129,7 +1129,7 @@ describe('Cinderworks ordinary trainers', () => {
 });
 
 describe('Cinderworks ticket boundaries', () => {
-  it('authors the two side stories and the gym only, with no field task, rival battle, or extra trainer class', async () => {
+  it("authors the two side stories and the gym, with no field task or extra trainer class and only Wren's 4-badge rival at Industrial Town", async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1156,7 +1156,12 @@ describe('Cinderworks ticket boundaries', () => {
         .map((gym) => gym.id),
     ).toEqual(['gym-cinderworks']);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles())
+        .filter((battle) => battle.zoneId === 'cinderworks')
+        .map((battle) => battle.id),
+    ).toEqual(['rival-wren-4']);
 
     const fieldTaskIds = session.listRecordIds(FIELD_TASKS_FAMILY_ID);
     const fieldTasks = await Promise.all(

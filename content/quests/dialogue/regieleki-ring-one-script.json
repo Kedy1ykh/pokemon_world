@@ -1,0 +1,30 @@
+{
+  "id": "regieleki-ring-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regieleki.ring-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regieleki"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first blue ring on the giant's cradle; one surge is contained."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first blue ring slips; its band resets."
+        }
+      ]
+    }
+  ]
+}

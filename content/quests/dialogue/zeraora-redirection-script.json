@@ -1,0 +1,65 @@
+{
+  "id": "zeraora-redirection-script",
+  "variants": [
+    {
+      "id": "redirection-3-held",
+      "condition": {
+        "flag": "mythical.zeraora.redirection-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third rod lifts. A bolt strikes the marker and splits harmlessly into the stones. The storm thins, and a shape lands on the post."
+        }
+      ]
+    },
+    {
+      "id": "redirection-2-held",
+      "condition": {
+        "flag": "mythical.zeraora.redirection-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second rod lifts and channels a bolt into the marker. The wind turns away from the pass."
+        }
+      ]
+    },
+    {
+      "id": "redirection-1-held",
+      "condition": {
+        "flag": "mythical.zeraora.redirection-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first rod lifts. A bolt answers from the cloud, drawn down into the marker's iron."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A bolt leaps past the rod and scorches the pass edge. The rod drops back, unharmed but unset."
+        }
+      ]
+    }
+  ]
+}

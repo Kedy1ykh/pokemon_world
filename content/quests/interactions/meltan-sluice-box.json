@@ -1,0 +1,21 @@
+{
+  "id": "meltan-sluice-box",
+  "target": {
+    "kind": "object",
+    "objectId": "meltan-sluice-box",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "interact",
+  "scriptId": "meltan-millrace-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.meltan"
+    },
+    {
+      "setFlag": "world.meltan.sluice-box-read"
+    }
+  ]
+}

@@ -958,7 +958,12 @@ describe('Frostveil ticket boundaries', () => {
       ),
     ).toEqual([]);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'frostveil',
+      ),
+    ).toEqual([]);
   });
 
   it('carries only the accepted Frostveil cast, services, and ordinary trainers as NPCs', async () => {

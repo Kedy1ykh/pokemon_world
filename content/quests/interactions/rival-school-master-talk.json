@@ -1,0 +1,17 @@
+{
+  "id": "rival-school-master-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "rival-school-master"
+  },
+  "event": "interact",
+  "scriptId": "rival-school-master-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.urshifu"
+    },
+    {
+      "setFlag": "world.urshifu.rival-master-heard"
+    }
+  ]
+}

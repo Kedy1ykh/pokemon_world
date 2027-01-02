@@ -1,0 +1,203 @@
+{
+  "id": "legendary.regieleki",
+  "kind": "legendary-mythical",
+  "speciesId": "regieleki",
+  "title": "The Draining Grid",
+  "journal": {
+    "lead": "The engineer says the works' current has been leaking out of the grid since the old ringed vault woke, and three pylons above it have gone cold. The vault's door is blue-ringed; the records say a later stanza of the Giant Testament names the ringed giant."
+  },
+  "leads": [
+    {
+      "id": "engineer-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "hollis-talk"
+      }
+    },
+    {
+      "id": "drained-pylons-and-ring-marks",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "regieleki-drained-pylons"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "draining-grid",
+      "role": "lead",
+      "title": "The Draining Grid",
+      "goal": "Learn why Cinderworks' grid is draining and the ringed vault has woken.",
+      "objectives": [
+        {
+          "id": "hear-engineer",
+          "text": "Hear the Cinderworks engineer",
+          "doneWhen": {
+            "flag": "world.regieleki.engineer-heard"
+          }
+        },
+        {
+          "id": "read-pylons-and-vault",
+          "text": "Examine the drained pylons, the blue ring-marks, and the sealed ringed vault",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.regieleki.drained-pylons-read",
+                "world.regieleki.ring-marks-read",
+                "world.regieleki.sealed-vault-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.regieleki.drained-pylons-read",
+              "world.regieleki.ring-marks-read",
+              "world.regieleki.sealed-vault-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-pylons",
+      "role": "trial",
+      "title": "The Three Pylons",
+      "goal": "Learn the ring-order and ground the three pylons at the Works Tunnels.",
+      "objectives": [
+        {
+          "id": "ground-three-pylons",
+          "text": "Read each ring-mark and set its ground-band in the ring-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regieleki.pylon-one-held",
+                "legendary.regieleki.pylon-two-held",
+                "legendary.regieleki.pylon-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regieleki.pylon-one-held",
+              "legendary.regieleki.pylon-two-held",
+              "legendary.regieleki.pylon-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regieleki.pylons-grounded"
+        },
+        {
+          "setFlag": "legendary.regieleki.vault-current-steadied"
+        },
+        {
+          "setFlag": "legendary.regieleki.ringed-vault-open"
+        }
+      ]
+    },
+    {
+      "id": "ringed-current",
+      "role": "trial",
+      "title": "The Ringed Current",
+      "goal": "Set the three blue rings on the giant's cradle and wake the ringed giant.",
+      "signatureId": "legendary.regieleki.ringed-current",
+      "objectives": [
+        {
+          "id": "set-three-rings",
+          "text": "Set the three blue rings in the ring-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.regieleki.ring-one-held",
+                "legendary.regieleki.ring-two-held",
+                "legendary.regieleki.ring-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.regieleki.ring-one-held",
+              "legendary.regieleki.ring-two-held",
+              "legendary.regieleki.ring-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regieleki.ringed-current"
+        },
+        {
+          "setFlag": "legendary.regieleki.giant-awakened"
+        }
+      ]
+    },
+    {
+      "id": "later-stanza",
+      "role": "trial",
+      "title": "The Later Stanza",
+      "goal": "Read the Giant Testament's later stanza at the Testament Chamber and release the ringed seal.",
+      "objectives": [
+        {
+          "id": "read-later-stanza",
+          "text": "Carry the ringed rubbing to the Wayfarer Ruins dig-camp epigrapher and read the later stanza",
+          "doneWhen": {
+            "flag": "legendary.regieleki.testament-read"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.regieleki.seal-released"
+        },
+        {
+          "recordDiscovery": "regieleki-later-stanza"
+        }
+      ]
+    },
+    {
+      "id": "ringed-vault",
+      "role": "confrontation",
+      "title": "The Ringed Vault",
+      "goal": "Meet and capture Regieleki in the Ringed Vault.",
+      "objectives": [
+        {
+          "id": "capture-regieleki",
+          "text": "Capture Regieleki",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "regieleki",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "regieleki"
+          }
+        },
+        {
+          "setFlag": "legendary.regieleki.grid-steadied"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "regieleki",
+    "site": {
+      "lairId": "works-tunnels-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

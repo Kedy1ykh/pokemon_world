@@ -852,7 +852,7 @@ describe('Canopy Reach ordinary trainers', () => {
 });
 
 describe('Canopy Reach ticket boundaries', () => {
-  it('carries only the accepted Canopy stories, with no gym, field task, rival battle, or extra trainer class', async () => {
+  it('carries only the accepted Canopy stories, with no gym, field task, zone-local rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -873,6 +873,11 @@ describe('Canopy Reach ticket boundaries', () => {
     expect(fieldTasks.filter((task) => task.zoneId === 'canopy')).toEqual([]);
     expect((await session.listGyms()).every((gym) => gym.zoneId !== 'canopy')).toBe(true);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'canopy',
+      ),
+    ).toEqual([]);
   });
 });

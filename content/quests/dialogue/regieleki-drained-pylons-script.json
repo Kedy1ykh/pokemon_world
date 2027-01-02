@@ -1,0 +1,13 @@
+{
+  "id": "regieleki-drained-pylons-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three pylons above the ringed vault have gone cold. Their ground-bands have slipped."
+        }
+      ]
+    }
+  ]
+}

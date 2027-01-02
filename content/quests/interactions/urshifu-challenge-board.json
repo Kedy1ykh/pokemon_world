@@ -1,0 +1,21 @@
+{
+  "id": "urshifu-challenge-board",
+  "target": {
+    "kind": "object",
+    "objectId": "urshifu-challenge-board",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "urshifu-challenge-board-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.urshifu"
+    },
+    {
+      "setFlag": "world.urshifu.challenge-board-read"
+    }
+  ]
+}

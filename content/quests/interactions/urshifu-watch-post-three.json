@@ -1,0 +1,19 @@
+{
+  "id": "urshifu-watch-post-three",
+  "target": {
+    "kind": "object",
+    "objectId": "urshifu-watch-post-three",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.urshifu",
+    "status": "active",
+    "beatId": "armors-purpose"
+  },
+  "handlerId": "legendary.urshifu.armors-purpose",
+  "scriptId": "urshifu-watch-post-three-script"
+}

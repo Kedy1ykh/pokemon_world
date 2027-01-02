@@ -6869,6 +6869,39 @@
         },
         {
           "height": 16,
+          "name": "wren",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Wren"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "wren-battle-6"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 320,
+          "id": 77
+        },
+        {
+          "height": 16,
           "name": "chi-yu-bidding-post-one",
           "properties": [
             {
@@ -6903,7 +6936,7 @@
           "width": 16,
           "x": 304,
           "y": 144,
-          "id": 77
+          "id": 78
         },
         {
           "height": 16,
@@ -6941,7 +6974,7 @@
           "width": 16,
           "x": 320,
           "y": 144,
-          "id": 78
+          "id": 79
         },
         {
           "height": 16,
@@ -6979,7 +7012,7 @@
           "width": 16,
           "x": 336,
           "y": 144,
-          "id": 79
+          "id": 80
         }
       ],
       "opacity": 1,
@@ -6990,7 +7023,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 77,
+  "nextobjectid": 81,
   "orientation": "orthogonal",
   "properties": [
     {

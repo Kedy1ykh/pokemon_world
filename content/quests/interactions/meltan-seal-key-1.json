@@ -1,0 +1,19 @@
+{
+  "id": "meltan-seal-key-1",
+  "target": {
+    "kind": "object",
+    "objectId": "meltan-seal-key-1",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.meltan",
+    "status": "active",
+    "beatId": "sluice-box"
+  },
+  "handlerId": "mythical.meltan.sluice-box",
+  "scriptId": "meltan-seal-keys-script"
+}

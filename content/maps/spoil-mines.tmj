@@ -9474,6 +9474,495 @@
         },
         {
           "height": 16,
+          "name": "melmetal-cold-forge",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The cold forge-shrine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-cold-forge"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 112,
+          "id": 113
+        },
+        {
+          "height": 16,
+          "name": "melmetal-empty-heart-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First empty forge-heart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-empty-heart-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 128,
+          "id": 114
+        },
+        {
+          "height": 16,
+          "name": "melmetal-empty-heart-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second empty forge-heart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-empty-heart-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 128,
+          "id": 115
+        },
+        {
+          "height": 16,
+          "name": "melmetal-empty-heart-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third empty forge-heart"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-empty-heart-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 128,
+          "id": 116
+        },
+        {
+          "height": 16,
+          "name": "melmetal-seam-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First forge-heart seam"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-seam-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 128,
+          "id": 117
+        },
+        {
+          "height": 16,
+          "name": "melmetal-seam-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second forge-heart seam"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-seam-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 128,
+          "id": 118
+        },
+        {
+          "height": 16,
+          "name": "melmetal-seam-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third forge-heart seam"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-seam-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 128,
+          "id": 119
+        },
+        {
+          "height": 16,
+          "name": "melmetal-forge-heart-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First forge-heart setting"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-forge-heart-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 160,
+          "id": 120
+        },
+        {
+          "height": 16,
+          "name": "melmetal-forge-heart-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second forge-heart setting"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-forge-heart-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 160,
+          "id": 121
+        },
+        {
+          "height": 16,
+          "name": "melmetal-forge-heart-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third forge-heart setting"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "melmetal-forge-heart-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 160,
+          "id": 122
+        },
+        {
+          "height": 16,
+          "name": "melmetal-forge-relit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The forge-shrine burns again"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.melmetal.forge-relit"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 112,
+          "id": 123
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-living-forge-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "spoil-mines-living-forge"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "living-forge-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Living Forge"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.melmetal.living-forge-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 128,
+          "id": 124
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-living-forge-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "spoil-mines-living-forge-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 128,
+          "id": 125
+        },
+        {
+          "height": 16,
           "name": "ting-lu-fresh-fissure",
           "properties": [
             {
@@ -9508,7 +9997,7 @@
           "width": 16,
           "x": 544,
           "y": 256,
-          "id": 113
+          "id": 126
         },
         {
           "height": 16,
@@ -9546,7 +10035,7 @@
           "width": 16,
           "x": 560,
           "y": 256,
-          "id": 114
+          "id": 127
         },
         {
           "height": 16,
@@ -9589,7 +10078,7 @@
           "width": 16,
           "x": 160,
           "y": 128,
-          "id": 115
+          "id": 128
         },
         {
           "height": 16,
@@ -9617,7 +10106,7 @@
           "width": 16,
           "x": 176,
           "y": 128,
-          "id": 116
+          "id": 129
         },
         {
           "height": 16,
@@ -9655,7 +10144,7 @@
           "width": 16,
           "x": 576,
           "y": 288,
-          "id": 117
+          "id": 130
         },
         {
           "height": 16,
@@ -9693,7 +10182,7 @@
           "width": 16,
           "x": 608,
           "y": 288,
-          "id": 118
+          "id": 131
         },
         {
           "height": 16,
@@ -9731,7 +10220,7 @@
           "width": 16,
           "x": 640,
           "y": 288,
-          "id": 119
+          "id": 132
         },
         {
           "height": 16,
@@ -9769,7 +10258,7 @@
           "width": 16,
           "x": 480,
           "y": 320,
-          "id": 120
+          "id": 133
         },
         {
           "height": 16,
@@ -9807,7 +10296,7 @@
           "width": 16,
           "x": 512,
           "y": 320,
-          "id": 121
+          "id": 134
         },
         {
           "height": 16,
@@ -9845,7 +10334,7 @@
           "width": 16,
           "x": 544,
           "y": 320,
-          "id": 122
+          "id": 135
         },
         {
           "height": 16,
@@ -9883,7 +10372,7 @@
           "width": 16,
           "x": 576,
           "y": 320,
-          "id": 123
+          "id": 136
         },
         {
           "height": 16,
@@ -9921,7 +10410,7 @@
           "width": 16,
           "x": 480,
           "y": 384,
-          "id": 124
+          "id": 137
         },
         {
           "height": 16,
@@ -9959,7 +10448,7 @@
           "width": 16,
           "x": 512,
           "y": 384,
-          "id": 125
+          "id": 138
         },
         {
           "height": 16,
@@ -9997,7 +10486,7 @@
           "width": 16,
           "x": 544,
           "y": 384,
-          "id": 126
+          "id": 139
         }
       ],
       "opacity": 1,
@@ -10008,7 +10497,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 113,
+  "nextobjectid": 140,
   "orientation": "orthogonal",
   "properties": [
     {

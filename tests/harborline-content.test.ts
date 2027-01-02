@@ -944,7 +944,7 @@ describe('Harborline ordinary trainers', () => {
 });
 
 describe('Harborline ticket boundaries', () => {
-  it('authors only the zone Request, Mystery, and Maren gym, with no Site trial, rival, or extra trainer class', async () => {
+  it("authors only the zone Request, Mystery, Maren gym, and Wren's 2-badge rival at Market Port, with no Site trial or extra trainer class", async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -971,6 +971,11 @@ describe('Harborline ticket boundaries', () => {
         .map((gym) => gym.id),
     ).toEqual(['gym-harborline']);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles())
+        .filter((battle) => battle.zoneId === 'harborline')
+        .map((battle) => battle.id),
+    ).toEqual(['rival-wren-2']);
   });
 });

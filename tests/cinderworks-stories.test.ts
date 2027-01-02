@@ -469,6 +469,7 @@ describe('The Cold Joint (Request)', () => {
       'legendary.ting-lu': { status: 'active', beatId: 'splitting-ground' },
       'legendary.zekrom': { status: 'active', beatId: 'dark-district' },
       'legendary.type-null': { status: 'active', beatId: 'sealed-lab-car' },
+      'legendary.regieleki': { status: 'active', beatId: 'draining-grid' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining(['world.cinderworks.cold-joint-heard']),

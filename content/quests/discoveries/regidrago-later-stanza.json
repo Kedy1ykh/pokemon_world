@@ -1,0 +1,9 @@
+{
+  "id": "regidrago-later-stanza",
+  "title": "The Later Dragon Stanza of the Giant Testament",
+  "prose": "The Giant Testament's later dragon stanza, read at the Testament Chamber beneath the Written Stair: the Maker built the dragon giant from crystallized dragon energy, and its head was left unfinished when the crystals ran out. The Wayfarers sealed it at the Bone Quarry with a head of crystal; only the crystal-order can complete the unfinished head.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "written-stair"
+  }
+}

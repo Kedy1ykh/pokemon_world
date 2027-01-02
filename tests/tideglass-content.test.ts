@@ -1205,7 +1205,7 @@ describe('Tideglass ordinary trainers', () => {
 });
 
 describe('Tideglass ticket boundaries', () => {
-  it('authors only the zone Request and Mystery, with no gym, field task, rival battle, or extra trainer class', async () => {
+  it('authors only the zone Request and Mystery, with no gym, field task, zone-local rival battle, or extra trainer class', async () => {
     const questIds = session.listRecordIds(QUEST_FAMILY_IDS.quests);
     const quests = await Promise.all(
       questIds.map((id) =>
@@ -1233,6 +1233,11 @@ describe('Tideglass ticket boundaries', () => {
       fieldTasks.filter((task) => task.zoneId === 'tideglass'),
     ).toEqual([]);
     expect(await session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await session.listRivalBattles()).toHaveLength(1);
+    expect(await session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'tideglass',
+      ),
+    ).toEqual([]);
   });
 });

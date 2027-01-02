@@ -1793,7 +1793,15 @@ function expectedPendingRowsFromContent(): UniqueSlotMatrixRowId[] {
   if (!uniqueQuests.some((quest) => quest.uniqueEncounter.acquisition === 'capture' && questIds.has(quest.id) && scope.has(quest.speciesId))) {
     pending.push('U2');
   }
-  if (!uniqueQuests.some((quest) => (quest.uniqueEncounter.acquisition === 'gift' || quest.uniqueEncounter.acquisition === 'choice'))) {
+  if (
+    !uniqueQuests.some(
+      (quest) =>
+        (quest.uniqueEncounter.acquisition === 'gift' ||
+          quest.uniqueEncounter.acquisition === 'choice') &&
+        questIds.has(quest.id) &&
+        scope.has(quest.speciesId),
+    )
+  ) {
     pending.push('U3');
   }
   const routes = content.facts.uniqueEvolutionRoutes ?? [];
@@ -1909,10 +1917,34 @@ describe('U1–U21 content-derived uniqueness matrix', () => {
       [...new Set(matrix.rows.flatMap((row) => row.pendingContentIds))].sort(),
     );
     const uniqueSpecies = new Set(content.facts.uniqueSpeciesIds);
-    const u3 = matrix.rows.find((row) => row.id === 'U3')!;
-    expect(u3.pendingContentIds).toEqual([...uniqueSpecies].sort());
-    const u17 = matrix.rows.find((row) => row.id === 'U17')!;
     const scopeQuestIds = new Set(matrix.scope.questIds);
+    const scopeSpeciesIds = new Set(matrix.scope.speciesIds);
+    const giftChoiceQuests = Object.values(quests.quests).filter(
+      (quest): quest is Extract<Quest, { kind: 'legendary-mythical' }> =>
+        quest.kind === 'legendary-mythical' &&
+        (quest.uniqueEncounter.acquisition === 'gift' ||
+          quest.uniqueEncounter.acquisition === 'choice'),
+    );
+    const scopeGiftChoiceQuests = giftChoiceQuests.filter(
+      (quest) =>
+        scopeQuestIds.has(quest.id) && scopeSpeciesIds.has(quest.speciesId),
+    );
+    const u3 = matrix.rows.find((row) => row.id === 'U3')!;
+    expect(u3.pendingContentIds).toEqual(
+      scopeGiftChoiceQuests.length > 0
+        ? []
+        : giftChoiceQuests.length > 0
+          ? giftChoiceQuests
+              .filter(
+                (quest) =>
+                  !scopeQuestIds.has(quest.id) ||
+                  !scopeSpeciesIds.has(quest.speciesId),
+              )
+              .map((quest) => quest.id)
+              .sort()
+          : [...uniqueSpecies].sort(),
+    );
+    const u17 = matrix.rows.find((row) => row.id === 'U17')!;
     expect(u17.pendingContentIds).toEqual(
       [...uniqueSpecies]
         .flatMap((speciesId) => {

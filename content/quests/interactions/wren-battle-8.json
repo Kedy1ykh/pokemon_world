@@ -1,0 +1,15 @@
+{
+  "id": "wren-battle-8",
+  "target": { "kind": "npc", "castId": "wren" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "badgeAtLeast": 8 },
+      {
+        "subArea": { "zoneId": "spireward", "subAreaId": "crown" }
+      }
+    ]
+  },
+  "handlerId": "world.rival",
+  "scriptId": "wren-battle-8-script"
+}

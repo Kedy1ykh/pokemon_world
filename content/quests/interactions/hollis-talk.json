@@ -26,6 +26,12 @@
       "setFlag": "world.type-null.rail-warden-heard"
     },
     {
+      "discoverQuest": "legendary.regieleki"
+    },
+    {
+      "setFlag": "world.regieleki.engineer-heard"
+    },
+    {
       "discoverQuest": "legendary.ting-lu"
     },
     {

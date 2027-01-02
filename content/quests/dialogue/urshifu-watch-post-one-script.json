@@ -1,0 +1,30 @@
+{
+  "id": "urshifu-watch-post-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.urshifu.watch-post-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You stand the Dojo's answer at the first watch-post: protect the travellers."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first watch-post rejects the wrong deed and resets."
+        }
+      ]
+    }
+  ]
+}

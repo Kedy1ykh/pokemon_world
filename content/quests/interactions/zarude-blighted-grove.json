@@ -1,0 +1,21 @@
+{
+  "id": "zarude-blighted-grove",
+  "target": {
+    "kind": "object",
+    "objectId": "zarude-blighted-grove",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zarude-blighted-grove-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.zarude"
+    },
+    {
+      "setFlag": "world.zarude.blighted-grove-read"
+    }
+  ]
+}

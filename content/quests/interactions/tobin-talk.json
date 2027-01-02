@@ -12,6 +12,12 @@
     },
     {
       "setFlag": "world.genesect.fossil-apprentice-heard"
+    },
+    {
+      "discoverQuest": "legendary.regidrago"
+    },
+    {
+      "setFlag": "world.regidrago.fossil-apprentice-heard"
     }
   ]
 }

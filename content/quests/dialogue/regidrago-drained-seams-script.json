@@ -1,0 +1,13 @@
+{
+  "id": "regidrago-drained-seams-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three crystal seams run dry around the giant head; the old bones have lost their glitter."
+        }
+      ]
+    }
+  ]
+}

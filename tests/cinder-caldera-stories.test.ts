@@ -495,7 +495,12 @@ describe('Cinder Caldera stories content', () => {
       ),
     ).toBe(true);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(12);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles())
+        .filter((battle) => battle.zoneId === 'cinder-caldera')
+        .map((battle) => battle.id),
+    ).toEqual(['rival-wren-6']);
   });
 });
 

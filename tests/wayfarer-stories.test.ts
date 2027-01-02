@@ -1029,7 +1029,7 @@ describe('The Crooked Star (Mystery)', () => {
 });
 
 describe('Wayfarer ticket boundaries', () => {
-  it('adds no Site trial, gym, Legendary/Mythical, League, rival, or field-task content', async () => {
+  it('adds no Site trial, gym, Legendary/Mythical, League, zone-local rival, or field-task content', async () => {
     const wayfarerQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'wayfarer',
     );
@@ -1056,6 +1056,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -1079,6 +1080,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -1096,6 +1099,7 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.ting-lu',
       'legendary.tornadus',
       'legendary.type-null',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.wo-chien',
@@ -1111,11 +1115,18 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zarude',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
@@ -1125,7 +1136,12 @@ describe('Wayfarer ticket boundaries', () => {
     expect(
       (await content.session.listGyms()).every((gym) => gym.zoneId !== 'wayfarer'),
     ).toBe(true);
-    expect(await content.session.listRivalBattles()).toHaveLength(1);
+    expect(await content.session.listRivalBattles()).toHaveLength(5);
+    expect(
+      (await content.session.listRivalBattles()).filter(
+        (battle) => battle.zoneId === 'wayfarer',
+      ),
+    ).toEqual([]);
     expect(
       await content.session.listRecordIds('trainer-classes'),
     ).toHaveLength(12);

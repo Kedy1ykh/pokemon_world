@@ -1,0 +1,30 @@
+{
+  "id": "manaphy-egg-shrine-script",
+  "variants": [
+    {
+      "id": "settled",
+      "condition": {
+        "flag": "mythical.manaphy.crown-settled"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.manaphy"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sea Crown's hum has gone quiet. The outer shrine is still, and the cold current has returned."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The outer shrine hums low in the current. A single Manaphy Egg rests in a coral cradle at its heart, and three stone petals are sealed shut around it."
+        }
+      ]
+    }
+  ]
+}

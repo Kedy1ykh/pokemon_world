@@ -1,0 +1,30 @@
+{
+  "id": "urshifu-form-strike-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.urshifu.form-strike-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the champion-form into its third mark: strike."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third practice-floor mark resets; try the champion-form again."
+        }
+      ]
+    }
+  ]
+}
