@@ -1,0 +1,65 @@
+{
+  "id": "melmetal-hearts-script",
+  "variants": [
+    {
+      "id": "heart-3-held",
+      "condition": {
+        "flag": "mythical.melmetal.heart-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third forge-heart comes free of the seam. Its forge-mark completes the order; the heart is warm in the hand."
+        }
+      ]
+    },
+    {
+      "id": "heart-2-held",
+      "condition": {
+        "flag": "mythical.melmetal.heart-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second forge-heart comes free. Its mark fits between the first and the last."
+        }
+      ]
+    },
+    {
+      "id": "heart-1-held",
+      "condition": {
+        "flag": "mythical.melmetal.heart-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first forge-heart comes free. Its mark gives the opening step of the forge order."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seam holds. The forge-heart will not come free that way; that heart resets in the slag."
+        }
+      ]
+    }
+  ]
+}

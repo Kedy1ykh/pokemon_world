@@ -785,7 +785,7 @@ describe('real Meloetta/Genesect corpus through the QST rules', () => {
       ok: true,
       scope: 'production',
       issues: [],
-      counts: { quests: 99 },
+      counts: { quests: 103 },
     });
   }, 600_000);
 

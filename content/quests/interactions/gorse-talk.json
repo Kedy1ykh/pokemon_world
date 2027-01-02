@@ -18,6 +18,12 @@
     },
     {
       "setFlag": "world.registeel.forge-master-heard"
+    },
+    {
+      "discoverQuest": "mythical.melmetal"
+    },
+    {
+      "setFlag": "world.melmetal.forge-master-heard"
     }
   ]
 }

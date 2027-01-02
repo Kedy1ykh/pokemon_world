@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 99,
-        cast: 104,
-        flags: 1906,
-        dialogue: 952,
+        quests: 103,
+        cast: 105,
+        flags: 1982,
+        dialogue: 966,
         discoveries: 40,
-        interactions: 1144,
+        interactions: 1184,
       },
     });
   });
@@ -1166,6 +1166,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.phione.seas-legend',
       'mythical.manaphy.sea-crown',
       'mythical.manaphy.prince-of-the-sea',
+      'mythical.marshadow.shadow-trace',
+      'mythical.zeraora.lightning-redirection',
+      'mythical.meltan.sluice-box',
+      'mythical.melmetal.living-forge',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1336,6 +1340,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.phione.seas-legend', 'mythical.phione', 'M3'],
       ['mythical.manaphy.sea-crown', 'mythical.manaphy', 'M3'],
       ['mythical.manaphy.prince-of-the-sea', 'mythical.manaphy', 'M3'],
+      ['mythical.marshadow.shadow-trace', 'mythical.marshadow', 'M3'],
+      ['mythical.zeraora.lightning-redirection', 'mythical.zeraora', 'M3'],
+      ['mythical.meltan.sluice-box', 'mythical.meltan', 'M3'],
+      ['mythical.melmetal.living-forge', 'mythical.melmetal', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

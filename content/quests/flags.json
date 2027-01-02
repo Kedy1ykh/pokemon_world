@@ -10395,6 +10395,434 @@
       "id": "mythical.volcanion.springs-run-hot",
       "owner": "mythical.volcanion",
       "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-boxer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-mark-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-mark-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-mark-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.marshadow.shadow-ring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.marshadow.stance-1-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-1"
+    },
+    {
+      "id": "mythical.marshadow.stance-1-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-1"
+    },
+    {
+      "id": "mythical.marshadow.stance-2-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-2"
+    },
+    {
+      "id": "mythical.marshadow.stance-2-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-2"
+    },
+    {
+      "id": "mythical.marshadow.stance-3-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-3"
+    },
+    {
+      "id": "mythical.marshadow.stance-3-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-stance-3"
+    },
+    {
+      "id": "mythical.marshadow.trace-1-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-1"
+    },
+    {
+      "id": "mythical.marshadow.trace-1-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-1"
+    },
+    {
+      "id": "mythical.marshadow.trace-2-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-2"
+    },
+    {
+      "id": "mythical.marshadow.trace-2-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-2"
+    },
+    {
+      "id": "mythical.marshadow.trace-3-held",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-3"
+    },
+    {
+      "id": "mythical.marshadow.trace-3-unheld",
+      "owner": "mythical.marshadow",
+      "initial": false,
+      "group": "marshadow-trace-3"
+    },
+    {
+      "id": "mythical.marshadow.shadow-ring-open",
+      "owner": "mythical.marshadow",
+      "initial": false
+    },
+    {
+      "id": "mythical.marshadow.moves-returned",
+      "owner": "mythical.marshadow",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.charred-edge-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.lightning-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-rod-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-rod-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zeraora.storm-rod-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.zeraora.rod-key-1-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-1"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-1-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-1"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-2-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-2"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-2-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-2"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-3-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-3"
+    },
+    {
+      "id": "mythical.zeraora.rod-key-3-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-rod-key-3"
+    },
+    {
+      "id": "mythical.zeraora.redirection-1-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-1"
+    },
+    {
+      "id": "mythical.zeraora.redirection-1-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-1"
+    },
+    {
+      "id": "mythical.zeraora.redirection-2-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-2"
+    },
+    {
+      "id": "mythical.zeraora.redirection-2-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-2"
+    },
+    {
+      "id": "mythical.zeraora.redirection-3-held",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-3"
+    },
+    {
+      "id": "mythical.zeraora.redirection-3-unheld",
+      "owner": "mythical.zeraora",
+      "initial": false,
+      "group": "zeraora-redirection-3"
+    },
+    {
+      "id": "mythical.zeraora.lightning-post-open",
+      "owner": "mythical.zeraora",
+      "initial": false
+    },
+    {
+      "id": "mythical.zeraora.pass-safe",
+      "owner": "mythical.zeraora",
+      "initial": false
+    },
+    {
+      "id": "mythical.zeraora.name-cleared",
+      "owner": "mythical.zeraora",
+      "initial": false
+    },
+    {
+      "id": "world.meltan.miller-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meltan.gnawed-iron-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meltan.sluice-box-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.meltan.tide-screw-1-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-1"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-1-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-1"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-2-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-2"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-2-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-2"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-3-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-3"
+    },
+    {
+      "id": "mythical.meltan.tide-screw-3-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-tide-screw-3"
+    },
+    {
+      "id": "mythical.meltan.seal-1-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-1"
+    },
+    {
+      "id": "mythical.meltan.seal-1-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-1"
+    },
+    {
+      "id": "mythical.meltan.seal-2-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-2"
+    },
+    {
+      "id": "mythical.meltan.seal-2-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-2"
+    },
+    {
+      "id": "mythical.meltan.seal-3-held",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-3"
+    },
+    {
+      "id": "mythical.meltan.seal-3-unheld",
+      "owner": "mythical.meltan",
+      "initial": false,
+      "group": "meltan-seal-3"
+    },
+    {
+      "id": "mythical.meltan.sluice-box-open",
+      "owner": "mythical.meltan",
+      "initial": false
+    },
+    {
+      "id": "mythical.meltan.iron-returns",
+      "owner": "mythical.meltan",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.forge-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.cold-forge-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.empty-heart-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.empty-heart-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.melmetal.empty-heart-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.melmetal.heart-1-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-1"
+    },
+    {
+      "id": "mythical.melmetal.heart-1-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-1"
+    },
+    {
+      "id": "mythical.melmetal.heart-2-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-2"
+    },
+    {
+      "id": "mythical.melmetal.heart-2-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-2"
+    },
+    {
+      "id": "mythical.melmetal.heart-3-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-3"
+    },
+    {
+      "id": "mythical.melmetal.heart-3-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-heart-3"
+    },
+    {
+      "id": "mythical.melmetal.forge-1-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-1"
+    },
+    {
+      "id": "mythical.melmetal.forge-1-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-1"
+    },
+    {
+      "id": "mythical.melmetal.forge-2-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-2"
+    },
+    {
+      "id": "mythical.melmetal.forge-2-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-2"
+    },
+    {
+      "id": "mythical.melmetal.forge-3-held",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-3"
+    },
+    {
+      "id": "mythical.melmetal.forge-3-unheld",
+      "owner": "mythical.melmetal",
+      "initial": false,
+      "group": "melmetal-forge-3"
+    },
+    {
+      "id": "mythical.melmetal.living-forge-open",
+      "owner": "mythical.melmetal",
+      "initial": false
+    },
+    {
+      "id": "mythical.melmetal.forge-relit",
+      "owner": "mythical.melmetal",
+      "initial": false
     }
   ]
 }

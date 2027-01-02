@@ -933,12 +933,16 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.keldeo',
       'mythical.magearna',
       'mythical.manaphy',
+      'mythical.marshadow',
+      'mythical.melmetal',
       'mythical.meloetta',
+      'mythical.meltan',
       'mythical.mew',
       'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',
+      'mythical.zeraora',
 ]);
     expect(
       Object.values(quests.quests)
