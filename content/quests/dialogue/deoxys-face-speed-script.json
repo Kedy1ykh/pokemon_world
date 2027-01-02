@@ -1,0 +1,30 @@
+{
+  "id": "deoxys-face-speed-script",
+  "variants": [
+    {
+      "id": "passed",
+      "condition": {
+        "flag": "mythical.deoxys.face-speed"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You break into a run as the star-drift closes the corridor behind you. Speed's signal tower tunes with a bright chime."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The closing corridor still bars the chamber. The star-drift waits for you to outrun it."
+        }
+      ]
+    }
+  ]
+}

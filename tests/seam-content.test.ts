@@ -126,7 +126,12 @@ describe('Seam layers and the Deepreach entrance', () => {
     );
     const seamMaps = maps.filter((record) => record.zoneId === 'seam');
     expect(seamMaps.map((record) => record.id).sort()).toEqual(
-      LAYERS.map((layer) => layer.id).sort(),
+      [
+        ...LAYERS.map((layer) => layer.id),
+        // Deoxys's Star-Core is a zone-seam interior whose subAreaId is the
+        // room id; it is not a fourth layer.
+        'seam-rift-star-core',
+      ].sort(),
     );
 
     const ruin = await mapRecord('sealed-ruin');
@@ -470,7 +475,7 @@ describe('Seam gates and services', () => {
     }
   });
 
-  it('adds no Seam services, trainers, unique rooms, or extra interactions', async () => {
+  it('adds no Seam services, trainers, or layer-level unique rooms, and only the accepted Rift trial interactions', async () => {
     for (const layer of LAYERS) {
       const record = await mapRecord(layer.id);
       expect(record.objects.some((object) => object.kind === 'site'), layer.id).toBe(
@@ -519,6 +524,11 @@ describe('Seam gates and services', () => {
         record.target.kind !== 'npc' && record.target.site.zoneId === 'seam',
     );
     expect(seamInteractions.map((record) => record.id)).toEqual([
+      'deoxys-face-attack',
+      'deoxys-face-defense',
+      'deoxys-face-speed',
+      'deoxys-face-wit',
+      'deoxys-signal-array-seat',
       POD_INTERACTION_ID,
     ]);
   });

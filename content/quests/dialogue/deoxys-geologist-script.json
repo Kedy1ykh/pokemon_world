@@ -1,0 +1,58 @@
+{
+  "id": "deoxys-geologist-script",
+  "variants": [
+    {
+      "id": "fall",
+      "condition": {
+        "questStatus": "mythical.deoxys",
+        "status": "active",
+        "beatId": "fallen-star"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "entrance-post-geologist",
+          "text": "A meteor came down toward Deepreach two nights past, and the Seam's floor has pulsed like a slow heart ever since."
+        },
+        {
+          "kind": "line",
+          "speakerId": "entrance-post-geologist",
+          "text": "The fresh star-scar waits at the Meteor Field. Whatever fell left a sliver at its heart; it points down, toward the chasm."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "condition": {
+        "questStatus": "mythical.deoxys",
+        "status": "active"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "entrance-post-geologist",
+          "text": "The Seam is still pulsing. The Rift beyond the chasm carries the fallen star's signal now."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "entrance-post-geologist",
+          "text": "The entrance-post geologist logs the tremors from the Underthroat and keeps an eye on the Seam's floor."
+        }
+      ]
+    }
+  ]
+}

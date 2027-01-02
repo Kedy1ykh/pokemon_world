@@ -129,6 +129,12 @@ export {
   LUGIA_PARTNERS_BELL_HANDLER_ID,
 } from './gen2b-handlers';
 export {
+  DEOXYS_AURORA_GATE_HANDLER_ID,
+  DEOXYS_FOUR_FACES_HANDLER_ID,
+  JIRACHI_THOUSAND_YEAR_SONG_HANDLER_ID,
+  JIRACHI_THREE_TRUE_WISHES_HANDLER_ID,
+} from './gen3c-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

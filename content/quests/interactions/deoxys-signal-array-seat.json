@@ -1,0 +1,19 @@
+{
+  "id": "deoxys-signal-array-seat",
+  "target": {
+    "kind": "object",
+    "objectId": "deoxys-signal-array",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.deoxys",
+    "status": "active",
+    "beatId": "aurora-gate"
+  },
+  "handlerId": "mythical.deoxys.aurora-gate",
+  "scriptId": "deoxys-signal-array-script"
+}

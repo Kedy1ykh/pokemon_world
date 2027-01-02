@@ -1,0 +1,9 @@
+{
+  "id": "deoxys-star-script",
+  "title": "The Star-Script of the Rift",
+  "prose": "The Rift's four signal-eyes carry the star-script of the fallen star: Speed outruns the closing corridor, Attack turns a meteor volley on three shield-rings, Defense shelters through the pressure pulse, and Wit aligns the four eyes to the script. When all four faces are answered, the Star-Core opens.",
+  "site": {
+    "zoneId": "seam",
+    "subAreaId": "rift"
+  }
+}

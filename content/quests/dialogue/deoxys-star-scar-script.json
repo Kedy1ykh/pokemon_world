@@ -1,0 +1,17 @@
+{
+  "id": "deoxys-star-scar-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fresh star-scar glows at the edge of the Meteor Field. At the crater's heart lies a splinter of star-glass, the Aurora Sliver."
+        },
+        {
+          "kind": "line",
+          "text": "As you lift the sliver, its point swings down, toward the chasm and the Seam beneath Deepreach."
+        }
+      ]
+    }
+  ]
+}
