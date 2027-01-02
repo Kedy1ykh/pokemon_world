@@ -1,0 +1,13 @@
+{
+  "id": "ogerpon-niche-carving-sea-caves-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sea Caves' mask-niche carries the Hearthflame carving and a lock-symbol."
+        }
+      ]
+    }
+  ]
+}

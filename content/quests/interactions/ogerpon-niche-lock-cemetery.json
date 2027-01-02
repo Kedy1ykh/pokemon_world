@@ -1,0 +1,19 @@
+{
+  "id": "ogerpon-niche-lock-cemetery",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-niche-lock-cemetery",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ogerpon",
+    "status": "active",
+    "beatId": "three-stolen-masks"
+  },
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "scriptId": "ogerpon-niche-lock-cemetery-script"
+}

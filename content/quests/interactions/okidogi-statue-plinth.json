@@ -1,0 +1,21 @@
+{
+  "id": "okidogi-statue-plinth",
+  "target": {
+    "kind": "object",
+    "objectId": "okidogi-statue-plinth",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "scriptId": "okidogi-statue-plinth-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.okidogi"
+    },
+    {
+      "setFlag": "world.okidogi.statue-seam-read"
+    }
+  ]
+}

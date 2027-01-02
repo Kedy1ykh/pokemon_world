@@ -10391,6 +10391,457 @@
           "x": 432,
           "y": 320,
           "id": 167
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-grotto-tidepools",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Trinkets in the tide-pools"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-grotto-tidepools"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 272,
+          "id": 168
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-grotto-song",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Song from the echo-cove"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-grotto-song"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 272,
+          "id": 169
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-carving-sea-caves",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sea Caves mask-niche carving"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-carving-sea-caves"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 112,
+          "id": 170
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-tidepool-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-pool trinket I"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-tidepool-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 304,
+          "id": 171
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-tidepool-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-pool trinket II"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-tidepool-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 304,
+          "id": 172
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-tidepool-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-pool trinket III"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-tidepool-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 304,
+          "id": 173
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-echo-hole-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-hole I"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-echo-hole-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 304,
+          "id": 174
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-echo-hole-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-hole II"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-echo-hole-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 304,
+          "id": 175
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-echo-hole-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-hole III"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-echo-hole-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 304,
+          "id": 176
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-lock-sea-caves",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sea Caves mask-niche lock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-lock-sea-caves"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 96,
+          "id": 177
+        },
+        {
+          "height": 16,
+          "name": "harborlight-reflecting-grotto-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "harborlight-reflecting-grotto"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "reflecting-grotto-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Reflecting Grotto"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.fezandipiti.mirror-path-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 112,
+          "id": 178
+        },
+        {
+          "height": 16,
+          "name": "harborlight-reflecting-grotto-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-reflecting-grotto-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 96,
+          "id": 179
         }
       ],
       "opacity": 1,
@@ -10401,7 +10852,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 168,
+  "nextobjectid": 180,
   "orientation": "orthogonal",
   "properties": [
     {

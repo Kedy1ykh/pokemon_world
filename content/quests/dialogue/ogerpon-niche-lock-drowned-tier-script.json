@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-niche-lock-drowned-tier-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.mask-wellspring-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The niche-key's Wellspring face fits the Drowned Tier lock; the Wellspring Mask lifts from its niche."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lock holds; the wrong face leaves the niche closed."
+        }
+      ]
+    }
+  ]
+}

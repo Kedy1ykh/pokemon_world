@@ -1,0 +1,13 @@
+{
+  "id": "okidogi-statue-plinth-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Okidogi's statue has shifted on its plinth; a seam shows beneath the hero's mask-niche, sealed by the Maskwright's lock."
+        }
+      ]
+    }
+  ]
+}

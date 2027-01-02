@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-stand-teal-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.stand-teal-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Teal Mask takes the fourth place. The mask-light fills the Den, and Ogerpon steps out."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stand dims; the masks must be set in the Maskwright's ballad order."
+        }
+      ]
+    }
+  ]
+}

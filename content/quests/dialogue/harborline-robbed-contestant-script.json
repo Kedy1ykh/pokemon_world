@@ -1,0 +1,19 @@
+{
+  "id": "harborline-robbed-contestant-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "harborline-robbed-contestant",
+          "text": "The contestant was charmed by a lovely song and robbed of a trinket."
+        },
+        {
+          "kind": "line",
+          "speakerId": "harborline-robbed-contestant",
+          "text": "The song drifts out of the Sea Caves' reflecting grotto."
+        }
+      ]
+    }
+  ]
+}

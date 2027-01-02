@@ -1,0 +1,260 @@
+{
+  "id": "legendary.ogerpon",
+  "kind": "legendary-mythical",
+  "speciesId": "ogerpon",
+  "title": "The Four-Mask Ballad",
+  "journal": {
+    "lead": "The Maskwright's heir says Harborline's 'ogre' was never an ogre — the Maskwright carved four masks for a gentle creature, and the three 'heroes' stole three of them. The three stolen masks still rest behind the niche-locks of the hero-shrines, and the Teal Mask waits on the old mask-stand in the Dreaded Den."
+  },
+  "leads": [
+    {
+      "id": "ogerpon-heir-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "corwin-talk"
+      }
+    },
+    {
+      "id": "ogerpon-ogre-ballad",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ogerpon-ogre-ballad"
+      }
+    },
+    {
+      "id": "ogerpon-mask-stand",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ogerpon-mask-stand"
+      }
+    },
+    {
+      "id": "ogerpon-niche-cemetery",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ogerpon-niche-carving-cemetery"
+      }
+    },
+    {
+      "id": "ogerpon-niche-drowned-tier",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ogerpon-niche-carving-drowned-tier"
+      }
+    },
+    {
+      "id": "ogerpon-niche-sea-caves",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ogerpon-niche-carving-sea-caves"
+      }
+    }
+  ],
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "beats": [
+    {
+      "id": "ogres-name",
+      "role": "lead",
+      "title": "The Ogre's Name",
+      "goal": "Learn the truth behind Harborline's 'ogre' and the Maskwright.",
+      "objectives": [
+        {
+          "id": "hear-heir",
+          "text": "Hear the Maskwright's heir",
+          "doneWhen": {
+            "flag": "world.ogerpon.heir-heard"
+          }
+        },
+        {
+          "id": "read-ogre-lore",
+          "text": "Read the festival's 'ogre' ballad and see the empty mask-stand",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.ogerpon.ballad-read",
+                "world.ogerpon.mask-stand-seen"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.ogerpon.ballad-read",
+              "world.ogerpon.mask-stand-seen"
+            ],
+            "target": 2
+          }
+        },
+        {
+          "id": "read-niches",
+          "text": "Read the mask-niche carvings at the three hero-shrines",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.ogerpon.niche-cemetery-read",
+                "world.ogerpon.niche-drowned-tier-read",
+                "world.ogerpon.niche-sea-caves-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.ogerpon.niche-cemetery-read",
+              "world.ogerpon.niche-drowned-tier-read",
+              "world.ogerpon.niche-sea-caves-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "maskwrights-rite",
+      "role": "trial",
+      "title": "The Maskwright's Rite",
+      "goal": "Set the niche-key's three faces to the lock-symbols in the ballad's order.",
+      "objectives": [
+        {
+          "id": "set-niche-key",
+          "text": "Set the niche-key's three faces in the ballad's stolen-mask order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.ogerpon.key-wellspring-held",
+                "legendary.ogerpon.key-hearthflame-held",
+                "legendary.ogerpon.key-cornerstone-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.ogerpon.key-wellspring-held",
+              "legendary.ogerpon.key-hearthflame-held",
+              "legendary.ogerpon.key-cornerstone-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ogerpon.shrines-marked"
+        }
+      ]
+    },
+    {
+      "id": "three-stolen-masks",
+      "role": "trial",
+      "title": "The Three Stolen Masks",
+      "goal": "Recover the three masks from the hero-shrines' niche-locks.",
+      "objectives": [
+        {
+          "id": "recover-masks",
+          "text": "Set the niche-key's matching face at each hero-shrine's lock",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.ogerpon.mask-wellspring-held",
+                "legendary.ogerpon.mask-hearthflame-held",
+                "legendary.ogerpon.mask-cornerstone-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.ogerpon.mask-wellspring-held",
+              "legendary.ogerpon.mask-hearthflame-held",
+              "legendary.ogerpon.mask-cornerstone-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ogerpon.den-door-open"
+        }
+      ]
+    },
+    {
+      "id": "four-mask-ballad",
+      "role": "trial",
+      "title": "The Four-Mask Ballad",
+      "goal": "Set the four masks on the Dreaded Den's mask-stand in the ballad's order.",
+      "signatureId": "legendary.ogerpon.four-mask-ballad",
+      "objectives": [
+        {
+          "id": "set-masks",
+          "text": "Set Wellspring, Hearthflame, Cornerstone, and Teal masks on the stand",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.ogerpon.stand-wellspring-held",
+                "legendary.ogerpon.stand-hearthflame-held",
+                "legendary.ogerpon.stand-cornerstone-held",
+                "legendary.ogerpon.stand-teal-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.ogerpon.stand-wellspring-held",
+              "legendary.ogerpon.stand-hearthflame-held",
+              "legendary.ogerpon.stand-cornerstone-held",
+              "legendary.ogerpon.stand-teal-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ogerpon.mask-light-lit"
+        }
+      ]
+    },
+    {
+      "id": "dreaded-den",
+      "role": "confrontation",
+      "title": "The Dreaded Den",
+      "goal": "Enter the lit Dreaded Den and capture Ogerpon.",
+      "objectives": [
+        {
+          "id": "capture-ogerpon",
+          "text": "Capture Ogerpon",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "ogerpon",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "ogerpon"
+          }
+        },
+        {
+          "setFlag": "legendary.ogerpon.roots-green"
+        },
+        {
+          "setFlag": "legendary.ogerpon.true-history-rewritten"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "ogerpon",
+    "site": {
+      "lairId": "root-caves-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

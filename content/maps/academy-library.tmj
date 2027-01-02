@@ -6416,6 +6416,267 @@
           "width": 16,
           "x": 288,
           "y": 144
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-carving-cemetery",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old Cemetery mask-niche carving"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-carving-cemetery"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 320,
+          "id": 62
+        },
+        {
+          "height": 16,
+          "name": "okidogi-small-dog-echo",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Limping small-dog echo"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "okidogi-small-dog-echo"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 320,
+          "id": 63
+        },
+        {
+          "height": 16,
+          "name": "okidogi-dog-bowl",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dog's offering-bowl"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "okidogi-dog-bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 320,
+          "id": 64
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-lock-cemetery",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old Cemetery mask-niche lock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-lock-cemetery"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 320,
+          "id": 65
+        },
+        {
+          "height": 16,
+          "name": "academy-library-champion-barrow-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "academy-library-champion-barrow"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "champion-barrow-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Champion's Barrow"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.okidogi.barrow-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 336,
+          "id": 66
+        },
+        {
+          "height": 16,
+          "name": "academy-library-champion-barrow-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "academy-library-champion-barrow-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 336,
+          "id": 67
+        },
+        {
+          "height": 16,
+          "name": "okidogi-heroes-yard",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The heroes' yard stands open"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.okidogi.heroes-yard-open"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320,
+          "id": 68
         }
       ],
       "opacity": 1,
@@ -6426,7 +6687,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 62,
+  "nextobjectid": 69,
   "orientation": "orthogonal",
   "properties": [
     {

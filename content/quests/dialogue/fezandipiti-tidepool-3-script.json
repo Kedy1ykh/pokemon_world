@@ -1,0 +1,30 @@
+{
+  "id": "fezandipiti-tidepool-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.fezandipiti.trinket-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.fezandipiti"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third trinket lifts; the last charm quiets, and the mirror-room opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trinket slips back into the tide-pool. The charm still holds; wait for the tide-turn."
+        }
+      ]
+    }
+  ]
+}

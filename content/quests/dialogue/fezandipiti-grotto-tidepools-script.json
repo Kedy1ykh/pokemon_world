@@ -1,0 +1,13 @@
+{
+  "id": "fezandipiti-grotto-tidepools-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Stolen trinkets glitter in the grotto's tide-pools."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "harborline-fortune-tellers-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "harborline-fortune-tellers"
+  },
+  "event": "interact",
+  "scriptId": "harborline-fortune-tellers-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.munkidori"
+    },
+    {
+      "setFlag": "world.munkidori.fortune-tellers-heard"
+    }
+  ]
+}

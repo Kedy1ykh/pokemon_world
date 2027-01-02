@@ -1,0 +1,30 @@
+{
+  "id": "munkidori-forecast-safety-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.munkidori.forecast-safety-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.munkidori"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second prediction is matched to the wish it sells: safety. A second charm drains from the well."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The forecast-stone rejects the wish. The charm holds; re-read the predictions from the first."
+        }
+      ]
+    }
+  ]
+}

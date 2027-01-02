@@ -1,0 +1,30 @@
+{
+  "id": "fezandipiti-mirror-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.fezandipiti.mirror-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.fezandipiti"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third mirror turns; the mask-niche is revealed and the inner grotto opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mirror shows the flattering face and resets."
+        }
+      ]
+    }
+  ]
+}

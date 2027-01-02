@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-hero-mark-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.paw-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The paw-print has already opened the champion-stone."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You press the hero's carved mark. The champion-stone refuses; the floor-moss still hides the true paw-print."
+        }
+      ]
+    }
+  ]
+}

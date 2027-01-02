@@ -1,0 +1,30 @@
+{
+  "id": "munkidori-answer-success-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.munkidori.answer-success-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.munkidori"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You answer the first whisper with the truth it hides: it sells success from a chain. The mouth falls silent."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flattering answer echoes and the mouth resets. Answer with the town truth."
+        }
+      ]
+    }
+  ]
+}

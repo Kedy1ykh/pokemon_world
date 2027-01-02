@@ -8653,6 +8653,617 @@
       "id": "legendary.tapu-lele.life-light-returns",
       "owner": "legendary.tapu-lele",
       "initial": false
+    },
+    {
+      "id": "world.okidogi.heir-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.okidogi.vow-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.okidogi.statue-seam-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.okidogi.kind-vow-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.vow-bone-held",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-vow-bone"
+    },
+    {
+      "id": "legendary.okidogi.vow-bone-unheld",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-vow-bone"
+    },
+    {
+      "id": "legendary.okidogi.vow-ribbon-held",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-vow-ribbon"
+    },
+    {
+      "id": "legendary.okidogi.vow-ribbon-unheld",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-vow-ribbon"
+    },
+    {
+      "id": "legendary.okidogi.vow-fire-held",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-vow-fire"
+    },
+    {
+      "id": "legendary.okidogi.vow-fire-unheld",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-vow-fire"
+    },
+    {
+      "id": "legendary.okidogi.dog-fed",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-dog"
+    },
+    {
+      "id": "legendary.okidogi.dog-unfed",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-dog"
+    },
+    {
+      "id": "legendary.okidogi.paw-held",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-paw"
+    },
+    {
+      "id": "legendary.okidogi.paw-unheld",
+      "owner": "legendary.okidogi",
+      "initial": false,
+      "group": "okidogi-paw"
+    },
+    {
+      "id": "legendary.okidogi.trail-followed",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.heroes-yard-open",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.barrow-open",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.inner-barrow-open",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.chain-marks-seen",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.true-record-set",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "legendary.okidogi.small-dogs-return",
+      "owner": "legendary.okidogi",
+      "initial": false
+    },
+    {
+      "id": "world.munkidori.heir-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.munkidori.fortune-tellers-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.munkidori.predictions-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.munkidori.well-rattle-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.forecast-success-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-forecast-success"
+    },
+    {
+      "id": "legendary.munkidori.forecast-success-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-forecast-success"
+    },
+    {
+      "id": "legendary.munkidori.forecast-safety-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-forecast-safety"
+    },
+    {
+      "id": "legendary.munkidori.forecast-safety-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-forecast-safety"
+    },
+    {
+      "id": "legendary.munkidori.forecast-rival-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-forecast-rival"
+    },
+    {
+      "id": "legendary.munkidori.forecast-rival-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-forecast-rival"
+    },
+    {
+      "id": "legendary.munkidori.mouth-1-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-mouth-1"
+    },
+    {
+      "id": "legendary.munkidori.mouth-1-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-mouth-1"
+    },
+    {
+      "id": "legendary.munkidori.mouth-2-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-mouth-2"
+    },
+    {
+      "id": "legendary.munkidori.mouth-2-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-mouth-2"
+    },
+    {
+      "id": "legendary.munkidori.mouth-3-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-mouth-3"
+    },
+    {
+      "id": "legendary.munkidori.mouth-3-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-mouth-3"
+    },
+    {
+      "id": "legendary.munkidori.answer-success-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-answer-success"
+    },
+    {
+      "id": "legendary.munkidori.answer-success-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-answer-success"
+    },
+    {
+      "id": "legendary.munkidori.answer-safety-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-answer-safety"
+    },
+    {
+      "id": "legendary.munkidori.answer-safety-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-answer-safety"
+    },
+    {
+      "id": "legendary.munkidori.answer-rival-held",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-answer-rival"
+    },
+    {
+      "id": "legendary.munkidori.answer-rival-unheld",
+      "owner": "legendary.munkidori",
+      "initial": false,
+      "group": "munkidori-answer-rival"
+    },
+    {
+      "id": "legendary.munkidori.charm-broken",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.stair-open",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.inner-chamber-open",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.chain-marks-seen",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.inner-shrine-open",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.predictions-stop",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "legendary.munkidori.well-cleared",
+      "owner": "legendary.munkidori",
+      "initial": false
+    },
+    {
+      "id": "world.fezandipiti.heir-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.fezandipiti.contestant-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.fezandipiti.tidepools-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.fezandipiti.song-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.fezandipiti.trinket-1-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-trinket-1"
+    },
+    {
+      "id": "legendary.fezandipiti.trinket-1-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-trinket-1"
+    },
+    {
+      "id": "legendary.fezandipiti.trinket-2-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-trinket-2"
+    },
+    {
+      "id": "legendary.fezandipiti.trinket-2-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-trinket-2"
+    },
+    {
+      "id": "legendary.fezandipiti.trinket-3-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-trinket-3"
+    },
+    {
+      "id": "legendary.fezandipiti.trinket-3-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-trinket-3"
+    },
+    {
+      "id": "legendary.fezandipiti.echo-1-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-echo-1"
+    },
+    {
+      "id": "legendary.fezandipiti.echo-1-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-echo-1"
+    },
+    {
+      "id": "legendary.fezandipiti.echo-2-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-echo-2"
+    },
+    {
+      "id": "legendary.fezandipiti.echo-2-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-echo-2"
+    },
+    {
+      "id": "legendary.fezandipiti.echo-3-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-echo-3"
+    },
+    {
+      "id": "legendary.fezandipiti.echo-3-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-echo-3"
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-1-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-mirror-1"
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-1-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-mirror-1"
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-2-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-mirror-2"
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-2-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-mirror-2"
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-3-held",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-mirror-3"
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-3-unheld",
+      "owner": "legendary.fezandipiti",
+      "initial": false,
+      "group": "fezandipiti-mirror-3"
+    },
+    {
+      "id": "legendary.fezandipiti.trinkets-returned",
+      "owner": "legendary.fezandipiti",
+      "initial": false
+    },
+    {
+      "id": "legendary.fezandipiti.mirror-path-open",
+      "owner": "legendary.fezandipiti",
+      "initial": false
+    },
+    {
+      "id": "legendary.fezandipiti.mask-niche-revealed",
+      "owner": "legendary.fezandipiti",
+      "initial": false
+    },
+    {
+      "id": "legendary.fezandipiti.inner-grotto-open",
+      "owner": "legendary.fezandipiti",
+      "initial": false
+    },
+    {
+      "id": "legendary.fezandipiti.charm-broken",
+      "owner": "legendary.fezandipiti",
+      "initial": false
+    },
+    {
+      "id": "legendary.fezandipiti.song-quieted",
+      "owner": "legendary.fezandipiti",
+      "initial": false
+    },
+    {
+      "id": "world.ogerpon.heir-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ogerpon.ballad-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ogerpon.mask-stand-seen",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ogerpon.niche-cemetery-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ogerpon.niche-drowned-tier-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ogerpon.niche-sea-caves-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.ogerpon.key-wellspring-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-key-wellspring"
+    },
+    {
+      "id": "legendary.ogerpon.key-wellspring-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-key-wellspring"
+    },
+    {
+      "id": "legendary.ogerpon.key-hearthflame-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-key-hearthflame"
+    },
+    {
+      "id": "legendary.ogerpon.key-hearthflame-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-key-hearthflame"
+    },
+    {
+      "id": "legendary.ogerpon.key-cornerstone-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-key-cornerstone"
+    },
+    {
+      "id": "legendary.ogerpon.key-cornerstone-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-key-cornerstone"
+    },
+    {
+      "id": "legendary.ogerpon.mask-wellspring-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-mask-wellspring"
+    },
+    {
+      "id": "legendary.ogerpon.mask-wellspring-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-mask-wellspring"
+    },
+    {
+      "id": "legendary.ogerpon.mask-hearthflame-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-mask-hearthflame"
+    },
+    {
+      "id": "legendary.ogerpon.mask-hearthflame-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-mask-hearthflame"
+    },
+    {
+      "id": "legendary.ogerpon.mask-cornerstone-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-mask-cornerstone"
+    },
+    {
+      "id": "legendary.ogerpon.mask-cornerstone-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-mask-cornerstone"
+    },
+    {
+      "id": "legendary.ogerpon.stand-wellspring-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-wellspring"
+    },
+    {
+      "id": "legendary.ogerpon.stand-wellspring-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-wellspring"
+    },
+    {
+      "id": "legendary.ogerpon.stand-hearthflame-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-hearthflame"
+    },
+    {
+      "id": "legendary.ogerpon.stand-hearthflame-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-hearthflame"
+    },
+    {
+      "id": "legendary.ogerpon.stand-cornerstone-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-cornerstone"
+    },
+    {
+      "id": "legendary.ogerpon.stand-cornerstone-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-cornerstone"
+    },
+    {
+      "id": "legendary.ogerpon.stand-teal-held",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-teal"
+    },
+    {
+      "id": "legendary.ogerpon.stand-teal-unheld",
+      "owner": "legendary.ogerpon",
+      "initial": false,
+      "group": "ogerpon-stand-teal"
+    },
+    {
+      "id": "legendary.ogerpon.shrines-marked",
+      "owner": "legendary.ogerpon",
+      "initial": false
+    },
+    {
+      "id": "legendary.ogerpon.den-door-open",
+      "owner": "legendary.ogerpon",
+      "initial": false
+    },
+    {
+      "id": "legendary.ogerpon.mask-light-lit",
+      "owner": "legendary.ogerpon",
+      "initial": false
+    },
+    {
+      "id": "legendary.ogerpon.roots-green",
+      "owner": "legendary.ogerpon",
+      "initial": false
+    },
+    {
+      "id": "legendary.ogerpon.true-history-rewritten",
+      "owner": "legendary.ogerpon",
+      "initial": false
     }
   ]
 }

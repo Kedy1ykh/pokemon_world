@@ -1,0 +1,21 @@
+{
+  "id": "munkidori-predictions",
+  "target": {
+    "kind": "object",
+    "objectId": "munkidori-predictions",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "scriptId": "munkidori-predictions-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.munkidori"
+    },
+    {
+      "setFlag": "world.munkidori.predictions-read"
+    }
+  ]
+}
