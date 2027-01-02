@@ -1,0 +1,19 @@
+{
+  "id": "pecharunt-bowl-second",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-bowl-second",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port-antique-shop"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.pecharunt",
+    "status": "active",
+    "beatId": "request-table"
+  },
+  "scriptId": "pecharunt-bowl-second-script",
+  "handlerId": "mythical.pecharunt.request-table"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "miraidon-junction-first",
+  "target": {
+    "kind": "object",
+    "objectId": "miraidon-junction-first",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "seam-rift-future-roost"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.miraidon",
+    "status": "active",
+    "beatId": "currents-ground"
+  },
+  "scriptId": "miraidon-junction-first-script",
+  "handlerId": "legendary.miraidon.currents-ground"
+}

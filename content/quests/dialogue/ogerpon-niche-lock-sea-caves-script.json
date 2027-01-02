@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-niche-lock-sea-caves-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.mask-hearthflame-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Hearthflame face fits the Sea Caves lock; the Hearthflame Mask lifts from its niche."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lock holds; the wrong face leaves the niche closed."
+        }
+      ]
+    }
+  ]
+}

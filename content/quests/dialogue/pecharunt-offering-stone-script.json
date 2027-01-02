@@ -1,0 +1,13 @@
+{
+  "id": "pecharunt-offering-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trail's old offering-stone stands bare beside the path; the mochi piled at the cairns belongs here."
+        }
+      ]
+    }
+  ]
+}

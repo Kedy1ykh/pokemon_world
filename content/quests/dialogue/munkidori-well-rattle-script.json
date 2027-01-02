@@ -1,0 +1,13 @@
+{
+  "id": "munkidori-well-rattle-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Fortune-Well rim is old and wet; a chain-rattle sounds in the water below."
+        }
+      ]
+    }
+  ]
+}

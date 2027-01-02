@@ -261,6 +261,7 @@ describe('The Vow-Post\'s Ribbons (Harborline Request)', () => {
         status: 'active',
         beatId: 'forgotten-verse',
       },
+      'legendary.okidogi': { status: 'active', beatId: 'hero-statue' },
     });
     expect(
       state.save?.quests['side.harborline-low-water-ledger'],
@@ -363,6 +364,7 @@ describe('The Vow-Post\'s Ribbons (Harborline Request)', () => {
         status: 'active',
         beatId: 'forgotten-verse',
       },
+      'legendary.okidogi': { status: 'active', beatId: 'hero-statue' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([

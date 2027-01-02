@@ -1,0 +1,30 @@
+{
+  "id": "fezandipiti-tidepool-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.fezandipiti.trinket-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.fezandipiti"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second trinket lifts on the mirror-flash."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trinket slips back into the tide-pool. The charm still holds; wait for the tide-turn."
+        }
+      ]
+    }
+  ]
+}

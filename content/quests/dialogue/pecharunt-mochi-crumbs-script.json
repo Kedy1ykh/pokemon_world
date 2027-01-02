@@ -1,0 +1,13 @@
+{
+  "id": "pecharunt-mochi-crumbs-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Mochi crumbs trail from the display stand to the door, then out along the withered orchard path."
+        }
+      ]
+    }
+  ]
+}

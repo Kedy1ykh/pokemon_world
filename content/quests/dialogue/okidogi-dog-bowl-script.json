@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-dog-bowl-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.dog-fed"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You leave the festival's mochi in the dog's bowl. The small dog eats, wags, and leads you to the half-hidden tunnel."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dog's bowl is empty; the echo will not pass until the festival's mochi is offered."
+        }
+      ]
+    }
+  ]
+}

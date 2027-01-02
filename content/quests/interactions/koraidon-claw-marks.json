@@ -1,0 +1,21 @@
+{
+  "id": "koraidon-claw-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "koraidon-claw-marks",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "scriptId": "koraidon-claw-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.koraidon"
+    },
+    {
+      "setFlag": "world.koraidon.claw-marks-read"
+    }
+  ]
+}

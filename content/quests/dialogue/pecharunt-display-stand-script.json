@@ -1,0 +1,13 @@
+{
+  "id": "pecharunt-display-stand-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The empty display stand holds a pale ring where the Never-Rotting Peach once sat."
+        }
+      ]
+    }
+  ]
+}

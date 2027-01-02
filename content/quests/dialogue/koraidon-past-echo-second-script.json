@@ -1,0 +1,30 @@
+{
+  "id": "koraidon-past-echo-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.koraidon.past-echo-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.koraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second era-mark to the hunt; one loop of the past settles."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second era-mark re-folds; the past side loops the same dawn again."
+        }
+      ]
+    }
+  ]
+}

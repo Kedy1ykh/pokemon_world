@@ -1,0 +1,21 @@
+{
+  "id": "pecharunt-mochi-crumbs",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-mochi-crumbs",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port-antique-shop"
+    }
+  },
+  "event": "interact",
+  "scriptId": "pecharunt-mochi-crumbs-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.pecharunt"
+    },
+    {
+      "setFlag": "world.pecharunt.mochi-crumbs-read"
+    }
+  ]
+}

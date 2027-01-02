@@ -31,8 +31,10 @@ import { GEN4A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4a-handlers';
 import { GEN4D_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4d-handlers';
 import { GEN7A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7a-handlers';
 import { GEN7B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7b-handlers';
+import { GEN9C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen9c-handlers';
 import { GEN4C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4c-handlers';
 import { GEN7D_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7d-handlers';
+import { GEN9B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen9b-handlers';
 
 /**
  * Code-owned quest handler seam (#42/#48/#82). A handler is ID-addressed,
@@ -96,6 +98,8 @@ export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementatio
     ...GEN7B_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN4C_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN6A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN9B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN9C_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

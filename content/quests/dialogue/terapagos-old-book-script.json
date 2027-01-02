@@ -1,0 +1,13 @@
+{
+  "id": "terapagos-old-book-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The expedition's disputed book names three notes and three ages: the deep past, the first fracture, and the last sleep."
+        }
+      ]
+    }
+  ]
+}

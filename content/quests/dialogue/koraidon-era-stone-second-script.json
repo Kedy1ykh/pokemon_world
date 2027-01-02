@@ -1,0 +1,30 @@
+{
+  "id": "koraidon-era-stone-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.koraidon.era-stone-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.koraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second era-stone to the present; one loop of the standoff breaks."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second era-stone slips back; the standoff re-folds at that stone."
+        }
+      ]
+    }
+  ]
+}

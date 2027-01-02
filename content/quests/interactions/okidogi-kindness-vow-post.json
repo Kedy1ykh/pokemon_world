@@ -1,0 +1,21 @@
+{
+  "id": "okidogi-kindness-vow-post",
+  "target": {
+    "kind": "object",
+    "objectId": "okidogi-kindness-vow-post",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "scriptId": "okidogi-kindness-vow-post-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.okidogi"
+    },
+    {
+      "setFlag": "world.okidogi.kind-vow-read"
+    }
+  ]
+}

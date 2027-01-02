@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-niche-lock-cemetery-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.mask-cornerstone-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Cornerstone face fits the Old Cemetery lock; the Cornerstone Mask lifts from its niche, and the Dreaded Den's door opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lock holds; the wrong face leaves the niche closed."
+        }
+      ]
+    }
+  ]
+}

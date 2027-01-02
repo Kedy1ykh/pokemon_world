@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-vow-fire-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.vow-fire-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vow-strip is no gift: a place by the fire is a threat dressed as kindness. The false vow is found, and the post's sign points to the Old Cemetery's heroes' yard."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vow-post's strips blur together. The vows must be read from the first; the post re-reads itself."
+        }
+      ]
+    }
+  ]
+}

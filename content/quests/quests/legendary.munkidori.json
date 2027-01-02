@@ -1,0 +1,240 @@
+{
+  "id": "legendary.munkidori",
+  "kind": "legendary-mythical",
+  "speciesId": "munkidori",
+  "title": "The Whispering Well",
+  "journal": {
+    "lead": "Harborline's three fortune-tellers have started telling the same future, each for a different fee. The Maskwright's heir says the 'wise hero' Munkidori never had wisdom of his own — only a mochi-given chain. The predictions all trace back to the old Fortune-Well under the Drowned Tier."
+  },
+  "leads": [
+    {
+      "id": "munkidori-heir-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "corwin-talk"
+      }
+    },
+    {
+      "id": "munkidori-fortune-tellers-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "harborline-fortune-tellers-talk"
+      }
+    },
+    {
+      "id": "munkidori-identical-predictions",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "munkidori-predictions"
+      }
+    },
+    {
+      "id": "munkidori-well-rattle",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "munkidori-well-rattle"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "same-future",
+      "role": "lead",
+      "title": "The Same Future",
+      "goal": "Learn why Harborline's fortune-tellers agree.",
+      "objectives": [
+        {
+          "id": "hear-witnesses",
+          "text": "Hear the Maskwright's heir and Harborline's fortune-tellers",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.munkidori.heir-heard",
+                "world.munkidori.fortune-tellers-heard"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.munkidori.heir-heard",
+              "world.munkidori.fortune-tellers-heard"
+            ],
+            "target": 2
+          }
+        },
+        {
+          "id": "read-predictions",
+          "text": "Read the identical predictions and examine the Fortune-Well's chain-rattle",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.munkidori.predictions-read",
+                "world.munkidori.well-rattle-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.munkidori.predictions-read",
+              "world.munkidori.well-rattle-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-predictions",
+      "role": "trial",
+      "title": "The Three Predictions",
+      "goal": "Match the three predictions to the wishes they sell at the Fortune-Well.",
+      "objectives": [
+        {
+          "id": "match-predictions",
+          "text": "Match each prediction to the wish it sells: success, safety, a rival's fall",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.munkidori.forecast-success-held",
+                "legendary.munkidori.forecast-safety-held",
+                "legendary.munkidori.forecast-rival-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.munkidori.forecast-success-held",
+              "legendary.munkidori.forecast-safety-held",
+              "legendary.munkidori.forecast-rival-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.munkidori.charm-broken"
+        },
+        {
+          "setFlag": "legendary.munkidori.stair-open"
+        }
+      ]
+    },
+    {
+      "id": "whisper-gallery",
+      "role": "trial",
+      "title": "The Whisper-Gallery",
+      "goal": "Descend the well and find the mouth that carries the chain's rattle.",
+      "objectives": [
+        {
+          "id": "find-mouth",
+          "text": "Listen at each whisper-mouth and find the one with the chain's rattle",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.munkidori.mouth-1-held",
+                "legendary.munkidori.mouth-2-held",
+                "legendary.munkidori.mouth-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.munkidori.mouth-1-held",
+              "legendary.munkidori.mouth-2-held",
+              "legendary.munkidori.mouth-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.munkidori.inner-chamber-open"
+        }
+      ]
+    },
+    {
+      "id": "whispering-well",
+      "role": "trial",
+      "title": "The Whispering Well",
+      "goal": "Answer each flattering whisper with the town truth it hides.",
+      "signatureId": "legendary.munkidori.whispering-well",
+      "objectives": [
+        {
+          "id": "answer-whispers",
+          "text": "Answer each whisper with the town truth it hides",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.munkidori.answer-success-held",
+                "legendary.munkidori.answer-safety-held",
+                "legendary.munkidori.answer-rival-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.munkidori.answer-success-held",
+              "legendary.munkidori.answer-safety-held",
+              "legendary.munkidori.answer-rival-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.munkidori.chain-marks-seen"
+        },
+        {
+          "setFlag": "legendary.munkidori.inner-shrine-open"
+        }
+      ]
+    },
+    {
+      "id": "fortune-well",
+      "role": "confrontation",
+      "title": "The Fortune-Well",
+      "goal": "Enter the opened inner well and capture Munkidori.",
+      "objectives": [
+        {
+          "id": "capture-munkidori",
+          "text": "Capture Munkidori",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "munkidori",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "munkidori"
+          }
+        },
+        {
+          "setFlag": "legendary.munkidori.predictions-stop"
+        },
+        {
+          "setFlag": "legendary.munkidori.well-cleared"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "munkidori",
+    "site": {
+      "lairId": "drowned-tier-lair"
+    },
+    "level": 18,
+    "acquisition": "capture"
+  }
+}

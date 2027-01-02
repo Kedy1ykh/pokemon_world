@@ -7386,6 +7386,77 @@
      "x": 416,
      "y": 400,
      "id": 87
+    },
+    {
+     "height": 16,
+     "name": "root-caves-dreaded-den-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "glimmerwood"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "root-caves-dreaded-den"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "dreaded-den-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Dreaded Den"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.ogerpon.den-door-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 592,
+     "y": 112,
+     "id": 88
+    },
+    {
+     "height": 16,
+     "name": "root-caves-dreaded-den-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "root-caves-dreaded-den-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 592,
+     "y": 96,
+     "id": 89
     }
    ],
    "opacity": 1,
@@ -7396,7 +7467,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 88,
+ "nextobjectid": 90,
  "orientation": "orthogonal",
  "properties": [
   {

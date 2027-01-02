@@ -1,0 +1,30 @@
+{
+  "id": "koraidon-past-echo-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.koraidon.past-echo-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.koraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third era-mark to the storm; one loop of the past settles."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third era-mark re-folds; the past side loops the same dawn again."
+        }
+      ]
+    }
+  ]
+}

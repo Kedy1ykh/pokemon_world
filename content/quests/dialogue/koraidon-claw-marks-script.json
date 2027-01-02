@@ -1,0 +1,13 @@
+{
+  "id": "koraidon-claw-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three long claw-marks score the Rift's past-side stone. Read in order, they show a roost, a hunt, and a storm."
+        }
+      ]
+    }
+  ]
+}

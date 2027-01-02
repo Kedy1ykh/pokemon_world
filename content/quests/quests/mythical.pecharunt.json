@@ -1,0 +1,208 @@
+{
+  "id": "mythical.pecharunt",
+  "kind": "legendary-mythical",
+  "speciesId": "pecharunt",
+  "title": "The Never-Rotting Peach",
+  "journal": {
+    "lead": "The antique-shop keeper says the shop's 'Never-Rotting Peach' has gone missing, and her regulars have started demanding favors like the old couple in the shop's stories. A trail of mochi crumbs leads out along the withered orchard path toward the Haunted Grove."
+  },
+  "leads": [
+    {
+      "id": "antique-shop-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "pecharunt-antique-shop-keeper-talk"
+      }
+    },
+    {
+      "id": "mochi-crumbs-and-withered-path",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "pecharunt-mochi-crumbs"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "never-rotting-peach",
+      "role": "lead",
+      "title": "The Never-Rotting Peach",
+      "goal": "Learn why the shop's peach has gone and why the shop's regulars keep demanding favors.",
+      "objectives": [
+        {
+          "id": "hear-antique-shop-keeper",
+          "text": "Hear the antique-shop keeper",
+          "doneWhen": {
+            "flag": "world.pecharunt.antique-shop-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-shop-and-the-path",
+          "text": "Examine the empty display stand, the mochi crumbs, the withered orchard path, and the old couple's request-table",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.pecharunt.display-stand-read",
+                "world.pecharunt.mochi-crumbs-read",
+                "world.pecharunt.orchard-path-read",
+                "world.pecharunt.request-table-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.pecharunt.display-stand-read",
+              "world.pecharunt.mochi-crumbs-read",
+              "world.pecharunt.orchard-path-read",
+              "world.pecharunt.request-table-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-table",
+      "role": "trial",
+      "title": "The Request Table",
+      "goal": "Quiet the mochi's pull on the shop's townsfolk at the request-table's three bowls.",
+      "objectives": [
+        {
+          "id": "set-the-three-bowls",
+          "text": "Set the request-table's first, second, and third bowls in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.pecharunt.bowl-first-held",
+                "mythical.pecharunt.bowl-second-held",
+                "mythical.pecharunt.bowl-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.pecharunt.bowl-first-held",
+              "mythical.pecharunt.bowl-second-held",
+              "mythical.pecharunt.bowl-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.pecharunt.grove-path-learned"
+        }
+      ]
+    },
+    {
+      "id": "mochi-trail",
+      "role": "trial",
+      "title": "The Mochi Trail",
+      "goal": "Follow the peach's trail through the Glimmerwood and clear the three mochi-cairns.",
+      "objectives": [
+        {
+          "id": "clear-the-three-cairns",
+          "text": "Return the mochi to the trail's old offering-stone and clear the three cairns in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.pecharunt.cairn-first-held",
+                "mythical.pecharunt.cairn-second-held",
+                "mythical.pecharunt.cairn-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.pecharunt.cairn-first-held",
+              "mythical.pecharunt.cairn-second-held",
+              "mythical.pecharunt.cairn-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.pecharunt.grove-open"
+        }
+      ]
+    },
+    {
+      "id": "rolling-peach",
+      "role": "trial",
+      "signatureId": "mythical.pecharunt.rolling-peach",
+      "title": "The Rolling Peach",
+      "goal": "Guide Pecharunt's shell down the grove's slope through the three orchard gates into the old peach-pit.",
+      "objectives": [
+        {
+          "id": "pass-the-three-gates",
+          "text": "Open the three orchard gates in turn and keep the shell rolling into the peach-pit",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.pecharunt.gate-first-held",
+                "mythical.pecharunt.gate-second-held",
+                "mythical.pecharunt.gate-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.pecharunt.gate-first-held",
+              "mythical.pecharunt.gate-second-held",
+              "mythical.pecharunt.gate-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.pecharunt.shell-in-pit"
+        }
+      ]
+    },
+    {
+      "id": "never-rotting-grove",
+      "role": "confrontation",
+      "title": "The Never-Rotting Grove",
+      "goal": "Meet and capture Pecharunt in the Never-Rotting Grove.",
+      "objectives": [
+        {
+          "id": "capture-pecharunt",
+          "text": "Capture Pecharunt",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "pecharunt",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "pecharunt"
+          }
+        },
+        {
+          "setFlag": "mythical.pecharunt.grove-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "pecharunt",
+    "site": {
+      "lairId": "haunted-grove-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

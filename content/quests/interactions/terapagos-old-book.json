@@ -1,0 +1,18 @@
+{
+  "id": "terapagos-old-book",
+  "target": {
+    "kind": "object",
+    "objectId": "terapagos-old-book",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "scriptId": "terapagos-old-book-script",
+  "effects": [
+    {
+      "setFlag": "world.terapagos.old-book-read"
+    }
+  ]
+}

@@ -21,6 +21,24 @@
     },
     {
       "setFlag": "world.zygarde.cell-watcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.koraidon"
+    },
+    {
+      "setFlag": "world.koraidon.researcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.miraidon"
+    },
+    {
+      "setFlag": "world.miraidon.researcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.terapagos"
+    },
+    {
+      "setFlag": "world.terapagos.researcher-heard"
     }
   ]
 }

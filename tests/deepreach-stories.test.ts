@@ -359,6 +359,9 @@ describe('The Tremor Log (Deepreach Request)', () => {
         status: 'active',
         beatId: 'quiet-cells',
       },
+      'legendary.koraidon': { status: 'active', beatId: 'rifts-roost' },
+      'legendary.miraidon': { status: 'active', beatId: 'iron-serpent' },
+      'legendary.terapagos': { status: 'active', beatId: 'crystal-choir' },
     });
     expect(state.save?.flags).not.toContain(
       'world.deepreach.tremor-log-filed',
