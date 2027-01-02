@@ -8786,6 +8786,239 @@
           "width": 16,
           "x": 528,
           "y": 144
+        },
+        {
+          "height": 16,
+          "name": "articuno-keystone-ring",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty keystone ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "articuno-keystone-ring-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 432,
+          "id": 109
+        },
+        {
+          "height": 16,
+          "name": "articuno-keystone-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frost-keystone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "articuno-keystone-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.articuno.keystone-first-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 416,
+          "id": 110
+        },
+        {
+          "height": 16,
+          "name": "articuno-two-roosts",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The two roosts"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "articuno-two-roosts"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "legendary.articuno.long-winter-nave-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 128,
+          "id": 111
+        },
+        {
+          "height": 16,
+          "name": "aurora-spire-long-winter-nave-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "aurora-spire-long-winter-nave"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "long-winter-nave-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Long-Winter Nave"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.articuno.long-winter-nave-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 112,
+          "id": 112
+        },
+        {
+          "height": 16,
+          "name": "aurora-spire-long-winter-nave-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "aurora-spire-long-winter-nave-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 112,
+          "id": 113
+        },
+        {
+          "height": 16,
+          "name": "aurora-spire-roost-open",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The roost wind"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.articuno.roost-reopened"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 96,
+          "id": 114
         }
       ],
       "opacity": 1,
@@ -8796,7 +9029,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 109,
+  "nextobjectid": 115,
   "orientation": "orthogonal",
   "properties": [
     {

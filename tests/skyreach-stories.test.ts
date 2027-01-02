@@ -1307,9 +1307,11 @@ describe('Skyreach story boundaries', () => {
         .filter((quest) => quest.kind === 'legendary-mythical')
         .map((quest) => quest.id),
     ).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.raikou',
       'legendary.reshiram',
       'legendary.suicune',
@@ -1317,6 +1319,7 @@ describe('Skyreach story boundaries', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.virizion',
+      'legendary.zapdos',
       'legendary.zekrom',
       'mythical.diancie',
       'mythical.mew',

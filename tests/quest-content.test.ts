@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 45,
-        cast: 81,
-        flags: 695,
-        dialogue: 427,
+        quests: 48,
+        cast: 84,
+        flags: 738,
+        dialogue: 442,
         discoveries: 22,
-        interactions: 557,
+        interactions: 580,
       },
     });
   });
@@ -1042,6 +1042,9 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.league',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.articuno.whiteout-passage',
+      'legendary.zapdos.struck-spire',
+      'legendary.moltres.borrowed-ember',
       'legendary.mewtwo.creators-echo',
       'legendary.mewtwo.quiet-descent',
       'mythical.mew.mirage-census',
@@ -1099,24 +1102,42 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11, 14)).toMatchObject([
-      {
-        id: 'legendary.mewtwo.creators-echo',
-        scope: 'legendary.mewtwo',
-        milestone: 'M3',
-      },
-      {
-        id: 'legendary.mewtwo.quiet-descent',
-        scope: 'legendary.mewtwo',
-        milestone: 'M3',
-      },
-      {
-        id: 'mythical.mew.mirage-census',
-        scope: 'mythical.mew',
-        milestone: 'M3',
-      },
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11).map((declaration) => [
+        declaration.id,
+        declaration.scope,
+        declaration.milestone,
+      ]),
+    ).toEqual([
+      ['legendary.articuno.whiteout-passage', 'legendary.articuno', 'M3'],
+      ['legendary.zapdos.struck-spire', 'legendary.zapdos', 'M3'],
+      ['legendary.moltres.borrowed-ember', 'legendary.moltres', 'M3'],
+      ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
+      ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
+      ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
+      ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
+      ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
+      ['legendary.terrakion.shielded-small', 'legendary.terrakion', 'M3'],
+      ['legendary.terrakion.escape-gate', 'legendary.terrakion', 'M3'],
+      ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.tornadus.turning-gale', 'legendary.tornadus', 'M3'],
+      ['legendary.tornadus.reveal-glass', 'legendary.tornadus', 'M3'],
+      ['legendary.thundurus.enriching-bolt', 'legendary.thundurus', 'M3'],
+      ['legendary.thundurus.reveal-glass', 'legendary.thundurus', 'M3'],
+      ['legendary.reshiram.three-testimonies', 'legendary.reshiram', 'M3'],
+      ['legendary.reshiram.ringing-testimony', 'legendary.reshiram', 'M3'],
+      ['legendary.zekrom.three-substations', 'legendary.zekrom', 'M3'],
+      ['legendary.zekrom.unlit-district', 'legendary.zekrom', 'M3'],
+      ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
+      ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
+      ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
+      ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
+      ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(14, 22)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 25)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'mythical.victini',
@@ -1125,7 +1146,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22, 30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25, 33)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.tornadus',
@@ -1134,7 +1155,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.zekrom',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(33)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',

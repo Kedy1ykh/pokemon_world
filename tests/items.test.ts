@@ -742,9 +742,11 @@ describe('production items bundle and loader', () => {
       'wayfarer-split-dragon-truth',
     ]);
     expect(Object.keys(family('quests'))).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.raikou',
       'legendary.reshiram',
       'legendary.suicune',
@@ -752,6 +754,7 @@ describe('production items bundle and loader', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.virizion',
+      'legendary.zapdos',
       'legendary.zekrom',
       'mythical.diancie',
       'mythical.mew',

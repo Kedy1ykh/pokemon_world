@@ -1,0 +1,19 @@
+{
+  "id": "zapdos-coil-leeward",
+  "target": {
+    "kind": "object",
+    "objectId": "zapdos-coil-leeward",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "cloudspire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zapdos",
+    "status": "active",
+    "beatId": "struck-spire"
+  },
+  "handlerId": "legendary.zapdos.struck-spire",
+  "scriptId": "zapdos-struck-spire-script"
+}

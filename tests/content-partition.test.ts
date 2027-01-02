@@ -171,9 +171,11 @@ describe('accepted boot and lazy partition', () => {
       'wayfarer-split-dragon-truth',
     ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.raikou',
       'legendary.reshiram',
       'legendary.suicune',
@@ -181,6 +183,7 @@ describe('accepted boot and lazy partition', () => {
       'legendary.thundurus',
       'legendary.tornadus',
       'legendary.virizion',
+      'legendary.zapdos',
       'legendary.zekrom',
       'mythical.diancie',
       'mythical.mew',
