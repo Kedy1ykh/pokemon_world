@@ -1,0 +1,13 @@
+{
+  "id": "zamazenta-empty-pedestal-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shield-wolf's pedestal stands empty. Its stone is cold with star-frost."
+        }
+      ]
+    }
+  ]
+}

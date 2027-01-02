@@ -1,0 +1,13 @@
+{
+  "id": "eternatus-star-record-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Wayfarers' star-record tells how the first wards sealed the star-core: three stones in the sealing order, rain turned upward."
+        }
+      ]
+    }
+  ]
+}

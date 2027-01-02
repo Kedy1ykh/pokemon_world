@@ -1,0 +1,19 @@
+{
+  "id": "zacian-illusion-mark-first",
+  "target": {
+    "kind": "object",
+    "objectId": "zacian-illusion-mark-first",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zacian",
+    "status": "active",
+    "beatId": "three-illusion-marks"
+  },
+  "handlerId": "legendary.zacian.three-illusion-marks",
+  "scriptId": "zacian-illusion-mark-first-script"
+}

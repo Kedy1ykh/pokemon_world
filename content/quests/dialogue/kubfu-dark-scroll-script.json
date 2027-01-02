@@ -1,0 +1,13 @@
+{
+  "id": "kubfu-dark-scroll-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The dark scroll reads: Single Strike. The cub's breath turns to a hammer."
+        }
+      ]
+    }
+  ]
+}

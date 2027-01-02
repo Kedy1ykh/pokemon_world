@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-ring-well-seal-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.ring-well-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first ring-well closes under its well-seal, and one vent of the star-rain thins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong well-seal reopens the first ring-well."
+        }
+      ]
+    }
+  ]
+}

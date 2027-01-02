@@ -1,0 +1,13 @@
+{
+  "id": "eternatus-star-well-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The central star-well glows from below. The star-rain falls upward out of it."
+        }
+      ]
+    }
+  ]
+}

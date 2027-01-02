@@ -1,0 +1,30 @@
+{
+  "id": "zacian-illusion-mark-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zacian.illusion-mark-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zacian"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second mist-veil parts under the second illusion-mark. The second weald-token is yours."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second veil rejects the token order and closes again."
+        }
+      ]
+    }
+  ]
+}

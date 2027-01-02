@@ -1,0 +1,30 @@
+{
+  "id": "zacian-illusion-court-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zacian.illusion-court-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zacian"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the harder road. The third illusion-court fades and the mist breaks."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The easy road holds. The third illusion-court resets."
+        }
+      ]
+    }
+  ]
+}

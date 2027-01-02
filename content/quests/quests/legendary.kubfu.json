@@ -1,0 +1,213 @@
+{
+  "id": "legendary.kubfu",
+  "kind": "legendary-mythical",
+  "speciesId": "kubfu",
+  "title": "The Dojo's Trial Bell",
+  "handlerId": "legendary.kubfu.deliver-scroll",
+  "journal": {
+    "lead": "The Dojo-master says the old trial bell at the Pass has rung for the first time in years, and a wild Kubfu has been seen at the First Marker. Two scroll-niches in the Two Fists' towers stand empty, and the breath-board still shows the three breaths."
+  },
+  "leads": [
+    {
+      "id": "dojo-master-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "kestrel-talk"
+      }
+    },
+    {
+      "id": "breath-board",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "kubfu-breath-board"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dojos-trial-bell",
+      "role": "lead",
+      "title": "The Dojo's Trial Bell",
+      "goal": "Learn why the old Dojo at the Pass has rung its bell and opened its gates.",
+      "objectives": [
+        {
+          "id": "hear-dojo-master",
+          "text": "Hear the Spireward Pass's Dojo-master",
+          "doneWhen": {
+            "flag": "world.kubfu.dojo-master-heard"
+          }
+        },
+        {
+          "id": "read-the-dojo-signs",
+          "text": "Examine the three-breath board, the cold trial-bell, and the two empty scroll-niches in the Two Fists' towers",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.kubfu.breath-board-read",
+                "world.kubfu.trial-bell-read",
+                "world.kubfu.dark-niche-read",
+                "world.kubfu.water-niche-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.kubfu.breath-board-read",
+              "world.kubfu.trial-bell-read",
+              "world.kubfu.dark-niche-read",
+              "world.kubfu.water-niche-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-breaths",
+      "role": "trial",
+      "title": "The Three Breaths",
+      "goal": "Learn the Dojo's breathing art and pass its trial.",
+      "objectives": [
+        {
+          "id": "match-the-three-breaths",
+          "text": "Match the Dojo-master's breathing rhythm at the earth, water, and air breath-stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kubfu.breath-earth-held",
+                "legendary.kubfu.breath-water-held",
+                "legendary.kubfu.breath-air-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kubfu.breath-earth-held",
+              "legendary.kubfu.breath-water-held",
+              "legendary.kubfu.breath-air-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.kubfu.three-breaths",
+      "effects": [
+        {
+          "setFlag": "legendary.kubfu.three-breaths"
+        },
+        {
+          "setFlag": "legendary.kubfu.trial-bell-rung"
+        },
+        {
+          "setFlag": "legendary.kubfu.two-fists-open"
+        }
+      ]
+    },
+    {
+      "id": "two-fists",
+      "role": "trial",
+      "title": "The Two Fists",
+      "goal": "Choose one of the school's two Scrolls and lock the style.",
+      "objectives": [
+        {
+          "id": "choose-the-scroll",
+          "text": "Read both Scrolls and choose the Scroll of Darkness or the Scroll of Waters",
+          "doneWhen": {
+            "any": [
+              {
+                "flag": "legendary.kubfu.scroll-darkness"
+              },
+              {
+                "flag": "legendary.kubfu.scroll-waters"
+              }
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.kubfu.cub-trail-open"
+        }
+      ]
+    },
+    {
+      "id": "cubs-trail",
+      "role": "trial",
+      "title": "The Cub's Trail",
+      "goal": "Follow the wild Kubfu's training trail to its lair.",
+      "objectives": [
+        {
+          "id": "follow-the-three-training-posts",
+          "text": "Read the cub's marks at the First Marker's three training posts and set the trail-stones in the cub's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kubfu.trail-breath-held",
+                "legendary.kubfu.trail-stance-held",
+                "legendary.kubfu.trail-strike-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kubfu.trail-breath-held",
+              "legendary.kubfu.trail-stance-held",
+              "legendary.kubfu.trail-strike-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.kubfu.trail-followed"
+        },
+        {
+          "setFlag": "legendary.kubfu.first-marker-stair-open"
+        },
+        {
+          "setFlag": "legendary.kubfu.trial-post-open"
+        }
+      ]
+    },
+    {
+      "id": "trial-post",
+      "role": "confrontation",
+      "title": "The Trial Post",
+      "goal": "Meet and capture Kubfu at the First Marker trial post.",
+      "objectives": [
+        {
+          "id": "capture-kubfu",
+          "text": "Capture Kubfu",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "kubfu",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "kubfu"
+          }
+        },
+        {
+          "setFlag": "legendary.kubfu.dojo-cubs-return"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "kubfu",
+    "site": {
+      "lairId": "first-marker-lair"
+    },
+    "level": 50,
+    "acquisition": "capture"
+  }
+}

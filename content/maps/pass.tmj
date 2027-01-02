@@ -11307,6 +11307,951 @@
      "x": 448,
      "y": 384,
      "id": 181
+    },
+    {
+     "height": 16,
+     "name": "pass-shield-gate-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "spireward"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "pass-caves-shield-gate"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "shield-gate-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Shield-Gate"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.zamazenta.gate-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 192,
+     "id": 182
+    },
+    {
+     "height": 16,
+     "name": "pass-shield-gate-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "pass-shield-gate-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 208,
+     "id": 183
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-empty-pedestal",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Empty shield-statue pedestal"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-empty-pedestal"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 144,
+     "id": 184
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-gate-mark",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Shield-mark on the gate"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "trail-marker"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-gate-mark"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 176,
+     "y": 144,
+     "id": 185
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-star-wind",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Star-fall wind"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-star-wind"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 144,
+     "id": 186
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-gate-lock-first",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First gate-post"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-gate-lock-first"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 144,
+     "id": 187
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-gate-lock-second",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second gate-post"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-gate-lock-second"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 240,
+     "y": 144,
+     "id": 188
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-gate-lock-third",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third gate-post"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "gate"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-gate-lock-third"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 144,
+     "id": 189
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-wave-first",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "First star-wind wave"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-wave-first"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 144,
+     "id": 190
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-wave-second",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Second star-wind wave"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-wave-second"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 288,
+     "y": 144,
+     "id": 191
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-wave-third",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Third star-wind wave"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-wave-third"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 304,
+     "y": 144,
+     "id": 192
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-gate-tablet",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Gate-tablet"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-gate-tablet"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 240,
+     "id": 193
+    },
+    {
+     "height": 16,
+     "name": "zamazenta-heir-tale",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The heirs' watch"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "zamazenta-heir-tale"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 240,
+     "id": 194
+    },
+    {
+     "height": 16,
+     "name": "kubfu-breath-board",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Three-breath board"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-breath-board"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 176,
+     "id": 195
+    },
+    {
+     "height": 16,
+     "name": "kubfu-trial-bell",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Cold trial-bell"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-trial-bell"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 176,
+     "id": 196
+    },
+    {
+     "height": 16,
+     "name": "kubfu-scroll-niche-darkness",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Darkness scroll-niche"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "shelf"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-scroll-niche-darkness"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 176,
+     "id": 197
+    },
+    {
+     "height": 16,
+     "name": "kubfu-scroll-niche-waters",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Waters scroll-niche"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "shelf"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-scroll-niche-waters"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 176,
+     "id": 198
+    },
+    {
+     "height": 16,
+     "name": "kubfu-dark-scroll",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Scroll of Darkness"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "shelf"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-dark-scroll"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 416,
+     "y": 176,
+     "id": 199
+    },
+    {
+     "height": 16,
+     "name": "kubfu-water-scroll",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Scroll of Waters"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "shelf"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-water-scroll"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 176,
+     "id": 200
+    },
+    {
+     "height": 16,
+     "name": "kubfu-two-fists-choice",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Two Fists"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "signpost"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-two-fists-choice"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 208,
+     "id": 201
+    },
+    {
+     "height": 16,
+     "name": "kubfu-niche-darkness-lit",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Darkness niche glows"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.kubfu.scroll-darkness"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 368,
+     "y": 144,
+     "id": 202
+    },
+    {
+     "height": 16,
+     "name": "kubfu-niche-waters-lit",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Waters niche glows"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.kubfu.scroll-waters"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 144,
+     "id": 203
+    },
+    {
+     "height": 16,
+     "name": "kubfu-breath-earth",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Earth breath-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-breath-earth"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 192,
+     "id": 204
+    },
+    {
+     "height": 16,
+     "name": "kubfu-breath-water",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Water breath-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-breath-water"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 192,
+     "id": 205
+    },
+    {
+     "height": 16,
+     "name": "kubfu-breath-air",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:spireward-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Air breath-stone"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "kubfu-breath-air"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 352,
+     "y": 192,
+     "id": 206
     }
    ],
    "opacity": 1,
@@ -11317,7 +12262,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 182,
+ "nextobjectid": 207,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -1,0 +1,30 @@
+{
+  "id": "zacian-illusion-mark-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zacian.illusion-mark-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zacian"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third mist-veil parts under the third illusion-mark. The test order is clear."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third veil rejects the token order and closes again."
+        }
+      ]
+    }
+  ]
+}

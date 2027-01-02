@@ -1,0 +1,13 @@
+{
+  "id": "zacian-weald-threat-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-wind and the night-mist coil at the weald's edge. The two heirs see the real threat and stand together."
+        }
+      ]
+    }
+  ]
+}

@@ -12179,6 +12179,642 @@
           "width": 16,
           "x": 336,
           "y": 352
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-star-rain-well-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "skyreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "meteor-field-star-rain-well"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "star-rain-well-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Star-Rain Well"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.eternatus.star-core-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 720,
+          "y": 96,
+          "id": 166
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-star-rain-well-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "meteor-field-star-rain-well-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 112,
+          "id": 167
+        },
+        {
+          "height": 16,
+          "name": "eternatus-star-well",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Glowing central star-well"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-star-well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 352,
+          "id": 168
+        },
+        {
+          "height": 16,
+          "name": "eternatus-ring-wells",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Three ring-wells"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-ring-wells"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 352,
+          "id": 169
+        },
+        {
+          "height": 16,
+          "name": "eternatus-star-marks",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-fall marks on the rim"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-star-marks"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 368,
+          "id": 170
+        },
+        {
+          "height": 16,
+          "name": "eternatus-crew-rigs",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Star-prospecting rigs"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-crew-rigs"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 368,
+          "id": 171
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-star-prospector",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Meteor Field star-prospector"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "meteor-field-star-prospector-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 368,
+          "id": 172
+        },
+        {
+          "height": 16,
+          "name": "eternatus-ring-well-seal-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First ring-well seal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-ring-well-seal-first"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 64,
+          "y": 368,
+          "id": 173
+        },
+        {
+          "height": 16,
+          "name": "eternatus-ring-well-seal-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second ring-well seal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-ring-well-seal-second"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 368,
+          "id": 174
+        },
+        {
+          "height": 16,
+          "name": "eternatus-ring-well-seal-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third ring-well seal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-ring-well-seal-third"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 368,
+          "id": 175
+        },
+        {
+          "height": 16,
+          "name": "eternatus-crater-stone-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First crater-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-crater-stone-first"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 384,
+          "id": 176
+        },
+        {
+          "height": 16,
+          "name": "eternatus-crater-stone-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second crater-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-crater-stone-second"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 384,
+          "id": 177
+        },
+        {
+          "height": 16,
+          "name": "eternatus-crater-stone-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third crater-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-crater-stone-third"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 384,
+          "id": 178
+        },
+        {
+          "height": 16,
+          "name": "eternatus-shaft-seal-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First shaft seal-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-shaft-seal-first"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 416,
+          "id": 179
+        },
+        {
+          "height": 16,
+          "name": "eternatus-shaft-seal-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second shaft seal-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-shaft-seal-second"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 416,
+          "id": 180
+        },
+        {
+          "height": 16,
+          "name": "eternatus-shaft-seal-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third shaft seal-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "eternatus-shaft-seal-third"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 416,
+          "id": 181
+        },
+        {
+          "height": 16,
+          "name": "meteor-field-rigs-idle",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The crew's rigs fall idle"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "barrel"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.eternatus.rigs-idle"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 352,
+          "id": 182
         }
       ],
       "opacity": 1,
@@ -12189,7 +12825,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 166,
+  "nextobjectid": 183,
   "orientation": "orthogonal",
   "properties": [
     {

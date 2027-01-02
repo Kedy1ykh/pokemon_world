@@ -9936,6 +9936,191 @@
           "width": 16,
           "x": 192,
           "y": 416
+        },
+        {
+          "height": 16,
+          "name": "south-foot-trial-post-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "spireward"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "first-marker-trial-post"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "trial-post-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Trial Post"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.kubfu.trial-post-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 224,
+          "id": 142
+        },
+        {
+          "height": 16,
+          "name": "south-foot-trial-post-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "south-foot-trial-post-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 240,
+          "id": 143
+        },
+        {
+          "height": 16,
+          "name": "kubfu-trail-breath",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First training post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kubfu-trail-breath"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 288,
+          "id": 144
+        },
+        {
+          "height": 16,
+          "name": "kubfu-trail-stance",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second training post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kubfu-trail-stance"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 288,
+          "id": 145
+        },
+        {
+          "height": 16,
+          "name": "kubfu-trail-strike",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third training post"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kubfu-trail-strike"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 288,
+          "id": 146
         }
       ],
       "opacity": 1,
@@ -9946,7 +10131,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 142,
+  "nextobjectid": 147,
   "orientation": "orthogonal",
   "properties": [
     {

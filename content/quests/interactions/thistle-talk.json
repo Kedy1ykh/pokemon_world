@@ -12,6 +12,12 @@
     },
     {
       "setFlag": "world.keldeo.falls-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.zacian"
+    },
+    {
+      "setFlag": "world.zacian.weald-warden-heard"
     }
   ]
 }

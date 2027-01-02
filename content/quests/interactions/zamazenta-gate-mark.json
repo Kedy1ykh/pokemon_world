@@ -1,0 +1,21 @@
+{
+  "id": "zamazenta-gate-mark",
+  "target": {
+    "kind": "object",
+    "objectId": "zamazenta-gate-mark",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zamazenta-gate-mark-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zamazenta"
+    },
+    {
+      "setFlag": "world.zamazenta.gate-mark-read"
+    }
+  ]
+}

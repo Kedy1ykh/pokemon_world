@@ -1,0 +1,19 @@
+{
+  "id": "kubfu-trail-breath",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-trail-breath",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kubfu",
+    "status": "active",
+    "beatId": "cubs-trail"
+  },
+  "handlerId": "legendary.kubfu.cubs-trail",
+  "scriptId": "kubfu-trail-breath-script"
+}

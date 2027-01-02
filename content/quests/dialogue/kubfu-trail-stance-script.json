@@ -1,0 +1,30 @@
+{
+  "id": "kubfu-trail-stance-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kubfu.trail-stance-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second training post bears the stance-mark. The inner stair opens another step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trail-stone rejects the stance order. The second post resets."
+        }
+      ]
+    }
+  ]
+}

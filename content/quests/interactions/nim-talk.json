@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.kyurem.star-reader-heard"
+    },
+    {
+      "discoverQuest": "legendary.eternatus"
+    },
+    {
+      "setFlag": "world.eternatus.star-counter-heard"
     }
   ]
 }

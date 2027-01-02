@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-ring-well-seal-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.ring-well-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third ring-well closes. The crew rigs fall idle, and the star-rain thins to a drizzle."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong well-seal reopens the third ring-well."
+        }
+      ]
+    }
+  ]
+}

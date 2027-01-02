@@ -1,0 +1,232 @@
+{
+  "id": "legendary.eternatus",
+  "kind": "legendary-mythical",
+  "speciesId": "eternatus",
+  "title": "The Second Star-Rain",
+  "journal": {
+    "lead": "The star-counter says the star-rain has returned to the Meteor Field for the first time in an age, and a crew has been drawing light from the old wells. Three ring-wells circle the central well; the old star-record says the rain falls upward when the core is wakeful."
+  },
+  "leads": [
+    {
+      "id": "star-counter-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "nim-talk"
+      }
+    },
+    {
+      "id": "star-well-and-ring-wells",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "eternatus-star-well"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "second-star-rain",
+      "role": "lead",
+      "title": "The Second Star-Rain",
+      "goal": "Learn why the star-rain has returned over the Meteor Field.",
+      "objectives": [
+        {
+          "id": "hear-the-star-counter",
+          "text": "Hear the Cloudspire Observatory's star-counter or the Meteor Field star-prospector",
+          "doneWhen": {
+            "any": [
+              {
+                "flag": "world.eternatus.star-counter-heard"
+              },
+              {
+                "flag": "world.eternatus.star-prospector-heard"
+              }
+            ]
+          }
+        },
+        {
+          "id": "read-the-star-signs",
+          "text": "Examine the glowing central star-well, the three ring-wells around the crater, the star-fall marks on the rim, and the star-prospecting crew's rigs",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.eternatus.star-well-read",
+                "world.eternatus.ring-wells-read",
+                "world.eternatus.star-marks-read",
+                "world.eternatus.crew-rigs-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.eternatus.star-well-read",
+              "world.eternatus.ring-wells-read",
+              "world.eternatus.star-marks-read",
+              "world.eternatus.crew-rigs-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-star-wells",
+      "role": "trial",
+      "title": "The Three Star-Wells",
+      "goal": "Learn the star-rain's three wells and shut them down.",
+      "objectives": [
+        {
+          "id": "seal-the-three-ring-wells",
+          "text": "Read the three well-marks and set each well-seal in the star-order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.eternatus.ring-well-first-held",
+                "legendary.eternatus.ring-well-second-held",
+                "legendary.eternatus.ring-well-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.eternatus.ring-well-first-held",
+              "legendary.eternatus.ring-well-second-held",
+              "legendary.eternatus.ring-well-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.eternatus.star-rain-thins"
+        },
+        {
+          "setFlag": "legendary.eternatus.rigs-idle"
+        }
+      ]
+    },
+    {
+      "id": "star-wardens-seal",
+      "role": "trial",
+      "title": "The Old Star-Wardens' Seal",
+      "goal": "Read the Wayfarers' Darkest Day record and recover the three seal-stones.",
+      "objectives": [
+        {
+          "id": "read-the-star-record",
+          "text": "Read the old star-record at the Cloudspire Observatory and recover the three seal-stones from the crater stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.eternatus.star-record-read",
+                "legendary.eternatus.crater-stone-first-held",
+                "legendary.eternatus.crater-stone-second-held",
+                "legendary.eternatus.crater-stone-third-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.eternatus.star-record-read",
+              "legendary.eternatus.crater-stone-first-held",
+              "legendary.eternatus.crater-stone-second-held",
+              "legendary.eternatus.crater-stone-third-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.eternatus.sealing-order-learned"
+        },
+        {
+          "setFlag": "legendary.eternatus.seal-stones-recovered"
+        }
+      ]
+    },
+    {
+      "id": "star-rain-descent",
+      "role": "trial",
+      "title": "The Star-Rain Descent",
+      "goal": "Descend the impact shaft and cap the star-core.",
+      "objectives": [
+        {
+          "id": "set-the-three-seal-stones",
+          "text": "Set the three seal-stones in the sealing order at the central star-well and descend the impact shaft",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.eternatus.shaft-seal-first-held",
+                "legendary.eternatus.shaft-seal-second-held",
+                "legendary.eternatus.shaft-seal-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.eternatus.shaft-seal-first-held",
+              "legendary.eternatus.shaft-seal-second-held",
+              "legendary.eternatus.shaft-seal-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.eternatus.star-rain-descent",
+      "effects": [
+        {
+          "setFlag": "legendary.eternatus.star-rain-descent"
+        },
+        {
+          "setFlag": "legendary.eternatus.star-core-capped"
+        },
+        {
+          "setFlag": "legendary.eternatus.star-rain-stilled"
+        },
+        {
+          "setFlag": "legendary.eternatus.star-core-open"
+        }
+      ]
+    },
+    {
+      "id": "star-rain-well",
+      "role": "confrontation",
+      "title": "The Star-Rain Well",
+      "goal": "Meet and capture Eternatus in the star-core.",
+      "objectives": [
+        {
+          "id": "capture-eternatus",
+          "text": "Capture Eternatus",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "eternatus",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "eternatus"
+          }
+        },
+        {
+          "setFlag": "legendary.eternatus.star-rain-ends"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "eternatus",
+    "site": {
+      "lairId": "meteor-field-lair"
+    },
+    "level": 58,
+    "acquisition": "capture"
+  }
+}
