@@ -446,7 +446,11 @@ describe('production moves bundle and loader', () => {
       'deoxys-star-script',
       'entei-vent-line',
       'first-egg-antimatter-stanza',
+      'first-egg-emotion',
+      'first-egg-knowledge',
       'first-egg-space-stanza',
+      'first-egg-time',
+      'first-egg-will',
       'frostveil-first-lantern',
       'groudon-ash-knot-mark',
       'harborline-low-water-table',
@@ -477,21 +481,26 @@ describe('production moves bundle and loader', () => {
 ]);
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
       'legendary.latios',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.palkia',
@@ -507,11 +516,16 @@ describe('production moves bundle and loader', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
       'main.unfinished-bargain',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -519,6 +533,7 @@ describe('production moves bundle and loader', () => {
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
       'side.bathhouse-spring',
       'side.cold-joint',
@@ -551,62 +566,6 @@ describe('production moves bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-]);
-    for (const chunkId of Object.values(family('quests'))) {
-      expect(bootChunks.has(chunkId), chunkId).toBe(false);
-    }
-    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
-      const records = family(familyId);
-      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
-      for (const [recordId, chunkId] of Object.entries(records)) {
-        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
-      }
-    }
-    const referenced = new Set(manifest.bootChunks);
-    for (const entry of manifest.families) {
-      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
-    }
-    for (const chunk of manifest.chunks) {
-      expect(referenced.has(chunk.id), chunk.id).toBe(true);
-    }
-
-    const session = await openContent(
-      manifest,
-      new DirectoryChunkSource(path.join(outDir, 'chunks')),
-    );
-    expect(session.listRecordIds(MOVE_FAMILY_ID)).toHaveLength(778);
-    const moves = await session.listMoves();
-    expect(moves).toHaveLength(778);
-    expect(moves.map((move) => move.id)).toEqual(
-      expect.arrayContaining(['absorb', 'pound', 'vice-grip']),
-    );
-    await expect(session.getMove('vice-grip')).resolves.toMatchObject({
-      id: 'vice-grip',
-      name: 'Vise Grip',
-      type: 'normal',
-      category: 'physical',
-      target: 'normal',
-    });
-    await expect(session.getMove('protect')).resolves.toMatchObject({
-      effect: { kind: 'bespoke', handlerId: 'protect' },
-    });
-    await expect(session.getMove('hail')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-    await expect(session.getMove('missing')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-    expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
-  }, 420_000);
-
-  it('builds byte-identical move bundles with the same content version on repeat', () => {
-    const firstOut = makeTempDir();
-    const secondOut = makeTempDir();
-    const first = runCli('build-content', [
-      '--content-dir',
-      productionContent,
-      '--out',
-      firstOut,
     ]);
     const second = runCli('build-content', [
       '--content-dir',

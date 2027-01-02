@@ -1,0 +1,110 @@
+{
+  "id": "arceus-judgment-ground-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-ground-lit"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eighth relief shines. Its judgment is answered."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-ground-dark"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eighth relief stays dark. Its question can be answered again."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Fire, Electric, Poison, Rock, and Steel?",
+          "options": [
+            {
+              "label": "Water",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-ground-dark"
+                }
+              ]
+            },
+            {
+              "label": "Ground",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-ground-lit"
+                }
+              ]
+            },
+            {
+              "label": "Flying",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-ground-dark"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A eighth relief waits in the dark."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Fire, Electric, Poison, Rock, and Steel?",
+          "options": [
+            {
+              "label": "Water",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-ground-dark"
+                }
+              ]
+            },
+            {
+              "label": "Ground",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-ground-lit"
+                }
+              ]
+            },
+            {
+              "label": "Flying",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-ground-dark"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

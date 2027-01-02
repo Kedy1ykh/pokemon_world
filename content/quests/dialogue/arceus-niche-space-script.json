@@ -1,0 +1,18 @@
+{
+  "id": "arceus-niche-space-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the space-niche, the second stanza reads:\nSecond came the breath that folded room from room."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

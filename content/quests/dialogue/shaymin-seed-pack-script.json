@@ -1,0 +1,34 @@
+{
+  "id": "shaymin-seed-pack-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.shaymin.petal-one"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You carry the lost seed-pack back to the stall-holder, who thanks you.\nThe live bud opens its first petal."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A lost seed-pack lies under the Hollowheart stalls, its twine still tied.\nA stall-holder looks up, hopeful."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.shaymin"
+        }
+      ]
+    }
+  ]
+}

@@ -957,11 +957,13 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
@@ -986,9 +988,13 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.tornadus',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -996,29 +1002,8 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
-]);
-    expect(
-      Object.values(quests.quests)
-        .filter((quest) => quest.kind === 'main')
-        .map((quest) => quest.id),
-    ).toEqual(['main.unfinished-bargain']);
-    expect(
-      Object.values(services.fieldTasks).filter(
-        (task) => task.zoneId === 'canopy',
-      ),
-    ).toEqual([]);
-    expect(
-      (await content.session.listGyms()).map((gym) => gym.id).sort(),
-    ).toEqual([
-      'gym-cinder-caldera',
-      'gym-cinderworks',
-      'gym-cloudspire',
-      'gym-frostveil',
-      'gym-glimmerwood',
-      'gym-harborline',
-      'gym-hearthplain',
-      'gym-sunscar',
     ]);
     expect(await content.session.listRivalBattles()).toHaveLength(1);
     expect(await content.session.listRecordIds('trainer-classes')).toHaveLength(

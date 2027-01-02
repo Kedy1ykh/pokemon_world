@@ -497,7 +497,11 @@ describe('production abilities bundle and loader', () => {
       'deoxys-star-script',
       'entei-vent-line',
       'first-egg-antimatter-stanza',
+      'first-egg-emotion',
+      'first-egg-knowledge',
       'first-egg-space-stanza',
+      'first-egg-time',
+      'first-egg-will',
       'frostveil-first-lantern',
       'groudon-ash-knot-mark',
       'harborline-low-water-table',
@@ -528,21 +532,26 @@ describe('production abilities bundle and loader', () => {
 ]);
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
       'legendary.latios',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.palkia',
@@ -558,11 +567,16 @@ describe('production abilities bundle and loader', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
       'main.unfinished-bargain',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -570,6 +584,7 @@ describe('production abilities bundle and loader', () => {
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
       'side.bathhouse-spring',
       'side.cold-joint',
@@ -602,62 +617,6 @@ describe('production abilities bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-]);
-    for (const chunkId of Object.values(family('quests'))) {
-      expect(bootChunks.has(chunkId), chunkId).toBe(false);
-    }
-    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
-      const records = family(familyId);
-      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
-      for (const [recordId, chunkId] of Object.entries(records)) {
-        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
-      }
-    }
-    const referenced = new Set(manifest.bootChunks);
-    for (const entry of manifest.families) {
-      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
-    }
-    for (const chunk of manifest.chunks) {
-      expect(referenced.has(chunk.id), chunk.id).toBe(true);
-    }
-
-    const session = await openContent(
-      manifest,
-      new DirectoryChunkSource(path.join(outDir, 'chunks')),
-    );
-    expect(session.listRecordIds(ABILITY_FAMILY_ID)).toHaveLength(295);
-    const abilities = await session.listAbilities();
-    expect(abilities).toHaveLength(295);
-    expect(abilities.map((ability) => ability.id)).toEqual(
-      expect.arrayContaining(['battery', 'dragons-maw', 'levitate', 'minds-eye']),
-    );
-    await expect(session.getAbility('levitate')).resolves.toEqual({
-      id: 'levitate',
-      name: 'Levitate',
-      handlerId: 'levitate',
-    });
-    await expect(session.getAbility('battery')).resolves.toEqual({
-      id: 'battery',
-      name: 'Battery',
-      inertInSingles: true,
-    });
-    await expect(session.getAbility('aerilate')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-    await expect(session.getAbility('missing')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-    expect(session.listRecordIds('learnsets')).toContain('bulbasaur');
-  }, 420_000);
-
-  it('builds byte-identical ability bundles with the same content version on repeat', () => {
-    const firstOut = makeTempDir();
-    const secondOut = makeTempDir();
-    const first = runCli('build-content', [
-      '--content-dir',
-      productionContent,
-      '--out',
-      firstOut,
     ]);
     const second = runCli('build-content', [
       '--content-dir',

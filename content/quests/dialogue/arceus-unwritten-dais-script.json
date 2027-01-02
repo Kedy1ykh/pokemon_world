@@ -1,0 +1,34 @@
+{
+  "id": "arceus-unwritten-dais-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.arceus.unwritten-type"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step onto the blank dais with no type boon.\nThe inner gate opens onto the Hall of Origin."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eighteenth dais is blank, without a type or a sign.\nThe seventeen lit reliefs wait around it."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

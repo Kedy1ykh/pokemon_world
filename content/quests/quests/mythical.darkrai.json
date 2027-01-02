@@ -1,0 +1,172 @@
+{
+  "id": "mythical.darkrai",
+  "kind": "legendary-mythical",
+  "speciesId": "darkrai",
+  "title": "The Newmoon Vigil",
+  "journal": {
+    "lead": "The observatory keeper says the sleepers cannot wake, and three watch-fires on the lower terrace keep going out before dawn. A new-moon mark glows beneath the terrace, and the keeper's newmoon card fits it."
+  },
+  "leads": [
+    {
+      "id": "darkrai-observatory-keeper",
+      "kind": "social",
+      "source": {
+        "interactionId": "osric-talk"
+      }
+    },
+    {
+      "id": "darkrai-watch-fires",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "darkrai-watch-fire-1"
+      }
+    },
+    {
+      "id": "darkrai-newmoon-mark",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "darkrai-newmoon-mark"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "moonless-terrace",
+      "role": "lead",
+      "title": "The Moonless Terrace",
+      "goal": "Learn why the observatory's sleepers are trapped in nightmares and take up the keeper's newmoon card.",
+      "objectives": [
+        {
+          "id": "hear-observatory-keeper",
+          "text": "Hear the Lunar/Solar Observatory keeper",
+          "doneWhen": {
+            "flag": "world.darkrai.observatory-keeper-heard"
+          }
+        },
+        {
+          "id": "examine-watch-fires",
+          "text": "Examine the three cold watch-fires and the new-moon mark on the lower terrace",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.darkrai.watch-fire.1",
+                "world.darkrai.watch-fire.2",
+                "world.darkrai.watch-fire.3",
+                "world.darkrai.newmoon-mark-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.darkrai.watch-fire.1",
+              "world.darkrai.watch-fire.2",
+              "world.darkrai.watch-fire.3",
+              "world.darkrai.newmoon-mark-read"
+            ],
+            "target": 4
+          }
+        },
+        {
+          "id": "take-newmoon-card",
+          "text": "Take the newmoon card from the observatory keeper",
+          "doneWhen": {
+            "flag": "world.darkrai.newmoon-card-given"
+          }
+        }
+      ]
+    },
+    {
+      "id": "newmoon-vigil",
+      "role": "trial",
+      "signatureId": "mythical.darkrai.newmoon-vigil",
+      "title": "The Newmoon Vigil",
+      "goal": "Keep the three watch-fires lit through the nightmare night.",
+      "objectives": [
+        {
+          "id": "keep-the-watch",
+          "text": "Keep the three watch-fires lit in order through the night",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.darkrai.watch-one-held",
+                "mythical.darkrai.watch-two-held",
+                "mythical.darkrai.watch-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.darkrai.watch-one-held",
+              "mythical.darkrai.watch-two-held",
+              "mythical.darkrai.watch-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.darkrai.dream-door-open"
+        }
+      ]
+    },
+    {
+      "id": "dreamers-fear",
+      "role": "trial",
+      "title": "The Dreamer's Fear",
+      "goal": "Face the dreamer's fear inside the nightmare without battling Darkrai.",
+      "objectives": [
+        {
+          "id": "face-the-fear",
+          "text": "Face the dreamer's fear and acknowledge it",
+          "doneWhen": {
+            "flag": "mythical.darkrai.fear-faced"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.darkrai.newmoon-room-open"
+        }
+      ]
+    },
+    {
+      "id": "newmoon-room",
+      "role": "confrontation",
+      "title": "The Newmoon Room",
+      "goal": "Enter the Newmoon Room and capture Darkrai.",
+      "objectives": [
+        {
+          "id": "capture-darkrai",
+          "text": "Capture Darkrai",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "darkrai",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "darkrai"
+          }
+        },
+        {
+          "setFlag": "mythical.darkrai.sleepers-wake"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "darkrai",
+    "site": {
+      "lairId": "lunar-solar-observatory-lair"
+    },
+    "level": 44,
+    "acquisition": "capture"
+  }
+}

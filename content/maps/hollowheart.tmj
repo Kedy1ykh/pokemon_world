@@ -9476,6 +9476,82 @@
      "x": 544,
      "y": 448,
      "id": 155
+    },
+    {
+     "height": 16,
+     "name": "shaymin-seed-pack",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "A lost seed-pack"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-seed-pack"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 384,
+     "y": 304,
+     "id": 156
+    },
+    {
+     "height": 16,
+     "name": "shaymin-garden-fence",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The flower-glade garden fence"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-garden-fence"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 528,
+     "y": 432,
+     "id": 157
     }
    ],
    "opacity": 1,
@@ -9486,7 +9562,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 156,
+ "nextobjectid": 158,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -1,0 +1,110 @@
+{
+  "id": "arceus-judgment-dragon-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-dragon-lit"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourteenth relief shines. Its judgment is answered."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.arceus.judgment-dragon-dark"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourteenth relief stays dark. Its question can be answered again."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Dragon?",
+          "options": [
+            {
+              "label": "Ice",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dragon-dark"
+                }
+              ]
+            },
+            {
+              "label": "Dragon",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dragon-lit"
+                }
+              ]
+            },
+            {
+              "label": "Fairy",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dragon-dark"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fourteenth relief waits in the dark."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which type is super effective against Dragon?",
+          "options": [
+            {
+              "label": "Ice",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dragon-dark"
+                }
+              ]
+            },
+            {
+              "label": "Dragon",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dragon-lit"
+                }
+              ]
+            },
+            {
+              "label": "Fairy",
+              "effects": [
+                {
+                  "choose": "mythical.arceus.judgment-dragon-dark"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

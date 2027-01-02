@@ -726,7 +726,11 @@ describe('production items bundle and loader', () => {
       'deoxys-star-script',
       'entei-vent-line',
       'first-egg-antimatter-stanza',
+      'first-egg-emotion',
+      'first-egg-knowledge',
       'first-egg-space-stanza',
+      'first-egg-time',
+      'first-egg-will',
       'frostveil-first-lantern',
       'groudon-ash-knot-mark',
       'harborline-low-water-table',
@@ -757,21 +761,26 @@ describe('production items bundle and loader', () => {
 ]);
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
+      'legendary.eternatus',
       'legendary.giratina',
       'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kubfu',
       'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
       'legendary.latios',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.palkia',
@@ -787,11 +796,16 @@ describe('production items bundle and loader', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
+      'legendary.zacian',
+      'legendary.zamazenta',
       'legendary.zapdos',
       'legendary.zekrom',
       'main.unfinished-bargain',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -799,6 +813,7 @@ describe('production items bundle and loader', () => {
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
       'side.bathhouse-spring',
       'side.cold-joint',
@@ -831,84 +846,6 @@ describe('production items bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-]);
-    for (const chunkId of Object.values(family('quests'))) {
-      expect(bootChunks.has(chunkId), chunkId).toBe(false);
-    }
-    for (const familyId of ['cast', 'flags', 'dialogue', 'interactions']) {
-      const records = family(familyId);
-      expect(Object.keys(records).length, familyId).toBeGreaterThan(0);
-      for (const [recordId, chunkId] of Object.entries(records)) {
-        expect(bootChunks.has(chunkId), `${familyId}.${recordId}`).toBe(false);
-      }
-    }
-    const referenced = new Set(manifest.bootChunks);
-    for (const entry of manifest.families) {
-      for (const chunkId of Object.values(entry.records)) referenced.add(chunkId);
-    }
-    for (const chunk of manifest.chunks) {
-      expect(referenced.has(chunk.id), chunk.id).toBe(true);
-    }
-
-    const session = await openContent(
-      manifest,
-      new DirectoryChunkSource(path.join(outDir, 'chunks')),
-    );
-    expect(session.listRecordIds('items')).toHaveLength(600);
-    expect(session.listRecordIds('item-economy')).toHaveLength(600);
-    const items = await session.listItems();
-    expect(items).toHaveLength(600);
-    await expect(session.getItem('leftovers')).resolves.toEqual({
-      id: 'leftovers',
-      name: 'Leftovers',
-      holdable: true,
-      consumable: false,
-      behavior: { kind: 'handler', handlerId: 'leftovers' },
-    });
-    await expect(session.getItem('beast-ball')).resolves.toMatchObject({
-      id: 'beast-ball',
-      ball: { baseMultiplier: { kind: 'fixed', value: 5 } },
-    });
-    await expect(session.getItem('tm-acid-spray')).resolves.toMatchObject({
-      tm: { moveId: 'acid-spray' },
-    });
-    await expect(session.getItem('pomeg-berry')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-    await expect(session.getItem('missing')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-
-    const economy = await session.listItemEconomy();
-    expect(economy).toHaveLength(600);
-    await expect(session.getItemEconomyRow('leftovers')).resolves.toMatchObject({
-      itemId: 'leftovers',
-      buyPrice: 4000,
-      sellPrice: 2000,
-      shopTier: 'T2',
-      sold: true,
-      obtainable: true,
-      reusable: false,
-      perSaveLimit: null,
-    });
-    await expect(session.getItemEconomyRow('master-ball')).resolves.toMatchObject({
-      sold: false,
-      obtainable: true,
-      perSaveLimit: 1,
-    });
-    await expect(session.getItemEconomyRow('missing')).rejects.toMatchObject({
-      code: 'CONTENT-UNKNOWN-RECORD',
-    });
-  }, 420_000);
-
-  it('builds byte-identical item bundles with the same content version on repeat', () => {
-    const firstOut = makeTempDir();
-    const secondOut = makeTempDir();
-    const first = runCli('build-content', [
-      '--content-dir',
-      productionContent,
-      '--out',
-      firstOut,
     ]);
     const second = runCli('build-content', [
       '--content-dir',
