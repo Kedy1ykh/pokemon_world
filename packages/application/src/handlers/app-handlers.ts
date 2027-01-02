@@ -3482,6 +3482,7 @@ function handleAppCommandFrom(
         revealRequested: false,
         committed: false,
         uniqueSlotFilled: false,
+        companions: [],
         done: false,
         skipRequested: false,
       };
@@ -3757,6 +3758,7 @@ function handleAppCommandFrom(
         ...scene,
         committed: true,
         uniqueSlotFilled: command.uniqueSlotFilled,
+        companions: command.companions ?? scene.companions,
       };
       if (committed.done || committed.skipRequested) {
         return finishEvolutionScene(

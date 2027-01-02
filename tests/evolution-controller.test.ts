@@ -3,6 +3,8 @@ import {
   experienceForLevel,
   replaceSaveBody,
   validateSaveSnapshot,
+  type BagState,
+  type EvolutionOutcome,
   type GameContent,
   type SaveSnapshot,
 } from '@pokeworld/core';
@@ -12,6 +14,7 @@ import {
   type AudioService,
 } from '@pokeworld/application';
 import {
+  GAME_EVOLUTION_OUTCOMES,
   buildGameBattleContent,
   gameInstance,
   testGameContent,
@@ -87,9 +90,15 @@ async function createHarness(
     readonly wildLevel?: number;
     readonly wildSpeciesId?: string;
     readonly lastHealingPoint?: SaveSnapshot['lastHealingPoint'];
+    readonly evolutionOutcomes?: readonly EvolutionOutcome[];
+    readonly bag?: BagState;
   } = {},
 ): Promise<EvolutionHarness> {
-  const content = testGameContent();
+  const content = testGameContent(
+    options.evolutionOutcomes === undefined
+      ? {}
+      : { evolutionOutcomes: options.evolutionOutcomes },
+  );
   const memory = createMemorySaveService({
     validate: (candidate) => validateSaveSnapshot(candidate, content.save),
   });
@@ -198,6 +207,7 @@ async function createHarness(
   controller.applySnapshot(
     replaceSaveBody(snapshot, {
       party: { instances: [fighter] },
+      ...(options.bag === undefined ? {} : { bag: options.bag }),
       ...(options.lastHealingPoint === undefined
         ? {}
         : { lastHealingPoint: options.lastHealingPoint }),
@@ -351,6 +361,79 @@ describe('post-battle evolution orchestration', () => {
     );
     expect(fighterOf(reloaded.store.getState().save!)?.id).toBe('fighter-1');
     reloaded.dispose();
+    h.controller.dispose();
+  });
+
+  it('reports an add-on companion on the committed scene and in the stored save', async () => {
+    const addOn: EvolutionOutcome = {
+      id: 'evo-species-a-species-g',
+      sourceFormKey: 'species-a',
+      targetFormKey: 'species-g',
+      method: 'special',
+      conditions: [
+        { kind: 'level', level: 6 },
+        { kind: 'party', requirement: { kind: 'free-slot' } },
+      ],
+      itemUse: { itemId: 'poke-ball', consumed: true },
+      cancellable: true,
+      designText: 'an add-on joins when the main evolution happens',
+    };
+    const h = await createHarness({
+      fighterLevel: 5,
+      fighterExperience: experienceForLevel('medium-fast', 6) - 1,
+      evolutionOutcomes: [...GAME_EVOLUTION_OUTCOMES, addOn],
+      bag: {
+        items: [{ itemId: 'poke-ball', quantity: 2 }],
+        keyItems: [],
+        tms: [],
+      },
+    });
+    await startBattle(h.controller);
+    await winBattle(h.controller);
+    await until(() => h.controller.store.getState().battle?.finished === true);
+    let state = h.controller.store.getState();
+    expect(state.pendingEvolution?.offers).toHaveLength(1);
+    expect(
+      state.pendingEvolution?.offers[0]?.options.map(
+        (option) => option.targetFormKey,
+      ),
+    ).toEqual(['species-b']);
+    h.controller.dispatch({ type: 'battle.end' });
+    await until(() => h.controller.store.getState().battle === null);
+    while (h.controller.store.getState().progressBox !== null) {
+      h.controller.dispatch({ type: 'progress.advance' });
+    }
+    state = h.controller.store.getState();
+    expect(state.evolution?.offers[0]?.instanceId).toBe('fighter-1');
+    h.controller.dispatch({ type: 'evolution.confirm' });
+    h.controller.dispatch({ type: 'evolution.advance' });
+    h.controller.dispatch({ type: 'evolution.advance' });
+    await until(
+      () => h.controller.store.getState().evolution?.scene?.committed === true,
+    );
+    state = h.controller.store.getState();
+    expect(state.evolution?.scene?.companions).toEqual([
+      {
+        instanceId: 'fighter-1-species-g',
+        speciesId: 'species-g',
+        formKey: 'species-g',
+        placed: 'party',
+      },
+    ]);
+    expect(
+      state.save?.party.instances.map((instance) => instance.formKey),
+    ).toEqual(['species-b', 'species-g']);
+    expect(state.save?.bag.items).toEqual([
+      { itemId: 'poke-ball', quantity: 1 },
+    ]);
+    expect(h.stored().party.instances.map((instance) => instance.formKey)).toEqual(
+      ['species-b', 'species-g'],
+    );
+    expect(h.stored().bag.items).toEqual([
+      { itemId: 'poke-ball', quantity: 1 },
+    ]);
+    h.controller.dispatch({ type: 'evolution.advance' });
+    await until(() => h.controller.store.getState().evolution === null);
     h.controller.dispose();
   });
 

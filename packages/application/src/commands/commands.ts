@@ -1,4 +1,5 @@
 import type {
+  AcquiredCompanion,
   AcquiredSummary,
   BagPocketId,
   BattleBackdropArchetype,
@@ -419,6 +420,7 @@ export type AppCommand =
       readonly instanceId: string;
       readonly outcomeId: string;
       readonly uniqueSlotFilled: boolean;
+      readonly companions?: readonly AcquiredCompanion[];
       readonly reason?: string;
     }
   | { readonly type: 'internal.battleFailed' }
