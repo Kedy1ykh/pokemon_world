@@ -1,0 +1,13 @@
+{
+  "id": "tapu-lele-stem-ring-first-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first stem-ring names the first cutting and the first graft of the spring's order."
+        }
+      ]
+    }
+  ]
+}

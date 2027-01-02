@@ -11,6 +11,7 @@ import { BIRD_QUEST_HANDLER_IMPLEMENTATIONS } from './bird-handlers';
 import { GEN5A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5a-handlers';
 import { GEN5B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5b-handlers';
 import { GEN5C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5c-handlers';
+import { GEN7A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7a-handlers';
 import { MEW_QUEST_HANDLER_IMPLEMENTATIONS } from './mew-handlers';
 import { MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS } from './mewtwo-handlers';
 import { GEN2A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2a-handlers';
@@ -70,6 +71,7 @@ export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementatio
     ...GEN5C_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN2B_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN3C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN7A_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

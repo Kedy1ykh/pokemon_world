@@ -1,0 +1,30 @@
+{
+  "id": "silvally-cradle-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.silvally.sign-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first beast-sign lights under your hand. The first cradle yields its Memory-shard, and the sign gives the first step of the order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cradle refuses the hand out of turn. Its Memory-shard slips back into the socket and the sign goes dark."
+        }
+      ]
+    }
+  ]
+}

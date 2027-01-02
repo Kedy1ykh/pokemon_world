@@ -12,6 +12,12 @@
     },
     {
       "setFlag": "world.mew.fisher-heard"
+    },
+    {
+      "discoverQuest": "legendary.tapu-koko"
+    },
+    {
+      "setFlag": "world.tapu-koko.storm-watch-fisher-heard"
     }
   ]
 }

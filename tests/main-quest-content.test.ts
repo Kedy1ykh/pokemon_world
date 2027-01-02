@@ -113,7 +113,7 @@ describe('main quest content', () => {
   it('authors the single main quest with five chapters, an epilogue, and the Renewed Bargain mark', async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.quests).toBe(57);
+    expect(report.counts.quests).toBe(71);
 
     const mainQuests = Object.values(quests.quests).filter(
       (quest) => quest.kind === 'main',
@@ -500,7 +500,7 @@ describe('main quest content', () => {
       Object.values(quests.quests).filter(
         (quest) => quest.kind === 'legendary-mythical',
       ).length,
-    ).toBe(25);
+    ).toBe(39);
     expect(quests.quests['side.orchard-second-harvest']).toBeDefined();
     expect(quests.quests['mythical.diancie']).toBeDefined();
   });

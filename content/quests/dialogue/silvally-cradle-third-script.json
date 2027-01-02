@@ -1,0 +1,30 @@
+{
+  "id": "silvally-cradle-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.silvally.sign-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third beast-sign lights. The third Memory-shard comes free, and the sign gives the last step of the order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cradle refuses the hand out of turn. Its Memory-shard slips back and the sign goes dark."
+        }
+      ]
+    }
+  ]
+}

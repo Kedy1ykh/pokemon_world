@@ -1,0 +1,30 @@
+{
+  "id": "tapu-koko-seat-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-koko.rod-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-koko"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third piece seats. The shell-statue stands restored and all three storm-rods charge, humming around the ring."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third piece will not seat out of order. It springs loose and the post resets."
+        }
+      ]
+    }
+  ]
+}

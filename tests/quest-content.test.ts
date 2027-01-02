@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 67,
+        quests: 71,
         cast: 100,
-        flags: 1104,
-        dialogue: 619,
+        flags: 1213,
+        dialogue: 661,
         discoveries: 33,
-        interactions: 767,
+        interactions: 817,
       },
     });
   });
@@ -1109,6 +1109,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.jirachi.thousand-year-song',
       'mythical.deoxys.aurora-gate',
       'mythical.deoxys.four-faces',
+      'legendary.type-null.suppression-array',
+      'legendary.silvally.memory-cradle',
+      'legendary.tapu-koko.storm-duel',
+      'legendary.tapu-lele.life-mending',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1222,6 +1226,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
       ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
+      ['legendary.type-null.suppression-array', 'legendary.type-null', 'M3'],
+      ['legendary.silvally.memory-cradle', 'legendary.silvally', 'M3'],
+      ['legendary.tapu-koko.storm-duel', 'legendary.tapu-koko', 'M3'],
+      ['legendary.tapu-lele.life-mending', 'legendary.tapu-lele', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');
