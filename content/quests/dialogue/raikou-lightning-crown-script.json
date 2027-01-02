@@ -1,0 +1,17 @@
+{
+  "id": "raikou-lightning-crown-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Steamheart's new iron lightning-crown is scorched black. At its foot, the old earthing-ring has burned a bright circle into the stone."
+        },
+        {
+          "kind": "line",
+          "text": "The mark cut beside it reads: when the sky is drawn to iron, give it the old road to ground."
+        }
+      ]
+    }
+  ]
+}

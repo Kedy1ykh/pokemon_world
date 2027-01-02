@@ -10460,6 +10460,44 @@
           "width": 16,
           "x": 208,
           "y": 432
+        },
+        {
+          "height": 16,
+          "name": "entei-flue-boiling-crown",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sealed flue-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "entei-flue-boiling-crown"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 432,
+          "id": 171
         }
       ],
       "opacity": 1,
@@ -10470,7 +10508,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 171,
+  "nextobjectid": 172,
   "orientation": "orthogonal",
   "properties": [
     {

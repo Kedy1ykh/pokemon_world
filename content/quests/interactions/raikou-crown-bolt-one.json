@@ -1,0 +1,19 @@
+{
+  "id": "raikou-crown-bolt-one",
+  "target": {
+    "kind": "object",
+    "objectId": "raikou-crown-bolt-one",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.raikou",
+    "status": "active",
+    "beatId": "crown-unmade"
+  },
+  "handlerId": "legendary.raikou.crown-unmade",
+  "scriptId": "raikou-crown-bolt-one-script"
+}

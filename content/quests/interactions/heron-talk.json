@@ -5,5 +5,13 @@
     "castId": "heron"
   },
   "event": "interact",
-  "scriptId": "heron-talk-script"
+  "scriptId": "heron-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.mew"
+    },
+    {
+      "setFlag": "world.mew.fisher-heard"
+    }
+  ]
 }

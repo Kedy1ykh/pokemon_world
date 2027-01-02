@@ -1308,9 +1308,12 @@ describe('Skyreach story boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.cobalion',
+      'legendary.entei',
       'legendary.ho-oh',
       'legendary.lugia',
       'legendary.mewtwo',
+      'legendary.raikou',
+      'legendary.suicune',
       'legendary.terrakion',
       'legendary.virizion',
       'mythical.celebi',

@@ -1,0 +1,9 @@
+{
+  "id": "raikou-earthing-road",
+  "title": "The Old Earthing Road",
+  "prose": "The Steamheart's new iron lightning-crown draws every storm to the works. The old Wayfarers cut an earthing road from the Spoil Mines and the Dead Line to three scorched rings at the tower's foot, and the mark beside the last ring reads: when the sky is drawn to iron, give it the old road to ground.",
+  "site": {
+    "zoneId": "cinderworks",
+    "subAreaId": "steamheart"
+  }
+}

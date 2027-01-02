@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 41,
-        cast: 82,
-        flags: 625,
-        dialogue: 385,
-        discoveries: 17,
-        interactions: 518,
+        quests: 44,
+        cast: 85,
+        flags: 670,
+        dialogue: 407,
+        discoveries: 20,
+        interactions: 540,
       },
     });
   });
@@ -1053,6 +1053,11 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.raikou.earthing-circuit',
+      'legendary.raikou.crown-unmade',
+      'legendary.entei.mountains-throat',
+      'legendary.entei.summer-beacon',
+      'legendary.suicune.cleansed-walk',
       'legendary.lugia.partners-bell',
       'legendary.ho-oh.rite-of-seven-colors',
       'legendary.ho-oh.quill-returned',
@@ -1116,7 +1121,15 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22)).toMatchObject([
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22, 27)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.raikou',
+        'legendary.entei',
+        'legendary.suicune',
+      ]).toContain(declaration.scope);
+    }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(27)).toMatchObject([
       {
         id: 'legendary.lugia.partners-bell',
         scope: 'legendary.lugia',

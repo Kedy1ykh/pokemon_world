@@ -8730,6 +8730,44 @@
           "width": 16,
           "x": 704,
           "y": 320
+        },
+        {
+          "height": 16,
+          "name": "raikou-ring-dead-line",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Scorched earthing-ring"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "raikou-ring-dead-line"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 192,
+          "id": 93
         }
       ],
       "opacity": 1,
@@ -8740,7 +8778,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 93,
+  "nextobjectid": 94,
   "orientation": "orthogonal",
   "properties": [
     {

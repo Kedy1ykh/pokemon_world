@@ -1,0 +1,30 @@
+{
+  "id": "entei-beacon-light-script",
+  "variants": [
+    {
+      "id": "lit",
+      "condition": {
+        "flag": "legendary.entei.beacon-lit"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.entei"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cold summer beacon catches the flue's heat and blazes. Far off, the red beast turns from the rim and descends toward the new vent."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The summer beacon is cold. It needs the opened flue's heat to light."
+        }
+      ]
+    }
+  ]
+}

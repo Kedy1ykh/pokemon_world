@@ -1,0 +1,19 @@
+{
+  "id": "entei-beacon-light",
+  "target": {
+    "kind": "object",
+    "objectId": "entei-summer-beacon",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.entei",
+    "status": "active",
+    "beatId": "summer-beacon"
+  },
+  "handlerId": "legendary.entei.summer-beacon",
+  "scriptId": "entei-beacon-light-script"
+}

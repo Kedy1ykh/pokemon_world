@@ -1,0 +1,30 @@
+{
+  "id": "raikou-ring-dead-line-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.raikou.ring-dead-line-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.raikou"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second ring takes the key. The storm's charge follows the old rail line and the Dead Line hums."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The charge from the first ring has not reached here yet. The key slips and the ring resets."
+        }
+      ]
+    }
+  ]
+}

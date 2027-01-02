@@ -1227,7 +1227,7 @@ describe('Gen I-B map wiring and reachability', () => {
 });
 
 describe('Gen I-B runtime quest flow', () => {
-  it('discovers Mewtwo from Cora once and falls back to her talk script', async () => {
+  it('discovers Mewtwo from Cora through her talk script', async () => {
     const { controller } = await openJourney(
       atLocation({
         zoneId: 'harborline',
@@ -1243,7 +1243,7 @@ describe('Gen I-B runtime quest flow', () => {
       beatId: 'sealed-annex',
     });
     expect(state.save?.flags).toContain('world.mewtwo.librarian-heard');
-    expect(state.dialogue?.variantId).toBe('mewtwo-lead');
+    expect(state.dialogue?.variantId).toBe('base');
     await closeDialogue(controller);
     await faceAndInteract(controller, 'cora');
     state = controller.store.getState();
@@ -1251,7 +1251,7 @@ describe('Gen I-B runtime quest flow', () => {
     controller.dispose();
   }, 180000);
 
-  it('discovers Mew from Heron once and falls back to his talk script', async () => {
+  it('discovers Mew from Heron through his talk script', async () => {
     const { controller } = await openJourney(
       atLocation({
         zoneId: 'tideglass',
@@ -1267,7 +1267,7 @@ describe('Gen I-B runtime quest flow', () => {
       beatId: 'ninth-island',
     });
     expect(state.save?.flags).toContain('world.mew.fisher-heard');
-    expect(state.dialogue?.variantId).toBe('mew-lead');
+    expect(state.dialogue?.variantId).toBe('base');
     await closeDialogue(controller);
     await faceAndInteract(controller, 'heron');
     state = controller.store.getState();
@@ -1880,7 +1880,7 @@ describe('Gen I-B negative validator mutations', () => {
     editJson(
       path.join(
         path.dirname(contentDir),
-        'quests/interactions/heron-mew-nine-island.json',
+        'quests/interactions/heron-talk.json',
       ),
       (value) => {
         value.effects = value.effects.filter(

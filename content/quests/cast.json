@@ -576,6 +576,27 @@
       "scriptId": "league-tarn-script"
     },
     {
+      "id": "cinderworks-engineer",
+      "name": "Cinderworks engineer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "cinderworks-engineer-talk-script"
+    },
+    {
+      "id": "hot-springs-keeper",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "hot-springs-keeper-talk-script"
+    },
+    {
+      "id": "mirewood-fen-warden",
+      "name": "Fen-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "mirewood-fen-warden-talk-script"
+    },
+    {
       "id": "tideglass-boatwright",
       "name": "Tideglass boatwright",
       "kind": "one-off",
