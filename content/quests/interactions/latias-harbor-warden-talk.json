@@ -1,0 +1,17 @@
+{
+  "id": "latias-harbor-warden-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "harbor-warden"
+  },
+  "event": "interact",
+  "scriptId": "harbor-warden-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.latias"
+    },
+    {
+      "setFlag": "world.latias.harbor-warden-heard"
+    }
+  ]
+}

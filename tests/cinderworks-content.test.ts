@@ -311,8 +311,22 @@ describe('Cinderworks maps and sites', () => {
       'dead-line-lab-car-ledger',
       'steamheart-old-gauge',
     ]);
+    // Legendary/Mythical trial objects read their own quest's beat when the
+    // boss trials run; they are still not approaches, and no interaction in
+    // the zone may carry a field-ability gate.
+    const isLegendaryTrialCondition = (condition: unknown): boolean =>
+      /"questStatus":"(?:legendary|mythical)\./.test(
+        JSON.stringify(condition ?? {}),
+      );
     for (const record of zoneRecords) {
       if (storyObjectIds.has(record.id)) continue;
+      if (isLegendaryTrialCondition(record.condition)) {
+        expect(
+          JSON.stringify(record.condition ?? {}),
+          record.id,
+        ).not.toContain('fieldAbility');
+        continue;
+      }
       expect(record.condition, record.id).toBeUndefined();
     }
     for (const id of storyObjectIds) {

@@ -1,0 +1,30 @@
+{
+  "id": "registeel-plate-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.registeel.plate-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second hammer-plate rings. Another sense wakes and the iron walls hum."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wrong strike rings through the shaft; the plates reset."
+        }
+      ]
+    }
+  ]
+}

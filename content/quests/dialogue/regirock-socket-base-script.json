@@ -1,0 +1,30 @@
+{
+  "id": "regirock-socket-base-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regirock.base-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The base stone seats in the first socket. The plinth hums once and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The socket refuses the stone out of order. The socket resets."
+        }
+      ]
+    }
+  ]
+}

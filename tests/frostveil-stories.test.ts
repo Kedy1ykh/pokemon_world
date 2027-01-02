@@ -848,7 +848,7 @@ describe('Frostveil Mystery content', () => {
 });
 
 describe('Frostveil ticket boundaries', () => {
-  it('adds no Site trial, Legendary/Mythical, main, League, or rival content', async () => {
+  it('adds no Site trial, Legendary/Mythical, League, or rival content', async () => {
     const frostveilQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'frostveil',
     );
@@ -873,10 +873,14 @@ describe('Frostveil ticket boundaries', () => {
       'legendary.ho-oh',
       'legendary.kyurem',
       'legendary.landorus',
+      'legendary.latias',
       'legendary.lugia',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.regice',
+      'legendary.regirock',
+      'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
       'legendary.terrakion',
@@ -894,8 +898,10 @@ describe('Frostveil ticket boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       (await content.session.listGyms())
         .filter((gym) => gym.zoneId === 'frostveil')

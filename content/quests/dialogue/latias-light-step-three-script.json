@@ -1,0 +1,30 @@
+{
+  "id": "latias-light-step-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.latias.step-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third safe step reaches the roost door. The dark water hushes behind you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The light bends wrong here; you return to the last light."
+        }
+      ]
+    }
+  ]
+}

@@ -366,6 +366,8 @@ export type AppCommand =
       readonly battleRivalId?: string;
       /** Start this League battle when the pre-battle script finishes. */
       readonly battleLeagueId?: string;
+      /** Start the field-lead story battle when the pre-battle script finishes. */
+      readonly battleFieldLeadId?: string;
       /** Start this class-roster battle when the pre-battle script finishes. */
       readonly battleClassTrainer?: ClassTrainerBattleRef;
     }
@@ -476,6 +478,7 @@ export type AppEffect =
   | { readonly type: 'battle.startGym'; readonly gymId: string }
   | { readonly type: 'battle.startRival'; readonly rivalId: string }
   | { readonly type: 'battle.startLeague'; readonly leagueId: string }
+  | { readonly type: 'battle.startFieldLead'; readonly fieldLeadId: string }
   | {
       readonly type: 'battle.startClassTrainer';
       readonly battle: ClassTrainerBattleRef;

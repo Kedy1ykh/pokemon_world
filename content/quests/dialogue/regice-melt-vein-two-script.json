@@ -1,0 +1,30 @@
+{
+  "id": "regice-melt-vein-two-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regice.vein-two"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second slab's line: then the low outflow, before the warmth can settle."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slab lies under meltwater; seat the everlasting ice in the frost-pin to read its line."
+        }
+      ]
+    }
+  ]
+}

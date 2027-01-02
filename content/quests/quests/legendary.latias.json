@@ -1,0 +1,176 @@
+{
+  "id": "legendary.latias",
+  "kind": "legendary-mythical",
+  "speciesId": "latias",
+  "title": "The Masked Girl at the Docks",
+  "journal": {
+    "lead": "The harbor-warden says a masked girl keeps appearing at the docks at dusk, and the relic collector's nets keep closing on nothing. A torn net on the rail is caught with glass-like down that throws the harbor light strangely; below the works, the old drowned-tier grate is locked."
+  },
+  "leads": [
+    {
+      "id": "harbor-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "latias-harbor-warden-talk"
+      }
+    },
+    {
+      "id": "torn-net-and-grate",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "latias-rail-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "masked-girl-at-the-docks",
+      "role": "lead",
+      "title": "The Masked Girl at the Docks",
+      "goal": "Learn who the girl is and why the collector hunts her.",
+      "objectives": [
+        {
+          "id": "hear-harbor-warden",
+          "text": "Hear the Harborline harbor-warden at the Market/Port",
+          "doneWhen": {
+            "flag": "world.latias.harbor-warden-heard"
+          }
+        },
+        {
+          "id": "read-rail-and-grate",
+          "text": "Examine the torn net and glass-like down on the dock rail and the locked drowned-tier grate",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.latias.rail-read",
+                "world.latias.grate-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.latias.rail-read",
+              "world.latias.grate-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "collectors-net",
+      "role": "trial",
+      "title": "The Collector's Net",
+      "goal": "Free the girl from the collector's net and earn her trust.",
+      "objectives": [
+        {
+          "id": "free-the-net",
+          "text": "Free the net's anchor weights and the trapped harbor Pokémon",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.latias.weights-freed",
+                "legendary.latias.pokemon-freed"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.latias.weights-freed",
+              "legendary.latias.pokemon-freed"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.latias.trust-earned"
+        },
+        {
+          "setFlag": "legendary.latias.down-obtained"
+        },
+        {
+          "setFlag": "legendary.latias.collector-exposed"
+        },
+        {
+          "recordDiscovery": "latias-freely-given-down"
+        }
+      ]
+    },
+    {
+      "id": "freely-given-down",
+      "role": "trial",
+      "signatureId": "legendary.latias.freely-given-down",
+      "title": "The Freely Given Down",
+      "goal": "Follow the down's refracted light down the drowned tier's flooded stairs to the roost door.",
+      "objectives": [
+        {
+          "id": "walk-the-safe-steps",
+          "text": "Follow the down's true refraction down the flooded stairs",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.latias.step-one-held",
+                "legendary.latias.step-two-held",
+                "legendary.latias.step-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.latias.step-one-held",
+              "legendary.latias.step-two-held",
+              "legendary.latias.step-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.latias.path-walked"
+        },
+        {
+          "setFlag": "legendary.latias.roost-open"
+        }
+      ]
+    },
+    {
+      "id": "drowned-roost",
+      "role": "confrontation",
+      "title": "The Drowned Roost",
+      "goal": "Meet and capture Latias in the Drowned Tier's Drowned Roost.",
+      "objectives": [
+        {
+          "id": "capture-latias",
+          "text": "Capture Latias",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "latias",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "latias"
+          }
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "latias",
+    "site": {
+      "lairId": "drowned-tier-lair"
+    },
+    "level": 18,
+    "acquisition": "capture"
+  }
+}

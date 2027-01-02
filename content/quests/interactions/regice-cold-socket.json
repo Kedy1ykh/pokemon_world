@@ -1,0 +1,33 @@
+{
+  "id": "regice-cold-socket",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-caves-cold-socket",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "all": [
+      {
+        "questStatus": "legendary.regice",
+        "status": "active",
+        "beatId": "everlasting-ice"
+      },
+      {
+        "countAtLeast": {
+          "flags": [
+            "legendary.regice.channel-one-held",
+            "legendary.regice.channel-two-held",
+            "legendary.regice.channel-three-held"
+          ],
+          "n": 3
+        }
+      }
+    ]
+  },
+  "handlerId": "legendary.regice.cold-socket",
+  "scriptId": "regice-cold-socket-script"
+}

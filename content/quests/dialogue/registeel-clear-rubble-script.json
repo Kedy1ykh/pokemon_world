@@ -1,0 +1,30 @@
+{
+  "id": "registeel-clear-rubble-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.registeel.rubble-cleared"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rubble tunnel is cleared to the sealed door. Behind it, three hammer-plates show in the dark."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rubble blocks the way to the sealed door."
+        }
+      ]
+    }
+  ]
+}

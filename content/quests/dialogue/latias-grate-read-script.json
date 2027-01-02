@@ -1,0 +1,17 @@
+{
+  "id": "latias-grate-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old drowned-tier grate below the works is locked and dark."
+        },
+        {
+          "kind": "line",
+          "text": "The harbor lights do not reach past its bars."
+        }
+      ]
+    }
+  ]
+}

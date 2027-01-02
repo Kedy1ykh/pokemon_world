@@ -436,8 +436,14 @@ describe('Sunscar maps, sites, and internal links', () => {
     for (const record of records) {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
-        expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
-        expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
+        for (const flag of [object.visibleWhenFlag, object.hiddenWhenFlag]) {
+          if (flag === undefined) continue;
+          // A legendary/mythical confrontation room may be sealed by its own
+          // quest; no field-ability or story gate may block the zone's routes.
+          expect(flag, `${record.id}.${object.id}`).toMatch(
+            /^(?:legendary|mythical)\./,
+          );
+        }
         if (object.target.zoneId === 'sunscar') continue;
         externalTransitions.push({
           map: record.id,
