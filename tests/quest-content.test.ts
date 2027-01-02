@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 90,
+        quests: 94,
         cast: 102,
-        flags: 1687,
-        dialogue: 856,
+        flags: 1794,
+        dialogue: 901,
         discoveries: 40,
-        interactions: 1044,
+        interactions: 1089,
       },
     });
   });
@@ -1144,6 +1144,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.lunala.moon-phase-vigil',
       'legendary.necrozma.prism-wound',
       'mythical.magearna.soul-heart-winding',
+      'legendary.tapu-bulu.festival-seeds',
+      'legendary.tapu-bulu.harvest-offerings',
+      'legendary.tapu-bulu.festival-kindling',
+      'legendary.tapu-fini.tide-marks',
+      'legendary.tapu-fini.soul-lantern',
+      'legendary.tapu-fini.mist-passage',
+      'legendary.cosmog.star-signs',
+      'legendary.cosmog.cradle-calm',
+      'legendary.cosmog.oasis-lamps',
+      'legendary.cosmoem.star-mirrors',
+      'legendary.cosmoem.starlight-tithe',
+      'legendary.cosmoem.meteor-wards',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1296,6 +1308,18 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.lunala.moon-phase-vigil', 'legendary.lunala', 'M3'],
       ['legendary.necrozma.prism-wound', 'legendary.necrozma', 'M3'],
       ['mythical.magearna.soul-heart-winding', 'mythical.magearna', 'M3'],
+      ['legendary.tapu-bulu.festival-seeds', 'legendary.tapu-bulu', 'M3'],
+      ['legendary.tapu-bulu.harvest-offerings', 'legendary.tapu-bulu', 'M3'],
+      ['legendary.tapu-bulu.festival-kindling', 'legendary.tapu-bulu', 'M3'],
+      ['legendary.tapu-fini.tide-marks', 'legendary.tapu-fini', 'M3'],
+      ['legendary.tapu-fini.soul-lantern', 'legendary.tapu-fini', 'M3'],
+      ['legendary.tapu-fini.mist-passage', 'legendary.tapu-fini', 'M3'],
+      ['legendary.cosmog.star-signs', 'legendary.cosmog', 'M3'],
+      ['legendary.cosmog.cradle-calm', 'legendary.cosmog', 'M3'],
+      ['legendary.cosmog.oasis-lamps', 'legendary.cosmog', 'M3'],
+      ['legendary.cosmoem.star-mirrors', 'legendary.cosmoem', 'M3'],
+      ['legendary.cosmoem.starlight-tithe', 'legendary.cosmoem', 'M3'],
+      ['legendary.cosmoem.meteor-wards', 'legendary.cosmoem', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

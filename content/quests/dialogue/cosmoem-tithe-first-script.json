@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-tithe-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.tithe-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You aim the first star-mirror and its starlight falls on the cocoon. The cocoon brightens and the field grows a shade lighter."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cocoon darkens and the mirror falls out of line. The tithe starts with the first mirror."
+        }
+      ]
+    }
+  ]
+}

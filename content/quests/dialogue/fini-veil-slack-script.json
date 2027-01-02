@@ -1,0 +1,30 @@
+{
+  "id": "fini-veil-slack-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-fini.veil-slack-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the lantern at the slack-station. The second veil parts like a curtain."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slack-veil refuses the lantern before the ebb-veil is thinned."
+        }
+      ]
+    }
+  ]
+}

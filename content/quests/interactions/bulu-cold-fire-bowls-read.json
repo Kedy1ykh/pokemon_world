@@ -1,0 +1,21 @@
+{
+  "id": "bulu-cold-fire-bowls-read",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-cold-fire-bowls",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "bulu-cold-fire-bowls-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tapu-bulu"
+    },
+    {
+      "setFlag": "world.tapu-bulu.fire-bowls-read"
+    }
+  ]
+}

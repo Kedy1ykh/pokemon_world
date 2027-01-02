@@ -1,0 +1,13 @@
+{
+  "id": "fini-hope-lantern-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old hope-lantern at the shrine gate is dark. Its wick is dry, and no light finds the way beyond."
+        }
+      ]
+    }
+  ]
+}

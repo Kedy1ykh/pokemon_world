@@ -1,0 +1,30 @@
+{
+  "id": "bulu-garden-blossom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.seed-blossom-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the blossom seed. Its mark reads second, after the first-fruit."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The blossom's mark will not settle before the first-fruit's."
+        }
+      ]
+    }
+  ]
+}
