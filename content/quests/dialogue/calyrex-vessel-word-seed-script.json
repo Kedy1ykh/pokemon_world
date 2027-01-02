@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-vessel-word-seed-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.word-seed-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The king speaks the seed word through you. The second festival hearth catches."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second hearth will not take the wrong word; it falls cold again."
+        }
+      ]
+    }
+  ]
+}

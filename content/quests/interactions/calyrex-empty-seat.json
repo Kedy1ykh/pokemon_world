@@ -1,0 +1,21 @@
+{
+  "id": "calyrex-empty-seat",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-empty-seat",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "scriptId": "calyrex-empty-seat-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.calyrex"
+    },
+    {
+      "setFlag": "world.calyrex.harvest-seat-read"
+    }
+  ]
+}

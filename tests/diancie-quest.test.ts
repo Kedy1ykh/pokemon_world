@@ -404,7 +404,7 @@ describe('real Diancie corpus through the sixteen QST rules', () => {
       ok: true,
       scope: 'production',
       issues: [],
-      counts: { quests: 78 },
+      counts: { quests: 82 },
     });
   });
 

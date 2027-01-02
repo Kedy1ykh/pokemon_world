@@ -1,0 +1,19 @@
+{
+  "id": "enamorus-thaw-wind",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-thaw-wind",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.enamorus",
+    "status": "active",
+    "beatId": "three-thaws"
+  },
+  "handlerId": "legendary.enamorus.three-thaws",
+  "scriptId": "enamorus-thaw-wind-script"
+}

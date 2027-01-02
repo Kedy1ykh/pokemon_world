@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-road-stone-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.road-stone-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You shelter a sleeper's dream at the first road-stone and keep its lantern lit as the shadow passes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lantern gutters at the first road-stone; the dream slips and the stage resets."
+        }
+      ]
+    }
+  ]
+}

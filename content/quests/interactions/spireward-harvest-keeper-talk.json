@@ -1,0 +1,17 @@
+{
+  "id": "spireward-harvest-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "spireward-harvest-keeper"
+  },
+  "event": "interact",
+  "scriptId": "spireward-harvest-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.calyrex"
+    },
+    {
+      "setFlag": "world.calyrex.harvest-keeper-heard"
+    }
+  ]
+}

@@ -528,9 +528,12 @@ describe('production abilities bundle and loader', () => {
 ]);
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.articuno',
+      'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.enamorus',
       'legendary.entei',
       'legendary.giratina',
+      'legendary.glastrier',
       'legendary.groudon',
       'legendary.heatran',
       'legendary.ho-oh',
@@ -550,6 +553,7 @@ describe('production abilities bundle and loader', () => {
       'legendary.regirock',
       'legendary.registeel',
       'legendary.reshiram',
+      'legendary.spectrier',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.thundurus',
