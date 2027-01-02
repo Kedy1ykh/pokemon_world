@@ -878,6 +878,8 @@ describe('production bundle and loader', () => {
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.entei',
       'legendary.groudon',
       'legendary.ho-oh',
@@ -896,6 +898,8 @@ describe('production bundle and loader', () => {
       'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',

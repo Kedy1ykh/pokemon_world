@@ -1,0 +1,19 @@
+{
+  "id": "fini-tide-stone-ebb",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-tide-stone-ebb",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "mist-passage"
+  },
+  "handlerId": "legendary.tapu-fini.mist-passage",
+  "scriptId": "fini-tide-stone-ebb-script"
+}

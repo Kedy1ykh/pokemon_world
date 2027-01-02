@@ -1,0 +1,19 @@
+{
+  "id": "cosmoem-ward-first",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmoem-ward-first",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmoem",
+    "status": "active",
+    "beatId": "meteor-wards"
+  },
+  "handlerId": "legendary.cosmoem.meteor-wards",
+  "scriptId": "cosmoem-ward-first-script"
+}

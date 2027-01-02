@@ -1,0 +1,19 @@
+{
+  "id": "bulu-offering-grain",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-offering-grain",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-bulu",
+    "status": "active",
+    "beatId": "harvest-offerings"
+  },
+  "handlerId": "legendary.tapu-bulu.harvest-offerings",
+  "scriptId": "bulu-offering-grain-script"
+}

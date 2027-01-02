@@ -1,0 +1,30 @@
+{
+  "id": "fini-tide-mark-slack-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.tapu-fini.tide-slack"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second standing stone shows the slack-mark: the still turn between tides. It is the second step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone's tide-mark is worn past reading."
+        }
+      ]
+    }
+  ]
+}

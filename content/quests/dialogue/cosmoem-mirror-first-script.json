@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-mirror-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.mirror-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You turn the first star-mirror to its constellation star. Its face catches a sliver of light."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mirror refuses its star. The constellation order starts with the first mirror."
+        }
+      ]
+    }
+  ]
+}

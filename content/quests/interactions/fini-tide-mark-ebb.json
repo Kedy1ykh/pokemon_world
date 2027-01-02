@@ -1,0 +1,19 @@
+{
+  "id": "fini-tide-mark-ebb",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-tide-mark-ebb",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "three-tide-marks"
+  },
+  "handlerId": "legendary.tapu-fini.tide-marks",
+  "scriptId": "fini-tide-mark-ebb-script"
+}

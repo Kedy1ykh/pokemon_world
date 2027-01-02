@@ -6,5 +6,15 @@
   },
   "event": "interact",
   "scriptId": "isla-talk-script",
-  "effects": [{ "discoverQuest": "side.ebb-tide-offerings" }]
+  "effects": [
+    {
+      "discoverQuest": "side.ebb-tide-offerings"
+    },
+    {
+      "discoverQuest": "legendary.tapu-fini"
+    },
+    {
+      "setFlag": "world.tapu-fini.shrine-keeper-heard"
+    }
+  ]
 }

@@ -1,0 +1,30 @@
+{
+  "id": "bulu-fire-grain-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.fire-grain-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bowl catches the grain seed. The great bough shudders, and the path to the Harvest-Court opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bowl waits for the first two fires."
+        }
+      ]
+    }
+  ]
+}

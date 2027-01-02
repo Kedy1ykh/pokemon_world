@@ -1,0 +1,19 @@
+{
+  "id": "fini-veil-flood",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-veil-flood",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "soul-lanterns-way"
+  },
+  "handlerId": "legendary.tapu-fini.soul-lantern",
+  "scriptId": "fini-veil-flood-script"
+}

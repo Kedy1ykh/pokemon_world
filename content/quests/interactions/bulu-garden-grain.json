@@ -1,0 +1,19 @@
+{
+  "id": "bulu-garden-grain",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-garden-grain",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-bulu",
+    "status": "active",
+    "beatId": "three-festival-seeds"
+  },
+  "handlerId": "legendary.tapu-bulu.festival-seeds",
+  "scriptId": "bulu-garden-grain-script"
+}

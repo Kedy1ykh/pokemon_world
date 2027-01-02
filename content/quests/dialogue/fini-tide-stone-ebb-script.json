@@ -1,0 +1,30 @@
+{
+  "id": "fini-tide-stone-ebb-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-fini.tide-stone-ebb-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the soul-lantern on the ebb-stone. A ring of mist lifts from the inner pool."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mist holds. Set the lantern on the ebb-stone first."
+        }
+      ]
+    }
+  ]
+}

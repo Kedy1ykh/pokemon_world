@@ -1,0 +1,30 @@
+{
+  "id": "bulu-offering-grain-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.offering-grain-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The grain rests in the last niche. The blessing-stone wakes, and all three terraces glow."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last niche waits for the first-fruit and the blossom before the grain."
+        }
+      ]
+    }
+  ]
+}
