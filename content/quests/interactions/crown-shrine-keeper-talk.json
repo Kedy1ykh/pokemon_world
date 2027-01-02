@@ -1,0 +1,9 @@
+{
+  "id": "crown-shrine-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "crown-shrine-keeper"
+  },
+  "event": "interact",
+  "scriptId": "crown-shrine-keeper-talk-script"
+}

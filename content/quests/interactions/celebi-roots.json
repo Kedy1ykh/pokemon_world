@@ -1,0 +1,19 @@
+{
+  "id": "celebi-roots",
+  "target": {
+    "kind": "object",
+    "objectId": "celebi-roots",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.celebi",
+    "status": "active",
+    "beatId": "threefold-grove"
+  },
+  "handlerId": "mythical.celebi.threefold-grove",
+  "scriptId": "celebi-roots-script"
+}

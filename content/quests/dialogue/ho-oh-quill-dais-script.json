@@ -1,0 +1,30 @@
+{
+  "id": "ho-oh-quill-dais-script",
+  "variants": [
+    {
+      "id": "quill-returned",
+      "condition": {
+        "flag": "legendary.ho-oh.quill-returned"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the Prism Quill on the rainbow dais. It dissolves into light, the shrine blazes, and the Hollowheart blooms in the vision."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rainbow dais waits, cold and empty."
+        }
+      ]
+    }
+  ]
+}

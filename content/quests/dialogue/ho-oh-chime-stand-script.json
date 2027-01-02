@@ -1,0 +1,30 @@
+{
+  "id": "ho-oh-chime-stand-script",
+  "variants": [
+    {
+      "id": "chime-rung",
+      "condition": {
+        "flag": "legendary.ho-oh.clear-chime-rung"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Clear Chime rings out across the Crown Shrine. The seven daises wait."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The chime-stand holds the Clear Chime. You lift it and ring."
+        }
+      ]
+    }
+  ]
+}

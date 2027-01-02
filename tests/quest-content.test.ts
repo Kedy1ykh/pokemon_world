@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 54,
-        cast: 88,
-        flags: 851,
-        dialogue: 495,
+        quests: 57,
+        cast: 92,
+        flags: 910,
+        dialogue: 522,
         discoveries: 23,
-        interactions: 640,
+        interactions: 670,
       },
     });
   });
@@ -1078,6 +1078,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.meloetta.three-part-round',
       'mythical.genesect.survey-notes',
       'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1160,6 +1164,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
       ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
       ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
     ]);
 
     const dir = copyQuestCorpus();
