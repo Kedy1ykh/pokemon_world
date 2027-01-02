@@ -658,6 +658,17 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "canopy-grove-keeper-talk-script"
+    },
+    {
+      "id": "director",
+      "name": "The Concord Director",
+      "kind": "core"
+    },
+    {
+      "id": "concord-field-lead",
+      "name": "The Concord field lead",
+      "kind": "core",
+      "overworldSpriteRow": 4
     }
   ]
 }

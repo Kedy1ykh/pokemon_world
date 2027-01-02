@@ -1,0 +1,129 @@
+{
+  "id": "main.unfinished-bargain",
+  "kind": "main",
+  "title": "The Unfinished Bargain",
+  "journal": {
+    "lead": "A crack in the Hearthmark has opened a promise older than the roads."
+  },
+  "leads": [
+    {
+      "id": "cracked-hearthmark",
+      "kind": "environmental",
+      "source": { "interactionId": "starter-town-hearthmark" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "the-cracked-road",
+      "role": "chapter",
+      "title": "The Cracked Road",
+      "goal": "Follow the first founding-era mark.",
+      "journalLead": "The cracked Hearthmark at the heart of Starter Town is older than the town; the old shrine-road may remember what it promised.",
+      "objectives": [
+        {
+          "id": "inspect-hearthmark",
+          "text": "Inspect the cracked Hearthmark in Starter Town",
+          "doneWhen": { "flag": "world.main.hearthmark-inspected" },
+          "assistHint": "The cracked Hearthmark stands in Starter Town."
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.unfinished-bargain.cracked-road-opened" }
+      ]
+    },
+    {
+      "id": "the-charter",
+      "role": "chapter",
+      "title": "The Charter",
+      "goal": "Find the charter that bound the land.",
+      "journalLead": "The Hearthmark's fracture points toward Harborline. The Academy's old charter may hold the first promise.",
+      "objectives": [
+        {
+          "id": "read-charter",
+          "text": "Read the original charter in the Harborline Academy library",
+          "doneWhen": { "flag": "world.main.charter-read" },
+          "assistHint": "The charter ledger is kept in the Harborline Academy library."
+        }
+      ]
+    },
+    {
+      "id": "the-terms-in-the-land",
+      "role": "chapter",
+      "title": "The Terms in the Land",
+      "goal": "Read the terms carved into the land.",
+      "journalLead": "The charter named three old markers. The route stones at the Drowned Bell, the Works Tunnels, and the Written Stair may show whether the terms still hold.",
+      "objectives": [
+        {
+          "id": "read-drowned-bell",
+          "text": "Read the Drowned Bell route stone",
+          "doneWhen": { "flag": "world.mirewood.drowned-bell-route-read" }
+        },
+        {
+          "id": "read-works-tunnels",
+          "text": "Read the Works Tunnels route stone",
+          "doneWhen": { "flag": "world.cinderworks.works-tunnels-route-read" }
+        },
+        {
+          "id": "read-written-stair",
+          "text": "Read the Written Stair route stone",
+          "doneWhen": { "flag": "world.wayfarer.written-stair-script-read" }
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.unfinished-bargain.reckoning-open" }
+      ]
+    },
+    {
+      "id": "the-reckoning",
+      "role": "chapter",
+      "title": "The Reckoning",
+      "goal": "Face the Concord at the Steamheart.",
+      "journalLead": "The old markers all point to the Steamheart. The Concord's field lead is there, and the project will not stop for a story.",
+      "objectives": [
+        {
+          "id": "defeat-field-lead",
+          "text": "Defeat the Concord field lead at the Steamheart",
+          "doneWhen": { "flag": "world.field-lead.concord-field-lead.won" },
+          "assistHint": "The Concord field lead waits at the Steamheart in Cinderworks."
+        }
+      ]
+    },
+    {
+      "id": "the-renewed-bargain",
+      "role": "chapter",
+      "title": "The Renewed Bargain",
+      "goal": "Renew the bargain at the continent's heart.",
+      "journalLead": "The truth has landed. Return to the Hearthmark and decide what the old promise asks of the land now.",
+      "objectives": [
+        {
+          "id": "renew-bargain",
+          "text": "Renew the bargain at the cracked Hearthmark",
+          "doneWhen": { "flag": "world.main.renewal" },
+          "assistHint": "The Hearthmark stands at the heart of Starter Town."
+        }
+      ],
+      "effects": [
+        { "setFlag": "main.unfinished-bargain.restored" }
+      ]
+    },
+    {
+      "id": "epilogue",
+      "role": "epilogue",
+      "title": "The Epilogue",
+      "goal": "See the sound land open again.",
+      "journalLead": "The land settles. The cracked Hearthmark holds a new promise, and the roads are open for anyone who wants to walk them.",
+      "objectives": [
+        {
+          "id": "see-the-land-settle",
+          "text": "Let the land settle",
+          "doneWhen": { "flag": "main.unfinished-bargain.restored" }
+        }
+      ],
+      "effects": [
+        { "setCompletionMark": "renewed-bargain" },
+        { "setFlag": "main.unfinished-bargain.renewed-bargain" },
+        { "recordDiscovery": "renewed-bargain" }
+      ]
+    }
+  ]
+}

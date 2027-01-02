@@ -25,6 +25,7 @@ import { loadProductionSaveContent } from './support/save-content';
 afterAll(cleanupTempDirs);
 
 const LEAGUE_IDS = ['hale', 'rook', 'oriel', 'linnet', 'tarn'] as const;
+const FIELD_LEAD_ID = 'concord-field-lead';
 const LEAGUE_DESIGN_FILE = 'design/league.json';
 
 function kebab(value: string): string {
@@ -42,8 +43,15 @@ function leagueRows(): Record<string, string>[] {
   return csvRecords('17-league-teams.csv');
 }
 
-function expectedRoster(castId: string): unknown[] {
-  return leagueRows()
+function fieldLeadRows(): Record<string, string>[] {
+  return csvRecords('17-field-lead-team.csv');
+}
+
+function expectedRoster(
+  castId: string,
+  rows: Record<string, string>[] = leagueRows(),
+): unknown[] {
+  return rows
     .filter((row) => row.cast_id === castId)
     .sort((left, right) => Number(left.slot) - Number(right.slot))
     .map((row) => ({
@@ -66,11 +74,11 @@ describe('League content family', () => {
   it('authors the four Keepers and Champion Tarn from the accepted #40 data', async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.league).toBe(5);
+    expect(report.counts.league).toBe(6);
 
     const { session } = await loadProductionSaveContent();
     expect([...session.listRecordIds(LEAGUE_FAMILY_ID)].sort()).toEqual(
-      [...LEAGUE_IDS].sort(),
+      [...LEAGUE_IDS, FIELD_LEAD_ID].sort(),
     );
     const castById = new Map(castRows().map((row) => [row.cast_id, row]));
     const rows = leagueRows();
@@ -115,13 +123,87 @@ describe('League content family', () => {
   it('reports only elite-four and champion records as M3 League opponents', async () => {
     const result = runCli('coverage-m3', ['--content-dir', productionContentPath]);
     const report = JSON.parse(result.stdout);
-    expect(report.counts.families.league).toBe(5);
+    expect(report.counts.families.league).toBe(6);
     expect(report.counts.leagueOpponents).toBe(5);
     expect(report.categories['league.opponents']).toMatchObject({
       expected: 5,
       actual: 5,
       ok: true,
     });
+  });
+
+  it('stores the main quest field lead as the accepted #40 field-lead record', async () => {
+    const { session } = await loadProductionSaveContent();
+    const record = await session.getRecord(
+      LEAGUE_FAMILY_ID,
+      FIELD_LEAD_ID,
+      leagueRecordSchema,
+    );
+    expect(record).toMatchObject({
+      id: FIELD_LEAD_ID,
+      category: 'field-lead',
+      castId: FIELD_LEAD_ID,
+      trainerName: 'The Concord field lead',
+      zoneId: 'cinderworks',
+      subAreaId: 'steamheart',
+      objectId: FIELD_LEAD_ID,
+      winFlag: `world.field-lead.${FIELD_LEAD_ID}.won`,
+      ai: { tier: 'boss' },
+    });
+    expect(record.leagueOrder).toBeUndefined();
+    expect(record.roster).toEqual(expectedRoster(FIELD_LEAD_ID, fieldLeadRows()));
+    expect(record.roster).toHaveLength(6);
+    expect(record.roster.map((member) => member.level)).toEqual([46, 46, 47, 47, 48, 48]);
+    expect(record.roster[record.roster.length - 1]?.speciesId).toBe('copperajah');
+    expect(record.ai.plan.lookahead).toBe(true);
+    expect(record.ai.plan.openingMoveId).toBe('sticky-web');
+
+    const cast = await session.getRecord(
+      QUEST_FAMILY_IDS.cast,
+      FIELD_LEAD_ID,
+      castEntrySchema,
+    );
+    expect(cast).toMatchObject({
+      id: FIELD_LEAD_ID,
+      name: 'The Concord field lead',
+      kind: 'core',
+    });
+
+    const winFlag = await session.getRecord(
+      QUEST_FAMILY_IDS.flags,
+      `world.field-lead.${FIELD_LEAD_ID}.won`,
+      flagDeclarationSchema,
+    );
+    expect(winFlag).toEqual({
+      id: `world.field-lead.${FIELD_LEAD_ID}.won`,
+      owner: 'world',
+      initial: false,
+    });
+    expect(winFlag.refreshOnRest).toBeUndefined();
+
+    const interaction = await session.getRecord(
+      QUEST_FAMILY_IDS.interactions,
+      'field-lead-battle',
+      interactionSchema,
+    );
+    expect(interaction).toEqual({
+      id: 'field-lead-battle',
+      target: { kind: 'npc', castId: FIELD_LEAD_ID },
+      event: 'interact',
+      handlerId: 'world.field-lead',
+      scriptId: 'concord-field-lead-script',
+    });
+
+    const steamheart = await session.getMap('steamheart');
+    expect(steamheart.objects).toContainEqual(
+      expect.objectContaining({
+        kind: 'npc',
+        id: FIELD_LEAD_ID,
+        assetId: 'sprite:npc-set',
+        interactionId: 'field-lead-battle',
+        visibleWhenFlag: 'main.unfinished-bargain.reckoning-open',
+      }),
+    );
   });
 });
 
@@ -637,7 +719,7 @@ describe('League validation', () => {
     );
   });
 
-  it('keeps a reserved field-lead record out of the M3 League opponent count', () => {
+  it('keeps field-lead records out of the M3 League opponent count', () => {
     const contentDir = copyProductionContent();
     editJson(path.join(contentDir, LEAGUE_DESIGN_FILE), (league) => {
       const tarn = leagueRecord(league, 'tarn');
@@ -657,7 +739,7 @@ describe('League validation', () => {
     );
     const result = runCli('coverage-m3', ['--content-dir', contentDir]);
     const report = JSON.parse(result.stdout);
-    expect(report.counts.families.league).toBe(5);
+    expect(report.counts.families.league).toBe(6);
     expect(report.counts.leagueOpponents).toBe(4);
     expect(report.categories['league.opponents']).toMatchObject({
       expected: 5,
@@ -688,5 +770,41 @@ describe('League validation', () => {
         actual: 4,
       }),
     );
+  });
+
+  it('rejects a field-lead team with the wrong size, level range, or ace', () => {
+    {
+      const { report } = validateLeagueCopy((league) => {
+        leagueRecord(league, FIELD_LEAD_ID).roster.pop();
+      });
+      expectIssue(
+        report,
+        'LEAGUE-TEAM-SIZE',
+        expect.stringContaining(`records.${FIELD_LEAD_ID}.roster`),
+      );
+    }
+    {
+      const { report } = validateLeagueCopy((league) => {
+        leagueRecord(league, FIELD_LEAD_ID).roster[0].level = 45;
+      });
+      expectIssue(
+        report,
+        'LEAGUE-LEVEL',
+        expect.stringContaining(`records.${FIELD_LEAD_ID}.roster[0].level`),
+      );
+    }
+    {
+      const { report } = validateLeagueCopy((league) => {
+        const roster = leagueRecord(league, FIELD_LEAD_ID).roster;
+        roster[roster.length - 1].level = 47;
+      });
+      expectIssue(
+        report,
+        'LEAGUE-ACE-LEVEL',
+        expect.stringContaining(
+          `records.${FIELD_LEAD_ID}.roster[5].level`,
+        ),
+      );
+    }
   });
 });

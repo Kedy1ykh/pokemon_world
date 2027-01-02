@@ -4879,6 +4879,46 @@
       "id": "mythical.celebi.temple-grove-blooms",
       "owner": "mythical.celebi",
       "initial": false
+    },
+    {
+      "id": "world.main.hearthmark-inspected",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.main.charter-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.main.renewal",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.field-lead.concord-field-lead.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.cracked-road-opened",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.reckoning-open",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.restored",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.renewed-bargain",
+      "owner": "main.unfinished-bargain",
+      "initial": false
     }
   ]
 }
