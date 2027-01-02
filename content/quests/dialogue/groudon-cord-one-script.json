@@ -1,0 +1,30 @@
+{
+  "id": "groudon-cord-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.groudon.cord-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first ash-grey cord draws tight, and the ground eases underfoot."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cord will not take; the weather-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

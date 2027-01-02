@@ -1,0 +1,24 @@
+{
+  "id": "latios-slip-marks-read",
+  "target": {
+    "kind": "object",
+    "objectId": "latios-slip-marks",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "latios-slip-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.latios"
+    },
+    {
+      "setFlag": "world.latios.slip-marks-read"
+    },
+    {
+      "recordDiscovery": "latios-mist-search"
+    }
+  ]
+}

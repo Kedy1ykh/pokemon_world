@@ -1,0 +1,30 @@
+{
+  "id": "groudon-cord-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.groudon.cord-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cord holds, and the tremor in the quarry fades."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cord will not take; the weather-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

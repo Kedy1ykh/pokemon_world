@@ -1,0 +1,30 @@
+{
+  "id": "latios-search-line-one-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.latios.search-line-one"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first search-line is anchored at the terrace. The rangers can rule this trace out."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The search-line still hangs loose from the first terrace."
+        }
+      ]
+    }
+  ]
+}

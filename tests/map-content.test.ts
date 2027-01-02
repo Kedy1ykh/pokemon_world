@@ -76,6 +76,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'boiling-crown-spring-caldera',
       'bone-quarry',
       'bone-quarry-deep-cradle',
+      'bone-quarry-red-vault',
       'bram-gym',
       'canopy-cave',
       'ciel-gym',
@@ -160,6 +161,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'sewers-works',
       'sewers-works-drowned-roost',
       'sky-ruins',
+      'sky-ruins-ozone-nave',
       'snowbound-ruins',
       'south-foot',
       'spoil-mines',
@@ -176,11 +178,13 @@ describe('authored map sources compile to runtime scene data', () => {
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
       'storm-wreck',
+      'storm-wreck-seafloor-vault',
       'sun-tombs',
       'sun-tombs-stonewrought-chamber',
       'sunken-lock',
       'tanglefall',
       'tanglefall-fourth-cut',
+      'tanglefall-mist-bough',
       'tansy-gym',
       'terraced-camp',
       'terraced-camp-healing',
@@ -195,7 +199,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'upper-range-rainbow-nave',
       'works-tunnels-storm-vault',
       'written-stair',
-    ];
+];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
     expect(manifest.bootChunks).toContain('map-index-boot');

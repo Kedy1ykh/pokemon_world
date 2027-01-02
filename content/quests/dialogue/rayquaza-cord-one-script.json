@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-cord-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.rayquaza.cord-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first white cord draws tight, and the still eye holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cord will not take; the weather-pattern gives a different order."
+        }
+      ]
+    }
+  ]
+}
