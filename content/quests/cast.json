@@ -595,6 +595,34 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "mirewood-fen-warden-talk-script"
+    },
+    {
+      "id": "canopy-ranger",
+      "name": "Canopy ranger",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "canopy-ranger-talk-script"
+    },
+    {
+      "id": "tideglass-tide-priest",
+      "name": "Tide-priest",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "tideglass-tide-priest-talk-script"
+    },
+    {
+      "id": "sunscar-well-keeper",
+      "name": "Well-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "sunscar-well-keeper-talk-script"
+    },
+    {
+      "id": "cloudspire-sky-reader",
+      "name": "Sky-reader",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "cloudspire-sky-reader-talk-script"
     }
   ]
 }

@@ -10042,6 +10042,495 @@
           "width": 16,
           "x": 48,
           "y": 192
+        },
+        {
+          "id": 119,
+          "name": "groudon-fault-crack",
+          "type": "prop",
+          "x": 416,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "New fault crack"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-fault-crack-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "name": "groudon-boundary-stones",
+          "type": "prop",
+          "x": 448,
+          "y": 336,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Toppled boundary stones"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-boundary-stones-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ]
+        },
+        {
+          "id": 121,
+          "name": "groudon-land-nail-one",
+          "type": "prop",
+          "x": 512,
+          "y": 384,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Overturned rim marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-land-nail-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "name": "groudon-land-nail-two",
+          "type": "prop",
+          "x": 544,
+          "y": 352,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Overturned rim marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-land-nail-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "name": "groudon-land-nail-three",
+          "type": "prop",
+          "x": 576,
+          "y": 320,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Overturned rim marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-land-nail-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "name": "groudon-pulse-one",
+          "type": "prop",
+          "x": 448,
+          "y": 384,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Glowing fault pulse"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-pulse-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "name": "groudon-pulse-two",
+          "type": "prop",
+          "x": 480,
+          "y": 416,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Glowing fault pulse"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-pulse-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "name": "groudon-pulse-three",
+          "type": "prop",
+          "x": 512,
+          "y": 448,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Glowing fault pulse"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-pulse-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 127,
+          "name": "groudon-cord-one",
+          "type": "prop",
+          "x": 416,
+          "y": 448,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ash-grey knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-cord-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 128,
+          "name": "groudon-cord-two",
+          "type": "prop",
+          "x": 448,
+          "y": 480,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ash-grey knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-cord-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 129,
+          "name": "groudon-cord-three",
+          "type": "prop",
+          "x": 480,
+          "y": 512,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Ash-grey knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-cord-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "name": "bone-quarry-red-vault-entrance",
+          "type": "transition",
+          "x": 384,
+          "y": 240,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "bone-quarry-red-vault"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "red-vault-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Red Vault"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.groudon.red-vault-open"
+            }
+          ]
+        },
+        {
+          "id": 131,
+          "name": "bone-quarry-red-vault-exit",
+          "type": "spawn",
+          "x": 368,
+          "y": 240,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "bone-quarry-red-vault-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -10052,7 +10541,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 119,
+  "nextobjectid": 132,
   "orientation": "orthogonal",
   "properties": [
     {

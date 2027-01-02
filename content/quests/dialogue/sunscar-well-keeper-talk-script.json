@@ -1,0 +1,97 @@
+{
+  "id": "sunscar-well-keeper-talk-script",
+  "variants": [
+    {
+      "id": "groudon-lead",
+      "condition": {
+        "questStatus": "legendary.groudon",
+        "status": "active",
+        "beatId": "dry-wells"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wells have dropped since the quarry's floor cracked, and the old boundary stones have been thrown from their sockets.",
+          "speakerId": "sunscar-well-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "The new fault runs from the quarry rim. The old mark says the ash-knot calls its keeper when the land forgets its rest.",
+          "speakerId": "sunscar-well-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "Recover the land-nails, walk the fault, and retie the Ash Knot. The land will settle when its keeper answers.",
+          "speakerId": "sunscar-well-keeper"
+        }
+      ]
+    },
+    {
+      "id": "groudon-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.groudon",
+            "status": "active",
+            "beatId": "three-land-nails"
+          },
+          {
+            "questStatus": "legendary.groudon",
+            "status": "active",
+            "beatId": "fault-walk"
+          },
+          {
+            "questStatus": "legendary.groudon",
+            "status": "active",
+            "beatId": "ash-knot"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Drive the land-nails at the pulse points in the order the heat-shimmer shows, then retie the ash-grey knot.",
+          "speakerId": "sunscar-well-keeper"
+        }
+      ]
+    },
+    {
+      "id": "groudon-world",
+      "condition": {
+        "questStatus": "legendary.groudon",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wells are filling again and the badlands have stopped groaning. The land keeps its rest.",
+          "speakerId": "sunscar-well-keeper"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Mind the cracks. The quarry has been restless since the old dig.",
+          "speakerId": "sunscar-well-keeper"
+        }
+      ]
+    }
+  ]
+}

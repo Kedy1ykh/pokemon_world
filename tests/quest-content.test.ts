@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 41,
-        cast: 81,
-        flags: 611,
-        dialogue: 380,
-        discoveries: 20,
-        interactions: 510,
+        quests: 45,
+        cast: 85,
+        flags: 699,
+        dialogue: 424,
+        discoveries: 24,
+        interactions: 554,
       },
     });
   });
@@ -1058,6 +1058,17 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.entei.mountains-throat',
       'legendary.entei.summer-beacon',
       'legendary.suicune.cleansed-walk',
+      'legendary.latios.search-below-the-falls',
+      'legendary.latios.sight-sharing-rite',
+      'legendary.kyogre.three-tide-valves',
+      'legendary.kyogre.pressure-gate',
+      'legendary.kyogre.tide-knot',
+      'legendary.groudon.three-land-nails',
+      'legendary.groudon.fault-walk',
+      'legendary.groudon.ash-knot',
+      'legendary.rayquaza.three-wind-vanes',
+      'legendary.rayquaza.sky-watch',
+      'legendary.rayquaza.sky-knot',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1117,12 +1128,21 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22, 27)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
         'legendary.entei',
         'legendary.suicune',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(27)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.latios',
+        'legendary.kyogre',
+        'legendary.groudon',
+        'legendary.rayquaza',
       ]).toContain(declaration.scope);
     }
 

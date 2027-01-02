@@ -10592,6 +10592,39 @@
           "width": 16,
           "x": 48,
           "y": 224
+        },
+        {
+          "id": 138,
+          "name": "sunscar-well-keeper",
+          "type": "npc",
+          "x": 464,
+          "y": 352,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Well-keeper"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "groudon-well-keeper-talk"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -10602,7 +10635,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 138,
+  "nextobjectid": 139,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,19 @@
+{
+  "id": "rayquaza-pattern-first",
+  "target": {
+    "kind": "object",
+    "objectId": "rayquaza-pattern-first",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.rayquaza",
+    "status": "active",
+    "beatId": "sky-watch"
+  },
+  "handlerId": "legendary.rayquaza.sky-watch",
+  "scriptId": "rayquaza-pattern-first-script"
+}

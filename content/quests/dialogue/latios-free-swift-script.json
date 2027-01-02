@@ -1,0 +1,30 @@
+{
+  "id": "latios-free-swift-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.latios.sight-shared-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The net loosens and the swift bursts free. The blue jet drops out of the thermals and looks at you, and for a breath you see the basin from above."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The swift flutters in the net, and the blue jet stays high in the thermals."
+        }
+      ]
+    }
+  ]
+}

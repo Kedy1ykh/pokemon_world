@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-cord-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.cord-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cord ties the blue knot whole. The sea settles, and the Seafloor Vault's door opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cord will not take; the tide-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

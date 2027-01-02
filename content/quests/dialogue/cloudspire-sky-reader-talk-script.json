@@ -1,0 +1,97 @@
+{
+  "id": "cloudspire-sky-reader-talk-script",
+  "variants": [
+    {
+      "id": "rayquaza-lead",
+      "condition": {
+        "questStatus": "legendary.rayquaza",
+        "status": "active",
+        "beatId": "divided-sky"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A warm front from Sunscar and a wet front from Tideglass are meeting over Skyreach, and the cloud sea has split along the seam.",
+          "speakerId": "cloudspire-sky-reader"
+        },
+        {
+          "kind": "line",
+          "text": "Three wind-vanes lie fallen at the Sky Ruins. The mirror's mark says the dragon comes only to a third sky.",
+          "speakerId": "cloudspire-sky-reader"
+        },
+        {
+          "kind": "line",
+          "text": "Raise the vanes, align the mirror to part the fronts, and retie the white Sky Knot.",
+          "speakerId": "cloudspire-sky-reader"
+        }
+      ]
+    },
+    {
+      "id": "rayquaza-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.rayquaza",
+            "status": "active",
+            "beatId": "three-wind-vanes"
+          },
+          {
+            "questStatus": "legendary.rayquaza",
+            "status": "active",
+            "beatId": "sky-watch"
+          },
+          {
+            "questStatus": "legendary.rayquaza",
+            "status": "active",
+            "beatId": "sky-knot"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Set each vane to its bearing \u2014 rain, sun, clean \u2014 then turn them to the mirror's weather-pattern.",
+          "speakerId": "cloudspire-sky-reader"
+        }
+      ]
+    },
+    {
+      "id": "rayquaza-world",
+      "condition": {
+        "questStatus": "legendary.rayquaza",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fronts have dispersed and the sky has settled. The cloud sea is whole again.",
+          "speakerId": "cloudspire-sky-reader"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cloud sea is restless. Watch the horizon before you climb.",
+          "speakerId": "cloudspire-sky-reader"
+        }
+      ]
+    }
+  ]
+}

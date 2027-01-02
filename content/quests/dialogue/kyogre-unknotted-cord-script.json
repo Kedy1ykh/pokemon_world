@@ -1,0 +1,17 @@
+{
+  "id": "kyogre-unknotted-cord-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A blue cord hangs unknotted from the tide-shrine's hook."
+        },
+        {
+          "kind": "line",
+          "text": "Its three ends are waxed and waiting, as if tied a thousand times before."
+        }
+      ]
+    }
+  ]
+}

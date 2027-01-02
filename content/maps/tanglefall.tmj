@@ -16913,6 +16913,343 @@
           "width": 16,
           "x": 256,
           "y": 96
+        },
+        {
+          "id": 295,
+          "name": "latios-slip-marks",
+          "type": "prop",
+          "x": 640,
+          "y": 416,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fresh slip-marks"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-slip-marks-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ]
+        },
+        {
+          "id": 296,
+          "name": "latios-search-ropes",
+          "type": "prop",
+          "x": 672,
+          "y": 416,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Abandoned search-ropes"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-search-ropes-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ]
+        },
+        {
+          "id": 297,
+          "name": "latios-search-line-one",
+          "type": "prop",
+          "x": 576,
+          "y": 448,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Lower terrace search-line"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-search-line-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ]
+        },
+        {
+          "id": 298,
+          "name": "latios-search-line-two",
+          "type": "prop",
+          "x": 640,
+          "y": 480,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Middle terrace search-line"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-search-line-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ]
+        },
+        {
+          "id": 299,
+          "name": "latios-search-line-three",
+          "type": "prop",
+          "x": 704,
+          "y": 512,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Upper terrace search-line"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-search-line-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ]
+        },
+        {
+          "id": 300,
+          "name": "latios-free-swift",
+          "type": "prop",
+          "x": 768,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Swift in the search-net"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-free-swift"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            }
+          ]
+        },
+        {
+          "id": 301,
+          "name": "latios-guide-rangers",
+          "type": "prop",
+          "x": 272,
+          "y": 96,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The hidden ledge"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latios-guide-rangers"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 302,
+          "name": "tanglefall-mist-bough-entrance",
+          "type": "transition",
+          "x": 160,
+          "y": 112,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tanglefall-mist-bough"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "mist-bough-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Mist-Bough"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.latios.roost-open"
+            }
+          ]
+        },
+        {
+          "id": 303,
+          "name": "tanglefall-mist-bough-exit",
+          "type": "spawn",
+          "x": 176,
+          "y": 112,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "tanglefall-mist-bough-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -16923,7 +17260,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 295,
+  "nextobjectid": 304,
   "orientation": "orthogonal",
   "properties": [
     {

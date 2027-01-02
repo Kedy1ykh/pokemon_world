@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-vent-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.vent-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vent opens. The pressure equalizes, the shrine door parts, and the Tide Knot hangs revealed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vent holds shut; the tide-mark's sequence points elsewhere."
+        }
+      ]
+    }
+  ]
+}

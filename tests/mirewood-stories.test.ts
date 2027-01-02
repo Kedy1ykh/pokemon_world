@@ -470,8 +470,12 @@ describe('Mirewood Basin stories content', () => {
     ).toEqual([
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.groudon',
+      'legendary.kyogre',
+      'legendary.latios',
       'legendary.mewtwo',
       'legendary.raikou',
+      'legendary.rayquaza',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.virizion',

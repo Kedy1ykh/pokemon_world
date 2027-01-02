@@ -1,0 +1,17 @@
+{
+  "id": "rayquaza-fallen-vanes-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three toppled wind-vanes lie on the Sky Ruins' terraces, their sockets scoured clean."
+        },
+        {
+          "kind": "line",
+          "text": "The weather-mark beside them names three bearings: rain, sun, clean."
+        }
+      ]
+    }
+  ]
+}

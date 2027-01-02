@@ -1,0 +1,30 @@
+{
+  "id": "groudon-land-nail-one-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.groudon.land-nail-one"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first iron land-nail comes free of the overturned marker."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first rim marker still hides its land-nail."
+        }
+      ]
+    }
+  ]
+}

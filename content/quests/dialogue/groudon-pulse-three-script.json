@@ -1,0 +1,30 @@
+{
+  "id": "groudon-pulse-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.groudon.pulse-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third land-nail seats. The fault stills and the Ash Knot shrine stands revealed at its heart."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third pulse shudders and the nail will not seat; the heat-shimmer shows another pulse first."
+        }
+      ]
+    }
+  ]
+}
