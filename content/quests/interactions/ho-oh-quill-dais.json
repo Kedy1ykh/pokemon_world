@@ -1,0 +1,19 @@
+{
+  "id": "ho-oh-quill-dais",
+  "target": {
+    "kind": "object",
+    "objectId": "ho-oh-quill-dais",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ho-oh",
+    "status": "active",
+    "beatId": "quill-returned"
+  },
+  "handlerId": "legendary.ho-oh.quill-returned",
+  "scriptId": "ho-oh-quill-dais-script"
+}

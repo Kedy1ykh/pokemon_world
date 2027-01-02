@@ -1,0 +1,97 @@
+{
+  "id": "crown-shrine-keeper-talk-script",
+  "variants": [
+    {
+      "id": "ho-oh-rite",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.ho-oh",
+            "status": "active",
+            "beatId": "rite-of-seven-colors"
+          },
+          {
+            "not": {
+              "flag": "legendary.ho-oh.rite-complete"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "crown-shrine-keeper",
+          "text": "The daises light in the rainbow's order: red, orange, yellow, green, blue, indigo, violet."
+        },
+        {
+          "kind": "line",
+          "speakerId": "crown-shrine-keeper",
+          "text": "Ring the Clear Chime first. A wrong step only resets the daises; the shrine is patient."
+        }
+      ]
+    },
+    {
+      "id": "ho-oh-quill",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "legendary.ho-oh",
+            "status": "active",
+            "beatId": "quill-returned"
+          },
+          {
+            "not": {
+              "flag": "legendary.ho-oh.purity-confirmed"
+            }
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "crown-shrine-keeper",
+          "text": "The inner court's rainbow dais waits for the Prism Quill. Return it, and the shrine will answer."
+        }
+      ]
+    },
+    {
+      "id": "ho-oh-world",
+      "condition": {
+        "questStatus": "legendary.ho-oh",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ho-oh"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "crown-shrine-keeper",
+          "text": "The Rainbow Nave is quiet. The belfry keeps Ho-Oh's light."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "crown-shrine-keeper",
+          "text": "The Crown Shrine keeps the old songs. Climb slowly, and listen."
+        }
+      ],
+      "id": "base"
+    }
+  ]
+}

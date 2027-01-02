@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 53,
-        cast: 86,
-        flags: 843,
-        dialogue: 493,
+        quests: 56,
+        cast: 90,
+        flags: 902,
+        dialogue: 520,
         discoveries: 22,
-        interactions: 638,
+        interactions: 668,
       },
     });
   });
@@ -1077,6 +1077,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.meloetta.three-part-round',
       'mythical.genesect.survey-notes',
       'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1152,6 +1156,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
       ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
       ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
       expect(declaration.milestone).toBe('M3');
@@ -1187,12 +1195,34 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.suicune',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(42, 46)) {
       expect(declaration.milestone).toBe('M3');
       expect(['mythical.meloetta', 'mythical.genesect']).toContain(
         declaration.scope,
       );
     }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(46)).toMatchObject([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {

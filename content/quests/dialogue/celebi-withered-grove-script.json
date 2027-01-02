@@ -1,0 +1,13 @@
+{
+  "id": "celebi-withered-grove-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flower grove is withered out of season. A seed lies at its heart, and the old mark reads: what the forest remembers, the forest becomes."
+        }
+      ]
+    }
+  ]
+}

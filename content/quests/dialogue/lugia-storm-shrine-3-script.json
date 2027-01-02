@@ -1,0 +1,30 @@
+{
+  "id": "lugia-storm-shrine-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lugia.front-storm-wreck-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lugia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last duet rings down the Storm-Wreck. The third front breaks, and the calm eye opens above the Tideglass Deep."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell's call dies unanswered. The front leans in again."
+        }
+      ]
+    }
+  ]
+}

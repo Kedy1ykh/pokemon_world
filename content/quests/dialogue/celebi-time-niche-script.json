@@ -1,0 +1,30 @@
+{
+  "id": "celebi-time-niche-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.celebi.seed-returned"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.celebi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the new seed in the time-stone's niche. The loop closes, and the grove blooms across all three states."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The time-stone's niche is empty. The future is not yet ripe."
+        }
+      ]
+    }
+  ]
+}
