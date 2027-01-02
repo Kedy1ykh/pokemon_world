@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.cobalion.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.zarude"
+    },
+    {
+      "setFlag": "world.zarude.orchard-keeper-heard"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "id": "regieleki-ring-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "regieleki-ring-marks",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regieleki-ring-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regieleki"
+    },
+    {
+      "setFlag": "world.regieleki.ring-marks-read"
+    }
+  ]
+}

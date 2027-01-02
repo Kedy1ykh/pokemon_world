@@ -1,0 +1,30 @@
+{
+  "id": "zarude-vine-station-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.zarude.vine-station-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zarude"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You tend the third vine-station; its sentry calms and the troop's alpha steps forward."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vine-station reseals; the order is wrong."
+        }
+      ]
+    }
+  ]
+}

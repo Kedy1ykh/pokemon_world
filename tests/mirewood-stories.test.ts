@@ -493,6 +493,8 @@ describe('Mirewood Basin stories content', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -502,6 +504,7 @@ describe('Mirewood Basin stories content', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
@@ -515,6 +518,7 @@ describe('Mirewood Basin stories content', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
+      'mythical.zarude',
 ]);
   });
 

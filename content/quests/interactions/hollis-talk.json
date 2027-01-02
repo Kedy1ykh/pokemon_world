@@ -18,6 +18,12 @@
     },
     {
       "setFlag": "world.zekrom.engineer-heard"
+    },
+    {
+      "discoverQuest": "legendary.regieleki"
+    },
+    {
+      "setFlag": "world.regieleki.engineer-heard"
     }
   ]
 }

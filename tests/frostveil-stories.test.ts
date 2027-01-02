@@ -910,6 +910,8 @@ describe('Frostveil ticket boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -919,6 +921,7 @@ describe('Frostveil ticket boundaries', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
@@ -932,6 +935,7 @@ describe('Frostveil ticket boundaries', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
+      'mythical.zarude',
 ]);
     expect(
       Object.values(quests.quests)

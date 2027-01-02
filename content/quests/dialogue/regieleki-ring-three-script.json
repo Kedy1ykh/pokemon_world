@@ -1,0 +1,30 @@
+{
+  "id": "regieleki-ring-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regieleki.ring-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regieleki"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third blue ring; the current steadies and the giant's glow wakes while the seal still holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third blue ring slips; its band resets."
+        }
+      ]
+    }
+  ]
+}

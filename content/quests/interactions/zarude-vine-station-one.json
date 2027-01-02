@@ -1,0 +1,19 @@
+{
+  "id": "zarude-vine-station-one",
+  "target": {
+    "kind": "object",
+    "objectId": "zarude-vine-station-one",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.zarude",
+    "status": "active",
+    "beatId": "packs-trust"
+  },
+  "handlerId": "mythical.zarude.packs-trust",
+  "scriptId": "zarude-vine-station-one-script"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "regidrago-drained-seams",
+  "target": {
+    "kind": "object",
+    "objectId": "regidrago-drained-seams",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regidrago-drained-seams-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regidrago"
+    },
+    {
+      "setFlag": "world.regidrago.drained-seams-read"
+    }
+  ]
+}

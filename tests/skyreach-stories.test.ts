@@ -1352,6 +1352,8 @@ describe('Skyreach story boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -1361,6 +1363,7 @@ describe('Skyreach story boundaries', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
@@ -1374,6 +1377,7 @@ describe('Skyreach story boundaries', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
+      'mythical.zarude',
 ]);
     expect(
       Object.values(quests.quests)

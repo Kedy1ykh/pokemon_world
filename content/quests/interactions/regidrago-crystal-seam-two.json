@@ -1,0 +1,19 @@
+{
+  "id": "regidrago-crystal-seam-two",
+  "target": {
+    "kind": "object",
+    "objectId": "regidrago-crystal-seam-two",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regidrago",
+    "status": "active",
+    "beatId": "three-crystal-seams"
+  },
+  "handlerId": "legendary.regidrago.three-crystal-seams",
+  "scriptId": "regidrago-crystal-seam-two-script"
+}

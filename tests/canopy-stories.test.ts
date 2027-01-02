@@ -284,6 +284,7 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(TRAIL_FLAG);
@@ -310,6 +311,21 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
           expect.objectContaining({ id: 'read-the-outer-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.zarude',
+        category: 'legendary-mythical',
+        title: 'The Withering Grove',
+        status: 'active',
+        beatId: 'withering-grove',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({
+            id: 'read-the-grove-and-shrine',
+            done: false,
+          }),
         ],
       }),
     ]);
@@ -384,6 +400,7 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -421,6 +438,7 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
     expect(state.save?.flags).not.toContain('side.planters-promise.promise-read');
     expect(state.save?.player.money).toBe(moneyBefore + 1500);
@@ -975,6 +993,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regidrago',
+      'legendary.regieleki',
       'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
@@ -984,6 +1004,7 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
@@ -997,6 +1018,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
+      'mythical.zarude',
 ]);
     expect(
       Object.values(quests.quests)

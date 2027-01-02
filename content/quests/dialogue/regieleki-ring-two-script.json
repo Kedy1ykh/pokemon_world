@@ -1,0 +1,30 @@
+{
+  "id": "regieleki-ring-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regieleki.ring-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regieleki"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second blue ring on the giant's cradle; one surge is contained."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second blue ring slips; its band resets."
+        }
+      ]
+    }
+  ]
+}

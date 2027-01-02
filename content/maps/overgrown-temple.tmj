@@ -12990,6 +12990,573 @@
               "value": "down"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "zarude-blighted-grove",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Blighted grove"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-blighted-grove"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.grove-healed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 336,
+          "id": 197
+        },
+        {
+          "height": 16,
+          "name": "zarude-grove-healed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The grove healed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.grove-healed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 336,
+          "id": 198
+        },
+        {
+          "height": 16,
+          "name": "zarude-vine-marks",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The troop's vine-marks"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-vine-marks"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 336,
+          "id": 199
+        },
+        {
+          "height": 16,
+          "name": "zarude-celebi-shrine",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The empty Celebi-shrine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-celebi-shrine"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.celebi-shrine-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 336,
+          "id": 200
+        },
+        {
+          "height": 16,
+          "name": "zarude-celebi-shrine-glow",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The restored Celebi-shrine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.celebi-shrine-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 336,
+          "id": 201
+        },
+        {
+          "height": 16,
+          "name": "zarude-vine-station-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First vine-station"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-vine-station-one"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.vine-station-one-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 352,
+          "id": 202
+        },
+        {
+          "height": 16,
+          "name": "zarude-vine-station-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second vine-station"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-vine-station-two"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.vine-station-two-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 384,
+          "id": 203
+        },
+        {
+          "height": 16,
+          "name": "zarude-vine-station-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third vine-station"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-vine-station-three"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.vine-station-three-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 400,
+          "id": 204
+        },
+        {
+          "height": 16,
+          "name": "zarude-boundary-stone-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First boundary-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-boundary-stone-one"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.boundary-stone-one-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 400,
+          "id": 205
+        },
+        {
+          "height": 16,
+          "name": "zarude-boundary-stone-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second boundary-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-boundary-stone-two"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.boundary-stone-two-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 400,
+          "id": 206
+        },
+        {
+          "height": 16,
+          "name": "zarude-boundary-stone-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third boundary-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zarude-boundary-stone-three"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.boundary-stone-three-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 400,
+          "id": 207
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-vine-court-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "overgrown-temple-vine-court"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "vine-court-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Vine Court"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.vine-court-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 160,
+          "id": 208
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-vine-court-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "overgrown-temple-vine-court-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 160,
+          "id": 209
+        },
+        {
+          "height": 16,
+          "name": "zarude-celebi-echo",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "A shiny Celebi echo glimmers at the shrine"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.zarude.celebi-shrine-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 336,
+          "id": 210
         }
       ],
       "opacity": 1,

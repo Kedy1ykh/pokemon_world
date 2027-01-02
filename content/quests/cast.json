@@ -739,6 +739,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "spireward-harvest-keeper-talk-script"
+    },
+    {
+      "id": "rival-school-master",
+      "name": "Rival school's master",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "rival-school-master-talk-script"
     }
   ]
 }

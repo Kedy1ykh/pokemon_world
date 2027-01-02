@@ -467,6 +467,7 @@ describe('The Cold Joint (Request)', () => {
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'recover-clips' },
       'legendary.zekrom': { status: 'active', beatId: 'dark-district' },
+      'legendary.regieleki': { status: 'active', beatId: 'draining-grid' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining(['world.cinderworks.cold-joint-heard']),

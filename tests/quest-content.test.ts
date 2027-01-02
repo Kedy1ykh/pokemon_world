@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 79,
-        cast: 102,
-        flags: 1401,
-        dialogue: 732,
-        discoveries: 40,
-        interactions: 912,
+        quests: 83,
+        cast: 103,
+        flags: 1506,
+        dialogue: 773,
+        discoveries: 42,
+        interactions: 953,
       },
     });
   });
@@ -1130,6 +1130,17 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.enamorus.fourth-offering',
       'legendary.enamorus.thaw-rite',
       'legendary.enamorus.reveal-glass',
+      'legendary.urshifu.armors-purpose',
+      'legendary.urshifu.champion-form',
+      'legendary.urshifu.cliff-race',
+      'mythical.zarude.packs-trust',
+      'mythical.zarude.green-pact',
+      'legendary.regieleki.three-pylons',
+      'legendary.regieleki.ringed-current',
+      'legendary.regieleki.later-stanza',
+      'legendary.regidrago.three-crystal-seams',
+      'legendary.regidrago.unfinished-head',
+      'legendary.regidrago.later-stanza',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1245,11 +1256,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
       ['legendary.palkia.folded-districts', 'legendary.palkia', 'M3'],
       ['legendary.heatran.magma-tide', 'legendary.heatran', 'M3'],
-      [
-        'legendary.regigigas.seven-eyed-pattern',
-        'legendary.regigigas',
-        'M3',
-      ],
+      ['legendary.regigigas.seven-eyed-pattern', 'legendary.regigigas', 'M3'],
       ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
       ['legendary.uxie.forbidden-index', 'legendary.uxie', 'M3'],
       ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
@@ -1268,6 +1275,17 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.enamorus.fourth-offering', 'legendary.enamorus', 'M3'],
       ['legendary.enamorus.thaw-rite', 'legendary.enamorus', 'M3'],
       ['legendary.enamorus.reveal-glass', 'legendary.enamorus', 'M3'],
+      ['legendary.urshifu.armors-purpose', 'legendary.urshifu', 'M3'],
+      ['legendary.urshifu.champion-form', 'legendary.urshifu', 'M3'],
+      ['legendary.urshifu.cliff-race', 'legendary.urshifu', 'M3'],
+      ['mythical.zarude.packs-trust', 'mythical.zarude', 'M3'],
+      ['mythical.zarude.green-pact', 'mythical.zarude', 'M3'],
+      ['legendary.regieleki.three-pylons', 'legendary.regieleki', 'M3'],
+      ['legendary.regieleki.ringed-current', 'legendary.regieleki', 'M3'],
+      ['legendary.regieleki.later-stanza', 'legendary.regieleki', 'M3'],
+      ['legendary.regidrago.three-crystal-seams', 'legendary.regidrago', 'M3'],
+      ['legendary.regidrago.unfinished-head', 'legendary.regidrago', 'M3'],
+      ['legendary.regidrago.later-stanza', 'legendary.regidrago', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

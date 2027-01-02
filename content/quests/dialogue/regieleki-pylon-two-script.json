@@ -1,0 +1,30 @@
+{
+  "id": "regieleki-pylon-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regieleki.pylon-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regieleki"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second pylon's ground-band in the ring-order; one cold current grounds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second pylon's band slips and resets."
+        }
+      ]
+    }
+  ]
+}
