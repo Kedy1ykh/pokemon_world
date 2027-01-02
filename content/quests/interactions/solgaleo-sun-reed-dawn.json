@@ -1,0 +1,19 @@
+{
+  "id": "solgaleo-sun-reed-dawn",
+  "target": {
+    "kind": "object",
+    "objectId": "solgaleo-sun-altar",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.solgaleo",
+    "status": "active",
+    "beatId": "sun-reed-dawn"
+  },
+  "handlerId": "legendary.solgaleo.sun-reed-dawn",
+  "scriptId": "solgaleo-sun-reed-dawn-script"
+}

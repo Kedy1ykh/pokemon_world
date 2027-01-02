@@ -1,0 +1,30 @@
+{
+  "id": "lunala-clock-half-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.clock-half-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clock turns through the half phase; the moonlight deepens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clock will not turn to the half phase yet and resets."
+        }
+      ]
+    }
+  ]
+}

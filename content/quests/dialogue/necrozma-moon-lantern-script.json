@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-moon-lantern-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.shard-moon-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-lantern yields the third light-shard; its glow thins as the shard leaves."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-lantern gutters out of turn and the shard settles back."
+        }
+      ]
+    }
+  ]
+}

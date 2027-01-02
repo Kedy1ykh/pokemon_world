@@ -1,0 +1,19 @@
+{
+  "id": "solgaleo-sun-mirror-eclipse",
+  "target": {
+    "kind": "object",
+    "objectId": "solgaleo-sun-mirror-eclipse",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.solgaleo",
+    "status": "active",
+    "beatId": "three-sun-segments"
+  },
+  "handlerId": "legendary.solgaleo.sun-reed-dawn",
+  "scriptId": "solgaleo-sun-mirror-eclipse-script"
+}

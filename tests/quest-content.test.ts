@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 86,
-        cast: 102,
-        flags: 1590,
-        dialogue: 813,
+        quests: 94,
+        cast: 104,
+        flags: 1796,
+        dialogue: 905,
         discoveries: 40,
-        interactions: 1001,
+        interactions: 1093,
       },
     });
   });
@@ -1140,6 +1140,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.silvally.memory-cradle',
       'legendary.tapu-koko.storm-duel',
       'legendary.tapu-lele.life-mending',
+      'legendary.solgaleo.sun-reed-dawn',
+      'legendary.lunala.moon-phase-vigil',
+      'legendary.necrozma.prism-wound',
+      'mythical.magearna.soul-heart-winding',
+      'legendary.okidogi.small-dogs-paw',
+      'legendary.munkidori.whispering-well',
+      'legendary.fezandipiti.flattering-glass',
+      'legendary.ogerpon.four-mask-ballad',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1288,6 +1296,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.silvally.memory-cradle', 'legendary.silvally', 'M3'],
       ['legendary.tapu-koko.storm-duel', 'legendary.tapu-koko', 'M3'],
       ['legendary.tapu-lele.life-mending', 'legendary.tapu-lele', 'M3'],
+      ['legendary.solgaleo.sun-reed-dawn', 'legendary.solgaleo', 'M3'],
+      ['legendary.lunala.moon-phase-vigil', 'legendary.lunala', 'M3'],
+      ['legendary.necrozma.prism-wound', 'legendary.necrozma', 'M3'],
+      ['mythical.magearna.soul-heart-winding', 'mythical.magearna', 'M3'],
+      ['legendary.okidogi.small-dogs-paw', 'legendary.okidogi', 'M3'],
+      ['legendary.munkidori.whispering-well', 'legendary.munkidori', 'M3'],
+      ['legendary.fezandipiti.flattering-glass', 'legendary.fezandipiti', 'M3'],
+      ['legendary.ogerpon.four-mask-ballad', 'legendary.ogerpon', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

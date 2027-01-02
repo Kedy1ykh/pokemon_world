@@ -1,0 +1,18 @@
+{
+  "id": "magearna-empty-mount-spring",
+  "target": {
+    "kind": "object",
+    "objectId": "magearna-empty-mount-spring",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock"
+    }
+  },
+  "event": "interact",
+  "scriptId": "magearna-empty-mount-spring-script",
+  "effects": [
+    {
+      "setFlag": "world.magearna.mount-spring-read"
+    }
+  ]
+}

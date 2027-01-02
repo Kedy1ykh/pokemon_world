@@ -1,0 +1,50 @@
+{
+  "id": "lunala-vigil-full-script",
+  "variants": [
+    {
+      "id": "owned",
+      "condition": {
+        "uniqueSlot": {
+          "speciesId": "lunala",
+          "state": "acquired"
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror holds the full phase; the Moon-Stair opens. The Lunala you raised from Cosmoem answers the vigil, and no second battle is needed."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.vigil-full-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror holds the full phase; the Moon-Stair opens and moonlight pours down."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror falls from the full phase and the vigil resets."
+        }
+      ]
+    }
+  ]
+}

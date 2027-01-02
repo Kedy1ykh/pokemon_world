@@ -8774,6 +8774,82 @@
           "x": 128,
           "y": 192,
           "id": 92
+        },
+        {
+          "height": 16,
+          "name": "necrozma-sun-lamp",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sun-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-sun-lamp"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 192,
+          "id": 93
+        },
+        {
+          "height": 16,
+          "name": "necrozma-sun-light-returned",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sun-lamp relit"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.necrozma.wound-sun-held"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 192,
+          "id": 94
         }
       ],
       "opacity": 1,
@@ -8784,7 +8860,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 93,
+  "nextobjectid": 95,
   "orientation": "orthogonal",
   "properties": [
     {

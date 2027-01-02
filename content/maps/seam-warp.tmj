@@ -7124,6 +7124,229 @@
           "width": 16,
           "x": 320,
           "y": 416
+        },
+        {
+          "height": 16,
+          "name": "necrozma-gate-crystal",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Light-gate seat: crystal shard"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-gate-crystal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 64,
+          "id": 116
+        },
+        {
+          "height": 16,
+          "name": "necrozma-gate-sun",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Light-gate seat: sun shard"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-gate-sun"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 64,
+          "id": 117
+        },
+        {
+          "height": 16,
+          "name": "necrozma-gate-moon",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Light-gate seat: moon shard"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "necrozma-gate-moon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 64,
+          "id": 118
+        },
+        {
+          "height": 16,
+          "name": "necrozma-warp-light-steadied",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Warp's light steadies"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.necrozma.light-steadied"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 80,
+          "id": 119
+        },
+        {
+          "height": 16,
+          "name": "seam-warp-prism-core-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "seam"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "seam-warp-prism-core"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "prism-core-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Prism Core"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.necrozma.prism-core-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 64,
+          "id": 120
+        },
+        {
+          "height": 16,
+          "name": "seam-warp-prism-core-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "seam-warp-prism-core-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 64,
+          "id": 121
         }
       ],
       "opacity": 1,
@@ -7134,7 +7357,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 116,
+  "nextobjectid": 122,
   "orientation": "orthogonal",
   "properties": [
     {
