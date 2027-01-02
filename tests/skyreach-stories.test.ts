@@ -648,6 +648,10 @@ describe('The Standing Stars (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'read-the-drift' },
+      'legendary.eternatus': {
+        status: 'active',
+        beatId: 'second-star-rain',
+      },
       'legendary.kyurem': {
         status: 'active',
         beatId: 'crater-that-should-not-be',
@@ -670,6 +674,18 @@ describe('The Standing Stars (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.eternatus',
+        category: 'legendary-mythical',
+        title: 'The Second Star-Rain',
+        status: 'active',
+        beatId: 'second-star-rain',
+        objectives: [
+          expect.objectContaining({ id: 'hear-the-star-counter', done: true }),
+          expect.objectContaining({ id: 'read-the-star-signs', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -786,6 +802,10 @@ describe('The Standing Stars (Request)', () => {
     state = tallyController.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'set-the-tally' },
+      'legendary.eternatus': {
+        status: 'active',
+        beatId: 'second-star-rain',
+      },
       'legendary.kyurem': {
         status: 'active',
         beatId: 'crater-that-should-not-be',
