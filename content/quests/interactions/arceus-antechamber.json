@@ -1,0 +1,21 @@
+{
+  "id": "arceus-antechamber",
+  "target": {
+    "kind": "object",
+    "objectId": "arceus-antechamber",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "arceus-antechamber-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.arceus"
+    },
+    {
+      "setFlag": "world.arceus.reliefs-seen"
+    }
+  ]
+}

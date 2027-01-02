@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 79,
+        quests: 82,
         cast: 102,
-        flags: 1405,
-        dialogue: 736,
+        flags: 1485,
+        dialogue: 775,
         discoveries: 40,
-        interactions: 916,
+        interactions: 955,
       },
     });
   });
@@ -1130,6 +1130,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.enamorus.fourth-offering',
       'legendary.enamorus.thaw-rite',
       'legendary.enamorus.reveal-glass',
+      'mythical.darkrai.newmoon-vigil',
+      'mythical.darkrai.dreamers-fear',
+      'mythical.shaymin.three-thanks',
+      'mythical.shaymin.gratitude-bloom',
+      'mythical.arceus.six-stanzas',
+      'mythical.arceus.unwritten-type',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1268,6 +1274,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.enamorus.fourth-offering', 'legendary.enamorus', 'M3'],
       ['legendary.enamorus.thaw-rite', 'legendary.enamorus', 'M3'],
       ['legendary.enamorus.reveal-glass', 'legendary.enamorus', 'M3'],
+      ['mythical.darkrai.newmoon-vigil', 'mythical.darkrai', 'M3'],
+      ['mythical.darkrai.dreamers-fear', 'mythical.darkrai', 'M3'],
+      ['mythical.shaymin.three-thanks', 'mythical.shaymin', 'M3'],
+      ['mythical.shaymin.gratitude-bloom', 'mythical.shaymin', 'M3'],
+      ['mythical.arceus.six-stanzas', 'mythical.arceus', 'M3'],
+      ['mythical.arceus.unwritten-type', 'mythical.arceus', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

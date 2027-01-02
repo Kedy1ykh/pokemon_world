@@ -1,0 +1,50 @@
+{
+  "id": "darkrai-watch-fire-1-script",
+  "variants": [
+    {
+      "condition": {
+        "flag": "mythical.darkrai.watch-one-held"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first watch-fire holds against the dark. The night's first watch is kept."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "flag": "mythical.darkrai.watch-one-unheld"
+      },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A nightmare shade floods the first watch-fire and it gutters out before the watch is kept."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first watch-fire is cold. Its ash has not been disturbed since the moon went out."
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.darkrai"
+        }
+      ]
+    }
+  ]
+}

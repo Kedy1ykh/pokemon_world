@@ -24,6 +24,12 @@
     },
     {
       "setFlag": "world.virizion.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.shaymin"
+    },
+    {
+      "setFlag": "world.shaymin.garden-keeper-heard"
     }
   ]
 }

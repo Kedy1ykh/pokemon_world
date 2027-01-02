@@ -1,0 +1,18 @@
+{
+  "id": "arceus-niche-will-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the will-niche, the third voice resolves:\nWhat must a thing be, and how may it be chosen?"
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}
