@@ -113,6 +113,7 @@ describe('M3 content-complete gate', () => {
         gyms: 8,
         trainerClasses: 12,
         trainerRosters: 96,
+        trainerPlacements: 88,
         rivalBattles: 5,
         leagueOpponents: 5,
         maps: { subAreas: 57, confrontationRooms: 94 },
