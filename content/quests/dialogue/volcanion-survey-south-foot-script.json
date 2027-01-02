@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-survey-south-foot-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.survey-south-foot-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The South Foot socket takes its peg. The first survey-mark wakes, and the spring stirs."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The peg sits wrong in the South Foot socket; the survey-mark dims."
+        }
+      ]
+    }
+  ]
+}

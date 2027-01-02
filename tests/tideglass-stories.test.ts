@@ -838,6 +838,8 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -869,6 +871,8 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.solgaleo',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
       'legendary.terrakion',
@@ -885,6 +889,7 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
@@ -892,6 +897,7 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.mew',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
 ]);
     expect(
       Object.values(quests.quests)

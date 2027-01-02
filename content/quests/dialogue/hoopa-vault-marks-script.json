@@ -1,0 +1,17 @@
+{
+  "id": "hoopa-vault-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three golden ring-marks glow on the vault door. Beside them the riddle is cut deep: take in the order given, return in the order taken."
+        },
+        {
+          "kind": "line",
+          "text": "The marks warm under your hand, and something at the old ring-stand in the dunes answers."
+        }
+      ]
+    }
+  ]
+}

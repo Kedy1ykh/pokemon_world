@@ -1,0 +1,17 @@
+{
+  "id": "cosmoem-star-mirrors-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three star-mirrors ring the Meteor Field's crater, their faces dark. They have turned from the sky since the new weight settled."
+        },
+        {
+          "kind": "line",
+          "text": "At the field's center a heavy cocoon drinks the dark, faintly glowing where the starlight bends toward it."
+        }
+      ]
+    }
+  ]
+}

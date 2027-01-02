@@ -1,0 +1,18 @@
+{
+  "id": "fini-hope-lantern-read",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-hope-lantern",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "fini-hope-lantern-read-script",
+  "effects": [
+    {
+      "setFlag": "world.tapu-fini.hope-lantern-read"
+    }
+  ]
+}

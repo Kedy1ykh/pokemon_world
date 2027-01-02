@@ -1,0 +1,215 @@
+{
+  "id": "legendary.tapu-fini",
+  "kind": "legendary-mythical",
+  "speciesId": "tapu-fini",
+  "title": "The Shrouded Shrine",
+  "journal": {
+    "lead": "The shrine-keeper says the Island Shrines have been wrapped in mist since the tide turned wrong, and the old hope-lantern at the gate has gone dark. The road's standing stones still show ebb, slack, and flood."
+  },
+  "leads": [
+    {
+      "id": "shrine-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "isla-talk"
+      }
+    },
+    {
+      "id": "sealed-mist-and-lantern",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "fini-sealed-mist-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "shrouded-shrine",
+      "role": "lead",
+      "title": "The Shrouded Shrine",
+      "goal": "Learn why the Island Shrines are sealed in mist and a soul cannot cross.",
+      "objectives": [
+        {
+          "id": "hear-shrine-keeper",
+          "text": "Hear the shrine-keeper's account",
+          "doneWhen": {
+            "flag": "world.tapu-fini.shrine-keeper-heard"
+          }
+        },
+        {
+          "id": "read-mist-and-lantern",
+          "text": "Examine the sealed mist and the dark hope-lantern at the shrine gate",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tapu-fini.mist-read",
+                "world.tapu-fini.hope-lantern-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tapu-fini.mist-read",
+              "world.tapu-fini.hope-lantern-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-tide-marks",
+      "role": "trial",
+      "title": "The Three Tide-Marks",
+      "goal": "Learn the tide order from the shrine road.",
+      "objectives": [
+        {
+          "id": "read-three-tide-marks",
+          "text": "Read the three tide-marks on the shrine road's standing stones",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-fini.tide-ebb",
+                "legendary.tapu-fini.tide-slack",
+                "legendary.tapu-fini.tide-flood"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-fini.tide-ebb",
+              "legendary.tapu-fini.tide-slack",
+              "legendary.tapu-fini.tide-flood"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-fini.tide-order-learned"
+        }
+      ]
+    },
+    {
+      "id": "soul-lanterns-way",
+      "role": "trial",
+      "title": "The Soul-Lantern's Way",
+      "goal": "Carry the soul-lantern through the three mist-veils.",
+      "objectives": [
+        {
+          "id": "carry-the-lantern",
+          "text": "Take the soul-lantern from the shrine gate and set it at the three mist-veils in the tide order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tapu-fini.soul-lantern-taken",
+                "legendary.tapu-fini.veil-ebb-held",
+                "legendary.tapu-fini.veil-slack-held",
+                "legendary.tapu-fini.veil-flood-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tapu-fini.soul-lantern-taken",
+              "legendary.tapu-fini.veil-ebb-held",
+              "legendary.tapu-fini.veil-slack-held",
+              "legendary.tapu-fini.veil-flood-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-fini.veils-parted"
+        },
+        {
+          "setFlag": "legendary.tapu-fini.mist-thinning"
+        }
+      ]
+    },
+    {
+      "id": "mist-passage",
+      "role": "trial",
+      "signatureId": "legendary.tapu-fini.mist-passage",
+      "title": "The Mist-Passage",
+      "goal": "Part the mist fully and let the soul cross.",
+      "objectives": [
+        {
+          "id": "set-three-tide-stones",
+          "text": "Set the soul-lantern on the three tide-stones at the inner pool in the tide order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-fini.tide-stone-ebb-held",
+                "legendary.tapu-fini.tide-stone-slack-held",
+                "legendary.tapu-fini.tide-stone-flood-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-fini.tide-stone-ebb-held",
+              "legendary.tapu-fini.tide-stone-slack-held",
+              "legendary.tapu-fini.tide-stone-flood-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-fini.mist-parted"
+        },
+        {
+          "setFlag": "legendary.tapu-fini.soul-crossed"
+        },
+        {
+          "setFlag": "legendary.tapu-fini.hope-spring-open"
+        }
+      ]
+    },
+    {
+      "id": "hope-spring",
+      "role": "confrontation",
+      "title": "The Hope-Spring",
+      "goal": "Meet and capture Tapu Fini in the Hope-Spring.",
+      "objectives": [
+        {
+          "id": "capture-tapu-fini",
+          "text": "Capture Tapu Fini",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "tapu-fini",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "tapu-fini"
+          }
+        },
+        {
+          "setFlag": "legendary.tapu-fini.shrine-road-clear"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "tapu-fini",
+    "site": {
+      "lairId": "island-shrines-lair"
+    },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}

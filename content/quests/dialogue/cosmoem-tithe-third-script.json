@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-tithe-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.tithe-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third mirror's starlight pours into the cocoon. Its inner chamber opens, and the Star-Cocoon path clears."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cocoon darkens. The third mirror waits for the first two."
+        }
+      ]
+    }
+  ]
+}

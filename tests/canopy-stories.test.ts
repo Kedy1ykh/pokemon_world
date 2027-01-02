@@ -954,6 +954,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.azelf',
       'legendary.calyrex',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -985,6 +987,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.solgaleo',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
       'legendary.terrakion',
@@ -1001,6 +1005,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
@@ -1008,6 +1013,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.mew',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
 ]);
     expect(
       Object.values(quests.quests)

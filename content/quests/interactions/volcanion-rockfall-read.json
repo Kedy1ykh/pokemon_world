@@ -1,0 +1,21 @@
+{
+  "id": "volcanion-rockfall-read",
+  "target": {
+    "kind": "object",
+    "objectId": "volcanion-cave-rockfall",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "volcanion-rockfall-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.volcanion"
+    },
+    {
+      "setFlag": "world.volcanion.rockfall-read"
+    }
+  ]
+}

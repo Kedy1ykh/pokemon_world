@@ -1,0 +1,30 @@
+{
+  "id": "fini-veil-flood-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-fini.veil-flood-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the lantern at the flood-station. The third veil parts, and the road to the inner pool opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flood-veil waits for ebb and slack before it."
+        }
+      ]
+    }
+  ]
+}

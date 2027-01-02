@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-tithe-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.tithe-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second mirror's starlight feeds the cocoon. It brightens again, and the field's weight eases."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cocoon darkens. The second mirror waits for the first."
+        }
+      ]
+    }
+  ]
+}

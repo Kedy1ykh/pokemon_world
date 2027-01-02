@@ -1,0 +1,58 @@
+{
+  "id": "volcanion-spring-keeper-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "mythical.volcanion",
+        "status": "active",
+        "beatId": "sealed-pass-cave"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Pass Caves' steam stopped after the rockfall, and our hot springs have gone lukewarm.",
+          "speakerId": "spireward-spring-keeper"
+        },
+        {
+          "kind": "line",
+          "text": "Three old survey-marks sit on the pass wall. The first line reads: steer the vent, or the mountain keeps the road.",
+          "speakerId": "spireward-spring-keeper"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "condition": {
+        "questStatus": "mythical.volcanion",
+        "status": "active"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cave still breathes cold. The survey order is the only way to set the vent right.",
+          "speakerId": "spireward-spring-keeper"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spring-keeper watches the lukewarm springs and listens to the pass wind.",
+          "speakerId": "spireward-spring-keeper"
+        }
+      ]
+    }
+  ]
+}

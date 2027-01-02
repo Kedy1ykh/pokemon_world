@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-ring-gate-port-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.gate-port-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The port gate parts. The last seal-piece drops into your hand, and the three pieces hum together."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The port gate holds fast; the riddle order has not reached it yet."
+        }
+      ]
+    }
+  ]
+}

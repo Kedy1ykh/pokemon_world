@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-vent-channel-cave-rim-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.vent-channel-cave-rim-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cave-rim channel seats true. A curtain of steam lifts the rockfall out through the pass's release-flues, and the inner chamber opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Steam vents into the pass, and the cave-rim channel resets itself."
+        }
+      ]
+    }
+  ]
+}

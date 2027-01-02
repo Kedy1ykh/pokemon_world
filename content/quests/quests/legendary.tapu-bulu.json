@@ -1,0 +1,210 @@
+{
+  "id": "legendary.tapu-bulu",
+  "kind": "legendary-mythical",
+  "speciesId": "tapu-bulu",
+  "title": "The Barren Terraces",
+  "journal": {
+    "lead": "The orchard-keeper says the terraces have borne nothing since the harvest festival lapsed, and the three fire bowls at the Overgrown Temple lie cold. The temple's blessing-stone waits beside them, its old offering-niches empty."
+  },
+  "leads": [
+    {
+      "id": "orchard-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "merrin-talk"
+      }
+    },
+    {
+      "id": "cold-bowls-and-stone",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "bulu-cold-fire-bowls-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "barren-terraces",
+      "role": "lead",
+      "title": "The Barren Terraces",
+      "goal": "Learn why the Overgrown Temple's harvest has failed.",
+      "objectives": [
+        {
+          "id": "hear-orchard-keeper",
+          "text": "Hear the orchard-keeper's account",
+          "doneWhen": {
+            "flag": "world.tapu-bulu.orchard-keeper-heard"
+          }
+        },
+        {
+          "id": "read-cold-courts",
+          "text": "Examine the cold festival-fire bowls and the idle blessing-stone",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tapu-bulu.fire-bowls-read",
+                "world.tapu-bulu.blessing-stone-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tapu-bulu.fire-bowls-read",
+              "world.tapu-bulu.blessing-stone-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-festival-seeds",
+      "role": "trial",
+      "title": "The Three Festival Seeds",
+      "goal": "Learn the kindling order and gather three festival-fire seeds.",
+      "objectives": [
+        {
+          "id": "read-three-seeds",
+          "text": "Read the kindling-mark at each of the temple's three festival gardens in the kindling order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-bulu.seed-first-fruit-held",
+                "legendary.tapu-bulu.seed-blossom-held",
+                "legendary.tapu-bulu.seed-grain-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-bulu.seed-first-fruit-held",
+              "legendary.tapu-bulu.seed-blossom-held",
+              "legendary.tapu-bulu.seed-grain-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-bulu.kindling-order-learned"
+        }
+      ]
+    },
+    {
+      "id": "harvest-offerings",
+      "role": "trial",
+      "title": "The Harvest Offerings",
+      "goal": "Set the three harvest offerings and wake the blessing-stone.",
+      "objectives": [
+        {
+          "id": "set-three-offerings",
+          "text": "Set the first-fruit, blossom, and grain offerings at the blessing-stone in the kindling order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-bulu.offering-first-fruit-held",
+                "legendary.tapu-bulu.offering-blossom-held",
+                "legendary.tapu-bulu.offering-grain-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-bulu.offering-first-fruit-held",
+              "legendary.tapu-bulu.offering-blossom-held",
+              "legendary.tapu-bulu.offering-grain-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-bulu.offerings-set"
+        },
+        {
+          "setFlag": "legendary.tapu-bulu.blessing-stone-awake"
+        }
+      ]
+    },
+    {
+      "id": "festival-kindling",
+      "role": "trial",
+      "signatureId": "legendary.tapu-bulu.festival-kindling",
+      "title": "The Festival Kindling",
+      "goal": "Light the three festival fires and wake Tapu Bulu.",
+      "objectives": [
+        {
+          "id": "light-three-fires",
+          "text": "Light the three festival fires with the seeds in the kindling order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-bulu.fire-first-fruit-held",
+                "legendary.tapu-bulu.fire-blossom-held",
+                "legendary.tapu-bulu.fire-grain-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-bulu.fire-first-fruit-held",
+              "legendary.tapu-bulu.fire-blossom-held",
+              "legendary.tapu-bulu.fire-grain-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-bulu.festival-kindling"
+        },
+        {
+          "setFlag": "legendary.tapu-bulu.harvest-court-open"
+        }
+      ]
+    },
+    {
+      "id": "harvest-court",
+      "role": "confrontation",
+      "title": "The Harvest-Court",
+      "goal": "Meet and capture Tapu Bulu in the Harvest-Court.",
+      "objectives": [
+        {
+          "id": "capture-tapu-bulu",
+          "text": "Capture Tapu Bulu",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "tapu-bulu",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "tapu-bulu"
+          }
+        },
+        {
+          "setFlag": "legendary.tapu-bulu.harvest-returns"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "tapu-bulu",
+    "site": {
+      "lairId": "overgrown-temple-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}
