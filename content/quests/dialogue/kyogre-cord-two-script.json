@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-cord-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.cord-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cord holds, and the swell above the wreck drops a hand."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cord will not take; the tide-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

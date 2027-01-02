@@ -8032,6 +8032,495 @@
         },
         {
           "id": 95,
+          "name": "kyogre-tide-mark",
+          "type": "prop",
+          "x": 112,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Raised tide-mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-tide-mark-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "name": "kyogre-unknotted-cord",
+          "type": "prop",
+          "x": 144,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Unknotted blue cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-unknotted-cord-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "name": "kyogre-valve-one",
+          "type": "prop",
+          "x": 64,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First tide-valve"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-valve-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "name": "kyogre-valve-two",
+          "type": "prop",
+          "x": 96,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second tide-valve"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-valve-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "name": "kyogre-valve-three",
+          "type": "prop",
+          "x": 128,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third tide-valve"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-valve-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "name": "kyogre-vent-one",
+          "type": "prop",
+          "x": 208,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First shrine vent"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-vent-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "name": "kyogre-vent-two",
+          "type": "prop",
+          "x": 240,
+          "y": 160,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second shrine vent"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-vent-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "name": "kyogre-vent-three",
+          "type": "prop",
+          "x": 272,
+          "y": 192,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third shrine vent"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-vent-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "name": "kyogre-cord-one",
+          "type": "prop",
+          "x": 160,
+          "y": 144,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-cord-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "name": "kyogre-cord-two",
+          "type": "prop",
+          "x": 192,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-cord-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "name": "kyogre-cord-three",
+          "type": "prop",
+          "x": 224,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:tideglass-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third knot cord"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "kyogre-cord-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "name": "storm-wreck-seafloor-vault-entrance",
+          "type": "transition",
+          "x": 160,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "tideglass"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "storm-wreck-seafloor-vault"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "seafloor-vault-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Seafloor Vault"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.kyogre.seafloor-vault-open"
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "name": "storm-wreck-seafloor-vault-exit",
+          "type": "spawn",
+          "x": 144,
+          "y": 208,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "storm-wreck-seafloor-vault-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "id": 108,
           "name": "lugia-bell-frame",
           "type": "prop",
           "x": 176,
@@ -8069,7 +8558,7 @@
           ]
         },
         {
-          "id": 96,
+          "id": 109,
           "name": "lugia-storm-shrine-3",
           "type": "prop",
           "x": 192,
@@ -8115,7 +8604,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 97,
+  "nextobjectid": 110,
   "orientation": "orthogonal",
   "properties": [
     {

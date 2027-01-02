@@ -725,13 +725,17 @@ describe('production items bundle and loader', () => {
       'deepreach-lost-hour',
       'entei-vent-line',
       'frostveil-first-lantern',
+      'groudon-ash-knot-mark',
       'harborline-low-water-table',
+      'kyogre-raised-tide-mark',
       'lamplighter-lantern',
       'latias-freely-given-down',
+      'latios-mist-search',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
       'overgrown-temple-moorfire-vigil',
       'raikou-earthing-road',
+      'rayquaza-third-sky',
       'regice-ice-stanza',
       'regirock-stone-stanza',
       'registeel-iron-stanza',
@@ -745,19 +749,23 @@ describe('production items bundle and loader', () => {
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
       'wayfarer-split-dragon-truth',
-    ]);
+]);
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.groudon',
       'legendary.ho-oh',
+      'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
+      'legendary.latios',
       'legendary.lugia',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.rayquaza',
       'legendary.regice',
       'legendary.regirock',
       'legendary.registeel',
@@ -808,7 +816,7 @@ describe('production items bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-    ]);
+]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
     }

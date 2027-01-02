@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-pattern-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.rayquaza.pattern-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vane turns. The mirror catches the clear band and parts the fronts into a still eye."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vane will not turn; the mirror's script gives another order."
+        }
+      ]
+    }
+  ]
+}

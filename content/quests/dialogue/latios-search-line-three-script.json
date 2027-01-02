@@ -1,0 +1,30 @@
+{
+  "id": "latios-search-line-three-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.latios.search-line-three"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third search-line is anchored. None of the false traces holds the child."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The search-line still hangs loose from the third terrace."
+        }
+      ]
+    }
+  ]
+}

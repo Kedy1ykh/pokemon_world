@@ -154,13 +154,17 @@ describe('accepted boot and lazy partition', () => {
       'deepreach-lost-hour',
       'entei-vent-line',
       'frostveil-first-lantern',
+      'groudon-ash-knot-mark',
       'harborline-low-water-table',
+      'kyogre-raised-tide-mark',
       'lamplighter-lantern',
       'latias-freely-given-down',
+      'latios-mist-search',
       'mirewood-drowned-logbook',
       'old-barrow-press-hollow',
       'overgrown-temple-moorfire-vigil',
       'raikou-earthing-road',
+      'rayquaza-third-sky',
       'regice-ice-stanza',
       'regirock-stone-stanza',
       'registeel-iron-stanza',
@@ -174,19 +178,23 @@ describe('accepted boot and lazy partition', () => {
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
       'wayfarer-split-dragon-truth',
-    ]);
+]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.groudon',
       'legendary.ho-oh',
+      'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
+      'legendary.latios',
       'legendary.lugia',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.rayquaza',
       'legendary.regice',
       'legendary.regirock',
       'legendary.registeel',
@@ -237,7 +245,7 @@ describe('accepted boot and lazy partition', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-    ]);
+]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);
     }

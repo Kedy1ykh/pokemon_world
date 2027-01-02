@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-valve-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.valve-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third tide-valve turns. The hold empties, and the seafloor stair is fully revealed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third valve holds shut; the tide-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

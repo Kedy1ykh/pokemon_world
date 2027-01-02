@@ -471,14 +471,18 @@ describe('Mirewood Basin stories content', () => {
       'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.groudon',
       'legendary.ho-oh',
+      'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
+      'legendary.latios',
       'legendary.lugia',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.rayquaza',
       'legendary.regice',
       'legendary.regirock',
       'legendary.registeel',
@@ -497,7 +501,7 @@ describe('Mirewood Basin stories content', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
-    ]);
+]);
   });
 
   it('keys Sedge and Fenwick to the accepted four and two story-flag states', async () => {

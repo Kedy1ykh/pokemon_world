@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-pattern-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.rayquaza.pattern-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vane turns to the mirror's pattern. A clear band opens between the warm and wet fronts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first vane will not turn; the mirror's script gives another order."
+        }
+      ]
+    }
+  ]
+}

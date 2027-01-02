@@ -953,14 +953,18 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
+      'legendary.groudon',
       'legendary.ho-oh',
+      'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
+      'legendary.latios',
       'legendary.lugia',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.raikou',
+      'legendary.rayquaza',
       'legendary.regice',
       'legendary.regirock',
       'legendary.registeel',
@@ -979,7 +983,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
-    ]);
+]);
     expect(
       Object.values(quests.quests)
         .filter((quest) => quest.kind === 'main')

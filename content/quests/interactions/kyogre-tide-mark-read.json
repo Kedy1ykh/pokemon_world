@@ -1,0 +1,24 @@
+{
+  "id": "kyogre-tide-mark-read",
+  "target": {
+    "kind": "object",
+    "objectId": "kyogre-tide-mark",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kyogre-tide-mark-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kyogre"
+    },
+    {
+      "setFlag": "world.kyogre.tide-mark-read"
+    },
+    {
+      "recordDiscovery": "kyogre-raised-tide-mark"
+    }
+  ]
+}
