@@ -1,0 +1,19 @@
+{
+  "id": "volcanion-survey-high-marker",
+  "target": {
+    "kind": "object",
+    "objectId": "volcanion-high-marker",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.volcanion",
+    "status": "active",
+    "beatId": "three-survey-marks"
+  },
+  "handlerId": "mythical.volcanion.three-survey-marks",
+  "scriptId": "volcanion-survey-high-marker-script"
+}

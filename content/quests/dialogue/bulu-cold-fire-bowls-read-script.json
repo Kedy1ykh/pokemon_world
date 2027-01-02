@@ -1,0 +1,17 @@
+{
+  "id": "bulu-cold-fire-bowls-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three festival-fire bowls ring the Overgrown Temple's outer court. Their coals are grey and cold, and old ash runs from each toward the temple's great bough."
+        },
+        {
+          "kind": "line",
+          "text": "The idle blessing-stone waits beside them with three empty offering-niches. Its worn band reads: first-fruit, blossom, grain."
+        }
+      ]
+    }
+  ]
+}

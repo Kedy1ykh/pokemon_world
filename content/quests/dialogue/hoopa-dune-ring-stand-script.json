@@ -1,0 +1,17 @@
+{
+  "id": "hoopa-dune-ring-stand-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An old ring-stand rises from the dunes, its rings still warm with djinn-laughter."
+        },
+        {
+          "kind": "line",
+          "text": "One golden ring-mark burns at its foot, pointing back toward the vault door."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-lamp-light-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmog.lamp-light-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You relight the first basin lamp. The oasis water steadies and the flicker fades."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lamp gutters and dies. The basin lamps must be lit in the calming order: light first."
+        }
+      ]
+    }
+  ]
+}

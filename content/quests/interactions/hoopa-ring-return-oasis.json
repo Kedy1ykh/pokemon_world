@@ -1,0 +1,19 @@
+{
+  "id": "hoopa-ring-return-oasis",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-ring-return-oasis",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "inverse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.hoopa",
+    "status": "active",
+    "beatId": "hoard-returned"
+  },
+  "handlerId": "mythical.hoopa.hoard-returned",
+  "scriptId": "hoopa-ring-return-oasis-script"
+}

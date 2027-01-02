@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-ring-return-port-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.treasure-port-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The port treasure sails through its ring, and the ring closes for good."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The port ring refuses; the stolen treasures must go back in the riddle reverse order."
+        }
+      ]
+    }
+  ]
+}

@@ -10843,6 +10843,115 @@
      "width": 16,
      "x": 528,
      "y": 336
+    },
+    {
+     "height": 16,
+     "name": "sunscar-vault-keeper",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Vault-keeper"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hoopa-vault-keeper-talk"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 560,
+     "y": 272,
+     "id": 145
+    },
+    {
+     "height": 16,
+     "name": "hoopa-vault-door",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:sunscar-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Oasis vault door, ring-marked"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hoopa-vault-marks-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 272,
+     "id": 146
+    },
+    {
+     "height": 16,
+     "name": "hoopa-dune-ring-stand",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:sunscar-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Old ring-stand in the dunes"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rail"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "hoopa-dune-ring-stand-read"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 704,
+     "y": 480,
+     "id": 147
     }
    ],
    "opacity": 1,
@@ -10853,7 +10962,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 145,
+ "nextobjectid": 148,
  "orientation": "orthogonal",
  "properties": [
   {

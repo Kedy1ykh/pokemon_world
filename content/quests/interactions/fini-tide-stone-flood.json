@@ -1,0 +1,19 @@
+{
+  "id": "fini-tide-stone-flood",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-tide-stone-flood",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "mist-passage"
+  },
+  "handlerId": "legendary.tapu-fini.mist-passage",
+  "scriptId": "fini-tide-stone-flood-script"
+}

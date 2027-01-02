@@ -1,0 +1,18 @@
+{
+  "id": "cosmoem-cocoon-read",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmoem-cocoon",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cosmoem-cocoon-read-script",
+  "effects": [
+    {
+      "setFlag": "world.cosmoem.cocoon-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-lamp-warmth-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmog.lamp-warmth-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second basin lamp catches. The oasis surface smooths further."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lamp gutters. The warmth lamp waits for the light lamp."
+        }
+      ]
+    }
+  ]
+}

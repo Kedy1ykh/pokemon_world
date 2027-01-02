@@ -1,0 +1,19 @@
+{
+  "id": "volcanion-survey-south-foot",
+  "target": {
+    "kind": "object",
+    "objectId": "volcanion-survey-south-foot",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.volcanion",
+    "status": "active",
+    "beatId": "three-survey-marks"
+  },
+  "handlerId": "mythical.volcanion.three-survey-marks",
+  "scriptId": "volcanion-survey-south-foot-script"
+}

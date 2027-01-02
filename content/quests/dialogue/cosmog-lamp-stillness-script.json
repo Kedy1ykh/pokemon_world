@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-lamp-stillness-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmog.lamp-stillness-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third basin lamp takes. The oasis lies still, and the sinkhole is quiet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lamp gutters. The stillness lamp waits for the first two."
+        }
+      ]
+    }
+  ]
+}

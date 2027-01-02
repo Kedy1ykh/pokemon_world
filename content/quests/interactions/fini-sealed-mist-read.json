@@ -1,0 +1,21 @@
+{
+  "id": "fini-sealed-mist-read",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-sealed-mist",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "fini-sealed-mist-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tapu-fini"
+    },
+    {
+      "setFlag": "world.tapu-fini.mist-read"
+    }
+  ]
+}

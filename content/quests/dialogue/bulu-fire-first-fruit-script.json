@@ -1,0 +1,30 @@
+{
+  "id": "bulu-fire-first-fruit-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.fire-first-fruit-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You light the first bowl and press the first-fruit seed into the flame. A growth-court wakes with a rush of green."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bowl stays dark. The fire must be lit with the first-fruit seed first."
+        }
+      ]
+    }
+  ]
+}

@@ -9936,6 +9936,49 @@
           "width": 16,
           "x": 192,
           "y": 416
+        },
+        {
+          "height": 16,
+          "name": "volcanion-survey-south-foot",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:spireward-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "South Foot spring survey socket"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "volcanion-survey-south-foot"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.volcanion.survey-identified"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 384,
+          "id": 142
         }
       ],
       "opacity": 1,
@@ -9946,7 +9989,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 142,
+  "nextobjectid": 143,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,21 @@
+{
+  "id": "hoopa-vault-marks-read",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-vault-door",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "hoopa-vault-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.hoopa"
+    },
+    {
+      "setFlag": "world.hoopa.vault-marks-read"
+    }
+  ]
+}

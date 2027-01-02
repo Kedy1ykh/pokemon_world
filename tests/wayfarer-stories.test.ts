@@ -1054,6 +1054,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.chi-yu',
       'legendary.chien-pao',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -1085,6 +1087,8 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.solgaleo',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
       'legendary.terrakion',
@@ -1103,6 +1107,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
@@ -1110,6 +1115,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.mew',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
 ]);
     expect(
       Object.values(quests.quests)

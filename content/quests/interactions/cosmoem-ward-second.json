@@ -1,0 +1,19 @@
+{
+  "id": "cosmoem-ward-second",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmoem-ward-second",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmoem",
+    "status": "active",
+    "beatId": "meteor-wards"
+  },
+  "handlerId": "legendary.cosmoem.meteor-wards",
+  "scriptId": "cosmoem-ward-second-script"
+}

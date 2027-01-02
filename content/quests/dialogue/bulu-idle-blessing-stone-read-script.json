@@ -1,0 +1,13 @@
+{
+  "id": "bulu-idle-blessing-stone-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The blessing-stone is cold and bare. Three empty niches wait for the temple's harvest offerings."
+        }
+      ]
+    }
+  ]
+}

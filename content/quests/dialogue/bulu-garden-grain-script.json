@@ -1,0 +1,30 @@
+{
+  "id": "bulu-garden-grain-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-bulu.seed-grain-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-bulu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the grain seed. Its mark reads third: first-fruit, blossom, grain."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The grain's mark waits for the first-fruit and the blossom."
+        }
+      ]
+    }
+  ]
+}

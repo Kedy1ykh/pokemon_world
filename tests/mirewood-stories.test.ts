@@ -474,6 +474,8 @@ describe('Mirewood Basin stories content', () => {
       'legendary.chi-yu',
       'legendary.chien-pao',
       'legendary.cobalion',
+      'legendary.cosmoem',
+      'legendary.cosmog',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -505,6 +507,8 @@ describe('Mirewood Basin stories content', () => {
       'legendary.solgaleo',
       'legendary.spectrier',
       'legendary.suicune',
+      'legendary.tapu-bulu',
+      'legendary.tapu-fini',
       'legendary.tapu-koko',
       'legendary.tapu-lele',
       'legendary.terrakion',
@@ -523,6 +527,7 @@ describe('Mirewood Basin stories content', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
@@ -530,6 +535,7 @@ describe('Mirewood Basin stories content', () => {
       'mythical.mew',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
 ]);
   });
 
