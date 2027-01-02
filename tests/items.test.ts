@@ -749,6 +749,7 @@ describe('production items bundle and loader', () => {
     expect(Object.keys(family('quests'))).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
+      'legendary.cresselia',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
@@ -774,8 +775,10 @@ describe('production items bundle and loader', () => {
       'mythical.diancie',
       'mythical.genesect',
       'mythical.keldeo',
+      'mythical.manaphy',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.phione',
       'mythical.victini',
       'side.bathhouse-spring',
       'side.cold-joint',

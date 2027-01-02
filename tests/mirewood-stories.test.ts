@@ -470,6 +470,7 @@ describe('Mirewood Basin stories content', () => {
     ).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
+      'legendary.cresselia',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
@@ -494,8 +495,10 @@ describe('Mirewood Basin stories content', () => {
       'mythical.diancie',
       'mythical.genesect',
       'mythical.keldeo',
+      'mythical.manaphy',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.phione',
       'mythical.victini',
     ]);
   });

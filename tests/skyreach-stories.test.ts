@@ -1329,6 +1329,7 @@ describe('Skyreach story boundaries', () => {
     ).toEqual([
       'legendary.articuno',
       'legendary.cobalion',
+      'legendary.cresselia',
       'legendary.entei',
       'legendary.ho-oh',
       'legendary.kyurem',
@@ -1353,8 +1354,10 @@ describe('Skyreach story boundaries', () => {
       'mythical.diancie',
       'mythical.genesect',
       'mythical.keldeo',
+      'mythical.manaphy',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.phione',
       'mythical.victini',
     ]);
     expect(

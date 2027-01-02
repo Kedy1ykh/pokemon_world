@@ -890,6 +890,10 @@ describe('Gen IV-C trial and signature interactions', () => {
       beatId: 'prince-of-the-sea',
     });
     expect(state.battle).toBeNull();
+    // The egg is still carried at the confrontation stage; only the hatch
+    // consumes it.
+    expect(state.save?.flags).toContain('world.manaphy.egg-carried');
+    expect(state.save?.flags).not.toContain('mythical.manaphy.hatched');
     await closeDialogue(controller);
     controller.dispose();
   }, 300000);
