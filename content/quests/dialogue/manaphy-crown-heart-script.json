@@ -1,0 +1,30 @@
+{
+  "id": "manaphy-crown-heart-script",
+  "variants": [
+    {
+      "id": "opened",
+      "condition": {
+        "flag": "mythical.manaphy.inner-crown-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.manaphy"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The egg's light runs through the crown's heart. The inner crown opens, and the central altar rises into view."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crown's heart waits for the three petals to open and the egg to be carried through."
+        }
+      ]
+    }
+  ]
+}

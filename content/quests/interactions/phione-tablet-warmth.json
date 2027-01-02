@@ -1,0 +1,33 @@
+{
+  "id": "phione-tablet-warmth",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-tablet-warmth",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "any": [
+      {
+        "questStatus": "mythical.phione",
+        "status": "active",
+        "beatId": "cold-shallows"
+      },
+      {
+        "questStatus": "mythical.phione",
+        "status": "active",
+        "beatId": "seas-legend"
+      }
+    ]
+  },
+  "handlerId": "mythical.phione.seas-legend",
+  "scriptId": "phione-tablet-warmth-script",
+  "effects": [
+    {
+      "setFlag": "world.phione.tablet-2-examined"
+    }
+  ]
+}

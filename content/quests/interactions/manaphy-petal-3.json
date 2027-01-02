@@ -1,0 +1,19 @@
+{
+  "id": "manaphy-petal-3",
+  "target": {
+    "kind": "object",
+    "objectId": "manaphy-petal-3",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep-sea-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.manaphy",
+    "status": "active",
+    "beatId": "three-reunions"
+  },
+  "handlerId": "mythical.manaphy.sea-crown",
+  "scriptId": "manaphy-petal-3-script"
+}

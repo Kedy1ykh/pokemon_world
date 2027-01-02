@@ -1,0 +1,23 @@
+{
+  "id": "phione-sea-grass",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-sea-grass",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.phione",
+    "status": "active",
+    "beatId": "seas-legend"
+  },
+  "scriptId": "phione-sea-grass-script",
+  "effects": [
+    {
+      "setFlag": "world.phione.sea-grass"
+    }
+  ]
+}

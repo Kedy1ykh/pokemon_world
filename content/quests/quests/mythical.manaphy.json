@@ -1,0 +1,162 @@
+{
+  "id": "mythical.manaphy",
+  "kind": "legendary-mythical",
+  "speciesId": "manaphy",
+  "title": "The Sea Crown",
+  "journal": {
+    "lead": "The tide-priest says the Sea Crown has begun to sing beneath the deep and a single egg lies in its outer shrine. Three crown-petals are sealed shut, and the cold current that should carry the egg has stopped."
+  },
+  "leads": [
+    {
+      "id": "tide-priest-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "isla-talk"
+      }
+    },
+    {
+      "id": "singing-shrine-and-egg",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "manaphy-egg-shrine"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "singing-egg",
+      "role": "lead",
+      "title": "The Singing Egg",
+      "goal": "Learn why the Sea Crown is humming, take the Manaphy Egg, and identify the sealed petals.",
+      "objectives": [
+        {
+          "id": "hear-tide-priest",
+          "text": "Hear the tide-priest's account of the singing Sea Crown",
+          "doneWhen": {
+            "flag": "world.manaphy.tide-priest-heard"
+          }
+        },
+        {
+          "id": "examine-the-outer-shrine",
+          "text": "Examine the outer shrine, take the Manaphy Egg, and inspect the three sealed crown-petals",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.manaphy.egg-shrine-read",
+                "world.manaphy.egg-carried",
+                "world.manaphy.petal-1-sealed",
+                "world.manaphy.petal-2-sealed",
+                "world.manaphy.petal-3-sealed"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.manaphy.egg-shrine-read",
+              "world.manaphy.egg-carried",
+              "world.manaphy.petal-1-sealed",
+              "world.manaphy.petal-2-sealed",
+              "world.manaphy.petal-3-sealed"
+            ],
+            "target": 5
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.manaphy.sea-crown-open"
+        }
+      ]
+    },
+    {
+      "id": "three-reunions",
+      "role": "trial",
+      "title": "The Three Reunions",
+      "goal": "Mediate the three separated pairs the old Heart Swaps left behind and open the crown-petals.",
+      "objectives": [
+        {
+          "id": "reunite-the-pairs",
+          "text": "Bring each separated pair back together at its crown-petal",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.manaphy.reunion-1",
+                "mythical.manaphy.reunion-2",
+                "mythical.manaphy.reunion-3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.manaphy.reunion-1",
+              "mythical.manaphy.reunion-2",
+              "mythical.manaphy.reunion-3"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "sea-crown",
+      "role": "trial",
+      "signatureId": "mythical.manaphy.sea-crown",
+      "title": "The Sea Crown",
+      "goal": "Carry the egg through the crown's heart and open the inner crown.",
+      "objectives": [
+        {
+          "id": "open-the-inner-crown",
+          "text": "Let the egg's light open the inner crown",
+          "doneWhen": {
+            "flag": "mythical.manaphy.inner-crown-open"
+          }
+        },
+        {
+          "id": "reach-the-central-altar",
+          "text": "Reveal the central altar",
+          "doneWhen": {
+            "flag": "mythical.manaphy.central-altar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prince-of-the-sea",
+      "role": "confrontation",
+      "title": "The Prince of the Sea",
+      "goal": "Place the Manaphy Egg on the central altar and let it hatch.",
+      "objectives": [
+        {
+          "id": "hatch-manaphy",
+          "text": "Let the Manaphy Egg hatch at the central altar",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "manaphy",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "manaphy"
+          }
+        },
+        {
+          "setFlag": "mythical.manaphy.crown-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "manaphy",
+    "site": {
+      "lairId": "tideglass-deep-lair"
+    },
+    "level": 46,
+    "acquisition": "gift"
+  }
+}

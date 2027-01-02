@@ -226,6 +226,8 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'gather-offerings' },
+      'mythical.manaphy': { status: 'active', beatId: 'singing-egg' },
+      'mythical.phione': { status: 'active', beatId: 'cold-shallows' },
     });
     expect(state.save?.quests[MYSTERY]).toBeUndefined();
     expect(state.save?.flags).not.toContain(
@@ -245,6 +247,40 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
             done: false,
             current: 0,
             target: 3,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.manaphy',
+        category: 'legendary-mythical',
+        title: 'The Sea Crown',
+        status: 'active',
+        beatId: 'singing-egg',
+        objectives: [
+          expect.objectContaining({ id: 'hear-tide-priest', done: true }),
+          expect.objectContaining({
+            id: 'examine-the-outer-shrine',
+            done: false,
+            current: 0,
+            target: 5,
+          }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'mythical.phione',
+        category: 'legendary-mythical',
+        title: "The Sea's Legend",
+        status: 'active',
+        beatId: 'cold-shallows',
+        objectives: [
+          expect.objectContaining({ id: 'hear-tide-priest', done: true }),
+          expect.objectContaining({
+            id: 'examine-the-islets',
+            done: false,
+            current: 0,
+            target: 4,
           }),
         ],
       }),
@@ -336,6 +372,8 @@ describe('The Ebb-Tide Offerings (Tideglass Request)', () => {
     state = relit.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'complete', beatId: 'restore-offerings' },
+      'mythical.manaphy': { status: 'active', beatId: 'singing-egg' },
+      'mythical.phione': { status: 'active', beatId: 'cold-shallows' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining([
@@ -840,6 +878,7 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
+      'legendary.cresselia',
       'legendary.dialga',
       'legendary.enamorus',
       'legendary.entei',
@@ -893,8 +932,10 @@ describe('Tideglass ticket boundaries', () => {
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
+      'mythical.manaphy',
       'mythical.meloetta',
       'mythical.mew',
+      'mythical.phione',
       'mythical.shaymin',
       'mythical.victini',
       'mythical.volcanion',

@@ -1,0 +1,19 @@
+{
+  "id": "phione-altar-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-altar-stone",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.phione",
+    "status": "active",
+    "beatId": "seas-legend"
+  },
+  "handlerId": "mythical.phione.seas-legend",
+  "scriptId": "phione-altar-stone-script"
+}

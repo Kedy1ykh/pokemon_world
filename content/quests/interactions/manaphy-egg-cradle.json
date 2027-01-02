@@ -1,0 +1,18 @@
+{
+  "id": "manaphy-egg-cradle",
+  "target": {
+    "kind": "object",
+    "objectId": "manaphy-egg-cradle",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "tideglass-deep"
+    }
+  },
+  "event": "interact",
+  "scriptId": "manaphy-egg-cradle-script",
+  "effects": [
+    {
+      "setFlag": "world.manaphy.egg-carried"
+    }
+  ]
+}

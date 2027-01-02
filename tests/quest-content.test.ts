@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 96,
+        quests: 99,
         cast: 104,
-        flags: 1851,
-        dialogue: 925,
+        flags: 1906,
+        dialogue: 952,
         discoveries: 40,
-        interactions: 1113,
+        interactions: 1144,
       },
     });
   });
@@ -1162,6 +1162,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.volcanion.three-survey-marks',
       'mythical.volcanion.level-ground-vent',
       'mythical.volcanion.springs-return',
+      'legendary.cresselia.lunar-bower',
+      'mythical.phione.seas-legend',
+      'mythical.manaphy.sea-crown',
+      'mythical.manaphy.prince-of-the-sea',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1277,11 +1281,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
       ['legendary.palkia.folded-districts', 'legendary.palkia', 'M3'],
       ['legendary.heatran.magma-tide', 'legendary.heatran', 'M3'],
-      [
-        'legendary.regigigas.seven-eyed-pattern',
-        'legendary.regigigas',
-        'M3',
-      ],
+      ['legendary.regigigas.seven-eyed-pattern', 'legendary.regigigas', 'M3'],
       ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
       ['legendary.uxie.forbidden-index', 'legendary.uxie', 'M3'],
       ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
@@ -1332,6 +1332,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.volcanion.three-survey-marks', 'mythical.volcanion', 'M3'],
       ['mythical.volcanion.level-ground-vent', 'mythical.volcanion', 'M3'],
       ['mythical.volcanion.springs-return', 'mythical.volcanion', 'M3'],
+      ['legendary.cresselia.lunar-bower', 'legendary.cresselia', 'M3'],
+      ['mythical.phione.seas-legend', 'mythical.phione', 'M3'],
+      ['mythical.manaphy.sea-crown', 'mythical.manaphy', 'M3'],
+      ['mythical.manaphy.prince-of-the-sea', 'mythical.manaphy', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

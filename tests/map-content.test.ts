@@ -135,10 +135,12 @@ describe('authored map sources compile to runtime scene data', () => {
       'island-shrines-hope-spring',
       'island-shrines-ninth-island',
       'island-shrines-sunken-choir',
+      'island-shrines-warm-current-hollow',
       'kett-gym',
       'lava-tubes',
       'lava-tubes-cradle-vent',
       'lunar-solar-observatory',
+      'lunar-solar-observatory-fullmoon-bower',
       'lunar-solar-observatory-moon-stair',
       'lunar-solar-observatory-newmoon-room',
       'maren-gym',
@@ -220,6 +222,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'terraced-camp-shop',
       'tideglass-deep',
       'tideglass-deep-drowned-bellows',
+      'tideglass-deep-sea-crown',
       'tombs',
       'tombs-hall-of-true-testimony',
       'underground-lake',
@@ -230,7 +233,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'works-tunnels-storm-vault',
       'written-stair',
       'written-stair-hall-of-origin',
-];
+    ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
     expect(manifest.bootChunks).toContain('map-index-boot');

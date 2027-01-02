@@ -196,6 +196,13 @@ export {
   VOLCANION_THREE_SURVEY_MARKS_HANDLER_ID,
 } from './gen6b-handlers';
 export {
+  CRESSELIA_LUNAR_BOWER_HANDLER_ID,
+  GEN4C_QUEST_HANDLER_IMPLEMENTATIONS,
+  MANAPHY_HATCH_HANDLER_ID,
+  MANAPHY_SEA_CROWN_HANDLER_ID,
+  PHIONE_SEAS_LEGEND_HANDLER_ID,
+} from './gen4c-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,

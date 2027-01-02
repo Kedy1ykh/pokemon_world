@@ -1,0 +1,30 @@
+{
+  "id": "phione-cold-tidepool-script",
+  "variants": [
+    {
+      "id": "restored",
+      "condition": {
+        "flag": "mythical.phione.warm-current-restored"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Warm water curls over the pool's lip. The minnow-shadows scatter and the sea-grass lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tidepool is cold and still. Three sea-legend tablets stand above it, their salt-marks worn but readable."
+        }
+      ]
+    }
+  ]
+}
