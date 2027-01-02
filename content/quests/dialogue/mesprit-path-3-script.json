@@ -1,0 +1,30 @@
+{
+  "id": "mesprit-path-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mesprit.path-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mesprit"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bowl lights the heart of the bog. The path opens the Feeling Pool."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You step off the lit path. The nearest bowl dims, and you find yourself back at the last marker, unharmed."
+        }
+      ]
+    }
+  ]
+}

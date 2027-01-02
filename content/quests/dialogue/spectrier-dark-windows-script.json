@@ -1,0 +1,13 @@
+{
+  "id": "spectrier-dark-windows-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The town's windows are dark, but no dream-light shows behind the shutters. The sleepers inside have not rested."
+        }
+      ]
+    }
+  ]
+}

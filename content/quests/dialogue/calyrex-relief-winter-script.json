@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-relief-winter-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.winter-telling-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The winter-tyrant relief shows the king breaking a proud ice steed. You record the telling in the journal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The winter-tyrant relief is worn; its telling still reads of the king and the ice steed."
+        }
+      ]
+    }
+  ]
+}

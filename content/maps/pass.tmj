@@ -11798,6 +11798,39 @@
      "x": 208,
      "y": 192,
      "id": 193
+    },
+    {
+     "height": 16,
+     "name": "spireward-harvest-keeper",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "sprite:npc-set"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Spireward harvest-keeper"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "spireward-harvest-keeper-talk"
+      }
+     ],
+     "rotation": 0,
+     "type": "npc",
+     "visible": true,
+     "width": 16,
+     "x": 448,
+     "y": 384,
+     "id": 194
     }
    ],
    "opacity": 1,
@@ -11808,7 +11841,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 194,
+ "nextobjectid": 195,
  "orientation": "orthogonal",
  "properties": [
   {

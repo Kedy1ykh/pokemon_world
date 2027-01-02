@@ -1,0 +1,18 @@
+{
+  "id": "mesprit-lock-3",
+  "target": {
+    "kind": "object",
+    "objectId": "mesprit-lock-3",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "bog-sinkhole-feeling-pool"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.mesprit",
+    "status": "active",
+    "beatId": "hearts-door"
+  },
+  "scriptId": "mesprit-lock-3-script"
+}

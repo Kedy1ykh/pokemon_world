@@ -1,0 +1,30 @@
+{
+  "id": "dialga-mark-shadow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.mark-shadow-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shadow's edge marks the third change. The hour-stone settles: drop, bell, shadow."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The marks scatter. The hour-stone's order resets: the drop, the bell, the shadow's edge."
+        }
+      ]
+    }
+  ]
+}

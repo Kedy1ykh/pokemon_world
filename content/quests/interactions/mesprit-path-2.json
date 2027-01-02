@@ -1,0 +1,19 @@
+{
+  "id": "mesprit-path-2",
+  "target": {
+    "kind": "object",
+    "objectId": "mesprit-path-2",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "bog-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.mesprit",
+    "status": "active",
+    "beatId": "roaming-heart"
+  },
+  "scriptId": "mesprit-path-2-script",
+  "handlerId": "legendary.mesprit.roaming-heart"
+}

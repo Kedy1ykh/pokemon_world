@@ -1,0 +1,13 @@
+{
+  "id": "dialga-hour-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hour-stone's inscription reads: three marks change, one second remains. Beneath it, a careful hand adds: read them as they fall — the drop, the bell, the shadow's edge — then set the hands back the other way."
+        }
+      ]
+    }
+  ]
+}

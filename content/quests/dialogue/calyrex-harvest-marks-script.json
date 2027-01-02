@@ -1,0 +1,13 @@
+{
+  "id": "calyrex-harvest-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Old harvest-marks line the terrace-shrines: the crown, the seed, the season."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "glastrier-root-niche",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-root-niche",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.glastrier",
+    "status": "active",
+    "beatId": "iceroot-harvest"
+  },
+  "handlerId": "legendary.glastrier.iceroot-harvest",
+  "scriptId": "glastrier-root-niche-script"
+}

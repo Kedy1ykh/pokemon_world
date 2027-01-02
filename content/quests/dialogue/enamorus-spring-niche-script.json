@@ -1,0 +1,13 @@
+{
+  "id": "enamorus-spring-niche-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth offering-niche stands empty while the other three still hold their old offerings."
+        }
+      ]
+    }
+  ]
+}

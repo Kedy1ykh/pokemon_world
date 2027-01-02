@@ -1,0 +1,21 @@
+{
+  "id": "glastrier-frost-scars",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-frost-scars",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "glastrier-frost-scars-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.glastrier"
+    },
+    {
+      "setFlag": "world.glastrier.frost-scars-read"
+    }
+  ]
+}

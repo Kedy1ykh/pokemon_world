@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-thaw-water-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.thaw-water-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first thaw-water fills your flask at the Drowned Bell's spring."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Drowned Bell's spring gives no water out of season; the first thaw resets."
+        }
+      ]
+    }
+  ]
+}

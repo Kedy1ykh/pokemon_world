@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-frost-gate-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.frost-gate-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third frost-gate opens onto the far shore; the winter-order is learned."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third frost-gate re-forms; you must follow the marks again."
+        }
+      ]
+    }
+  ]
+}

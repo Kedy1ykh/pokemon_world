@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-night-bell-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.night-bell-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first night-bell and lantern; the first night-way is warded."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bell clangs out of order; its way falls dark again."
+        }
+      ]
+    }
+  ]
+}

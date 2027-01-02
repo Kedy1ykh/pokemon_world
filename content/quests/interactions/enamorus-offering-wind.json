@@ -1,0 +1,19 @@
+{
+  "id": "enamorus-offering-wind",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-offering-wind",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.enamorus",
+    "status": "active",
+    "beatId": "fourth-offering"
+  },
+  "handlerId": "legendary.enamorus.fourth-offering",
+  "scriptId": "enamorus-offering-wind-script"
+}

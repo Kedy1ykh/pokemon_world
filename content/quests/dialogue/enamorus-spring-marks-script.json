@@ -1,0 +1,13 @@
+{
+  "id": "enamorus-spring-marks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Old spring-marks ring the shrine: thaw-water, warm wind, first bloom."
+        }
+      ]
+    }
+  ]
+}
