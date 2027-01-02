@@ -1,0 +1,18 @@
+{
+  "id": "arceus-niche-knowledge-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the knowledge-niche, the first voice asks:\nWhat is a thing, and how may it be known?"
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

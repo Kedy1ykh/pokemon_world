@@ -1,0 +1,230 @@
+{
+  "id": "mythical.arceus",
+  "kind": "legendary-mythical",
+  "speciesId": "arceus",
+  "title": "The Seventeen Judgments",
+  "journal": {
+    "lead": "The epigrapher says the Written Stair's testament stops in the middle of its last line, and the Hall's seventeen type-reliefs have gone dark. Six stanzas are still legible on the stair; the last dais is blank."
+  },
+  "leads": [
+    {
+      "id": "arceus-dig-epigrapher",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "arceus-broken-stanza",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "arceus-broken-stanza"
+      }
+    },
+    {
+      "id": "arceus-dark-reliefs",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "arceus-antechamber"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "unwritten-stanza",
+      "role": "lead",
+      "title": "The Unwritten Stanza",
+      "goal": "Learn why the Written Stair's testament ends mid-line.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the Wayfarer Ruins dig-camp epigrapher",
+          "doneWhen": {
+            "flag": "world.arceus.epigrapher-heard"
+          }
+        },
+        {
+          "id": "examine-stanza-and-reliefs",
+          "text": "Examine the broken last stanza at the summit altar and the seventeen dark type-reliefs",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.arceus.broken-stanza-read",
+                "world.arceus.reliefs-seen"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.arceus.broken-stanza-read",
+              "world.arceus.reliefs-seen"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "six-stanzas",
+      "role": "trial",
+      "title": "The Six Stanzas",
+      "goal": "Read the First Egg's six creation stanzas at the Written Stair.",
+      "objectives": [
+        {
+          "id": "read-six-stanzas",
+          "text": "Read the six stanzas at the three creation and three spirit niches",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.arceus.stanza-time",
+                "mythical.arceus.stanza-space",
+                "mythical.arceus.stanza-antimatter",
+                "mythical.arceus.stanza-knowledge",
+                "mythical.arceus.stanza-emotion",
+                "mythical.arceus.stanza-will"
+              ],
+              "n": 6
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.arceus.stanza-time",
+              "mythical.arceus.stanza-space",
+              "mythical.arceus.stanza-antimatter",
+              "mythical.arceus.stanza-knowledge",
+              "mythical.arceus.stanza-emotion",
+              "mythical.arceus.stanza-will"
+            ],
+            "target": 6
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.arceus.antechamber-lit"
+        }
+      ]
+    },
+    {
+      "id": "seventeen-judgments",
+      "role": "trial",
+      "signatureId": "mythical.arceus.seventeen-judgments",
+      "title": "The Seventeen Judgments",
+      "goal": "Answer the seventeen type-reliefs and light them all.",
+      "objectives": [
+        {
+          "id": "light-seventeen-reliefs",
+          "text": "Answer the seventeen type-chart judgments",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.arceus.judgment-fire-lit",
+                "mythical.arceus.judgment-water-lit",
+                "mythical.arceus.judgment-electric-lit",
+                "mythical.arceus.judgment-grass-lit",
+                "mythical.arceus.judgment-ice-lit",
+                "mythical.arceus.judgment-fighting-lit",
+                "mythical.arceus.judgment-poison-lit",
+                "mythical.arceus.judgment-ground-lit",
+                "mythical.arceus.judgment-flying-lit",
+                "mythical.arceus.judgment-psychic-lit",
+                "mythical.arceus.judgment-bug-lit",
+                "mythical.arceus.judgment-rock-lit",
+                "mythical.arceus.judgment-ghost-lit",
+                "mythical.arceus.judgment-dragon-lit",
+                "mythical.arceus.judgment-dark-lit",
+                "mythical.arceus.judgment-steel-lit",
+                "mythical.arceus.judgment-fairy-lit"
+              ],
+              "n": 17
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.arceus.judgment-fire-lit",
+              "mythical.arceus.judgment-water-lit",
+              "mythical.arceus.judgment-electric-lit",
+              "mythical.arceus.judgment-grass-lit",
+              "mythical.arceus.judgment-ice-lit",
+              "mythical.arceus.judgment-fighting-lit",
+              "mythical.arceus.judgment-poison-lit",
+              "mythical.arceus.judgment-ground-lit",
+              "mythical.arceus.judgment-flying-lit",
+              "mythical.arceus.judgment-psychic-lit",
+              "mythical.arceus.judgment-bug-lit",
+              "mythical.arceus.judgment-rock-lit",
+              "mythical.arceus.judgment-ghost-lit",
+              "mythical.arceus.judgment-dragon-lit",
+              "mythical.arceus.judgment-dark-lit",
+              "mythical.arceus.judgment-steel-lit",
+              "mythical.arceus.judgment-fairy-lit"
+            ],
+            "target": 17
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.arceus.inner-gate-open"
+        }
+      ]
+    },
+    {
+      "id": "unwritten-type",
+      "role": "trial",
+      "title": "The Unwritten Type",
+      "goal": "Step onto the blank eighteenth dais without any type boon.",
+      "objectives": [
+        {
+          "id": "step-on-the-dais",
+          "text": "Step onto the Unwritten Type dais",
+          "doneWhen": {
+            "flag": "mythical.arceus.unwritten-type"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.arceus.hall-open"
+        }
+      ]
+    },
+    {
+      "id": "hall-of-origin",
+      "role": "confrontation",
+      "title": "The Hall of Origin",
+      "goal": "Enter the Hall of Origin and capture Arceus.",
+      "objectives": [
+        {
+          "id": "capture-arceus",
+          "text": "Capture Arceus",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "arceus",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "arceus"
+          }
+        },
+        {
+          "setFlag": "mythical.arceus.testament-complete"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "arceus",
+    "site": {
+      "lairId": "written-stair-lair"
+    },
+    "level": 44,
+    "acquisition": "capture"
+  }
+}

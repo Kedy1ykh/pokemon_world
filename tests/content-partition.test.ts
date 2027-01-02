@@ -187,7 +187,7 @@ describe('accepted boot and lazy partition', () => {
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
       'wayfarer-split-dragon-truth',
-]);
+    ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.articuno',
       'legendary.azelf',
@@ -228,7 +228,9 @@ describe('accepted boot and lazy partition', () => {
       'legendary.zapdos',
       'legendary.zekrom',
       'main.unfinished-bargain',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -239,6 +241,7 @@ describe('accepted boot and lazy partition', () => {
       'mythical.meloetta',
       'mythical.meltan',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
       'mythical.zeraora',
       'side.bathhouse-spring',
@@ -272,7 +275,7 @@ describe('accepted boot and lazy partition', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-]);
+    ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(boot.has(chunkId), chunkId).toBe(false);
     }

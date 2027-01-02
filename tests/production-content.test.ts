@@ -881,7 +881,7 @@ describe('production bundle and loader', () => {
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
       'wayfarer-split-dragon-truth',
-]);
+    ]);
     expect(Object.keys(familyRecords('quests'))).toEqual([
       'legendary.articuno',
       'legendary.azelf',
@@ -922,7 +922,9 @@ describe('production bundle and loader', () => {
       'legendary.zapdos',
       'legendary.zekrom',
       'main.unfinished-bargain',
+      'mythical.arceus',
       'mythical.celebi',
+      'mythical.darkrai',
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
@@ -933,6 +935,7 @@ describe('production bundle and loader', () => {
       'mythical.meloetta',
       'mythical.meltan',
       'mythical.mew',
+      'mythical.shaymin',
       'mythical.victini',
       'mythical.zeraora',
       'side.bathhouse-spring',
@@ -966,7 +969,7 @@ describe('production bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-]);
+    ]);
     for (const chunkId of Object.values(familyRecords('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
     }
