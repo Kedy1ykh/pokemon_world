@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-valve-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.valve-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You close the second draw-valve; the harness's hour-glass intake dims further."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second valve back-washes the crystal and resets; the draw resumes."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "pecharunt-request-table",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-request-table",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port-antique-shop"
+    }
+  },
+  "event": "interact",
+  "scriptId": "pecharunt-request-table-script",
+  "effects": [
+    {
+      "setFlag": "world.pecharunt.request-table-read"
+    }
+  ]
+}

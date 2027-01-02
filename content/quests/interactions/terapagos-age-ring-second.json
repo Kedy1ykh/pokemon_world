@@ -1,0 +1,19 @@
+{
+  "id": "terapagos-age-ring-second",
+  "target": {
+    "kind": "object",
+    "objectId": "terapagos-age-ring-second",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery-sleeping-prism"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terapagos",
+    "status": "active",
+    "beatId": "long-sleeps-end"
+  },
+  "scriptId": "terapagos-age-ring-second-script",
+  "handlerId": "legendary.terapagos.long-sleeps-end"
+}

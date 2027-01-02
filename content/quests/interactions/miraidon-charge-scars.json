@@ -1,0 +1,21 @@
+{
+  "id": "miraidon-charge-scars",
+  "target": {
+    "kind": "object",
+    "objectId": "miraidon-charge-scars",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "scriptId": "miraidon-charge-scars-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.miraidon"
+    },
+    {
+      "setFlag": "world.miraidon.charge-scars-read"
+    }
+  ]
+}

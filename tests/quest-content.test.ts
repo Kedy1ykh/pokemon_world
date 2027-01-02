@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 86,
-        cast: 102,
-        flags: 1590,
-        dialogue: 813,
+        quests: 90,
+        cast: 103,
+        flags: 1682,
+        dialogue: 857,
         discoveries: 40,
-        interactions: 1001,
+        interactions: 1045,
       },
     });
   });
@@ -1288,6 +1288,16 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.silvally.memory-cradle', 'legendary.silvally', 'M3'],
       ['legendary.tapu-koko.storm-duel', 'legendary.tapu-koko', 'M3'],
       ['legendary.tapu-lele.life-mending', 'legendary.tapu-lele', 'M3'],
+      ['mythical.pecharunt.request-table', 'mythical.pecharunt', 'M3'],
+      ['mythical.pecharunt.mochi-trail', 'mythical.pecharunt', 'M3'],
+      ['mythical.pecharunt.rolling-peach', 'mythical.pecharunt', 'M3'],
+      ['legendary.koraidon.past-echo', 'legendary.koraidon', 'M3'],
+      ['legendary.koraidon.two-kings-standoff', 'legendary.koraidon', 'M3'],
+      ['legendary.miraidon.future-echo', 'legendary.miraidon', 'M3'],
+      ['legendary.miraidon.currents-ground', 'legendary.miraidon', 'M3'],
+      ['legendary.terapagos.crystal-steps', 'legendary.terapagos', 'M3'],
+      ['legendary.terapagos.harness', 'legendary.terapagos', 'M3'],
+      ['legendary.terapagos.long-sleeps-end', 'legendary.terapagos', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

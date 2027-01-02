@@ -9649,7 +9649,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "Trapped harbor Pokémon"
+              "value": "Trapped harbor Pok\u00e9mon"
             },
             {
               "name": "interactionId",
@@ -9707,6 +9707,105 @@
           "x": 384,
           "y": 256,
           "id": 161
+        },
+        {
+          "height": 64,
+          "name": "market-antique-shop-building",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-buildings"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Harborline antique shop"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "cottage"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 80,
+          "x": 480,
+          "y": 144,
+          "id": 162
+        },
+        {
+          "height": 16,
+          "name": "market-antique-shop-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "market-port-antique-shop"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "antique-shop-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The antique shop"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 208,
+          "id": 163
+        },
+        {
+          "height": 16,
+          "name": "market-antique-shop-door",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "market-antique-shop-door"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 224,
+          "id": 164
         }
       ],
       "opacity": 1,
@@ -9717,7 +9816,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 162,
+  "nextobjectid": 165,
   "orientation": "orthogonal",
   "properties": [
     {

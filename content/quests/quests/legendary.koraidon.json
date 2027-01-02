@@ -1,0 +1,169 @@
+{
+  "id": "legendary.koraidon",
+  "kind": "legendary-mythical",
+  "speciesId": "koraidon",
+  "title": "The Rift's Roost",
+  "journal": {
+    "lead": "The entrance-post researcher says the Rift's past side has been looping the same dawn, and the 'Winged King' walks that loop. Three era-marks ring the past side, and a nest of old times hides in the Ancient Roost."
+  },
+  "leads": [
+    {
+      "id": "researcher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "emrys-talk"
+      }
+    },
+    {
+      "id": "past-side-claw-marks",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "koraidon-claw-marks"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "rifts-roost",
+      "role": "lead",
+      "title": "The Rift's Roost",
+      "goal": "Learn why the Rift's past side is looping and locate the Ancient Roost.",
+      "objectives": [
+        {
+          "id": "hear-the-researcher",
+          "text": "Hear the Deepreach entrance-post researcher",
+          "doneWhen": {
+            "flag": "world.koraidon.researcher-heard"
+          }
+        },
+        {
+          "id": "read-the-past-side",
+          "text": "Examine the Rift's past-side claw-marks and the Ancient Roost's nest of old times",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.koraidon.claw-marks-read",
+                "world.koraidon.nest-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.koraidon.claw-marks-read",
+              "world.koraidon.nest-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "past-echo",
+      "role": "trial",
+      "title": "The Past-Echo",
+      "goal": "Steady the past side's three era-marks so the Ancient Roost opens.",
+      "objectives": [
+        {
+          "id": "set-the-three-era-marks",
+          "text": "Set the three era-marks to the roost, the hunt, and the storm in the order the claw-marks give",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.koraidon.past-echo-first-held",
+                "legendary.koraidon.past-echo-second-held",
+                "legendary.koraidon.past-echo-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.koraidon.past-echo-first-held",
+              "legendary.koraidon.past-echo-second-held",
+              "legendary.koraidon.past-echo-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.koraidon.ancient-roost-open"
+        }
+      ]
+    },
+    {
+      "id": "two-kings-standoff",
+      "role": "trial",
+      "signatureId": "legendary.koraidon.two-kings-standoff",
+      "title": "The Two Kings' Standoff",
+      "goal": "Break the standoff between the elder echo and the rival at the Ancient Roost's three era-stones.",
+      "objectives": [
+        {
+          "id": "set-the-three-era-stones",
+          "text": "Set each era-stone to the present in the order the roost's claw-marks give",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.koraidon.era-stone-first-held",
+                "legendary.koraidon.era-stone-second-held",
+                "legendary.koraidon.era-stone-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.koraidon.era-stone-first-held",
+              "legendary.koraidon.era-stone-second-held",
+              "legendary.koraidon.era-stone-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.koraidon.standoff-broken"
+        }
+      ]
+    },
+    {
+      "id": "ancient-roost",
+      "role": "confrontation",
+      "title": "The Ancient Roost",
+      "goal": "Meet and capture Koraidon in the Ancient Roost.",
+      "objectives": [
+        {
+          "id": "capture-koraidon",
+          "text": "Capture Koraidon",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "koraidon",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "koraidon"
+          }
+        },
+        {
+          "setFlag": "legendary.koraidon.rift-loop-broken"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "koraidon",
+    "site": {
+      "seamLayer": "rift"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

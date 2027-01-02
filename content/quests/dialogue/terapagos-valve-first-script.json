@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-valve-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.valve-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You close the first draw-valve; the harness's hour-glass intake dims."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first valve back-washes the crystal and resets; the draw resumes."
+        }
+      ]
+    }
+  ]
+}

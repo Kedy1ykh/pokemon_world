@@ -1,0 +1,13 @@
+{
+  "id": "terapagos-shell-age-rings-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the gallery's heart, the Sleeping Prism's shell shows three age-rings."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "koraidon-past-echo-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.koraidon.past-echo-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.koraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first era-mark to the roost; one loop of the past settles."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first era-mark re-folds; the past side loops the same dawn again."
+        }
+      ]
+    }
+  ]
+}

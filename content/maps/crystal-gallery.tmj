@@ -10885,6 +10885,343 @@
           "x": 688,
           "y": 160,
           "id": 151
+        },
+        {
+          "height": 16,
+          "name": "crystal-gallery-sleeping-prism-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "deepreach"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "crystal-gallery-sleeping-prism"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "sleeping-prism-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sleeping Prism"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.terapagos.prism-chamber-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 160,
+          "id": 152
+        },
+        {
+          "height": 16,
+          "name": "crystal-gallery-sleeping-prism-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "crystal-gallery-sleeping-prism-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 704,
+          "y": 176,
+          "id": 153
+        },
+        {
+          "height": 16,
+          "name": "terapagos-singing-crystals",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The singing crystals"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-singing-crystals"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 192,
+          "id": 154
+        },
+        {
+          "height": 16,
+          "name": "terapagos-hour-crystal-glints",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Hour-crystal glints"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-hour-crystal-glints"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 192,
+          "id": 155
+        },
+        {
+          "height": 16,
+          "name": "terapagos-old-book",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The expedition's disputed book"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-old-book"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 224,
+          "id": 156
+        },
+        {
+          "height": 16,
+          "name": "terapagos-shell-age-rings",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sleeping Prism's age-rings"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-shell-age-rings"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 192,
+          "id": 157
+        },
+        {
+          "height": 16,
+          "name": "terapagos-shelf-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First prism-shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-shelf-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 192,
+          "id": 158
+        },
+        {
+          "height": 16,
+          "name": "terapagos-shelf-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second prism-shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-shelf-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 192,
+          "id": 159
+        },
+        {
+          "height": 16,
+          "name": "terapagos-shelf-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third prism-shelf"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "terapagos-shelf-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "shelf"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 192,
+          "id": 160
         }
       ],
       "opacity": 1,
@@ -10895,7 +11232,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 152,
+  "nextobjectid": 161,
   "orientation": "orthogonal",
   "properties": [
     {

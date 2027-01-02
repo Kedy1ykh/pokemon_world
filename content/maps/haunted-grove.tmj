@@ -7148,6 +7148,267 @@
           "width": 16,
           "x": 352,
           "y": 224
+        },
+        {
+          "height": 16,
+          "name": "haunted-grove-never-rotting-grove-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "glimmerwood"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "haunted-grove-never-rotting-grove"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "never-rotting-grove-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Never-Rotting Grove"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.pecharunt.grove-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 144,
+          "id": 82
+        },
+        {
+          "height": 16,
+          "name": "haunted-grove-never-rotting-grove-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "haunted-grove-never-rotting-grove-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 160,
+          "id": 83
+        },
+        {
+          "height": 16,
+          "name": "pecharunt-orchard-path",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Withered orchard path"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "pecharunt-orchard-path"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-big"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 272,
+          "id": 84
+        },
+        {
+          "height": 16,
+          "name": "pecharunt-offering-stone",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The trail's old offering-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "pecharunt-offering-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 240,
+          "id": 85
+        },
+        {
+          "height": 16,
+          "name": "pecharunt-cairn-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First mochi-cairn"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "pecharunt-cairn-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 272,
+          "id": 86
+        },
+        {
+          "height": 16,
+          "name": "pecharunt-cairn-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second mochi-cairn"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "pecharunt-cairn-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 272,
+          "id": 87
+        },
+        {
+          "height": 16,
+          "name": "pecharunt-cairn-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:glimmerwood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third mochi-cairn"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "pecharunt-cairn-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 272,
+          "id": 88
         }
       ],
       "opacity": 1,
@@ -7158,7 +7419,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 82,
+  "nextobjectid": 89,
   "orientation": "orthogonal",
   "properties": [
     {

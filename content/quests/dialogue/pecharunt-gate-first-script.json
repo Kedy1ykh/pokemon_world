@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-gate-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.gate-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You open the first orchard gate at the right turn; the shell rolls through, and one of the old couple's memories plays out on the slope."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first gate is mis-set; the shell thuds into the thicket and rolls back to the gate."
+        }
+      ]
+    }
+  ]
+}

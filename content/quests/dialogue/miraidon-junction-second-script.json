@@ -1,0 +1,30 @@
+{
+  "id": "miraidon-junction-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.miraidon.junction-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.miraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You route the second junction-stone into its grounding ring; one surge bleeds off."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second junction-stone arcs back and resets; the surge builds again."
+        }
+      ]
+    }
+  ]
+}

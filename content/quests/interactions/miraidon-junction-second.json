@@ -1,0 +1,19 @@
+{
+  "id": "miraidon-junction-second",
+  "target": {
+    "kind": "object",
+    "objectId": "miraidon-junction-second",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "seam-rift-future-roost"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.miraidon",
+    "status": "active",
+    "beatId": "currents-ground"
+  },
+  "scriptId": "miraidon-junction-second-script",
+  "handlerId": "legendary.miraidon.currents-ground"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pecharunt-gate-first",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-gate-first",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove-never-rotting-grove"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.pecharunt",
+    "status": "active",
+    "beatId": "rolling-peach"
+  },
+  "scriptId": "pecharunt-gate-first-script",
+  "handlerId": "mythical.pecharunt.rolling-peach"
+}

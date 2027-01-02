@@ -1,0 +1,18 @@
+{
+  "id": "terapagos-shell-age-rings",
+  "target": {
+    "kind": "object",
+    "objectId": "terapagos-shell-age-rings",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "scriptId": "terapagos-shell-age-rings-script",
+  "effects": [
+    {
+      "setFlag": "world.terapagos.shell-age-rings-read"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-cairn-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.cairn-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You return the piled mochi to the offering-stone; the second cairn clears, and another stretch of track shows."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mochi piles back at the second cairn; the track stays hidden."
+        }
+      ]
+    }
+  ]
+}

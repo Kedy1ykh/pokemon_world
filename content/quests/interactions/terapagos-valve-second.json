@@ -1,0 +1,19 @@
+{
+  "id": "terapagos-valve-second",
+  "target": {
+    "kind": "object",
+    "objectId": "terapagos-valve-second",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery-sleeping-prism"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terapagos",
+    "status": "active",
+    "beatId": "harness"
+  },
+  "scriptId": "terapagos-valve-second-script",
+  "handlerId": "legendary.terapagos.harness"
+}

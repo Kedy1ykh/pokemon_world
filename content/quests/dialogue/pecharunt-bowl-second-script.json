@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-bowl-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.bowl-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You lay a request-strip in the second bowl; the strip settles, and the table steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bowl refills with request-strips; this part of the table resets."
+        }
+      ]
+    }
+  ]
+}

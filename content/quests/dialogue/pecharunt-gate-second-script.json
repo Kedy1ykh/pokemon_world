@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-gate-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.gate-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You open the second orchard gate at the right turn; the shell rolls on, and another memory plays out."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second gate is mis-set; the shell thuds into the thicket and rolls back to the gate."
+        }
+      ]
+    }
+  ]
+}

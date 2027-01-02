@@ -1,0 +1,13 @@
+{
+  "id": "pecharunt-orchard-path-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The orchard path out of town is withered in a line, as if something round had rolled through it toward the Haunted Grove."
+        }
+      ]
+    }
+  ]
+}

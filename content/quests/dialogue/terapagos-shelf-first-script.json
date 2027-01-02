@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-shelf-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.shelf-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first prism-shelf to the book's first note; the crystals chime true and the next step opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first prism-shelf cracks its light and resets; the way stays closed."
+        }
+      ]
+    }
+  ]
+}

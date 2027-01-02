@@ -1,0 +1,19 @@
+{
+  "id": "miraidon-charge-stone-third",
+  "target": {
+    "kind": "object",
+    "objectId": "miraidon-charge-stone-third",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.miraidon",
+    "status": "active",
+    "beatId": "future-echo"
+  },
+  "scriptId": "miraidon-charge-stone-third-script",
+  "handlerId": "legendary.miraidon.future-echo"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "terapagos-singing-crystals",
+  "target": {
+    "kind": "object",
+    "objectId": "terapagos-singing-crystals",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "scriptId": "terapagos-singing-crystals-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.terapagos"
+    },
+    {
+      "setFlag": "world.terapagos.singing-crystals-read"
+    }
+  ]
+}
