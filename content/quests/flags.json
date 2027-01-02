@@ -8048,6 +8048,611 @@
       "id": "mythical.arceus.testament-complete",
       "owner": "mythical.arceus",
       "initial": false
+    },
+    {
+      "id": "world.type-null.rail-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.lab-car-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.override-mark-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.override-mark-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.override-mark-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.stasis-lamp-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.key-one-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.key-two-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.type-null.key-three-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.signal-first-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-first"
+    },
+    {
+      "id": "legendary.type-null.signal-first-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-first"
+    },
+    {
+      "id": "legendary.type-null.signal-second-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-second"
+    },
+    {
+      "id": "legendary.type-null.signal-second-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-second"
+    },
+    {
+      "id": "legendary.type-null.signal-third-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-third"
+    },
+    {
+      "id": "legendary.type-null.signal-third-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-signal-third"
+    },
+    {
+      "id": "legendary.type-null.lab-car-open",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.key-first-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-first"
+    },
+    {
+      "id": "legendary.type-null.key-first-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-first"
+    },
+    {
+      "id": "legendary.type-null.key-second-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-second"
+    },
+    {
+      "id": "legendary.type-null.key-second-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-second"
+    },
+    {
+      "id": "legendary.type-null.key-third-held",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-third"
+    },
+    {
+      "id": "legendary.type-null.key-third-unheld",
+      "owner": "legendary.type-null",
+      "initial": false,
+      "group": "type-null-key-third"
+    },
+    {
+      "id": "legendary.type-null.suppression-array",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.helmet-released",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "legendary.type-null.lamps-quiet",
+      "owner": "legendary.type-null",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.beast-watcher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.plaque-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.plaque-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.plaque-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.cradle-dim-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.shard-one-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.shard-two-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.silvally.shard-three-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.sign-first-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-first"
+    },
+    {
+      "id": "legendary.silvally.sign-first-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-first"
+    },
+    {
+      "id": "legendary.silvally.sign-second-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-second"
+    },
+    {
+      "id": "legendary.silvally.sign-second-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-second"
+    },
+    {
+      "id": "legendary.silvally.sign-third-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-third"
+    },
+    {
+      "id": "legendary.silvally.sign-third-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-sign-third"
+    },
+    {
+      "id": "legendary.silvally.crest-first-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-first"
+    },
+    {
+      "id": "legendary.silvally.crest-first-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-first"
+    },
+    {
+      "id": "legendary.silvally.crest-second-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-second"
+    },
+    {
+      "id": "legendary.silvally.crest-second-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-second"
+    },
+    {
+      "id": "legendary.silvally.crest-third-held",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-third"
+    },
+    {
+      "id": "legendary.silvally.crest-third-unheld",
+      "owner": "legendary.silvally",
+      "initial": false,
+      "group": "silvally-crest-third"
+    },
+    {
+      "id": "legendary.silvally.rks-awake",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.station-open",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.rks-light-wakes",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "legendary.silvally.deep-stair-open",
+      "owner": "legendary.silvally",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.storm-watch-fisher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.plinth-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.trial-post-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.trial-post-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.trial-post-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.piece-one-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.piece-two-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-koko.piece-three-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-first-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-first"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-first-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-first"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-second-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-second"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-second-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-second"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-third-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-third"
+    },
+    {
+      "id": "legendary.tapu-koko.tide-mark-third-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-tide-mark-third"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-first-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-first"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-first-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-first"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-second-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-second"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-second-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-second"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-third-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-third"
+    },
+    {
+      "id": "legendary.tapu-koko.rod-third-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-rod-third"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-first-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-first"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-first-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-first"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-second-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-second"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-second-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-second"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-third-held",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-third"
+    },
+    {
+      "id": "legendary.tapu-koko.parry-third-unheld",
+      "owner": "legendary.tapu-koko",
+      "initial": false,
+      "group": "tapu-koko-parry-third"
+    },
+    {
+      "id": "legendary.tapu-koko.conflict-light-relit",
+      "owner": "legendary.tapu-koko",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-koko.conflict-post-open",
+      "owner": "legendary.tapu-koko",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-koko.trial-ring-shines",
+      "owner": "legendary.tapu-koko",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.spring-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.spring-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.torn-stem-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.torn-stem-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.torn-stem-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.stem-ring-one-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.stem-ring-two-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tapu-lele.stem-ring-three-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-first-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-first"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-first-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-first"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-second-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-second"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-second-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-second"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-third-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-third"
+    },
+    {
+      "id": "legendary.tapu-lele.cutting-third-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-cutting-third"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-first-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-first"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-first-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-first"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-second-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-second"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-second-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-second"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-third-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-third"
+    },
+    {
+      "id": "legendary.tapu-lele.graft-third-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-graft-third"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-first-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-first"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-first-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-first"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-second-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-second"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-second-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-second"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-third-held",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-third"
+    },
+    {
+      "id": "legendary.tapu-lele.outlet-third-unheld",
+      "owner": "legendary.tapu-lele",
+      "initial": false,
+      "group": "tapu-lele-outlet-third"
+    },
+    {
+      "id": "legendary.tapu-lele.life-bell-rung",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.spring-chamber-open",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.spring-steady",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.spring-healed",
+      "owner": "legendary.tapu-lele",
+      "initial": false
+    },
+    {
+      "id": "legendary.tapu-lele.life-light-returns",
+      "owner": "legendary.tapu-lele",
+      "initial": false
     }
   ]
 }

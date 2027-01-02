@@ -1,0 +1,17 @@
+{
+  "id": "silvally-beast-sign-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three dormant beast-sign plaques line the station wall, each carved with a different beast."
+        },
+        {
+          "kind": "line",
+          "text": "Beside them the dim Memory Cradle holds three empty sockets."
+        }
+      ]
+    }
+  ]
+}

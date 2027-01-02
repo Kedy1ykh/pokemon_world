@@ -1,0 +1,30 @@
+{
+  "id": "type-null-array-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.type-null.key-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.type-null"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second key turns. Another layer of the suppression field falls away, and the helmet's hum thins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The array rejects the key out of order. The lab-car door shuts and the suppression array resets."
+        }
+      ]
+    }
+  ]
+}

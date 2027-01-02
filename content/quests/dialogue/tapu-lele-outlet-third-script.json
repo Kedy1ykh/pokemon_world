@@ -1,0 +1,30 @@
+{
+  "id": "tapu-lele-outlet-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-lele.outlet-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-lele"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You clear the third outlet. The spring runs clean and steady, and Tapu Lele rises in the chamber."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third outlet clouds again out of order. The blight settles back."
+        }
+      ]
+    }
+  ]
+}

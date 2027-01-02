@@ -1,0 +1,30 @@
+{
+  "id": "tapu-koko-seat-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-koko.rod-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-koko"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second shell-statue piece seats. The second storm-rod charges, and the trial ring hums."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second piece will not seat out of order. It springs loose and the post resets."
+        }
+      ]
+    }
+  ]
+}

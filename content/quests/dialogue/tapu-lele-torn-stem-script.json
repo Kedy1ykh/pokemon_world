@@ -1,0 +1,17 @@
+{
+  "id": "tapu-lele-torn-stem-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three bell-blossom stems lie torn beside the altar, their stem-rings still legible in the wet bark."
+        },
+        {
+          "kind": "line",
+          "text": "The bog's pools may still hold living cuttings."
+        }
+      ]
+    }
+  ]
+}

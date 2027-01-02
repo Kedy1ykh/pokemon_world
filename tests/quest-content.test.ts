@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 82,
+        quests: 86,
         cast: 102,
-        flags: 1481,
-        dialogue: 771,
+        flags: 1590,
+        dialogue: 813,
         discoveries: 40,
-        interactions: 951,
+        interactions: 1001,
       },
     });
   });
@@ -1136,6 +1136,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.shaymin.gratitude-bloom',
       'mythical.arceus.six-stanzas',
       'mythical.arceus.unwritten-type',
+      'legendary.type-null.suppression-array',
+      'legendary.silvally.memory-cradle',
+      'legendary.tapu-koko.storm-duel',
+      'legendary.tapu-lele.life-mending',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1280,6 +1284,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.shaymin.gratitude-bloom', 'mythical.shaymin', 'M3'],
       ['mythical.arceus.six-stanzas', 'mythical.arceus', 'M3'],
       ['mythical.arceus.unwritten-type', 'mythical.arceus', 'M3'],
+      ['legendary.type-null.suppression-array', 'legendary.type-null', 'M3'],
+      ['legendary.silvally.memory-cradle', 'legendary.silvally', 'M3'],
+      ['legendary.tapu-koko.storm-duel', 'legendary.tapu-koko', 'M3'],
+      ['legendary.tapu-lele.life-mending', 'legendary.tapu-lele', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

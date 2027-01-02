@@ -1,0 +1,17 @@
+{
+  "id": "type-null-stasis-lamp-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stasis lamp stutters above the cradle, holding something large and quiet behind its glow."
+        },
+        {
+          "kind": "line",
+          "text": "The hum deepens when you lean close."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "tapu-lele-stem-ring-one",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-lele-stem-ring-one",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-lele",
+    "status": "active",
+    "beatId": "three-bell-stems"
+  },
+  "scriptId": "tapu-lele-stem-ring-first-script",
+  "effects": [
+    {
+      "setFlag": "world.tapu-lele.stem-ring-one-read"
+    }
+  ]
+}
