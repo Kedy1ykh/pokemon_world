@@ -1,0 +1,21 @@
+{
+  "id": "regigigas-seven-eye-seal",
+  "target": {
+    "kind": "object",
+    "objectId": "regigigas-seven-eye-seal",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regigigas-seal-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regigigas"
+    },
+    {
+      "setFlag": "world.regigigas.seal-read"
+    }
+  ]
+}

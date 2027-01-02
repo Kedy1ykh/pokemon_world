@@ -6314,6 +6314,419 @@
           "x": 320,
           "y": 192,
           "id": 59
+        },
+        {
+          "name": "heatran-sluice-stone-1",
+          "type": "prop",
+          "x": 80,
+          "y": 384,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Jammed sluice-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-sluice-stone-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "id": 60
+        },
+        {
+          "name": "heatran-sluice-stone-2",
+          "type": "prop",
+          "x": 112,
+          "y": 384,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Jammed sluice-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-sluice-stone-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "id": 61
+        },
+        {
+          "name": "heatran-sluice-stone-3",
+          "type": "prop",
+          "x": 144,
+          "y": 384,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Jammed sluice-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-sluice-stone-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "id": 62
+        },
+        {
+          "name": "heatran-magma-socket",
+          "type": "prop",
+          "x": 176,
+          "y": 384,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Empty Magma Stone socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-magma-socket"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "id": 63
+        },
+        {
+          "name": "heatran-sluice-wheel-1",
+          "type": "prop",
+          "x": 288,
+          "y": 224,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First sluice-wheel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-sluice-wheel-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "id": 64
+        },
+        {
+          "name": "heatran-sluice-wheel-2",
+          "type": "prop",
+          "x": 352,
+          "y": 224,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second sluice-wheel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-sluice-wheel-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "id": 65
+        },
+        {
+          "name": "heatran-sluice-wheel-3",
+          "type": "prop",
+          "x": 416,
+          "y": 224,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third sluice-wheel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-sluice-wheel-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "id": 66
+        },
+        {
+          "name": "heatran-vent-socket",
+          "type": "prop",
+          "x": 480,
+          "y": 256,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Vent-core socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "heatran-vent-socket"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "id": 67
+        },
+        {
+          "name": "heatran-magma-stone",
+          "type": "prop",
+          "x": 448,
+          "y": 256,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Magma Stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.heatran.magma-stone-revealed"
+            }
+          ],
+          "id": 68
+        },
+        {
+          "name": "ash-shrine-boiling-heart-entrance",
+          "type": "transition",
+          "x": 480,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "ash-shrine-boiling-heart"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "boiling-heart-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Boiling Heart"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.heatran.boiling-heart-open"
+            }
+          ],
+          "id": 69
+        },
+        {
+          "name": "ash-shrine-boiling-heart-exit",
+          "type": "spawn",
+          "x": 480,
+          "y": 272,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "ash-shrine-boiling-heart-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "id": 70
         }
       ],
       "opacity": 1,
@@ -6324,7 +6737,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 60,
+  "nextobjectid": 71,
   "orientation": "orthogonal",
   "properties": [
     {

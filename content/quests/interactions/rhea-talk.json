@@ -9,6 +9,12 @@
   "scriptId": "rhea-talk-script",
   "effects": [
     {
+      "discoverQuest": "legendary.heatran"
+    },
+    {
+      "setFlag": "world.heatran.keeper-heard"
+    },
+    {
       "discoverQuest": "legendary.solgaleo"
     },
     {

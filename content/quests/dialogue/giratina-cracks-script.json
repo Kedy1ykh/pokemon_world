@@ -1,0 +1,13 @@
+{
+  "id": "giratina-cracks-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three mirror-cracks at the stair's foot reflect a stair that is not there."
+        }
+      ]
+    }
+  ]
+}

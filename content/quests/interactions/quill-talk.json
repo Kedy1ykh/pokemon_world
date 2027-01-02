@@ -17,6 +17,24 @@
       "setFlag": "world.reshiram.epigrapher-heard"
     },
     {
+      "discoverQuest": "legendary.palkia"
+    },
+    {
+      "setFlag": "world.palkia.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.regigigas"
+    },
+    {
+      "setFlag": "world.regigigas.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.giratina"
+    },
+    {
+      "setFlag": "world.giratina.epigrapher-heard"
+    },
+    {
       "discoverQuest": "legendary.necrozma"
     },
     {

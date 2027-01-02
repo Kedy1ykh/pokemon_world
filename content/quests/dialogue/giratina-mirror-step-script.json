@@ -1,0 +1,65 @@
+{
+  "id": "giratina-mirror-step-script",
+  "variants": [
+    {
+      "id": "crack-3",
+      "condition": {
+        "flag": "legendary.giratina.crack-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.giratina"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third crack closes with the shard's light. The Reverse Side opens above."
+        }
+      ]
+    },
+    {
+      "id": "crack-2",
+      "condition": {
+        "flag": "legendary.giratina.crack-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.giratina"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second crack closes, and the reflection steadies under your feet."
+        }
+      ]
+    },
+    {
+      "id": "crack-1",
+      "condition": {
+        "flag": "legendary.giratina.crack-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.giratina"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first crack closes, and the mirrored stair holds."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Your step lands against the reflection. The mirrored stair sets you back at the last crack."
+        }
+      ]
+    }
+  ]
+}
