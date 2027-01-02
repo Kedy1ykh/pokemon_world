@@ -1,0 +1,15 @@
+{
+  "id": "jirachi-wish-lamps",
+  "target": {
+    "kind": "npc",
+    "castId": "sunscar-lamplighter"
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.jirachi",
+    "status": "active",
+    "beatId": "three-true-wishes"
+  },
+  "handlerId": "mythical.jirachi.three-true-wishes",
+  "scriptId": "jirachi-lamplighter-script"
+}

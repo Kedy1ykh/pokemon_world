@@ -3503,6 +3503,177 @@
       "id": "legendary.suicune.basin-cleared",
       "owner": "legendary.suicune",
       "initial": false
+    },
+    {
+      "id": "world.jirachi.star-reader-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.jirachi.comet-shell-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.jirachi.tag-rack-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.wish-watch",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.wish-lamps",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.wish-lab",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.wishes-written",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.song-watch-held",
+      "owner": "mythical.jirachi",
+      "initial": false,
+      "group": "jirachi-song-watch"
+    },
+    {
+      "id": "mythical.jirachi.song-watch-unheld",
+      "owner": "mythical.jirachi",
+      "initial": false,
+      "group": "jirachi-song-watch"
+    },
+    {
+      "id": "mythical.jirachi.song-lamps-held",
+      "owner": "mythical.jirachi",
+      "initial": false,
+      "group": "jirachi-song-lamps"
+    },
+    {
+      "id": "mythical.jirachi.song-lamps-unheld",
+      "owner": "mythical.jirachi",
+      "initial": false,
+      "group": "jirachi-song-lamps"
+    },
+    {
+      "id": "mythical.jirachi.song-lab-held",
+      "owner": "mythical.jirachi",
+      "initial": false,
+      "group": "jirachi-song-lab"
+    },
+    {
+      "id": "mythical.jirachi.song-lab-unheld",
+      "owner": "mythical.jirachi",
+      "initial": false,
+      "group": "jirachi-song-lab"
+    },
+    {
+      "id": "mythical.jirachi.song-sung",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.shell-open",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.sleeping-star-open",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "mythical.jirachi.comet-festival-complete",
+      "owner": "mythical.jirachi",
+      "initial": false
+    },
+    {
+      "id": "world.deoxys.geologist-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deoxys.star-scar-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.deoxys.rift-pulse-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.aurora-sliver",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.sliver-seated",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.rift-gate-open",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.face-speed",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.face-attack",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.face-defense",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.face-wit",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.tower-speed",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.tower-attack",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.tower-defense",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.tower-wit",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.star-core-open",
+      "owner": "mythical.deoxys",
+      "initial": false
+    },
+    {
+      "id": "mythical.deoxys.rift-pulse-stilled",
+      "owner": "mythical.deoxys",
+      "initial": false
     }
   ]
 }

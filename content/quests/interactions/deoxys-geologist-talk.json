@@ -1,0 +1,17 @@
+{
+  "id": "deoxys-geologist-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "entrance-post-geologist"
+  },
+  "event": "interact",
+  "scriptId": "deoxys-geologist-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.deoxys"
+    },
+    {
+      "setFlag": "world.deoxys.geologist-heard"
+    }
+  ]
+}

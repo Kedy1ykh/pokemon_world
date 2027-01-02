@@ -11500,6 +11500,44 @@
           "width": 16,
           "x": 160,
           "y": 544
+        },
+        {
+          "height": 16,
+          "id": 148,
+          "name": "deoxys-star-scar",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:skyreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fresh star-scar"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-star-scar-read"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 352
         }
       ],
       "opacity": 1,
@@ -11510,7 +11548,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 148,
+  "nextobjectid": 149,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -6001,6 +6001,39 @@
           "width": 16,
           "x": 384,
           "y": 32
+        },
+        {
+          "height": 16,
+          "id": 57,
+          "name": "entrance-post-geologist",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Entrance-post geologist"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-geologist-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 128
         }
       ],
       "opacity": 1,
@@ -6011,7 +6044,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 57,
+  "nextobjectid": 58,
   "orientation": "orthogonal",
   "properties": [
     {

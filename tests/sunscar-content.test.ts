@@ -433,9 +433,23 @@ describe('Sunscar maps, sites, and internal links', () => {
       'dead-line-from-bone-quarry',
     );
     const externalTransitions: unknown[] = [];
+    // A Legendary/Mythical confrontation room entrance is gated by its quest's
+    // open flag. The rest of the zone's transitions stay ungated.
+    const gatedConfrontationEntrances: Record<string, string> = {
+      'starfall-sinkhole-sleeping-star-entrance':
+        'mythical.jirachi.sleeping-star-open',
+    };
     for (const record of records) {
       for (const object of record.objects) {
         if (object.kind !== 'transition') continue;
+        const gatedFlag = gatedConfrontationEntrances[object.id];
+        if (gatedFlag !== undefined) {
+          expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBe(
+            gatedFlag,
+          );
+          expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
+          continue;
+        }
         expect(object.visibleWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
         expect(object.hiddenWhenFlag, `${record.id}.${object.id}`).toBeUndefined();
         if (object.target.zoneId === 'sunscar') continue;

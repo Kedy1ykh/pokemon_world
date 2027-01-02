@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 44,
-        cast: 84,
-        flags: 654,
-        dialogue: 395,
-        discoveries: 20,
-        interactions: 533,
+        quests: 46,
+        cast: 86,
+        flags: 687,
+        dialogue: 411,
+        discoveries: 22,
+        interactions: 549,
       },
     });
   });
@@ -1061,6 +1061,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.entei.mountains-throat',
       'legendary.entei.summer-beacon',
       'legendary.suicune.cleansed-walk',
+      'mythical.jirachi.three-true-wishes',
+      'mythical.jirachi.thousand-year-song',
+      'mythical.deoxys.aurora-gate',
+      'mythical.deoxys.four-faces',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1115,6 +1119,15 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
       ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
       ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
+      ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
+      ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
+      ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
+      ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
+      ['mythical.jirachi.three-true-wishes', 'mythical.jirachi', 'M3'],
+      ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
+      ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
+      ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 25)) {
       expect(declaration.milestone).toBe('M3');
@@ -1125,13 +1138,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
         'legendary.virizion',
       ]).toContain(declaration.scope);
     }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25)) {
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(25, 30)) {
       expect(declaration.milestone).toBe('M3');
       expect([
         'legendary.raikou',
         'legendary.entei',
         'legendary.suicune',
       ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30)) {
+      expect(declaration.milestone).toBe('M3');
+      expect(['mythical.jirachi', 'mythical.deoxys']).toContain(
+        declaration.scope,
+      );
     }
 
     const dir = copyQuestCorpus();

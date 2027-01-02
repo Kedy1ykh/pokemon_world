@@ -12,6 +12,7 @@ import { GEN5A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5a-handlers';
 import { MEW_QUEST_HANDLER_IMPLEMENTATIONS } from './mew-handlers';
 import { MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS } from './mewtwo-handlers';
 import { GEN2A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2a-handlers';
+import { GEN3C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3c-handlers';
 
 /**
  * Code-owned quest handler seam (#42/#48/#82). A handler is ID-addressed,
@@ -54,6 +55,7 @@ export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementatio
     ...MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS,
     ...MEW_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN2A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN3C_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

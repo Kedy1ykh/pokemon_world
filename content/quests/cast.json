@@ -616,6 +616,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "mirewood-fen-warden-talk-script"
+    },
+    {
+      "id": "sunscar-lamplighter",
+      "name": "Sunscar lamplighter",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "jirachi-lamplighter-script"
+    },
+    {
+      "id": "entrance-post-geologist",
+      "name": "Entrance-post geologist",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "deoxys-geologist-script"
     }
   ]
 }

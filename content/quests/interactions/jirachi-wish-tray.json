@@ -1,0 +1,19 @@
+{
+  "id": "jirachi-wish-tray",
+  "target": {
+    "kind": "object",
+    "objectId": "jirachi-wish-tray",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.jirachi",
+    "status": "active",
+    "beatId": "three-true-wishes"
+  },
+  "handlerId": "mythical.jirachi.three-true-wishes",
+  "scriptId": "jirachi-wish-tray-script"
+}

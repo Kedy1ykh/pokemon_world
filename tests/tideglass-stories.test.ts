@@ -844,7 +844,9 @@ describe('Tideglass ticket boundaries', () => {
       'legendary.terrakion',
       'legendary.virizion',
       'legendary.zapdos',
+      'mythical.deoxys',
       'mythical.diancie',
+      'mythical.jirachi',
       'mythical.mew',
       'mythical.victini',
     ]);

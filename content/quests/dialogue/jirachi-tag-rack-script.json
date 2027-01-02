@@ -1,0 +1,13 @@
+{
+  "id": "jirachi-tag-rack-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The observatory's wish-tag rack is empty. A row of hooks waits for three true wishes, and the rack's old cord has been retied for the comet."
+        }
+      ]
+    }
+  ]
+}
