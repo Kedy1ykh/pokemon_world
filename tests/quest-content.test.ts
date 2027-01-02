@@ -1281,11 +1281,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
       ['legendary.palkia.folded-districts', 'legendary.palkia', 'M3'],
       ['legendary.heatran.magma-tide', 'legendary.heatran', 'M3'],
-      [
-        'legendary.regigigas.seven-eyed-pattern',
-        'legendary.regigigas',
-        'M3',
-      ],
+      ['legendary.regigigas.seven-eyed-pattern', 'legendary.regigigas', 'M3'],
       ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
       ['legendary.uxie.forbidden-index', 'legendary.uxie', 'M3'],
       ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
