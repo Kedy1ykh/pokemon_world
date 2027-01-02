@@ -57,7 +57,7 @@ describe('M3 content-complete gate', () => {
         code: 'M3-GAP',
         location: 'm3.quests.legendaryMythical',
         expected: 94,
-        actual: 47,
+        actual: 51,
       }),
     );
     const categoryIds = Object.keys(report.m3Corpus.categories);
