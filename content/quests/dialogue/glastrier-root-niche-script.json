@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-root-niche-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.plant-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ice-root sinks into the old root-niche. The frost-scars begin to glow and the steed's track opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The root-niche refuses the root; it re-frosts where you stand."
+        }
+      ]
+    }
+  ]
+}

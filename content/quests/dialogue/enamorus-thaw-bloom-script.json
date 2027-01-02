@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-thaw-bloom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.thaw-bloom-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bloom opens in the Hollowheart."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bloom stays shut at the wrong site; the third thaw resets."
+        }
+      ]
+    }
+  ]
+}

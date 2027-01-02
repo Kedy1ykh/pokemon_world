@@ -1,0 +1,21 @@
+{
+  "id": "enamorus-almanac",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-almanac",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "enamorus-almanac-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.enamorus"
+    },
+    {
+      "setFlag": "world.enamorus.almanac-line-read"
+    }
+  ]
+}

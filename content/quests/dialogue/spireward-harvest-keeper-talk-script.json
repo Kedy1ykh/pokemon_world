@@ -1,0 +1,92 @@
+{
+  "id": "spireward-harvest-keeper-talk-script",
+  "variants": [
+    {
+      "id": "calyrex-lead",
+      "condition": {
+        "questStatus": "legendary.calyrex",
+        "status": "active",
+        "beatId": "empty-harvest-seat"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "spireward-harvest-keeper",
+          "text": "The terraces above the Pass have gone barren since the Crown Shrine's harvest seat emptied. A faint voice asks for a listener."
+        },
+        {
+          "kind": "line",
+          "speakerId": "spireward-harvest-keeper",
+          "text": "Three terrace-shrines still hold the old harvest tokens, and two worn reliefs on the shrine's wall tell two different tales of the king's steed."
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.calyrex",
+            "status": "active",
+            "beatId": "three-harvest-tokens"
+          },
+          {
+            "questStatus": "legendary.calyrex",
+            "status": "active",
+            "beatId": "borrowed-vessel"
+          },
+          {
+            "questStatus": "legendary.calyrex",
+            "status": "active",
+            "beatId": "steed-tellings"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "spireward-harvest-keeper",
+          "text": "The festival hearths are cold for want of the king's three words. The harvest-keeper waits and listens."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "questStatus": "legendary.calyrex",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "spireward-harvest-keeper",
+          "text": "The terraces are green again, and the festival is alive. The harvest-keeper bows to you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "spireward-harvest-keeper",
+          "text": "The harvest-keeper watches the barren terraces. The wind through the seat sounds almost like a voice."
+        }
+      ]
+    }
+  ]
+}

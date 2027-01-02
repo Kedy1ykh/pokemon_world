@@ -7918,6 +7918,191 @@
           "x": 576,
           "y": 288,
           "id": 107
+        },
+        {
+          "height": 16,
+          "name": "spectrier-dark-windows",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dark windows"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spectrier-dark-windows"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 256,
+          "id": 108
+        },
+        {
+          "height": 16,
+          "name": "spectrier-night-bell-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First night-bell"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spectrier-night-bell-first"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 304,
+          "id": 109
+        },
+        {
+          "height": 16,
+          "name": "spectrier-night-bell-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second night-bell"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spectrier-night-bell-second"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 304,
+          "id": 110
+        },
+        {
+          "height": 16,
+          "name": "spectrier-night-bell-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third night-bell"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "spectrier-night-bell-third"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 304,
+          "id": 111
+        },
+        {
+          "height": 16,
+          "name": "frostveil-night-watch",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Frostveil night-watch"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "frostveil-night-watch-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 256,
+          "id": 112
         }
       ],
       "opacity": 1,
@@ -7928,7 +8113,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 108,
+  "nextobjectid": 113,
   "orientation": "orthogonal",
   "properties": [
     {

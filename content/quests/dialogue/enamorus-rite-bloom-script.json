@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-rite-bloom-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.rite-bloom-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the first bloom at the spring-court; a green shoot answers it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rite falls out of season-order; the first bloom closes."
+        }
+      ]
+    }
+  ]
+}

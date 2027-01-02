@@ -1,0 +1,19 @@
+{
+  "id": "calyrex-relief-winter",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-relief-winter",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.calyrex",
+    "status": "active",
+    "beatId": "steed-tellings"
+  },
+  "handlerId": "legendary.calyrex.steed-tellings",
+  "scriptId": "calyrex-relief-winter-script"
+}

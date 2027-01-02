@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-vessel-word-season-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.word-season-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The king speaks the season word through you. The third hearth catches and the festival revives."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third hearth will not take the wrong word; it falls cold again."
+        }
+      ]
+    }
+  ]
+}

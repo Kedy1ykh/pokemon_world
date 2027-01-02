@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-shade-bed-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.shade-bed-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first step of the shade-root tending is set; the frost draws back."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shade-root bed re-frosts at the wrong tending; the first step resets."
+        }
+      ]
+    }
+  ]
+}

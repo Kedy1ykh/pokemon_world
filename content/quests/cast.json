@@ -732,6 +732,20 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "deoxys-geologist-script"
+    },
+    {
+      "id": "frostveil-night-watch",
+      "name": "Frostveil night-watch",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "frostveil-night-watch-talk-script"
+    },
+    {
+      "id": "spireward-harvest-keeper",
+      "name": "Spireward harvest-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "spireward-harvest-keeper-talk-script"
     }
   ]
 }

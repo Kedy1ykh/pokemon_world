@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-rite-hearth-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.rite-hearth-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You light the spring hearth. The winter breaks, the orchard blooms, and a warm wind carries the Herald's approach."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rite falls out of season-order; the spring hearth gutters out."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "spectrier-hoof-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "spectrier-hoof-marks",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "scriptId": "spectrier-hoof-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.spectrier"
+    },
+    {
+      "setFlag": "world.spectrier.hoof-marks-read"
+    }
+  ]
+}
