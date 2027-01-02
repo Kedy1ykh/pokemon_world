@@ -1000,9 +1000,9 @@ describe('Spireward supporting cast', () => {
           : [],
       )
       .sort();
-    // The Crown service staff, the Upper Range shrine and harvest keepers,
-    // the League battle cast, and Wren at the League gate are the only
-    // sprite:npc-set NPCs across Spireward.
+    // The Crown service staff, the Upper Range shrine, harvest, and spring
+    // keepers, the rival school master, the League battle cast, and Wren at
+    // the League gate are the only sprite:npc-set NPCs across Spireward.
     expect(npcSetIds).toEqual([
       'crown-healer',
       'crown-shopkeeper',
@@ -1011,8 +1011,10 @@ describe('Spireward supporting cast', () => {
       'kestrel',
       'linnet',
       'oriel',
+      'rival-school-master',
       'rook',
       'spireward-harvest-keeper',
+      'spireward-spring-keeper',
       'storm-warden',
       'tarn',
       'wren',

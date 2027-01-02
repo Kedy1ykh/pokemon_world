@@ -232,34 +232,63 @@ function interactable(object: RuntimeMapObject): boolean {
   }
 }
 
+function compareInteractionCandidates(
+  left: RuntimeMapObject,
+  right: RuntimeMapObject,
+): number {
+  const leftExplicit =
+    left.kind !== 'light' &&
+    left.kind !== 'transition' &&
+    left.interactionId !== undefined;
+  const rightExplicit =
+    right.kind !== 'light' &&
+    right.kind !== 'transition' &&
+    right.interactionId !== undefined;
+  if (leftExplicit !== rightExplicit) return leftExplicit ? -1 : 1;
+  const kind =
+    INTERACTION_KIND_PRIORITY[left.kind] - INTERACTION_KIND_PRIORITY[right.kind];
+  if (kind !== 0) return kind;
+  return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+}
+
 /**
- * The object the player would use if they pressed Interact. It is the tile
- * the player faces; explicit `interactionId` targets win over ambient labels,
- * then kind priority (NPC, site, prop, transition), then authored id.
+ * Every interactable object covering the tile the player faces, in the order
+ * the prompt target prefers them: explicit `interactionId` targets win over
+ * ambient labels, then kind priority (NPC, site, prop, transition), then
+ * authored id. Accepted maps may place more than one object on a tile with
+ * different interaction conditions, so condition-aware callers walk this list
+ * until one binding holds.
+ */
+export function interactionCandidates(
+  map: RuntimeMapRecord,
+  player: MapPlayerPosition,
+  flags: ReadonlySet<string> = NO_FLAGS,
+): readonly RuntimeMapObject[] {
+  const offset = MAP_DIRECTION_OFFSETS[player.facing];
+  const tileX = player.tileX + offset.dx;
+  const tileY = player.tileY + offset.dy;
+  return map.objects
+    .filter(
+      (object) =>
+        interactable(object) &&
+        objectVisibleWithFlags(object, flags) &&
+        (object.kind === 'light' ||
+          objectCoversTile(map, object, tileX, tileY)),
+    )
+    .sort(compareInteractionCandidates);
+}
+
+/**
+ * The object the player would use if they pressed Interact. It is the first
+ * of `interactionCandidates`: the tile the player faces, preferring explicit
+ * `interactionId` targets, then kind priority, then authored id.
  */
 export function interactionTarget(
   map: RuntimeMapRecord,
   player: MapPlayerPosition,
   flags: ReadonlySet<string> = NO_FLAGS,
 ): RuntimeMapObject | null {
-  const offset = MAP_DIRECTION_OFFSETS[player.facing];
-  const tileX = player.tileX + offset.dx;
-  const tileY = player.tileY + offset.dy;
-  const candidates = map.objects.filter(
-    (object) =>
-      interactable(object) &&
-      objectVisibleWithFlags(object, flags) &&
-      (object.kind === 'light' || objectCoversTile(map, object, tileX, tileY)),
-  );
-  candidates.sort((left, right) => {
-    const leftExplicit = left.kind !== 'light' && left.kind !== 'transition' && left.interactionId !== undefined;
-    const rightExplicit = right.kind !== 'light' && right.kind !== 'transition' && right.interactionId !== undefined;
-    if (leftExplicit !== rightExplicit) return leftExplicit ? -1 : 1;
-    const kind = INTERACTION_KIND_PRIORITY[left.kind] - INTERACTION_KIND_PRIORITY[right.kind];
-    if (kind !== 0) return kind;
-    return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
-  });
-  return candidates[0] ?? null;
+  return interactionCandidates(map, player, flags)[0] ?? null;
 }
 
 /** Display label for an interactable object (used by the HUD prompt). */

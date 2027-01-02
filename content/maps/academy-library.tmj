@@ -6496,7 +6496,7 @@
      "rotation": 0,
      "width": 16,
      "height": 16,
-     "x": 592,
+     "x": 576,
      "y": 320,
      "properties": [
       {
@@ -7088,7 +7088,7 @@
      "visible": true,
      "width": 16,
      "x": 480,
-     "y": 320,
+     "y": 304,
      "id": 80
     },
     {

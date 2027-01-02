@@ -628,7 +628,7 @@ describe('Spireward stories content', () => {
     ).toBe(false);
   });
 
-  it('authors no Site trial, gym, Legendary/Mythical, main quest, League, or rival content in Spireward', async () => {
+  it('authors no Site trial, gym, Legendary/Mythical, main quest, or side-story rival content in Spireward', async () => {
     for (const quest of Object.values(quests.quests)) {
       if (!('zoneId' in quest) || quest.zoneId !== 'spireward') continue;
       expect(quest.kind).toBe('side');
@@ -642,11 +642,19 @@ describe('Spireward stories content', () => {
       expect(JSON.stringify(quest)).not.toContain('site-trial');
     }
     expect(gyms.gyms['gym-spireward']).toBeUndefined();
+    // Wren's 8-badge battle at the League gate is the only accepted Spireward
+    // rival; neither Spireward side story authors a zone-local rival.
     expect(
-      Object.values(rivals.rivals).every(
-        (battle) => battle.zoneId !== 'spireward',
-      ),
-    ).toBe(true);
+      Object.values(rivals.rivals)
+        .filter((battle) => battle.zoneId === 'spireward')
+        .map((battle) => battle.id),
+    ).toEqual(['rival-wren-8']);
+    expect(rivals.rivals['rival-wren-8']).toMatchObject({
+      castId: 'wren',
+      zoneId: 'spireward',
+      subAreaId: 'crown',
+      badgeCount: 8,
+    });
     expect(
       Object.values(services.fieldTasks).every(
         (task) => task.zoneId !== 'spireward',

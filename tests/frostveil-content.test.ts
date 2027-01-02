@@ -973,6 +973,7 @@ describe('Frostveil ticket boundaries', () => {
       'winter-guide',
       'ice-fishing-town-shopkeeper',
       'ice-fishing-town-healer',
+      'frostveil-night-watch',
       ...TRAINER_PLACEMENT_IDS,
     ]);
     for (const id of FROSTVEIL_MAPS) {

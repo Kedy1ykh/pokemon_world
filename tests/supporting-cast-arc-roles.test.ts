@@ -42,6 +42,18 @@ const ARC_ROLES = [
   },
 ] as const;
 
+/** The accepted M3-68 maskwright-heir lead: Corwin points at the four Gen IX-B legendaries. */
+const CORWIN_LEGENDARY_LEADS = [
+  { discoverQuest: 'legendary.okidogi' },
+  { setFlag: 'world.okidogi.heir-heard' },
+  { discoverQuest: 'legendary.munkidori' },
+  { setFlag: 'world.munkidori.heir-heard' },
+  { discoverQuest: 'legendary.fezandipiti' },
+  { setFlag: 'world.fezandipiti.heir-heard' },
+  { discoverQuest: 'legendary.ogerpon' },
+  { setFlag: 'world.ogerpon.heir-heard' },
+] as const;
+
 let content: ProductionSaveContent;
 let session: ProductionSaveContent['session'];
 
@@ -201,7 +213,7 @@ describe('M3-42 supporting cast arc roles', () => {
     }
   });
 
-  it('produces the accepted arc flags through the talk scripts and never makes the roles givers', async () => {
+  it('produces the accepted arc flags through the talk scripts, routes the Gen IX-B leads through Corwin, and never makes the roles side-quest givers', async () => {
     const claimFlags = [...new Set(ARC_ROLES.map((role) => role.claimFlag))];
     for (const flagId of claimFlags) {
       expect(
@@ -236,7 +248,12 @@ describe('M3-42 supporting cast arc roles', () => {
         event: 'interact',
         scriptId: role.scriptId,
       });
-      expect(interaction.effects ?? []).toEqual([]);
+      // M3-68's accepted maskwright-heir lead makes Corwin the source of the
+      // four Gen IX-B legendary discoveries; the other arc roles carry no
+      // interaction effects.
+      expect(interaction.effects ?? [], role.id).toEqual(
+        role.id === 'corwin' ? CORWIN_LEGENDARY_LEADS : [],
+      );
 
       // The claim is heard through a prompt option in the base and site-only
       // states. The prompt runs after the state's lines are shown, so the
@@ -262,7 +279,8 @@ describe('M3-42 supporting cast arc roles', () => {
       }
     }
 
-    // No side quest is led by, or gives through, an arc role.
+    // No side quest is led by, or gives through, an arc role. Corwin's
+    // interaction-level effects discover legendaries, not side quests.
     const sideQuests = (await questRecords()).filter(
       (quest) => quest.kind === 'side',
     );

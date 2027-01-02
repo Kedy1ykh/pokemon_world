@@ -29,6 +29,7 @@ export {
   MAP_DIRECTION_OFFSETS,
   POSITION_ANCHOR_PREFIX,
   enteredInteractionObject,
+  interactionCandidates,
   interactionLabel,
   interactionTarget,
   isTileBlocked,
