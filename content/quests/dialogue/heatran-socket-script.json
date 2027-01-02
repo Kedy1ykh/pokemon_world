@@ -1,0 +1,13 @@
+{
+  "id": "heatran-socket-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Magma Stone's socket is empty and cold. The vents will not hold until the stone is back in its seat."
+        }
+      ]
+    }
+  ]
+}

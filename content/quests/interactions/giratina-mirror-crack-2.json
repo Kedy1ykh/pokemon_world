@@ -1,0 +1,21 @@
+{
+  "id": "giratina-mirror-crack-2",
+  "target": {
+    "kind": "object",
+    "objectId": "giratina-mirror-crack-2",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "giratina-cracks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.giratina"
+    },
+    {
+      "setFlag": "world.giratina.mirror-crack-2-read"
+    }
+  ]
+}

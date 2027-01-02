@@ -1,0 +1,65 @@
+{
+  "id": "heatran-tide-script",
+  "variants": [
+    {
+      "id": "sluice-3-held",
+      "condition": {
+        "flag": "legendary.heatran.sluice-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.heatran"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third channel opens. The cooled crust reaches the revealed Magma Stone."
+        }
+      ]
+    },
+    {
+      "id": "sluice-2-held",
+      "condition": {
+        "flag": "legendary.heatran.sluice-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.heatran"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second channel opens. The magma drops in the next passage."
+        }
+      ]
+    },
+    {
+      "id": "sluice-1-held",
+      "condition": {
+        "flag": "legendary.heatran.sluice-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.heatran"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first channel opens. The crust begins to cool beneath the ridge."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lava pulse shudders, and the sluice-wheels reset with a clang."
+        }
+      ]
+    }
+  ]
+}

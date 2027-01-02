@@ -1,0 +1,13 @@
+{
+  "id": "giratina-shadow-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Brass Spire's ruined shadow lies upside down across the Written Stair's summit. The walkers' shadows keep moving before them."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "palkia-hinges-script",
+  "variants": [
+    {
+      "id": "hinge-street-read",
+      "condition": {
+        "flag": "legendary.palkia.hinge-street"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You read the street-corner hinge by its falling shadow. Its grain runs toward the stair-step seam."
+        }
+      ]
+    },
+    {
+      "id": "hinge-stair-read",
+      "condition": {
+        "flag": "legendary.palkia.hinge-stair"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stair-step hinge's shadow runs toward the rail tie. Its edge is turned a quarter past square."
+        }
+      ]
+    },
+    {
+      "id": "hinge-rail-read",
+      "condition": {
+        "flag": "legendary.palkia.hinge-rail"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rail-tie hinge's shadow points back to the street corner. All three pieces have an edge to meet."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hinge waits for a shadow to show its correct edge."
+        }
+      ]
+    }
+  ]
+}

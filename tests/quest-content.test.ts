@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 67,
+        quests: 71,
         cast: 100,
-        flags: 1104,
-        dialogue: 619,
-        discoveries: 33,
-        interactions: 767,
+        flags: 1193,
+        dialogue: 639,
+        discoveries: 36,
+        interactions: 813,
       },
     });
   });
@@ -1109,6 +1109,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.jirachi.thousand-year-song',
       'mythical.deoxys.aurora-gate',
       'mythical.deoxys.four-faces',
+      'legendary.palkia.folded-districts',
+      'legendary.heatran.magma-tide',
+      'legendary.regigigas.seven-eyed-pattern',
+      'legendary.giratina.mirror-step',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1222,6 +1226,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
       ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
       ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
+      ['legendary.palkia.folded-districts', 'legendary.palkia', 'M3'],
+      ['legendary.heatran.magma-tide', 'legendary.heatran', 'M3'],
+      [
+        'legendary.regigigas.seven-eyed-pattern',
+        'legendary.regigigas',
+        'M3',
+      ],
+      ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');
