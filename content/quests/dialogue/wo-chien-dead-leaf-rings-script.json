@@ -1,0 +1,17 @@
+{
+  "id": "wo-chien-dead-leaf-rings-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The canopy withereth in perfect rings, and at their center the leaf-mould has been scraped aside."
+        },
+        {
+          "kind": "line",
+          "text": "Something flat and old is buried beneath the roots."
+        }
+      ]
+    }
+  ]
+}

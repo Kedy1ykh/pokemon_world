@@ -27,6 +27,7 @@ import {
   type FamilyRecords,
   type RawRecord,
 } from './familyRecords';
+import { knownLearnsetMove } from './rosterLegality';
 
 const GYMS_DESIGN_FILE = 'design/gyms.json';
 
@@ -82,31 +83,6 @@ export function targetMatchesSite(
       target.site.zoneId === zoneId &&
       target.site.subAreaId === subAreaId
     );
-  }
-  return false;
-}
-
-export function knownLearnsetMove(
-  forms: Record<string, RawRecord>,
-  learnsets: Record<string, RawRecord>,
-  member: GymRecord['roster'][number],
-  moveId: string,
-): boolean {
-  const form = forms[member.formKey];
-  if (form === undefined) return false;
-  const learnsetId =
-    typeof form['learnsetId'] === 'string' ? form['learnsetId'] : member.formKey;
-  const learnset = learnsets[learnsetId];
-  if (learnset === undefined) return false;
-  const entries = Array.isArray(learnset['entries'])
-    ? (learnset['entries'] as unknown[])
-    : [];
-  for (const rawEntry of entries) {
-    const entry = asRecord(rawEntry);
-    if (entry === null || entry['moveId'] !== moveId) continue;
-    const methods = asRecord(entry['methods']);
-    const level = methods?.['level-up'];
-    if (typeof level === 'number' && level <= member.level) return true;
   }
   return false;
 }
@@ -277,8 +253,8 @@ function validateGym(
           validationIssue(
             'GYM-MOVE-ILLEGAL',
             `${location}.moves[${moveIndex}]`,
-            `Move "${moveId}" is not a level-up move at or below level ${member.level} for form "${member.formKey}".`,
-            'a level-up move at or below the member level',
+            `Move "${moveId}" is not in the latest-generation learnset for form "${member.formKey}".`,
+            'a move in the latest-generation learnset',
             moveId,
           ),
         );

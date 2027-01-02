@@ -1,0 +1,17 @@
+{
+  "id": "chi-yu-lava-lake-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Lava Tubes’ old lake is running lava, its surface bright and restless."
+        },
+        {
+          "kind": "line",
+          "text": "The caldera’s springs below the town have begun to fail."
+        }
+      ]
+    }
+  ]
+}

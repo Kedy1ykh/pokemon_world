@@ -1,0 +1,30 @@
+{
+  "id": "ting-lu-stake-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ting-lu.stake-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ting-lu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pit-prop lifts the first stake’s weight; the fault eases."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The prop slips; the stake settles back and the fault resets."
+        }
+      ]
+    }
+  ]
+}

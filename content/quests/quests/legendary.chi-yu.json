@@ -1,0 +1,217 @@
+{
+  "id": "legendary.chi-yu",
+  "kind": "legendary-mythical",
+  "speciesId": "chi-yu",
+  "title": "The Jade Swim",
+  "journal": {
+    "lead": "The spring-keeper says the caldera's springs are failing and the Lava Tubes' old lake has begun to run. A pair of jade beads is being bid over at the bathhouse, and the collectors who have touched them cannot stop bidding."
+  },
+  "leads": [
+    {
+      "id": "rhea-talk-social-lead",
+      "kind": "social",
+      "source": {
+        "interactionId": "rhea-talk"
+      }
+    },
+    {
+      "id": "nell-talk-social-lead",
+      "kind": "social",
+      "source": {
+        "interactionId": "nell-talk"
+      }
+    },
+    {
+      "id": "chi-yu-lava-lake-environmental-lead",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "chi-yu-lava-lake"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "jade-bidding",
+      "role": "lead",
+      "title": "The Jade Bidding",
+      "goal": "Learn why the lava is rising and the springs are failing.",
+      "objectives": [
+        {
+          "id": "hear-spring-keeper",
+          "text": "Hear the Hot-Springs Town spring-keeper",
+          "doneWhen": {
+            "flag": "world.chi-yu.spring-keeper-heard"
+          }
+        },
+        {
+          "id": "meet-the-collector",
+          "text": "Visit the bathhouse auction and meet its collector",
+          "doneWhen": {
+            "flag": "world.chi-yu.collector-heard"
+          }
+        },
+        {
+          "id": "examine-the-lava-lake",
+          "text": "Examine the old lake now running lava",
+          "doneWhen": {
+            "flag": "world.chi-yu.lava-lake-seen"
+          }
+        },
+        {
+          "id": "see-the-jade-glint",
+          "text": "See the jade glint at the shore",
+          "doneWhen": {
+            "flag": "world.chi-yu.jade-glint-seen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cooled-auction",
+      "role": "trial",
+      "title": "The Cooled Auction",
+      "goal": "Calm the auction and recover the beads.",
+      "objectives": [
+        {
+          "id": "cool-three-posts",
+          "text": "Carry spring-water to the three bidding-posts and cool the envy-fire",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.chi-yu.bidding-post-one-held",
+                "legendary.chi-yu.bidding-post-two-held",
+                "legendary.chi-yu.bidding-post-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.chi-yu.bidding-post-one-held",
+              "legendary.chi-yu.bidding-post-two-held",
+              "legendary.chi-yu.bidding-post-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.chi-yu.beads-recovered"
+        }
+      ]
+    },
+    {
+      "id": "four-shrine-stakes",
+      "role": "trial",
+      "title": "The Four Shrine-Stakes",
+      "goal": "Quench the four Firescourge shrine-stakes.",
+      "objectives": [
+        {
+          "id": "quench-four-stakes",
+          "text": "Quench the four lava-bound stakes with spring-water in the bead-glint order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.chi-yu.stake-one-held",
+                "legendary.chi-yu.stake-two-held",
+                "legendary.chi-yu.stake-three-held",
+                "legendary.chi-yu.stake-four-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.chi-yu.stake-one-held",
+              "legendary.chi-yu.stake-two-held",
+              "legendary.chi-yu.stake-three-held",
+              "legendary.chi-yu.stake-four-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.chi-yu.outer-seal-open"
+        }
+      ]
+    },
+    {
+      "id": "jade-swim",
+      "role": "trial",
+      "title": "The Jade Swim",
+      "goal": "Cross the lava lake to the inner shrine.",
+      "signatureId": "legendary.chi-yu.jade-swim",
+      "objectives": [
+        {
+          "id": "cool-three-bridges",
+          "text": "Hold the jade beads to the light and cool the three lava-bridges",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.chi-yu.bridge-mark-one-held",
+                "legendary.chi-yu.bridge-mark-two-held",
+                "legendary.chi-yu.bridge-mark-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.chi-yu.bridge-mark-one-held",
+              "legendary.chi-yu.bridge-mark-two-held",
+              "legendary.chi-yu.bridge-mark-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.chi-yu.jade-swim"
+        },
+        {
+          "setFlag": "legendary.chi-yu.firescourge-shrine-open"
+        }
+      ]
+    },
+    {
+      "id": "firescourge-shrine",
+      "role": "confrontation",
+      "title": "The Firescourge Shrine",
+      "goal": "Meet and capture Chi-Yu in the Firescourge Shrine.",
+      "objectives": [
+        {
+          "id": "capture-chi-yu",
+          "text": "Capture Chi-Yu",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "chi-yu",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "chi-yu"
+          }
+        },
+        {
+          "setFlag": "legendary.chi-yu.springs-return"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "chi-yu",
+    "site": {
+      "lairId": "lava-tubes-lair"
+    },
+    "level": 28,
+    "acquisition": "capture"
+  }
+}

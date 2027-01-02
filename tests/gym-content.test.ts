@@ -158,7 +158,7 @@ describe('Marlow gym content', () => {
 });
 
 describe('gym validation negative cases', () => {
-  it('rejects an unknown or non-level-up move', () => {
+  it('rejects an unknown move and a move absent from the latest-generation learnset', () => {
     const unknownMove = validateCopy((gyms) => {
       gyms.records[0].roster[0].moves[2] = 'not-a-move';
     });
@@ -169,16 +169,38 @@ describe('gym validation negative cases', () => {
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
 
-    const futureMove = validateCopy((gyms) => {
-      // Lillipup learns Crunch at level 24, above its authored level 10.
-      gyms.records[0].roster[0].moves[2] = 'crunch';
+    const offLearnsetMove = validateCopy((gyms) => {
+      // Lillipup has no latest-generation learnset method for Spore.
+      gyms.records[0].roster[0].moves[2] = 'spore';
     });
-    expect(futureMove.result.status).toBe(1);
+    expect(offLearnsetMove.result.status).toBe(1);
     expectIssue(
-      futureMove.report,
+      offLearnsetMove.report,
       'GYM-MOVE-ILLEGAL',
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
+  }, 420_000);
+
+  it('accepts above-level level-up moves and machine moves from the latest learnset', () => {
+    const aboveLevel = validateCopy((gyms) => {
+      // Lillipup learns Crunch at level 24; the accepted rule is not
+      // level-gated, so the move is legal at the authored level 10. Replace
+      // Leer, which the authored Boss plan does not reference.
+      gyms.records[0].roster[0].moves[1] = 'crunch';
+    });
+    expect(aboveLevel.result.status).toBe(0);
+    expect(aboveLevel.report.ok).toBe(true);
+
+    const machineMove = validateCopy((gyms) => {
+      const cloudspire = gyms.records.find(
+        (gym: { id: string }) => gym.id === 'gym-cloudspire',
+      );
+      // Shadow Ball is a latest-generation machine move for Bronzong. Replace
+      // Psychic, which the authored Boss plan does not reference.
+      cloudspire.roster[2].moves[2] = 'shadow-ball';
+    });
+    expect(machineMove.result.status).toBe(0);
+    expect(machineMove.report.ok).toBe(true);
   }, 420_000);
 
   it('rejects an unknown species/form, an ability off the form, an unknown nature, and an unknown item', () => {

@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-deed-warning-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.deed-warning-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warning-line fits the second relief, and a warning lamp brightens beside it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The warning-line slips past the relief. The carving dims and resets."
+        }
+      ]
+    }
+  ]
+}

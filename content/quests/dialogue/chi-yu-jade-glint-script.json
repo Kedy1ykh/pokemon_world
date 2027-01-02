@@ -1,0 +1,17 @@
+{
+  "id": "chi-yu-jade-glint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A jade glint shows at the lava’s shore, like two beads looking back."
+        },
+        {
+          "kind": "line",
+          "text": "The heat around it makes the collectors’ bidding feel like envy made flame."
+        }
+      ]
+    }
+  ]
+}

@@ -9960,6 +9960,533 @@
           "x": 208,
           "y": 128,
           "id": 125
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-fresh-fissure",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The fresh fissure under the spoil"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-fresh-fissure"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 256,
+          "id": 126
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-fissure-vessel",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The cracked ritual vessel"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-fissure-vessel"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 256,
+          "id": 127
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-groundblight-shrine-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "spoil-mines-groundblight-shrine"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "groundblight-shrine-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Groundblight Shrine"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.ting-lu.groundblight-shrine-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 128,
+          "id": 128
+        },
+        {
+          "height": 16,
+          "name": "spoil-mines-groundblight-shrine-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "spoil-mines-groundblight-shrine-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 128,
+          "id": 129
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-vessel-hunger",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The vessel's hunger side"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-vessel-hunger"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 288,
+          "id": 130
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-vessel-darkness",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The vessel's darkness side"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-vessel-darkness"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 288,
+          "id": 131
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-vessel-greed",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The vessel's greed side"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-vessel-greed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 288,
+          "id": 132
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-stake-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First fault-stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-stake-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 320,
+          "id": 133
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-stake-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second fault-stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-stake-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320,
+          "id": 134
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-stake-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third fault-stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-stake-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 320,
+          "id": 135
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-stake-four",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fourth fault-stake"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-stake-four"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 320,
+          "id": 136
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-fissure-bend-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First fissure-bend"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-fissure-bend-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 384,
+          "id": 137
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-fissure-bend-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second fissure-bend"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-fissure-bend-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 384,
+          "id": 138
+        },
+        {
+          "height": 16,
+          "name": "ting-lu-fissure-bend-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinderworks-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third fissure-bend"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ting-lu-fissure-bend-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 384,
+          "id": 139
         }
       ],
       "opacity": 1,
@@ -9970,7 +10497,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 126,
+  "nextobjectid": 140,
   "orientation": "orthogonal",
   "properties": [
     {

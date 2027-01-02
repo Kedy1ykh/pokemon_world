@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 122,
+        quests: 126,
         cast: 111,
-        flags: 2486,
-        dialogue: 1189,
+        flags: 2595,
+        dialogue: 1236,
         discoveries: 42,
-        interactions: 1407,
+        interactions: 1454,
       },
     });
   });
@@ -1213,6 +1213,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.terapagos.crystal-steps',
       'legendary.terapagos.harness',
       'legendary.terapagos.long-sleeps-end',
+      'legendary.wo-chien.scribes-last-line',
+      'legendary.chien-pao.hundred-ton-snow-play',
+      'legendary.ting-lu.fissure-walk',
+      'legendary.chi-yu.jade-swim',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1430,6 +1434,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.terapagos.crystal-steps', 'legendary.terapagos', 'M3'],
       ['legendary.terapagos.harness', 'legendary.terapagos', 'M3'],
       ['legendary.terapagos.long-sleeps-end', 'legendary.terapagos', 'M3'],
+      ['legendary.wo-chien.scribes-last-line', 'legendary.wo-chien', 'M3'],
+      ['legendary.chien-pao.hundred-ton-snow-play', 'legendary.chien-pao', 'M3'],
+      ['legendary.ting-lu.fissure-walk', 'legendary.ting-lu', 'M3'],
+      ['legendary.chi-yu.jade-swim', 'legendary.chi-yu', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

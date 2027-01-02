@@ -1,0 +1,19 @@
+{
+  "id": "chi-yu-stake-four",
+  "target": {
+    "kind": "object",
+    "objectId": "chi-yu-stake-four",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.chi-yu",
+    "status": "active",
+    "beatId": "four-shrine-stakes"
+  },
+  "handlerId": "legendary.chi-yu.jade-swim",
+  "scriptId": "chi-yu-stake-four-script"
+}

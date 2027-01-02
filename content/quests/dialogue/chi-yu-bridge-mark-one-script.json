@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-bridge-mark-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.bridge-mark-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The jade-bead eyes show the cool current; the first lava-bridge surfaces and cools."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cool current slips away; you are returned to the shore."
+        }
+      ]
+    }
+  ]
+}

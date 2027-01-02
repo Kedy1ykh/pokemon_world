@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-pen-greed-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.pen-greed-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first leaf-pen lays down the king’s greed in fresh ink."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pen order is wrong; the line blots out and the ink resets."
+        }
+      ]
+    }
+  ]
+}

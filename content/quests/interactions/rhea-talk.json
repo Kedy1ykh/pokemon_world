@@ -19,6 +19,12 @@
     },
     {
       "setFlag": "world.solgaleo.hot-springs-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.chi-yu"
+    },
+    {
+      "setFlag": "world.chi-yu.spring-keeper-heard"
     }
   ]
 }

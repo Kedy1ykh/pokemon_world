@@ -57,6 +57,12 @@
     },
     {
       "setFlag": "world.terapagos.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.deeds-read"
     }
   ]
 }

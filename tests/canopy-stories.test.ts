@@ -285,6 +285,7 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'herd-that-will-not-rest',
       },
       'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
       'legendary.xerneas': { status: 'active', beatId: 'browning-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
@@ -325,6 +326,23 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
           expect.objectContaining({ id: 'read-cold-courts', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.wo-chien',
+        category: 'legendary-mythical',
+        title: "The Scribe's Last Line",
+        status: 'active',
+        beatId: 'withering-rings',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({ id: 'read-dead-leaf-rings', done: false }),
+          expect.objectContaining({ id: 'recover-wither-tablet', done: false }),
+          expect.objectContaining({
+            id: 'read-deeds-with-epigrapher',
+            done: false,
+          }),
         ],
       }),
       expect.objectContaining({
@@ -427,6 +445,7 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'herd-that-will-not-rest',
       },
       'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
       'legendary.xerneas': { status: 'active', beatId: 'browning-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
@@ -467,6 +486,7 @@ describe('The Mist Trail (Request)', () => {
         beatId: 'herd-that-will-not-rest',
       },
       'legendary.tapu-bulu': { status: 'active', beatId: 'barren-terraces' },
+      'legendary.wo-chien': { status: 'active', beatId: 'withering-rings' },
       'legendary.xerneas': { status: 'active', beatId: 'browning-terraces' },
       'mythical.zarude': { status: 'active', beatId: 'withering-grove' },
     });
@@ -1001,6 +1021,8 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.articuno',
       'legendary.azelf',
       'legendary.calyrex',
+      'legendary.chi-yu',
+      'legendary.chien-pao',
       'legendary.cobalion',
       'legendary.cosmoem',
       'legendary.cosmog',
@@ -1053,11 +1075,13 @@ describe('Canopy Reach story boundaries', () => {
       'legendary.terapagos',
       'legendary.terrakion',
       'legendary.thundurus',
+      'legendary.ting-lu',
       'legendary.tornadus',
       'legendary.type-null',
       'legendary.urshifu',
       'legendary.uxie',
       'legendary.virizion',
+      'legendary.wo-chien',
       'legendary.xerneas',
       'legendary.yveltal',
       'legendary.zacian',

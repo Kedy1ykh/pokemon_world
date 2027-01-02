@@ -1,0 +1,19 @@
+{
+  "id": "chi-yu-bridge-mark-three",
+  "target": {
+    "kind": "object",
+    "objectId": "chi-yu-bridge-mark-three",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "lava-tubes"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.chi-yu",
+    "status": "active",
+    "beatId": "jade-swim"
+  },
+  "handlerId": "legendary.chi-yu.jade-swim",
+  "scriptId": "chi-yu-bridge-mark-three-script"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-bidding-post-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.bidding-post-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third post cools; the auction quiets and the collector entrusts the jade beads to you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The post re-heats before the water reaches it; the envy-fire flares and resets."
+        }
+      ]
+    }
+  ]
+}
