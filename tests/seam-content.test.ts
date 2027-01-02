@@ -48,11 +48,20 @@ const RIFT_HABITAT = 'time_space_anomalies';
 const POD_INTERACTION_ID = 'seam-warp-deep-sea-pod-gate';
 /**
  * Wave-3 Legendary/Mythical quests author their trials on the Seam layers.
- * These interactions belong to `legendary.palkia`, `legendary.giratina`, and
- * `mythical.deoxys`; the Seam's own field content still adds no other
- * interaction.
+ * These interactions belong to `legendary.palkia`, `legendary.giratina`,
+ * `mythical.deoxys`, and `legendary.dialga`; the Seam's own field content
+ * still adds no other interaction.
  */
 const SEAM_QUEST_INTERACTION_IDS = [
+  'dialga-hand-bell',
+  'dialga-hand-shadow',
+  'dialga-hand-water',
+  'dialga-loop-bell',
+  'dialga-loop-shadow',
+  'dialga-loop-water',
+  'dialga-mark-bell',
+  'dialga-mark-shadow',
+  'dialga-mark-water',
   'deoxys-face-attack',
   'deoxys-face-defense',
   'deoxys-face-speed',
@@ -154,14 +163,27 @@ describe('Seam layers and the Deepreach entrance', () => {
     const maps = await Promise.all(
       [...content.session.listMapIds()].sort().map((id) => mapRecord(id)),
     );
-    const seamMaps = maps.filter(
-      (record) =>
-        record.zoneId === 'seam' &&
-        LAYERS.some((layer) => layer.subAreaId === record.subAreaId),
+    const seamMaps = maps.filter((record) => record.zoneId === 'seam');
+    const seamLayers = seamMaps.filter((record) =>
+      LAYERS.some((layer) => layer.id === record.id),
     );
-    expect(seamMaps.map((record) => record.id).sort()).toEqual(
+    expect(seamLayers.map((record) => record.id).sort()).toEqual(
       LAYERS.map((layer) => layer.id).sort(),
     );
+    // Wave-3 Legendary/Mythical quests add distinct confrontation-room
+    // interiors inside the Seam; they are interior maps with their own
+    // room-specific sub-area and a unique spawn, never additional layers.
+    for (const room of seamMaps.filter(
+      (record) => !LAYERS.some((layer) => layer.id === record.id),
+    )) {
+      expect(room, room.id).toMatchObject({
+        environment: 'interior',
+        subAreaId: room.id,
+      });
+      expect(room.spawns.some((spawn) => spawn.role === 'unique'), room.id).toBe(
+        true,
+      );
+    }
 
     const ruin = await mapRecord('sealed-ruin');
     const ruinPortals = ruin.objects.filter(
@@ -504,7 +526,7 @@ describe('Seam gates and services', () => {
     }
   });
 
-  it('adds no Seam services, trainers, or layer-level unique rooms, and only the accepted Rift trial interactions', async () => {
+  it('keeps the three Seam layers free of services, trainers, and unique spawns', async () => {
     for (const layer of LAYERS) {
       const record = await mapRecord(layer.id);
       expect(record.objects.some((object) => object.kind === 'site'), layer.id).toBe(

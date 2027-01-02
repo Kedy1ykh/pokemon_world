@@ -1,0 +1,36 @@
+{
+  "id": "uxie-page-1-script",
+  "variants": [
+    {
+      "id": "no-tag",
+      "condition": {
+        "not": {
+          "flag": "world.uxie.blank-tag-taken"
+        }
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The page's riddle waits, but you carry no memory-tag."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first forbidden page asks: what does the lake keep when the village forgets?"
+        },
+        {
+          "kind": "line",
+          "text": "You answer: the shape of what was lost. A memory crystallises, and a filled tag hangs on the first hook."
+        }
+      ]
+    }
+  ]
+}

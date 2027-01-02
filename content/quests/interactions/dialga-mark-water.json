@@ -1,0 +1,19 @@
+{
+  "id": "dialga-mark-water",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-mark-water",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.dialga",
+    "status": "active",
+    "beatId": "three-changing-marks"
+  },
+  "scriptId": "dialga-mark-water-script",
+  "handlerId": "legendary.dialga.repeating-noon"
+}

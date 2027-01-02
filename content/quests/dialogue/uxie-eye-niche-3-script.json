@@ -1,0 +1,30 @@
+{
+  "id": "uxie-eye-niche-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.uxie.niche-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third memory-tag settles into the third eye-niche. The inner door gives way, and you still have not opened your eyes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Your eyes open. The tags slide back to the last niche, and you stand at the pool's edge, unharmed."
+        }
+      ]
+    }
+  ]
+}

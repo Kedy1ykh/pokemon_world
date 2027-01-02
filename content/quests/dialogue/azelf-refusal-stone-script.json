@@ -1,0 +1,13 @@
+{
+  "id": "azelf-refusal-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A refusal stone stands at the crater rim. Its old mark reads: the lake answers only a will that does not ask to be carried."
+        }
+      ]
+    }
+  ]
+}
