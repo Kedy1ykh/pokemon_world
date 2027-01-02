@@ -1,0 +1,21 @@
+{
+  "id": "tapu-koko-trial-post-two",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-koko-trial-post-two",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "scriptId": "tapu-koko-trial-post-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.tapu-koko"
+    },
+    {
+      "setFlag": "world.tapu-koko.trial-post-two-read"
+    }
+  ]
+}

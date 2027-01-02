@@ -24,6 +24,7 @@ import { GEN2B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2b-handlers';
 import { GEN4B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4b-handlers';
 import { GEN4A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4a-handlers';
 import { GEN4D_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4d-handlers';
+import { GEN7A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7a-handlers';
 import { GEN7D_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7d-handlers';
 
 /**
@@ -80,6 +81,7 @@ export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementatio
     ...GEN7D_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN4A_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN4D_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN7A_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

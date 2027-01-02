@@ -1,0 +1,13 @@
+{
+  "id": "tapu-lele-stem-ring-third-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stem-ring names the third cutting and the last graft. The order is read."
+        }
+      ]
+    }
+  ]
+}

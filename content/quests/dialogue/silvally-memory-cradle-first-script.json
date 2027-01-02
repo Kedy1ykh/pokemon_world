@@ -1,0 +1,30 @@
+{
+  "id": "silvally-memory-cradle-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.silvally.crest-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first Memory-shard seats in the cradle. One face of Silvally's crest lights, and a Memory-type burns behind it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first shard slips out of the cradle out of turn. The crest face goes dark and the cradle resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "type-null-array-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.type-null.key-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.type-null"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first override key turns in the array. One layer of the suppression field folds back with a sound like held breath."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The array rejects the key out of order. The lab-car door shuts and the suppression array resets."
+        }
+      ]
+    }
+  ]
+}

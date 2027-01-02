@@ -1,0 +1,13 @@
+{
+  "id": "tapu-lele-stem-ring-second-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second stem-ring names the second cutting and the second graft."
+        }
+      ]
+    }
+  ]
+}

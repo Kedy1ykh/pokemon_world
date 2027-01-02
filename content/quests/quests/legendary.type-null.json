@@ -1,0 +1,182 @@
+{
+  "id": "legendary.type-null",
+  "kind": "legendary-mythical",
+  "speciesId": "type-null",
+  "title": "The Suppression Array",
+  "journal": {
+    "lead": "The rail-warden says the last car on the Dead Line has hummed since before the Concord came, and no one has opened it. Three override marks sit on the car's door, and behind them a stasis lamp burns with a suppressed, animal glow."
+  },
+  "leads": [
+    {
+      "id": "rail-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "hollis-talk"
+      }
+    },
+    {
+      "id": "sealed-lab-car-marks",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "type-null-lab-car"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sealed-lab-car",
+      "role": "lead",
+      "title": "The Sealed Lab-Car",
+      "goal": "Learn why the Dead Line's last rail car is sealed and humming.",
+      "objectives": [
+        {
+          "id": "hear-rail-warden",
+          "text": "Hear the Dead Line rail-warden's account",
+          "doneWhen": {
+            "flag": "world.type-null.rail-warden-heard"
+          }
+        },
+        {
+          "id": "read-lab-car",
+          "text": "Examine the sealed lab-car, its three override marks, and the stasis lamp",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.type-null.lab-car-read",
+                "world.type-null.override-mark-one-read",
+                "world.type-null.override-mark-two-read",
+                "world.type-null.override-mark-three-read",
+                "world.type-null.stasis-lamp-read"
+              ],
+              "n": 5
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.type-null.lab-car-read",
+              "world.type-null.override-mark-one-read",
+              "world.type-null.override-mark-two-read",
+              "world.type-null.override-mark-three-read",
+              "world.type-null.stasis-lamp-read"
+            ],
+            "target": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-override-marks",
+      "role": "trial",
+      "title": "The Three Override Marks",
+      "goal": "Read the release order at the signal posts and gather the three override keys.",
+      "objectives": [
+        {
+          "id": "gather-override-keys",
+          "text": "Read the three signal posts and take their override keys in the release order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.type-null.signal-first-held",
+                "legendary.type-null.signal-second-held",
+                "legendary.type-null.signal-third-held",
+                "world.type-null.key-one-taken",
+                "world.type-null.key-two-taken",
+                "world.type-null.key-three-taken"
+              ],
+              "n": 6
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.type-null.signal-first-held",
+              "legendary.type-null.signal-second-held",
+              "legendary.type-null.signal-third-held",
+              "world.type-null.key-one-taken",
+              "world.type-null.key-two-taken",
+              "world.type-null.key-three-taken"
+            ],
+            "target": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "suppression-array",
+      "role": "trial",
+      "title": "The Suppression Array",
+      "goal": "Set the three override keys in the release order to drop the helmet's suppression field.",
+      "objectives": [
+        {
+          "id": "drop-suppression-array",
+          "text": "Set the three override keys in the release order at the lab-car array",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.type-null.key-first-held",
+                "legendary.type-null.key-second-held",
+                "legendary.type-null.key-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.type-null.key-first-held",
+              "legendary.type-null.key-second-held",
+              "legendary.type-null.key-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.type-null.suppression-array",
+      "effects": [
+        {
+          "setFlag": "legendary.type-null.lab-car-open"
+        },
+        {
+          "setFlag": "legendary.type-null.suppression-array"
+        },
+        {
+          "setFlag": "legendary.type-null.helmet-released"
+        }
+      ]
+    },
+    {
+      "id": "beast-killer-car",
+      "role": "confrontation",
+      "title": "The Beast-Killer Car",
+      "goal": "Meet and capture Type: Null in the Suppression Lab.",
+      "objectives": [
+        {
+          "id": "capture-type-null",
+          "text": "Capture Type: Null",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "type-null",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "type-null"
+          }
+        },
+        {
+          "setFlag": "legendary.type-null.lamps-quiet"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "type-null",
+    "site": {
+      "lairId": "dead-line-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

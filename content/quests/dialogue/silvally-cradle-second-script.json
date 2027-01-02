@@ -1,0 +1,30 @@
+{
+  "id": "silvally-cradle-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.silvally.sign-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.silvally"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second beast-sign lights. The second Memory-shard comes free, and the sign gives the second step of the order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cradle refuses the hand out of turn. Its Memory-shard slips back and the sign goes dark."
+        }
+      ]
+    }
+  ]
+}
