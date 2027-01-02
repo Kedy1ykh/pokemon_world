@@ -1,0 +1,30 @@
+{
+  "id": "deoxys-signal-array-script",
+  "variants": [
+    {
+      "id": "seated",
+      "condition": {
+        "flag": "mythical.deoxys.sliver-seated"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You seat the Aurora Sliver in the Rift's signal-array. The shifting geometry steadies into a path, and the gate opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The signal-array's empty seat waits for the Aurora Sliver."
+        }
+      ]
+    }
+  ]
+}

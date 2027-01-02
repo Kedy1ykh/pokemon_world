@@ -1,0 +1,21 @@
+{
+  "id": "ogerpon-ogre-ballad",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-ogre-ballad",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ogerpon-ogre-ballad-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ogerpon"
+    },
+    {
+      "setFlag": "world.ogerpon.ballad-read"
+    }
+  ]
+}

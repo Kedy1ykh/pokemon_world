@@ -63,7 +63,9 @@ export function CompletionTrackList({
             </span>
           </h3>
           <p className="pw-hint">
-            {track.achieved ? copy.achievedNote : copy.lockedNote}
+            {track.achieved
+              ? copy.acknowledgements[track.id]
+              : copy.lockedNote}
           </p>
         </li>
       ))}

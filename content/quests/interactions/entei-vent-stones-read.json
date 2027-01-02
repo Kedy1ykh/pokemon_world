@@ -1,0 +1,24 @@
+{
+  "id": "entei-vent-stones-read",
+  "target": {
+    "kind": "object",
+    "objectId": "entei-vent-stones",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "scriptId": "entei-vent-stones-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.entei"
+    },
+    {
+      "setFlag": "world.entei.vent-stones-read"
+    },
+    {
+      "recordDiscovery": "entei-vent-line"
+    }
+  ]
+}

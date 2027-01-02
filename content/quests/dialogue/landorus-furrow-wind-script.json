@@ -1,0 +1,30 @@
+{
+  "id": "landorus-furrow-wind-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.furrow-wind-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the wind-token in the first furrow turn. The hard soil lifts and greens behind the plow."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wind-token slips out of turn. The furrow closes over it; the seed is lost and the furrow resets."
+        }
+      ]
+    }
+  ]
+}

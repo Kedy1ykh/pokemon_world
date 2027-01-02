@@ -1,0 +1,30 @@
+{
+  "id": "miraidon-junction-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.miraidon.junction-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.miraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You route the third junction-stone into its grounding ring; one surge bleeds off."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third junction-stone arcs back and resets; the surge builds again."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "meloetta-set-verse-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.meloetta.verse-three-held" },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third verse settles into the tide-chime. All three notes hum together in the harbor air."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide-chime refuses the verse and resets. Hear the folk who remember it, then set the verses in order."
+        }
+      ]
+    }
+  ]
+}

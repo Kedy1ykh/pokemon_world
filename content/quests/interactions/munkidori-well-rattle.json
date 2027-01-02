@@ -1,0 +1,21 @@
+{
+  "id": "munkidori-well-rattle",
+  "target": {
+    "kind": "object",
+    "objectId": "munkidori-well-rattle",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "scriptId": "munkidori-well-rattle-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.munkidori"
+    },
+    {
+      "setFlag": "world.munkidori.well-rattle-read"
+    }
+  ]
+}

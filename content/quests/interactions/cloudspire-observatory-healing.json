@@ -1,0 +1,9 @@
+{
+  "id": "cloudspire-observatory-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "cloudspire-observatory-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

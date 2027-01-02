@@ -1,0 +1,13 @@
+{
+  "id": "crystal-gallery-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Crystal Gallery waypoint settles onto your map.\nLight fractures across the crystals."
+        }
+      ]
+    }
+  ]
+}

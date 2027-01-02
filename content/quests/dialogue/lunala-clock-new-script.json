@@ -1,0 +1,30 @@
+{
+  "id": "lunala-clock-new-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.clock-new-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lunar clock takes the new-phase setting; moonlight seeps back onto the terrace."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clock catches at the new phase out of turn and stops."
+        }
+      ]
+    }
+  ]
+}

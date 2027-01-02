@@ -1,0 +1,23 @@
+{
+  "id": "tobin-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "tobin"
+  },
+  "event": "interact",
+  "scriptId": "tobin-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.genesect"
+    },
+    {
+      "setFlag": "world.genesect.fossil-apprentice-heard"
+    },
+    {
+      "discoverQuest": "legendary.regidrago"
+    },
+    {
+      "setFlag": "world.regidrago.fossil-apprentice-heard"
+    }
+  ]
+}

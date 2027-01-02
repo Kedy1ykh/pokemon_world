@@ -1,0 +1,18 @@
+{
+  "id": "wayfarer-rubbing-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.wayfarer-fair-copy" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The line-ending is worn to a ghost of itself, but the cut still holds its corners."
+        },
+        {
+          "kind": "line",
+          "text": "You press a fresh sheet against the stone and take a careful rubbing."
+        }
+      ]
+    }
+  ]
+}

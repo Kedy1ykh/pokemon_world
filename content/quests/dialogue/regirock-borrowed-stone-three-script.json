@@ -1,0 +1,30 @@
+{
+  "id": "regirock-borrowed-stone-three-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regirock.stone-three"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third giant-marked stone comes free. The outer hall settles and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third giant-marked stone is wedged tight; it will not move yet."
+        }
+      ]
+    }
+  ]
+}

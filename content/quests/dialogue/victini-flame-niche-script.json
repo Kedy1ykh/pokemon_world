@@ -1,0 +1,13 @@
+{
+  "id": "victini-flame-niche-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wall of sea-stone seals the flame-niche at the Harborlight's foot. The seal has not been lifted."
+        }
+      ]
+    }
+  ]
+}

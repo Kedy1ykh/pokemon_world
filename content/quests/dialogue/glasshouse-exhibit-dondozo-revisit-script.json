@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-dondozo-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Dondozo exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Dondozo settles into the basin and blows a ring of bubbles."
+        }
+      ]
+    }
+  ]
+}

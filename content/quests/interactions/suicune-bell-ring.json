@@ -1,0 +1,19 @@
+{
+  "id": "suicune-bell-ring",
+  "target": {
+    "kind": "object",
+    "objectId": "drowned-bell-shrine-bell",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.suicune",
+    "status": "active",
+    "beatId": "cleansed-walk"
+  },
+  "handlerId": "legendary.suicune.cleansed-walk",
+  "scriptId": "suicune-bell-ring-script"
+}

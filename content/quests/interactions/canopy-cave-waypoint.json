@@ -1,0 +1,18 @@
+{
+  "id": "canopy-cave-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "canopy-cave-waypoint",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave"
+    }
+  },
+  "event": "enter",
+  "scriptId": "canopy-cave-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "canopy-cave-waypoint"
+    }
+  ]
+}

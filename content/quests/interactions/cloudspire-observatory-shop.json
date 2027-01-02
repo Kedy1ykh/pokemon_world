@@ -1,0 +1,9 @@
+{
+  "id": "cloudspire-observatory-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "cloudspire-observatory-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

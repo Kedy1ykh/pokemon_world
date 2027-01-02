@@ -1,0 +1,14 @@
+{
+  "id": "sunscar-healer-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sunscar-healer",
+          "text": "Rest here whenever the sand runs too hot. The oasis will keep you cool."
+        }
+      ]
+    }
+  ]
+}

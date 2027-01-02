@@ -1,0 +1,30 @@
+{
+  "id": "lunala-vigil-half-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.vigil-half-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror takes the half phase; the Moon-Stair stirs."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror slips from the half phase and the vigil resets."
+        }
+      ]
+    }
+  ]
+}

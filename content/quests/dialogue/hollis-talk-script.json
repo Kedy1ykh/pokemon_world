@@ -1,0 +1,89 @@
+{
+  "id": "hollis-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "all": [
+          { "flag": "world.cinderworks.cold-joint-heard" },
+          { "not": { "flag": "side.cold-joint.joint-forged" } }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.cold-joint" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "That cold joint at the Dead Line's old trestle has cracked clear through."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "Three rail clips have worked loose along the abandoned line. Bring them to Gorse; his forge can re-seat the joint."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "all": [
+          { "flag": "world.cinderworks.lab-car-log-read" },
+          { "not": { "flag": "side.steamheart-second-gauge.gauge-trued" } }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.steamheart-second-gauge" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "You read the lab-car's log? Then you know that old gauge at the Steamheart base was never broken."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "Re-seat its tell-tale and it will read the old energy vein's warmth true again."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          { "flag": "side.cold-joint.joint-forged" },
+          { "flag": "side.steamheart-second-gauge.gauge-trued" }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.cold-joint" },
+        { "questId": "side.steamheart-second-gauge" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "A stubborn line tells the truth once someone listens long enough."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "You have the ear of the works now. Thank you for listening."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "The steam mains keep their own counsel, and the Dead Line rails keep theirs."
+        },
+        {
+          "kind": "line",
+          "speakerId": "hollis",
+          "text": "Give them heat, patience, and a careful hand, and both will hold."
+        }
+      ]
+    }
+  ]
+}

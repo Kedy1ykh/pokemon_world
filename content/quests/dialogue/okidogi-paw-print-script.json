@@ -1,0 +1,30 @@
+{
+  "id": "okidogi-paw-print-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.okidogi.paw-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.okidogi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You press the small dog's paw-print at the champion-stone's base. A compartment opens on the Binding Mochi and the toxic-chain marks, and the inner door grinds open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The champion-stone does not move."
+        }
+      ]
+    }
+  ]
+}

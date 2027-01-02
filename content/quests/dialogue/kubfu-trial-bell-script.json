@@ -1,0 +1,13 @@
+{
+  "id": "kubfu-trial-bell-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The old trial bell is cold, but its clapper is bright as if it had just rung."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "lugia-tide-gauge-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide-gauge is nailed high above the rise. Its needle sits hard against the mark, and the warning beneath reads: no one calms the sea alone."
+        }
+      ]
+    }
+  ]
+}

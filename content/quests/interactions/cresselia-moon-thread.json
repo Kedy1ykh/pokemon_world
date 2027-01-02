@@ -1,0 +1,18 @@
+{
+  "id": "cresselia-moon-thread",
+  "target": {
+    "kind": "object",
+    "objectId": "cresselia-moon-thread",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "scriptId": "cresselia-moon-thread-script",
+  "effects": [
+    {
+      "setFlag": "world.cresselia.moon-thread"
+    }
+  ]
+}

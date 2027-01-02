@@ -1,0 +1,91 @@
+{
+  "id": "nim-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.the-standing-stars",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.the-standing-stars" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "Good, you're here. The wind has been shoving my star-plates off their marks all night."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "Read the three drift plates — the star court, the Cloudspire shelf, the Meteor Field — and we can set the great tally true."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.the-answering-shell",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.the-answering-shell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "Mica's wind-shell has been answering the wind again."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "If it is calling the Sky Ruins marks, carry it to the waystone and see what answers."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.the-standing-stars",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.the-answering-shell",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.the-standing-stars" },
+        { "questId": "side.the-answering-shell" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The tally holds and the echo-post answers. That is a good night for counting."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The sky still will not stay put. But the tallies will hold."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The observatory counts every star that moves."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nim",
+          "text": "The sky never holds still, whatever the tallies say."
+        }
+      ]
+    }
+  ]
+}

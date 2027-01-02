@@ -1,0 +1,30 @@
+{
+  "id": "urshifu-form-advance-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.urshifu.form-advance-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.urshifu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the champion-form into its first mark: advance."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first practice-floor mark resets; try the champion-form again."
+        }
+      ]
+    }
+  ]
+}

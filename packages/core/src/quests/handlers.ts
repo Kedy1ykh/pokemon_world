@@ -7,6 +7,35 @@ import {
 import type { SaveSnapshot } from '../save/snapshot';
 import type { ConditionFacts } from './condition';
 import { DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS } from './diancie-handlers';
+import { BIRD_QUEST_HANDLER_IMPLEMENTATIONS } from './bird-handlers';
+import { GEN5A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5a-handlers';
+import { GEN8C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen8c-handlers';
+import { GEN8B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen8b-handlers';
+import { GEN8A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen8a-handlers';
+import { GEN6A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen6a-handlers';
+import { GEN5B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5b-handlers';
+import { GEN5C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5c-handlers';
+import { MEW_QUEST_HANDLER_IMPLEMENTATIONS } from './mew-handlers';
+import { MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS } from './mewtwo-handlers';
+import { GEN2A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2a-handlers';
+import { GEN3A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3a-handlers';
+import { GEN3B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3b-handlers';
+import { GEN3C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3c-handlers';
+import { MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS } from './meloetta-handlers';
+import { GENESECT_QUEST_HANDLER_IMPLEMENTATIONS } from './genesect-handlers';
+import { GEN2B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2b-handlers';
+import { GEN4B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4b-handlers';
+import { GEN7C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7c-handlers';
+import { GEN9A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen9a-handlers';
+import { GEN6B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen6b-handlers';
+import { GEN4A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4a-handlers';
+import { GEN4D_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4d-handlers';
+import { GEN7A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7a-handlers';
+import { GEN7B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7b-handlers';
+import { GEN9C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen9c-handlers';
+import { GEN4C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen4c-handlers';
+import { GEN7D_QUEST_HANDLER_IMPLEMENTATIONS } from './gen7d-handlers';
+import { GEN9B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen9b-handlers';
 
 /**
  * Code-owned quest handler seam (#42/#48/#82). A handler is ID-addressed,
@@ -37,12 +66,42 @@ export type QuestHandlerImplementationRegistry = Readonly<
 >;
 
 /**
- * M1 quest-scoped handler implementations. The Orris quest is data-only;
- * Diancie's Carbink Dance and Diamond Storm own their trial state (#84).
+ * M1/M3 quest-scoped handler implementations. The Orris quest is data-only;
+ * Diancie's Carbink Dance and Diamond Storm and the wave-3 legendary quest
+ * handlers own their trial state (#84, #198, #199).
  */
 export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementationRegistry =
   {
     ...DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...BIRD_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN5A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN8C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN8B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN8A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN5B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...MEW_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN2A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN3A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN3B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GENESECT_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN5C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN2B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN3C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN4B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN6B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN7D_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN4A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN4D_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN7A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN7C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN7B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN4C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN6A_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN9B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN9C_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN9A_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =

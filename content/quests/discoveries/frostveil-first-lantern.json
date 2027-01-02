@@ -1,0 +1,9 @@
+{
+  "id": "frostveil-first-lantern",
+  "title": "Frostveil's First Lantern",
+  "prose": "Each year the ice festival opens when the first lantern is carried out onto the frozen lake and left for the dawn. The festival ledger records its bracket, its lamp-glass wrapped in an old fisher's coat, and the saying that a lantern kept dry through the winter will not fail at the first thaw. This one went out onto the lake the winter the ice took it, and the town has lit a new lantern every year since without ever bringing the first one home.",
+  "site": {
+    "zoneId": "frostveil",
+    "subAreaId": "ice-fishing-town"
+  }
+}

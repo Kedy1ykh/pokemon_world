@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-night-bell-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.night-bell-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third night-bell settles; the town's three night-ways are warded."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third bell clangs out of order; its way falls dark again."
+        }
+      ]
+    }
+  ]
+}

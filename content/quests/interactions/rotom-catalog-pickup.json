@@ -1,0 +1,29 @@
+{
+  "id": "rotom-catalog-pickup",
+  "target": {
+    "kind": "object",
+    "objectId": "rotom-catalog-pickup",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "not": {
+      "flag": "world.rotom-catalog-taken"
+    }
+  },
+  "scriptId": "rotom-catalog-pickup-script",
+  "effects": [
+    {
+      "grantItem": {
+        "itemId": "rotom-catalog",
+        "quantity": 1
+      }
+    },
+    {
+      "setFlag": "world.rotom-catalog-taken"
+    }
+  ]
+}

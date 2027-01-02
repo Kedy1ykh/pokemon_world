@@ -1,0 +1,30 @@
+{
+  "id": "phione-sea-grass-script",
+  "variants": [
+    {
+      "id": "gathered",
+      "condition": {
+        "flag": "world.phione.sea-grass"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A fresh sprig of sea-grass grows beside the cold pool. You cut it cleanly."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sprig of sea-grass is already tucked safely in your pack."
+        }
+      ]
+    }
+  ]
+}

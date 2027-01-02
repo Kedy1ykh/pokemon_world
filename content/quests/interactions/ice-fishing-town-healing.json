@@ -1,0 +1,9 @@
+{
+  "id": "ice-fishing-town-healing",
+  "target": {
+    "kind": "npc",
+    "castId": "ice-fishing-town-healer"
+  },
+  "event": "interact",
+  "handlerId": "world.heal"
+}

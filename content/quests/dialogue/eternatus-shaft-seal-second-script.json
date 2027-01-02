@@ -1,0 +1,30 @@
+{
+  "id": "eternatus-shaft-seal-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.eternatus.shaft-seal-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.eternatus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second seal-stone caps the middle layer. The star-rain turns upward."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second seal-stone rejects the order, and the middle layer resets."
+        }
+      ]
+    }
+  ]
+}

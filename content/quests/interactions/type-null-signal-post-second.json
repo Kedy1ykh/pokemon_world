@@ -1,0 +1,24 @@
+{
+  "id": "type-null-signal-post-second",
+  "target": {
+    "kind": "object",
+    "objectId": "type-null-signal-post-second",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.type-null",
+    "status": "active",
+    "beatId": "three-override-marks"
+  },
+  "handlerId": "legendary.type-null.suppression-array",
+  "scriptId": "type-null-signal-second-script",
+  "effects": [
+    {
+      "setFlag": "world.type-null.key-two-taken"
+    }
+  ]
+}

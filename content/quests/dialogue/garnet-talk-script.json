@@ -1,0 +1,40 @@
+{
+  "id": "garnet-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "questStatus": "side.lost-hour",
+        "status": "complete"
+      },
+      "budgetFor": [{ "questId": "side.lost-hour" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "The south shelf keeps the count now. The gallery's hours finally agree with each other."
+        },
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "I shall have to find a new argument. Perhaps the rock samples will oblige."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "The Crystal Gallery catalogues itself, if you give it long enough."
+        },
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "Mind the hour-crystals when you go down. They do not keep surface time."
+        }
+      ]
+    }
+  ]
+}

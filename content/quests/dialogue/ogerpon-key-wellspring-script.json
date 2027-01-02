@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-key-wellspring-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.key-wellspring-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first face of the niche-key matches the Wellspring lock-symbol; the Drowned Tier shrine is marked."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The niche-key's faces slip; the mask-bench resets. Set them in the ballad's order."
+        }
+      ]
+    }
+  ]
+}

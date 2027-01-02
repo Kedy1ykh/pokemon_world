@@ -1,0 +1,68 @@
+{
+  "id": "quill-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "quill"
+  },
+  "event": "interact",
+  "scriptId": "quill-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.wayfarer-fair-copy"
+    },
+    {
+      "discoverQuest": "legendary.reshiram"
+    },
+    {
+      "setFlag": "world.reshiram.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.palkia"
+    },
+    {
+      "setFlag": "world.palkia.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.regigigas"
+    },
+    {
+      "setFlag": "world.regigigas.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.giratina"
+    },
+    {
+      "setFlag": "world.giratina.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.dialga"
+    },
+    {
+      "setFlag": "world.dialga.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "mythical.arceus"
+    },
+    {
+      "setFlag": "world.arceus.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.necrozma"
+    },
+    {
+      "setFlag": "world.necrozma.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.terapagos"
+    },
+    {
+      "setFlag": "world.terapagos.epigrapher-heard"
+    },
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.deeds-read"
+    }
+  ]
+}

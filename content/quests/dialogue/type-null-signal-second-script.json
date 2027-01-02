@@ -1,0 +1,30 @@
+{
+  "id": "type-null-signal-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.type-null.signal-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.type-null"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second signal post answers. Its mark names the second key in the release order, and the key turns free."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second signal post rejects the key out of turn. The signal sputters and resets."
+        }
+      ]
+    }
+  ]
+}

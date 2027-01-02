@@ -1,0 +1,18 @@
+{
+  "id": "dialga-sun-dial",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-sun-dial",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "dialga-sun-dial-script",
+  "effects": [
+    {
+      "setFlag": "world.dialga.sun-dial-read"
+    }
+  ]
+}

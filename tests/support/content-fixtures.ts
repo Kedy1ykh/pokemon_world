@@ -46,6 +46,9 @@ export function runCli(command: string, extra: string[] = []) {
   return spawnSync(process.execPath, ['--import', 'tsx', cliPath, command, ...extra], {
     cwd: repoRoot,
     encoding: 'utf8',
+    // A validation report on the full corpus can exceed the 1 MiB default
+    // when one content family fails and cascades into thousands of issues.
+    maxBuffer: 64 * 1024 * 1024,
   });
 }
 
@@ -124,6 +127,7 @@ export function copyProductionContentWithoutServices(): string {
   rmSync(path.join(dir, 'design/field-tasks.json'), { force: true });
   rmSync(path.join(dir, 'design/gyms.json'), { force: true });
   rmSync(path.join(dir, 'design/rival-battles.json'), { force: true });
+  rmSync(path.join(dir, 'design/league.json'), { force: true });
   // Placements bind to a zone's shop tier and to the world trainer/rematch
   // flags in the production quest corpus, so the service-free fixture copy
   // drops them alongside the other service-linked families.

@@ -36,6 +36,16 @@ export function CreditsScreen({
       onBack={() => dispatch({ type: 'completion.leave' })}
     >
       <p className="pw-intro">{copy.intro}</p>
+      <section aria-labelledby="pw-credits-acknowledgements">
+        <h2 id="pw-credits-acknowledgements">
+          {copy.acknowledgementsHeading}
+        </h2>
+        {copy.acknowledgements.map((line) => (
+          <p key={line} className="pw-credits-line">
+            {line}
+          </p>
+        ))}
+      </section>
       {view.stats === null ? (
         <p className="pw-hint">{copy.noSave}</p>
       ) : (
@@ -52,6 +62,7 @@ export function CreditsScreen({
           </section>
         </>
       )}
+      <p className="pw-credits-closing">{copy.closing}</p>
       <div className="pw-completion-actions">
         <button
           type="button"

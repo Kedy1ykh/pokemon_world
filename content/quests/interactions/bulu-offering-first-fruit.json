@@ -1,0 +1,19 @@
+{
+  "id": "bulu-offering-first-fruit",
+  "target": {
+    "kind": "object",
+    "objectId": "bulu-offering-first-fruit",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-bulu",
+    "status": "active",
+    "beatId": "harvest-offerings"
+  },
+  "handlerId": "legendary.tapu-bulu.harvest-offerings",
+  "scriptId": "bulu-offering-first-fruit-script"
+}

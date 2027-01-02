@@ -1,0 +1,198 @@
+{
+  "id": "legendary.azelf",
+  "kind": "legendary-mythical",
+  "speciesId": "azelf",
+  "title": "The Three Refusals",
+  "journal": {
+    "lead": "The hot-springs keeper says the crater lake has not stirred since the workers lost heart, and a voice at the rim offers to make the climb easy. Three refusal stones stand at the rim; the old mark says the lake answers only a will that does not ask to be carried."
+  },
+  "leads": [
+    {
+      "id": "unwilling-crater-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "yarrow-talk"
+      }
+    },
+    {
+      "id": "unwilling-crater-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "azelf-refusal-stone-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "unwilling-crater",
+      "role": "lead",
+      "title": "The Unwilling Crater",
+      "goal": "Learn why the crater lake is still and the workers listless.",
+      "objectives": [
+        {
+          "id": "hear-hot-springs-keeper",
+          "text": "Hear Cinder Caldera's hot-springs keeper",
+          "doneWhen": {
+            "flag": "world.azelf.hot-springs-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-rim",
+          "text": "Examine the three refusal stones at the crater rim and the still lake below",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.azelf.refusal-stone.1",
+                "world.azelf.refusal-stone.2",
+                "world.azelf.refusal-stone.3",
+                "world.azelf.still-lake-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.azelf.refusal-stone.1",
+              "world.azelf.refusal-stone.2",
+              "world.azelf.refusal-stone.3",
+              "world.azelf.still-lake-read"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.azelf.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "first-refusal",
+      "role": "trial",
+      "title": "The First Refusal",
+      "goal": "Pass the first rim gate without accepting the voice's offer.",
+      "objectives": [
+        {
+          "id": "refuse-the-first-gate",
+          "text": "Refuse the voice at the first rim gate",
+          "doneWhen": {
+            "flag": "legendary.azelf.refusal-first-held"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-refusals",
+      "role": "trial",
+      "signatureId": "legendary.azelf.three-refusals",
+      "title": "The Three Refusals",
+      "goal": "Refuse all three gates and open the Lake of Will.",
+      "objectives": [
+        {
+          "id": "refuse-three-gates",
+          "text": "Refuse the rope, the shortcut, and the carry at the three gates",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.azelf.refusal-first-held",
+                "legendary.azelf.refusal-second-held",
+                "legendary.azelf.refusal-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.azelf.refusal-first-held",
+              "legendary.azelf.refusal-second-held",
+              "legendary.azelf.refusal-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.azelf.lake-open"
+        }
+      ]
+    },
+    {
+      "id": "still-lake",
+      "role": "trial",
+      "title": "The Still Lake",
+      "goal": "Cross the crater lake without accepting help.",
+      "objectives": [
+        {
+          "id": "cross-three-stones",
+          "text": "Step through the three stepping-stones unaided",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.azelf.crossing-1-held",
+                "legendary.azelf.crossing-2-held",
+                "legendary.azelf.crossing-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.azelf.crossing-1-held",
+              "legendary.azelf.crossing-2-held",
+              "legendary.azelf.crossing-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.azelf.lair-open"
+        }
+      ]
+    },
+    {
+      "id": "lake-of-will",
+      "role": "confrontation",
+      "title": "The Lake of Will",
+      "goal": "Meet and capture Azelf in the Lake of Will.",
+      "objectives": [
+        {
+          "id": "capture-azelf",
+          "text": "Capture Azelf",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "azelf",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "azelf"
+          }
+        },
+        {
+          "setFlag": "legendary.azelf.crater-resolve"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "recordDiscovery": "first-egg-will"
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "azelf",
+    "site": {
+      "lairId": "boiling-crown-lair"
+    },
+    "level": 28,
+    "acquisition": "capture"
+  }
+}

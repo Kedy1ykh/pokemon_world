@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-watch-lamp-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.watch-lamp-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second watch-lamp catches. The passage's marked stones hold the cold flame steady."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second lamp sputters out of order. The passage goes dark and resets."
+        }
+      ]
+    }
+  ]
+}

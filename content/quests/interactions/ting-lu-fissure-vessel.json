@@ -1,0 +1,18 @@
+{
+  "id": "ting-lu-fissure-vessel",
+  "target": {
+    "kind": "object",
+    "objectId": "ting-lu-fissure-vessel",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ting-lu-fissure-vessel-script",
+  "effects": [
+    {
+      "setFlag": "world.ting-lu.vessel-seen"
+    }
+  ]
+}

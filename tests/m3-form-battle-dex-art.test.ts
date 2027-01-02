@@ -331,7 +331,7 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
     }
   });
 
-  it('keeps the M2 gate green while the M3 gate stays red for the remaining corpus', () => {
+  it('keeps the M2 gate green while the completed M3 corpus is also green', () => {
     const m2 = runCli('validate', [
       '--content-dir',
       productionContentPath,
@@ -343,17 +343,15 @@ describe('M3 form battle/dex sprite corpus (#161)', () => {
       '--content-dir',
       productionContentPath,
     ]);
-    expect(m3.status).toBe(1);
+    expect(m3.status).toBe(0);
     const report = JSON.parse(m3.stdout);
+    expect(report).toMatchObject({ ok: true, gaps: [] });
     expect(report.categories).toMatchObject({
       'assets.artSlots': { expected: 8822, actual: 8822, ok: true },
       'assets.forms': { expected: 1143, actual: 1143, ok: true },
       'assets.starters': { expected: 312, actual: 312, ok: true },
       'assets.audioSlots': { expected: 2355, actual: 2355, ok: true },
     });
-    // The art, form and cry slots are complete; the remaining gaps are the
-    // other M3 content families and #163's music/SFX additions.
-    expect(report.gaps).toHaveLength(26);
   });
 });
 

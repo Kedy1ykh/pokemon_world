@@ -1,0 +1,19 @@
+{
+  "id": "okidogi-hero-mark-1",
+  "target": {
+    "kind": "object",
+    "objectId": "okidogi-hero-mark-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library-champion-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.okidogi",
+    "status": "active",
+    "beatId": "small-dogs-paw"
+  },
+  "handlerId": "legendary.okidogi.small-dogs-paw",
+  "scriptId": "okidogi-hero-mark-1-script"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "dialga-sun-dial-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun-dial before the summit altar has stopped. Its shadow points at noon and will not move."
+        }
+      ]
+    }
+  ]
+}

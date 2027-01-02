@@ -1,0 +1,69 @@
+{
+  "id": "azelf-gate-third-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.azelf.refusal-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third gate stands open. The voice falls silent."
+        }
+      ]
+    },
+    {
+      "id": "offered",
+      "condition": {
+        "flag": "legendary.azelf.refusal-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.azelf"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the third gate, a voice offers a carry that would skip the trial entirely."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "How do you answer the voice?",
+          "options": [
+            {
+              "label": "Refuse the carry and walk the trial",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.refusal-third-held"
+                }
+              ]
+            },
+            {
+              "label": "Accept the carry and skip the trial",
+              "effects": [
+                {
+                  "choose": "legendary.azelf.refusal-third-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third gate has not opened yet. The second gate still waits."
+        }
+      ]
+    }
+  ]
+}

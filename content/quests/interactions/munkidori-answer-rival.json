@@ -1,0 +1,19 @@
+{
+  "id": "munkidori-answer-rival",
+  "target": {
+    "kind": "object",
+    "objectId": "munkidori-answer-rival",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works-fortune-well"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.munkidori",
+    "status": "active",
+    "beatId": "whispering-well"
+  },
+  "handlerId": "legendary.munkidori.whispering-well",
+  "scriptId": "munkidori-answer-rival-script"
+}

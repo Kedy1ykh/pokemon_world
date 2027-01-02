@@ -1,0 +1,178 @@
+{
+  "id": "mythical.victini",
+  "kind": "legendary-mythical",
+  "speciesId": "victini",
+  "title": "The Dimmed Harborlight",
+  "journal": {
+    "lead": "The Harborlight keeper says the lighthouse flame dimmed the year the harbour stopped holding its victory festival, and the three lamp-bowls lie drowned in the tidepools. A sealed niche sits at the tower's foot; the old mark reads: what is given away burns longer."
+  },
+  "leads": [
+    {
+      "id": "harborlight-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "maren-talk"
+      }
+    },
+    {
+      "id": "drowned-victory-lamps",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "victini-lamp-first"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dimmed-harborlight",
+      "role": "lead",
+      "title": "The Dimmed Harborlight",
+      "goal": "Learn why the harbor's flame has gone out and the festival lamps have drowned.",
+      "objectives": [
+        {
+          "id": "hear-harborlight-keeper",
+          "text": "Hear the Harborlight keeper's account",
+          "doneWhen": {
+            "flag": "world.victini.keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-harbor",
+          "text": "Inspect the three drowned victory-lamps, the sealed flame-niche, and the old mark, and take the Unnumbered Pass",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.victini.lamp-first-read",
+                "world.victini.lamp-second-read",
+                "world.victini.lamp-third-read",
+                "world.victini.flame-niche-read",
+                "world.victini.old-mark-read",
+                "world.victini.pass-taken"
+              ],
+              "n": 6
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.victini.lamp-first-read",
+              "world.victini.lamp-second-read",
+              "world.victini.lamp-third-read",
+              "world.victini.flame-niche-read",
+              "world.victini.old-mark-read",
+              "world.victini.pass-taken"
+            ],
+            "target": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-gifts",
+      "role": "trial",
+      "title": "The Three Gifts",
+      "goal": "Turn the borrowed victory-aura back into light at the harbor's three scenes.",
+      "objectives": [
+        {
+          "id": "give-three-wins",
+          "text": "Give the borrowed wins away at the fisher's child, the dockhand, and the trail guide",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.victini.gift-first-given",
+                "mythical.victini.gift-second-given",
+                "mythical.victini.gift-third-given"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.victini.gift-first-given",
+              "mythical.victini.gift-second-given",
+              "mythical.victini.gift-third-given"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "given-victory",
+      "role": "trial",
+      "signatureId": "mythical.victini.given-victory",
+      "title": "The Given Victory",
+      "goal": "Relight the Harborlight's eternal flame and open the Liberty Grotto.",
+      "objectives": [
+        {
+          "id": "give-back-three-victories",
+          "text": "Give the three relit lamps' victories back into the niche in tidepool order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.victini.return-first-held",
+                "mythical.victini.return-second-held",
+                "mythical.victini.return-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.victini.return-first-held",
+              "mythical.victini.return-second-held",
+              "mythical.victini.return-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.victini.given-victory"
+        },
+        {
+          "setFlag": "mythical.victini.pass-returned"
+        },
+        {
+          "setFlag": "mythical.victini.liberty-grotto-open"
+        }
+      ]
+    },
+    {
+      "id": "liberty-grotto",
+      "role": "confrontation",
+      "title": "The Liberty Grotto",
+      "goal": "Meet and capture Victini in the Liberty Grotto.",
+      "objectives": [
+        {
+          "id": "capture-victini",
+          "text": "Capture Victini",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "victini",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "victini"
+          }
+        },
+        {
+          "setFlag": "mythical.victini.festival-returned"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "victini",
+    "site": {
+      "lairId": "sea-caves-lair"
+    },
+    "level": 18,
+    "acquisition": "capture"
+  }
+}

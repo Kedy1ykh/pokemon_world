@@ -1,0 +1,19 @@
+{
+  "id": "glastrier-iceroot-harvest",
+  "target": {
+    "kind": "object",
+    "objectId": "glastrier-iceroot-harvest",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.glastrier",
+    "status": "active",
+    "beatId": "iceroot-harvest"
+  },
+  "handlerId": "legendary.glastrier.iceroot-harvest",
+  "scriptId": "glastrier-iceroot-harvest-script"
+}

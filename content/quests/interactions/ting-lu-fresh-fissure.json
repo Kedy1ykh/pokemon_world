@@ -1,0 +1,21 @@
+{
+  "id": "ting-lu-fresh-fissure",
+  "target": {
+    "kind": "object",
+    "objectId": "ting-lu-fresh-fissure",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ting-lu-fresh-fissure-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ting-lu"
+    },
+    {
+      "setFlag": "world.ting-lu.fault-found"
+    }
+  ]
+}

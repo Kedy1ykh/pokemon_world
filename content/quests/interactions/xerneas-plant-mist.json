@@ -1,0 +1,19 @@
+{
+  "id": "xerneas-plant-mist",
+  "target": {
+    "kind": "object",
+    "objectId": "rootheart-garden-mist",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave-rootheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "rootheart-planting"
+  },
+  "handlerId": "legendary.xerneas.rootheart-planting",
+  "scriptId": "xerneas-plant-mist-script"
+}

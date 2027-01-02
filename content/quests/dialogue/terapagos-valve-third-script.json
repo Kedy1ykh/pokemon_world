@@ -1,0 +1,35 @@
+{
+  "id": "terapagos-valve-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.valve-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You close the third draw-valve; the harness locks. Garnet watches the prism and lowers her hands."
+        },
+        {
+          "kind": "line",
+          "speakerId": "garnet",
+          "text": "Then let it wake on its own terms. No harness, no drawn light - the turtle decides when it opens its eyes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third valve back-washes the crystal and resets; the draw resumes."
+        }
+      ]
+    }
+  ]
+}

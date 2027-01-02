@@ -1,0 +1,15 @@
+{
+  "id": "wren-battle-4",
+  "target": { "kind": "npc", "castId": "wren" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "badgeAtLeast": 4 },
+      {
+        "subArea": { "zoneId": "cinderworks", "subAreaId": "industrial-town" }
+      }
+    ]
+  },
+  "handlerId": "world.rival",
+  "scriptId": "wren-battle-4-script"
+}

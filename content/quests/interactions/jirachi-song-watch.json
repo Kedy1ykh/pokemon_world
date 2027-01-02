@@ -1,0 +1,19 @@
+{
+  "id": "jirachi-song-watch",
+  "target": {
+    "kind": "object",
+    "objectId": "jirachi-song-watch",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.jirachi",
+    "status": "active",
+    "beatId": "thousand-year-song"
+  },
+  "handlerId": "mythical.jirachi.thousand-year-song",
+  "scriptId": "jirachi-song-watch-script"
+}

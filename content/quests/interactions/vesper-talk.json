@@ -1,0 +1,26 @@
+{
+  "id": "vesper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "vesper"
+  },
+  "event": "interact",
+  "scriptId": "vesper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.star-roof-chart"
+    },
+    {
+      "discoverQuest": "mythical.jirachi"
+    },
+    {
+      "setFlag": "world.jirachi.star-reader-heard"
+    },
+    {
+      "discoverQuest": "legendary.cosmog"
+    },
+    {
+      "setFlag": "world.cosmog.star-reader-heard"
+    }
+  ]
+}

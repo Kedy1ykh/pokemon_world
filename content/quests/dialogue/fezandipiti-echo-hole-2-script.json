@@ -1,0 +1,30 @@
+{
+  "id": "fezandipiti-echo-hole-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.fezandipiti.echo-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.fezandipiti"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second echo-hole is plugged; the next line quiets."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wrong plug lets the song carry; the echo-hole resets."
+        }
+      ]
+    }
+  ]
+}

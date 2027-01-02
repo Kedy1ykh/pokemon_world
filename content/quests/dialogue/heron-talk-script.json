@@ -1,0 +1,48 @@
+{
+  "id": "heron-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.storm-watch-lantern",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.storm-watch-lantern",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.storm-watch-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "You read the tally at the moorings, then. The squall took the old storm-watch lantern off the pier."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "Find it at Storm-Wreck and I will relight it. The watch is lighter with two sets of eyes."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "I row out before the gulls do."
+        },
+        {
+          "kind": "line",
+          "speakerId": "heron",
+          "text": "Storm-Wreck is a good teacher, if you can reach the overlook."
+        }
+      ]
+    }
+  ]
+}

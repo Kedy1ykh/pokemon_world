@@ -1,0 +1,207 @@
+{
+  "id": "legendary.tapu-koko",
+  "kind": "legendary-mythical",
+  "speciesId": "tapu-koko",
+  "title": "The Storm-Duel",
+  "journal": {
+    "lead": "The storm-watch fisher says the trial ring at Storm-Wreck has been silent since the guardian's shell-statue broke, and three posts stand dark around the ring. Something in the wreck still hums when the tide runs."
+  },
+  "leads": [
+    {
+      "id": "storm-watch-fisher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "heron-talk"
+      }
+    },
+    {
+      "id": "trial-post-signs",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "tapu-koko-statue-plinth"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "silent-storm-post",
+      "role": "lead",
+      "title": "The Silent Storm-Post",
+      "goal": "Learn why Storm-Wreck's conflict-shrine has gone dark and the storm-trial cannot begin.",
+      "objectives": [
+        {
+          "id": "hear-storm-watch-fisher",
+          "text": "Hear the Tideglass fishing hamlet's storm-watch fisher",
+          "doneWhen": {
+            "flag": "world.tapu-koko.storm-watch-fisher-heard"
+          }
+        },
+        {
+          "id": "read-storm-post",
+          "text": "Examine the empty statue plinth and the three dark trial posts",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tapu-koko.plinth-read",
+                "world.tapu-koko.trial-post-one-read",
+                "world.tapu-koko.trial-post-two-read",
+                "world.tapu-koko.trial-post-three-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tapu-koko.plinth-read",
+              "world.tapu-koko.trial-post-one-read",
+              "world.tapu-koko.trial-post-two-read",
+              "world.tapu-koko.trial-post-three-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-tide-marks",
+      "role": "trial",
+      "title": "The Three Tide-Marks",
+      "goal": "Recover the shell-statue and learn the trial order at the wreck holds.",
+      "objectives": [
+        {
+          "id": "recover-shell-statue",
+          "text": "Take the three shell-statue pieces and read their tide-marks in the tide order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-koko.tide-mark-first-held",
+                "legendary.tapu-koko.tide-mark-second-held",
+                "legendary.tapu-koko.tide-mark-third-held",
+                "world.tapu-koko.piece-one-taken",
+                "world.tapu-koko.piece-two-taken",
+                "world.tapu-koko.piece-three-taken"
+              ],
+              "n": 6
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-koko.tide-mark-first-held",
+              "legendary.tapu-koko.tide-mark-second-held",
+              "legendary.tapu-koko.tide-mark-third-held",
+              "world.tapu-koko.piece-one-taken",
+              "world.tapu-koko.piece-two-taken",
+              "world.tapu-koko.piece-three-taken"
+            ],
+            "target": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "shell-statue-restored",
+      "role": "trial",
+      "title": "The Shell-Statue Restored",
+      "goal": "Restore the guardian's statue and arm the storm-trial.",
+      "objectives": [
+        {
+          "id": "seat-shell-pieces",
+          "text": "Set the three shell-statue pieces in the tide order at Storm-Wreck's trial ring",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-koko.rod-first-held",
+                "legendary.tapu-koko.rod-second-held",
+                "legendary.tapu-koko.rod-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-koko.rod-first-held",
+              "legendary.tapu-koko.rod-second-held",
+              "legendary.tapu-koko.rod-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "storm-duel",
+      "role": "trial",
+      "title": "The Storm-Duel",
+      "goal": "Pass the guardian's storm-trial and earn its charge.",
+      "objectives": [
+        {
+          "id": "parry-lightning",
+          "text": "Parry the three lightning strikes with the restored shell-statue in the storm-rods' order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-koko.parry-first-held",
+                "legendary.tapu-koko.parry-second-held",
+                "legendary.tapu-koko.parry-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-koko.parry-first-held",
+              "legendary.tapu-koko.parry-second-held",
+              "legendary.tapu-koko.parry-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.tapu-koko.storm-duel",
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-koko.conflict-light-relit"
+        },
+        {
+          "setFlag": "legendary.tapu-koko.conflict-post-open"
+        }
+      ]
+    },
+    {
+      "id": "conflict-post",
+      "role": "confrontation",
+      "title": "The Conflict Post",
+      "goal": "Meet and capture Tapu Koko at the trial ring.",
+      "objectives": [
+        {
+          "id": "capture-tapu-koko",
+          "text": "Capture Tapu Koko",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "tapu-koko",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "tapu-koko"
+          }
+        },
+        {
+          "setFlag": "legendary.tapu-koko.trial-ring-shines"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "tapu-koko",
+    "site": {
+      "lairId": "storm-wreck-lair"
+    },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}

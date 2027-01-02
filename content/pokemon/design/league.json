@@ -1,0 +1,665 @@
+{
+  "family": "league",
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "hale",
+      "category": "elite-four",
+      "leagueOrder": 1,
+      "castId": "hale",
+      "trainerName": "Hale",
+      "type": "ghost",
+      "zoneId": "spireward",
+      "subAreaId": "crown-league-hall",
+      "objectId": "hale",
+      "winFlag": "world.league.hale.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "swords-dance",
+          "preferredMoveIds": [
+            "play-rough",
+            "shadow-claw",
+            "shadow-sneak",
+            "swords-dance",
+            "shadow-ball",
+            "sludge-wave",
+            "kings-shield",
+            "flash-cannon",
+            "sacred-sword"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "mimikyu",
+          "formKey": "mimikyu",
+          "level": 55,
+          "abilityId": "disguise",
+          "natureId": "jolly",
+          "heldItemId": "life-orb",
+          "moves": [
+            "play-rough",
+            "shadow-claw",
+            "shadow-sneak",
+            "swords-dance"
+          ]
+        },
+        {
+          "speciesId": "aegislash",
+          "formKey": "aegislash",
+          "level": 55,
+          "abilityId": "stance-change",
+          "natureId": "quiet",
+          "heldItemId": "leftovers",
+          "moves": [
+            "shadow-ball",
+            "flash-cannon",
+            "sacred-sword",
+            "kings-shield"
+          ]
+        },
+        {
+          "speciesId": "chandelure",
+          "formKey": "chandelure",
+          "level": 55,
+          "abilityId": "flash-fire",
+          "natureId": "modest",
+          "heldItemId": "life-orb",
+          "moves": [
+            "shadow-ball",
+            "fire-blast",
+            "energy-ball",
+            "calm-mind"
+          ]
+        },
+        {
+          "speciesId": "mismagius",
+          "formKey": "mismagius",
+          "level": 55,
+          "abilityId": "levitate",
+          "natureId": "timid",
+          "heldItemId": "spell-tag",
+          "moves": [
+            "shadow-ball",
+            "dazzling-gleam",
+            "thunderbolt",
+            "nasty-plot"
+          ]
+        },
+        {
+          "speciesId": "gengar",
+          "formKey": "gengar",
+          "level": 55,
+          "abilityId": "cursed-body",
+          "natureId": "timid",
+          "heldItemId": "life-orb",
+          "moves": [
+            "shadow-ball",
+            "sludge-wave",
+            "thunderbolt",
+            "nasty-plot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rook",
+      "category": "elite-four",
+      "leagueOrder": 2,
+      "castId": "rook",
+      "trainerName": "Rook",
+      "type": "steel",
+      "zoneId": "spireward",
+      "subAreaId": "crown-league-hall",
+      "objectId": "rook",
+      "winFlag": "world.league.rook.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "bulk-up",
+          "preferredMoveIds": [
+            "bullet-punch",
+            "meteor-mash",
+            "iron-head",
+            "brave-bird",
+            "body-press",
+            "earthquake",
+            "zen-headbutt",
+            "x-scissor",
+            "agility"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "corviknight",
+          "formKey": "corviknight",
+          "level": 59,
+          "abilityId": "pressure",
+          "natureId": "impish",
+          "heldItemId": "leftovers",
+          "moves": [
+            "brave-bird",
+            "iron-head",
+            "body-press",
+            "bulk-up"
+          ]
+        },
+        {
+          "speciesId": "magnezone",
+          "formKey": "magnezone",
+          "level": 59,
+          "abilityId": "magnet-pull",
+          "natureId": "modest",
+          "heldItemId": "air-balloon",
+          "moves": [
+            "thunderbolt",
+            "flash-cannon",
+            "volt-switch",
+            "thunder-wave"
+          ]
+        },
+        {
+          "speciesId": "excadrill",
+          "formKey": "excadrill",
+          "level": 59,
+          "abilityId": "mold-breaker",
+          "natureId": "jolly",
+          "heldItemId": "life-orb",
+          "moves": [
+            "earthquake",
+            "iron-head",
+            "rock-slide",
+            "swords-dance"
+          ]
+        },
+        {
+          "speciesId": "scizor",
+          "formKey": "scizor",
+          "level": 59,
+          "abilityId": "technician",
+          "natureId": "adamant",
+          "heldItemId": "life-orb",
+          "moves": [
+            "bullet-punch",
+            "x-scissor",
+            "iron-head",
+            "swords-dance"
+          ]
+        },
+        {
+          "speciesId": "metagross",
+          "formKey": "metagross",
+          "level": 59,
+          "abilityId": "clear-body",
+          "natureId": "adamant",
+          "heldItemId": "life-orb",
+          "moves": [
+            "meteor-mash",
+            "zen-headbutt",
+            "earthquake",
+            "agility"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oriel",
+      "category": "elite-four",
+      "leagueOrder": 3,
+      "castId": "oriel",
+      "trainerName": "Oriel",
+      "type": "dragon",
+      "zoneId": "spireward",
+      "subAreaId": "crown-league-hall",
+      "objectId": "oriel",
+      "winFlag": "world.league.oriel.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "swords-dance",
+          "preferredMoveIds": [
+            "dragon-darts",
+            "outrage",
+            "earthquake",
+            "stone-edge",
+            "extreme-speed",
+            "dragon-dance",
+            "shadow-ball",
+            "thunderbolt",
+            "fire-blast",
+            "iron-head"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "garchomp",
+          "formKey": "garchomp",
+          "level": 63,
+          "abilityId": "rough-skin",
+          "natureId": "jolly",
+          "heldItemId": "life-orb",
+          "moves": [
+            "outrage",
+            "earthquake",
+            "stone-edge",
+            "swords-dance"
+          ]
+        },
+        {
+          "speciesId": "salamence",
+          "formKey": "salamence",
+          "level": 63,
+          "abilityId": "intimidate",
+          "natureId": "jolly",
+          "heldItemId": "lum-berry",
+          "moves": [
+            "outrage",
+            "earthquake",
+            "fire-blast",
+            "dragon-dance"
+          ]
+        },
+        {
+          "speciesId": "dragonite",
+          "formKey": "dragonite",
+          "level": 63,
+          "abilityId": "multiscale",
+          "natureId": "adamant",
+          "heldItemId": "leftovers",
+          "moves": [
+            "outrage",
+            "extreme-speed",
+            "earthquake",
+            "dragon-dance"
+          ]
+        },
+        {
+          "speciesId": "haxorus",
+          "formKey": "haxorus",
+          "level": 63,
+          "abilityId": "mold-breaker",
+          "natureId": "jolly",
+          "heldItemId": "focus-sash",
+          "moves": [
+            "outrage",
+            "earthquake",
+            "iron-head",
+            "dragon-dance"
+          ]
+        },
+        {
+          "speciesId": "dragapult",
+          "formKey": "dragapult",
+          "level": 63,
+          "abilityId": "clear-body",
+          "natureId": "jolly",
+          "heldItemId": "life-orb",
+          "moves": [
+            "dragon-darts",
+            "shadow-ball",
+            "thunderbolt",
+            "dragon-dance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linnet",
+      "category": "elite-four",
+      "leagueOrder": 4,
+      "castId": "linnet",
+      "trainerName": "Linnet",
+      "type": "fairy",
+      "zoneId": "spireward",
+      "subAreaId": "crown-league-hall",
+      "objectId": "linnet",
+      "winFlag": "world.league.linnet.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "reflect",
+          "preferredMoveIds": [
+            "moonblast",
+            "dazzling-gleam",
+            "air-slash",
+            "play-rough",
+            "hyper-voice",
+            "sucker-punch",
+            "bulk-up",
+            "psychic",
+            "aura-sphere",
+            "nasty-plot"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "grimmsnarl",
+          "formKey": "grimmsnarl",
+          "level": 67,
+          "abilityId": "prankster",
+          "natureId": "adamant",
+          "heldItemId": "light-clay",
+          "moves": [
+            "play-rough",
+            "sucker-punch",
+            "bulk-up",
+            "reflect"
+          ]
+        },
+        {
+          "speciesId": "clefable",
+          "formKey": "clefable",
+          "level": 67,
+          "abilityId": "magic-guard",
+          "natureId": "bold",
+          "heldItemId": "leftovers",
+          "moves": [
+            "moonblast",
+            "fire-blast",
+            "thunderbolt",
+            "moonlight"
+          ]
+        },
+        {
+          "speciesId": "hatterene",
+          "formKey": "hatterene",
+          "level": 67,
+          "abilityId": "magic-bounce",
+          "natureId": "modest",
+          "heldItemId": "leftovers",
+          "moves": [
+            "psychic",
+            "dazzling-gleam",
+            "shadow-ball",
+            "calm-mind"
+          ]
+        },
+        {
+          "speciesId": "sylveon",
+          "formKey": "sylveon",
+          "level": 67,
+          "abilityId": "pixilate",
+          "natureId": "modest",
+          "heldItemId": "fairy-feather",
+          "moves": [
+            "moonblast",
+            "hyper-voice",
+            "psychic",
+            "calm-mind"
+          ]
+        },
+        {
+          "speciesId": "togekiss",
+          "formKey": "togekiss",
+          "level": 67,
+          "abilityId": "serene-grace",
+          "natureId": "timid",
+          "heldItemId": "leftovers",
+          "moves": [
+            "air-slash",
+            "dazzling-gleam",
+            "aura-sphere",
+            "nasty-plot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tarn",
+      "category": "champion",
+      "leagueOrder": 5,
+      "castId": "tarn",
+      "trainerName": "Tarn",
+      "type": "mixed",
+      "zoneId": "spireward",
+      "subAreaId": "crown-champion-room",
+      "objectId": "tarn",
+      "winFlag": "world.league.tarn.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "nasty-plot",
+          "preferredMoveIds": [
+            "stone-edge",
+            "crunch",
+            "earthquake",
+            "thunderbolt",
+            "surf",
+            "ice-beam",
+            "shadow-ball",
+            "flash-cannon",
+            "dragon-pulse",
+            "flamethrower",
+            "bug-buzz",
+            "fiery-dance",
+            "giga-drain",
+            "dragon-dance",
+            "quiver-dance",
+            "recover",
+            "volt-switch"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "rotom",
+          "formKey": "rotom",
+          "level": 68,
+          "abilityId": "levitate",
+          "natureId": "timid",
+          "heldItemId": "leftovers",
+          "moves": [
+            "thunderbolt",
+            "shadow-ball",
+            "volt-switch",
+            "nasty-plot"
+          ]
+        },
+        {
+          "speciesId": "milotic",
+          "formKey": "milotic",
+          "level": 69,
+          "abilityId": "marvel-scale",
+          "natureId": "bold",
+          "heldItemId": "leftovers",
+          "moves": [
+            "surf",
+            "ice-beam",
+            "dragon-pulse",
+            "recover"
+          ]
+        },
+        {
+          "speciesId": "lucario",
+          "formKey": "lucario",
+          "level": 69,
+          "abilityId": "justified",
+          "natureId": "timid",
+          "heldItemId": "life-orb",
+          "moves": [
+            "aura-sphere",
+            "flash-cannon",
+            "shadow-ball",
+            "nasty-plot"
+          ]
+        },
+        {
+          "speciesId": "goodra",
+          "formKey": "goodra",
+          "level": 69,
+          "abilityId": "gooey",
+          "natureId": "modest",
+          "heldItemId": "assault-vest",
+          "moves": [
+            "dragon-pulse",
+            "flamethrower",
+            "thunderbolt",
+            "sludge-wave"
+          ]
+        },
+        {
+          "speciesId": "volcarona",
+          "formKey": "volcarona",
+          "level": 69,
+          "abilityId": "flame-body",
+          "natureId": "timid",
+          "heldItemId": "heavy-duty-boots",
+          "moves": [
+            "bug-buzz",
+            "fiery-dance",
+            "giga-drain",
+            "quiver-dance"
+          ]
+        },
+        {
+          "speciesId": "tyranitar",
+          "formKey": "tyranitar",
+          "level": 70,
+          "abilityId": "sand-stream",
+          "natureId": "adamant",
+          "heldItemId": "life-orb",
+          "moves": [
+            "stone-edge",
+            "crunch",
+            "earthquake",
+            "dragon-dance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concord-field-lead",
+      "category": "field-lead",
+      "castId": "concord-field-lead",
+      "trainerName": "The Concord field lead",
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart",
+      "objectId": "concord-field-lead",
+      "winFlag": "world.field-lead.concord-field-lead.won",
+      "ai": {
+        "tier": "boss",
+        "plan": {
+          "lookahead": true,
+          "openingMoveId": "sticky-web",
+          "preferredMoveIds": [
+            "heavy-slam",
+            "drain-punch",
+            "discharge",
+            "bug-buzz",
+            "brave-bird",
+            "waterfall",
+            "dragon-dance",
+            "earthquake",
+            "stone-edge",
+            "knock-off",
+            "iron-head",
+            "stealth-rock",
+            "play-rough",
+            "curse",
+            "bulk-up",
+            "ice-fang",
+            "cross-poison",
+            "u-turn",
+            "taunt",
+            "thunder-wave"
+          ]
+        }
+      },
+      "roster": [
+        {
+          "speciesId": "galvantula",
+          "formKey": "galvantula",
+          "level": 46,
+          "abilityId": "compound-eyes",
+          "natureId": "timid",
+          "heldItemId": "focus-sash",
+          "moves": [
+            "discharge",
+            "bug-buzz",
+            "sticky-web",
+            "thunder-wave"
+          ]
+        },
+        {
+          "speciesId": "crobat",
+          "formKey": "crobat",
+          "level": 46,
+          "abilityId": "inner-focus",
+          "natureId": "jolly",
+          "heldItemId": "sharp-beak",
+          "moves": [
+            "brave-bird",
+            "cross-poison",
+            "u-turn",
+            "taunt"
+          ]
+        },
+        {
+          "speciesId": "gyarados",
+          "formKey": "gyarados",
+          "level": 47,
+          "abilityId": "intimidate",
+          "natureId": "jolly",
+          "heldItemId": "life-orb",
+          "moves": [
+            "waterfall",
+            "earthquake",
+            "ice-fang",
+            "dragon-dance"
+          ]
+        },
+        {
+          "speciesId": "steelix",
+          "formKey": "steelix",
+          "level": 47,
+          "abilityId": "rock-head",
+          "natureId": "impish",
+          "heldItemId": "leftovers",
+          "moves": [
+            "earthquake",
+            "iron-head",
+            "stealth-rock",
+            "curse"
+          ]
+        },
+        {
+          "speciesId": "conkeldurr",
+          "formKey": "conkeldurr",
+          "level": 48,
+          "abilityId": "guts",
+          "natureId": "adamant",
+          "heldItemId": "flame-orb",
+          "moves": [
+            "drain-punch",
+            "stone-edge",
+            "knock-off",
+            "bulk-up"
+          ]
+        },
+        {
+          "speciesId": "copperajah",
+          "formKey": "copperajah",
+          "level": 48,
+          "abilityId": "sheer-force",
+          "natureId": "adamant",
+          "heldItemId": "life-orb",
+          "moves": [
+            "heavy-slam",
+            "earthquake",
+            "play-rough",
+            "stealth-rock"
+          ]
+        }
+      ]
+    }
+  ]
+}

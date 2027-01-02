@@ -1,0 +1,21 @@
+{
+  "id": "kubfu-scroll-niche-darkness",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-scroll-niche-darkness",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kubfu-scroll-niche-darkness-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kubfu"
+    },
+    {
+      "setFlag": "world.kubfu.dark-niche-read"
+    }
+  ]
+}

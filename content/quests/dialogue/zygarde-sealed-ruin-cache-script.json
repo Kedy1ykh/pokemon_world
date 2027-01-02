@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-sealed-ruin-cache-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.zygarde.cell-sealed-ruin"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sealed Ruin threshold cache opens and its cell settles into the Ordering-lamp."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Sealed Ruin threshold cache is dim and will not open yet."
+        }
+      ]
+    }
+  ]
+}

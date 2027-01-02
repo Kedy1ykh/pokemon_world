@@ -1,0 +1,182 @@
+{
+  "id": "legendary.zygarde",
+  "kind": "legendary-mythical",
+  "speciesId": "zygarde",
+  "title": "The Quiet Cells",
+  "journal": {
+    "lead": "The cell-watcher says the deep lake's blind fish are dying and the cell-caches in the Underthroat have gone dark. Three caches pulse faintly in the wall, and the Wayfarer balance-script reads: life, loss, order — count them, do not hurry them."
+  },
+  "leads": [
+    {
+      "id": "cell-watcher-account",
+      "kind": "social",
+      "source": { "interactionId": "emrys-talk" }
+    },
+    {
+      "id": "dim-caches-and-balance-script",
+      "kind": "environmental",
+      "source": { "interactionId": "zygarde-dim-caches-read" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "quiet-cells",
+      "role": "lead",
+      "title": "The Quiet Cells",
+      "goal": "Learn why the deep lake's life is failing and the cell-glows have gone dark.",
+      "objectives": [
+        {
+          "id": "hear-cell-watcher",
+          "text": "Hear the Deepreach entrance post's cell-watcher",
+          "doneWhen": { "flag": "world.zygarde.cell-watcher-heard" }
+        },
+        {
+          "id": "read-caches-and-script",
+          "text": "Examine the three dim cell-caches in the Underthroat wall and read the Wayfarers' balance-script",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.zygarde.dim-caches-read",
+                "world.zygarde.balance-script-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.zygarde.dim-caches-read",
+              "world.zygarde.balance-script-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-cell-caches",
+      "role": "trial",
+      "title": "The Three Cell-Caches",
+      "goal": "Recover the three fixed cell-caches for the Ordering-lamp.",
+      "objectives": [
+        {
+          "id": "take-three-caches",
+          "text": "Take the cell from each fixed cache at the Underthroat gallery, the Crystal Gallery shelf, and the Sealed Ruin threshold",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zygarde.cell-underthroat",
+                "legendary.zygarde.cell-crystal",
+                "legendary.zygarde.cell-sealed-ruin"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zygarde.cell-underthroat",
+              "legendary.zygarde.cell-crystal",
+              "legendary.zygarde.cell-sealed-ruin"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [{ "setFlag": "legendary.zygarde.ordering-lamp-full" }]
+    },
+    {
+      "id": "ordering-count",
+      "role": "trial",
+      "signatureId": "legendary.zygarde.ordering-count",
+      "title": "The Ordering Count",
+      "goal": "Set the three cells into the lake's balance-stones in the balance-script's order: life, loss, order.",
+      "objectives": [
+        {
+          "id": "set-three-stones",
+          "text": "Set the cells into the three balance-stones in the order the balance-script gives",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zygarde.stone-life-held",
+                "legendary.zygarde.stone-loss-held",
+                "legendary.zygarde.stone-order-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zygarde.stone-life-held",
+              "legendary.zygarde.stone-loss-held",
+              "legendary.zygarde.stone-order-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.zygarde.lake-drained" },
+        { "setFlag": "legendary.zygarde.plinth-raised" }
+      ]
+    },
+    {
+      "id": "flooded-verdict",
+      "role": "trial",
+      "title": "The Flooded Verdict",
+      "goal": "Descend the flooded levels and close the three breach-vents in the script's order.",
+      "objectives": [
+        {
+          "id": "close-three-vents",
+          "text": "Close the three breach-vents in the lake's flooded levels in the balance-script's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zygarde.vent-life-held",
+                "legendary.zygarde.vent-loss-held",
+                "legendary.zygarde.vent-order-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zygarde.vent-life-held",
+              "legendary.zygarde.vent-loss-held",
+              "legendary.zygarde.vent-order-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.zygarde.lake-settled" },
+        { "setFlag": "legendary.zygarde.plinth-clear" }
+      ]
+    },
+    {
+      "id": "ordering-deep",
+      "role": "confrontation",
+      "title": "The Ordering Deep",
+      "goal": "Meet and capture Zygarde at the plinth in the Ordering Deep.",
+      "objectives": [
+        {
+          "id": "capture-zygarde",
+          "text": "Capture Zygarde",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "zygarde", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "zygarde" } },
+        { "setFlag": "legendary.zygarde.deep-life-returned" },
+        { "grantItem": { "itemId": "zygarde-cube", "quantity": 1 } }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zygarde",
+    "site": { "lairId": "underground-lake-lair" },
+    "level": 64,
+    "acquisition": "capture"
+  }
+}

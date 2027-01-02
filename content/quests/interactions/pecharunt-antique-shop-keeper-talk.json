@@ -1,0 +1,17 @@
+{
+  "id": "pecharunt-antique-shop-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "antique-shop-keeper"
+  },
+  "event": "interact",
+  "scriptId": "pecharunt-antique-shop-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.pecharunt"
+    },
+    {
+      "setFlag": "world.pecharunt.antique-shop-keeper-heard"
+    }
+  ]
+}

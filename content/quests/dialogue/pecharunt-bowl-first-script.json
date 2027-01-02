@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-bowl-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.bowl-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You lay a request-strip in the first bowl; the strip settles, and that bowl stops refilling."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bowl refills with request-strips; this part of the table resets."
+        }
+      ]
+    }
+  ]
+}

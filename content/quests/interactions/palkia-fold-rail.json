@@ -1,0 +1,19 @@
+{
+  "id": "palkia-fold-rail",
+  "target": {
+    "kind": "object",
+    "objectId": "palkia-fold-rail",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.palkia",
+    "status": "active",
+    "beatId": "folded-districts"
+  },
+  "handlerId": "legendary.palkia.folded-districts",
+  "scriptId": "palkia-folds-script"
+}

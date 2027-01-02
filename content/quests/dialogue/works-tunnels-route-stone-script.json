@@ -1,0 +1,17 @@
+{
+  "id": "works-tunnels-route-stone-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Works Tunnels waystone is scored with old current-marks."
+        },
+        {
+          "kind": "line",
+          "text": "You copy the marks and mark the old energy vein in your notes."
+        }
+      ]
+    }
+  ]
+}

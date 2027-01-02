@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-star-sign-light-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.cosmog.star-sign-light"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first star-sign shows the light-mark: the first calm. Its groove is worn smooth by old hands."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-sign is blank in this light."
+        }
+      ]
+    }
+  ]
+}

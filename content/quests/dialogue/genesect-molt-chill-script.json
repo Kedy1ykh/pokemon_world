@@ -1,0 +1,35 @@
+{
+  "id": "genesect-molt-chill-script",
+  "variants": [
+    {
+      "id": "lift-open",
+      "condition": { "flag": "mythical.genesect.lift-open" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The chill cutter frees the fourth hunter-molt. The four lift-plates light and the sealed lift opens onto the Deep Cradle."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.molt-chill-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The chill cutter frees the fourth hunter-molt and the last lift-plate lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong cutter cracks the amber. The fourth molt resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "terapagos-singing-crystals-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The gallery's crystals hum a slow chord, one note for each prism-shelf."
+        }
+      ]
+    }
+  ]
+}

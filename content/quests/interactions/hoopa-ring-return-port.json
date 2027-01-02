@@ -1,0 +1,19 @@
+{
+  "id": "hoopa-ring-return-port",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-ring-return-port",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "inverse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.hoopa",
+    "status": "active",
+    "beatId": "hoard-returned"
+  },
+  "handlerId": "mythical.hoopa.hoard-returned",
+  "scriptId": "hoopa-ring-return-port-script"
+}

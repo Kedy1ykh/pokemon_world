@@ -1,0 +1,18 @@
+{
+  "id": "dead-line-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "dead-line-waypoint",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "dead-line"
+    }
+  },
+  "event": "enter",
+  "scriptId": "dead-line-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "dead-line-waypoint"
+    }
+  ]
+}

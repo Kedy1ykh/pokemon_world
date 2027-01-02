@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-age-ring-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.age-ring-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second age-ring to the first fracture; the shell softens another layer."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second age-ring closes and resets; the shell hardens again."
+        }
+      ]
+    }
+  ]
+}

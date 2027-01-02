@@ -1,0 +1,91 @@
+{
+  "id": "quill-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.wayfarer-fair-copy",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.wayfarer-fair-copy" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Three line-endings on the Stair's fair copy have worn past reading. I need fresh rubbings before I can fit them."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Take them from the Stair's carvings, the lintel over the Tombs, and the ring at the Observatory."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.wayfarer-crooked-star",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "A crooked star at the Stair's foot? The terrace keeps the same sky in stone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Compare the two, and the Tombs will know where the third mark belongs."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.wayfarer-fair-copy",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.wayfarer-crooked-star",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.wayfarer-fair-copy" },
+        { "questId": "side.wayfarer-crooked-star" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The fair copy is whole, and the guest star has its niche again."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Wayfarers wrote both stone and stars. You read them both without guessing."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "Ink on my fingers, dust on my knees — the way it should be."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Written Stair is the finest sentence the Wayfarers ever cut. I'm only sorry three of its line-endings have worn away."
+        }
+      ]
+    }
+  ]
+}

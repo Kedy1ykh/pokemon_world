@@ -1,0 +1,30 @@
+{
+  "id": "keldeo-pool-cobalion-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.keldeo.pool-cobalion"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.keldeo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You draw Cobalion's still water into the first gourd. The lesson is patience: the pool does not move until it is ready."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The still pool waits for a steady hand."
+        }
+      ]
+    }
+  ]
+}

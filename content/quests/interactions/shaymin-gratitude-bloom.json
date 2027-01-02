@@ -1,0 +1,19 @@
+{
+  "id": "shaymin-gratitude-bloom",
+  "target": {
+    "kind": "object",
+    "objectId": "shaymin-gratitude-bloom",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "moss-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.shaymin",
+    "status": "active",
+    "beatId": "gratitude-bloom"
+  },
+  "handlerId": "mythical.shaymin.gratitude-bloom",
+  "scriptId": "shaymin-gratitude-bloom-script"
+}

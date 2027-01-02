@@ -66,33 +66,201 @@ describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
       'academy-library',
+      'academy-library-champion-barrow',
+      'academy-library-cocoon',
+      'academy-library-sealed-annex',
+      'ash-shrine',
+      'ash-shrine-boiling-heart',
+      'aurora-spire',
+      'aurora-spire-eye-of-the-gale',
+      'aurora-spire-long-winter-nave',
       'bog-sinkhole',
+      'bog-sinkhole-feeling-pool',
+      'boiling-crown',
+      'boiling-crown-lake-of-will',
+      'boiling-crown-spring-caldera',
+      'boiling-crown-sun-heart',
+      'bone-quarry',
+      'bone-quarry-deep-cradle',
+      'bone-quarry-dragon-head-vault',
+      'bone-quarry-red-vault',
+      'bram-gym',
+      'canopy-cave',
+      'canopy-cave-rootheart',
+      'ciel-gym',
+      'cloudspire',
+      'cloudspire-fists-aerie',
+      'cloudspire-observatory',
+      'cloudspire-observatory-healing',
+      'cloudspire-observatory-shop',
+      'cloudspire-thunderhead-roost',
+      'crown',
+      'crown-champion-room',
+      'crown-healing',
+      'crown-league-hall',
+      'crown-shop',
+      'crown-shrine-harvest-seat',
+      'crystal-gallery',
+      'crystal-gallery-clones-cradle',
+      'crystal-gallery-sleeping-prism',
+      'dead-line',
+      'dead-line-suppression-lab',
+      'dig-camp',
+      'dig-camp-healing',
+      'dig-camp-shop',
       'drowned-bell',
+      'drowned-bell-clear-spring',
+      'drowned-bell-life-spring',
+      'entrance-post',
+      'entrance-post-healing',
+      'entrance-post-shop',
+      'first-marker-trial-post',
+      'fishing-hamlet',
+      'fishing-hamlet-healing',
+      'fishing-hamlet-shop',
+      'glasshouse',
       'harborlight',
+      'harborlight-reflecting-grotto',
       'haunted-grove',
+      'haunted-grove-charred-heart',
+      'haunted-grove-never-rotting-grove',
+      'haunted-grove-shadow-ring',
       'hollowheart',
       'hollowheart-healing',
       'hollowheart-shop',
+      'hot-springs-town',
+      'hot-springs-town-healing',
+      'hot-springs-town-shop',
+      'ice-caves',
+      'ice-caves-everlasting-heart',
+      'ice-caves-frost-steeds-cave',
+      'ice-caves-icerend-shrine',
+      'ice-caves-remembering-pool',
+      'ice-fishing-town',
+      'ice-fishing-town-healing',
+      'ice-fishing-town-shop',
+      'industrial-town',
+      'industrial-town-healing',
+      'industrial-town-shop',
+      'island-shrines',
+      'island-shrines-hope-spring',
+      'island-shrines-ninth-island',
+      'island-shrines-sunken-choir',
+      'island-shrines-warm-current-hollow',
+      'kett-gym',
+      'lava-tubes',
+      'lava-tubes-cradle-vent',
+      'lava-tubes-firescourge-shrine',
+      'lunar-solar-observatory',
+      'lunar-solar-observatory-fullmoon-bower',
+      'lunar-solar-observatory-moon-stair',
+      'lunar-solar-observatory-newmoon-room',
+      'maren-gym',
       'market-port',
+      'market-port-antique-shop',
       'market-port-healing',
       'market-port-shop',
       'marlow-gym',
+      'meteor-field',
+      'meteor-field-star-cocoon',
+      'meteor-field-star-rain-well',
+      'meteor-field-unfilled-seat',
       'millrace-run',
+      'millrace-run-sluice-box',
       'moss-shrines',
+      'moss-shrines-gratitude-garden',
+      'niv-gym',
+      'oasis-town',
+      'oasis-town-healing',
+      'oasis-town-shop',
       'old-barrow',
+      'old-barrow-spring-court',
+      'old-barrow-under-barrow',
+      'overgrown-temple',
+      'overgrown-temple-grasswither-shrine',
+      'overgrown-temple-grove-remembers',
+      'overgrown-temple-harvest-court',
+      'overgrown-temple-standing-hall',
+      'overgrown-temple-vine-court',
+      'pass',
+      'pass-caves-shield-gate',
+      'pass-caves-vents-heart',
       'quarry-stair',
       'quarry-stair-heart-cut',
+      'rhea-gym',
       'root-caves',
+      'root-caves-dreaded-den',
+      'root-caves-gale-gallery',
+      'sea-caves-liberty-grotto',
+      'sealed-ruin',
+      'seam-inverse',
+      'seam-inverse-hoards-heart',
+      'seam-inverse-reverse-side',
+      'seam-rift',
+      'seam-rift-ancient-roost',
+      'seam-rift-future-roost',
+      'seam-rift-hourglass',
+      'seam-rift-star-core',
+      'seam-rift-torn-ribbon',
+      'seam-warp',
+      'seam-warp-prism-core',
       'sewers-works',
+      'sewers-works-drowned-roost',
+      'sewers-works-fortune-well',
+      'sky-ruins',
+      'sky-ruins-ozone-nave',
+      'snowbound-ruins',
+      'snowbound-ruins-kneeling-hall',
+      'snowbound-ruins-night-steeds-ruin',
+      'south-foot',
+      'south-foot-lightning-post',
+      'spoil-mines',
+      'spoil-mines-escape-vault',
+      'spoil-mines-groundblight-shrine',
+      'spoil-mines-living-forge',
+      'spoil-mines-unbroken-chamber',
+      'starfall-sinkhole',
+      'starfall-sinkhole-nebula-cradle',
+      'starfall-sinkhole-sleeping-star',
       'starter-archive',
       'starter-town',
       'starter-town-healing',
       'starter-town-shop',
+      'steamheart',
+      'steamheart-dark-dynamo',
       'stilt-hamlet',
       'stilt-hamlet-healing',
       'stilt-hamlet-shop',
+      'storm-wreck',
+      'storm-wreck-conflict-post',
+      'storm-wreck-seafloor-vault',
+      'sun-tombs',
+      'sun-tombs-stonewrought-chamber',
       'sunken-lock',
+      'sunken-lock-lock-works',
+      'tanglefall',
+      'tanglefall-fourth-cut',
+      'tanglefall-mist-bough',
+      'tanglefall-slumbering-sword',
       'tansy-gym',
+      'terraced-camp',
+      'terraced-camp-healing',
+      'terraced-camp-shop',
+      'tideglass-deep',
+      'tideglass-deep-drowned-bellows',
+      'tideglass-deep-sea-crown',
+      'tombs',
+      'tombs-hall-of-true-testimony',
+      'underground-lake',
+      'underground-lake-ordering-deep',
+      'underthroat',
+      'underthroat-beast-killer-station',
+      'upper-range',
+      'upper-range-rainbow-nave',
+      'works-tunnels-ringed-vault',
+      'works-tunnels-storm-vault',
+      'written-stair',
+      'written-stair-hall-of-origin',
     ];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
@@ -163,6 +331,8 @@ describe('authored map sources compile to runtime scene data', () => {
       'starter-town-archive-door',
       'starter-town-start',
       'starter-town-from-millrace',
+      'starter-town-from-quarry-stair',
+      'starter-town-from-old-barrow',
       'starter-town-healing-door',
       'starter-town-shop-door',
       'starter-town-gym-door',
@@ -170,6 +340,51 @@ describe('authored map sources compile to runtime scene data', () => {
       expect(town.spawns.map((spawn) => spawn.anchorId)).toContain(anchor);
     }
     expect(town.spawns.filter((spawn) => spawn.role === 'wild')).toHaveLength(28);
+    const quarry = await session.getMap('quarry-stair');
+    const oldBarrow = await session.getMap('old-barrow');
+    const millrace = await session.getMap('millrace-run');
+    const hearthplainMaps = {
+      'starter-town': town,
+      'quarry-stair': quarry,
+      'old-barrow': oldBarrow,
+      'millrace-run': millrace,
+    } as const;
+    // Hearthplain's accepted intra-zone links: Starter Town connects
+    // directly to Millrace Run, Quarry Stair, and Old Barrow in both
+    // directions, and Millrace Run still links to Quarry Stair and Old
+    // Barrow.
+    const hearthplainLinks = [
+      ['starter-town', 'starter-town-to-millrace', 'millrace-run', 'millrace-run-entry'],
+      ['millrace-run', 'millrace-run-to-starter-town', 'starter-town', 'starter-town-from-millrace'],
+      ['millrace-run', 'millrace-run-to-quarry-stair', 'quarry-stair', 'quarry-stair-entry'],
+      ['quarry-stair', 'quarry-stair-to-millrace', 'millrace-run', 'millrace-run-from-quarry'],
+      ['millrace-run', 'millrace-run-to-old-barrow', 'old-barrow', 'old-barrow-entry'],
+      ['old-barrow', 'old-barrow-to-millrace', 'millrace-run', 'millrace-run-from-old-barrow'],
+      ['starter-town', 'starter-town-to-quarry-stair', 'quarry-stair', 'quarry-stair-from-starter-town'],
+      ['quarry-stair', 'quarry-stair-to-starter-town', 'starter-town', 'starter-town-from-quarry-stair'],
+      ['starter-town', 'starter-town-to-old-barrow', 'old-barrow', 'old-barrow-from-starter-town'],
+      ['old-barrow', 'old-barrow-to-starter-town', 'starter-town', 'starter-town-from-old-barrow'],
+    ] as const;
+    for (const [fromMap, transitionId, toSubArea, targetAnchor] of hearthplainLinks) {
+      expect(
+        hearthplainMaps[fromMap].objects.find(
+          (entry) => entry.kind === 'transition' && entry.id === transitionId,
+        ),
+        `${fromMap}.${transitionId}`,
+      ).toMatchObject({
+        kind: 'transition',
+        trigger: 'enter',
+        target: {
+          zoneId: 'hearthplain',
+          subAreaId: toSubArea,
+          anchorId: targetAnchor,
+        },
+      });
+      expect(
+        hearthplainMaps[toSubArea].spawns.map((spawn) => spawn.anchorId),
+        `${toSubArea}.${targetAnchor}`,
+      ).toContain(targetAnchor);
+    }
     const door = town.objects.find(
       (entry) => entry.kind === 'transition' && entry.id === 'archive-door',
     );
@@ -237,7 +452,7 @@ describe('authored map sources compile to runtime scene data', () => {
     expect((await session.listMapIndexes()).map((entry) => entry.id).sort()).toEqual(
       mapIds,
     );
-  }, 180000);
+  }, 420000);
 
   it('is byte-for-byte deterministic across repeated builds', () => {
     const first = makeTempDir('map-determinism-a');
@@ -245,7 +460,7 @@ describe('authored map sources compile to runtime scene data', () => {
     buildContent(first);
     buildContent(second);
     expect(snapshotTree(first)).toEqual(snapshotTree(second));
-  }, 180000);
+  }, 600000);
 });
 
 describe('map compiler negative cases', () => {
@@ -277,7 +492,7 @@ describe('map compiler negative cases', () => {
       'MAP-LAYER-ENCODING',
       'maps.starter-town.layers.detail.compression',
     );
-  }, 120000);
+  }, 420000);
 
   it('rejects a missing layer, a wrong layer kind, and an out-of-bounds tile gid', () => {
     let contentDir = copyProductionContent();
@@ -313,7 +528,7 @@ describe('map compiler negative cases', () => {
     });
     report = validateCopy(contentDir).report;
     expectIssue(report, 'MAP-TILE-BOUNDS', 'maps.starter-town.layers.ground.data[0]');
-  }, 120000);
+  }, 420000);
 
   it('rejects unknown object types and out-of-bounds object coordinates', () => {
     let contentDir = copyProductionContent();
@@ -340,7 +555,7 @@ describe('map compiler negative cases', () => {
       'MAP-OBJECT-ID',
       'maps.starter-town.objects.gym-building',
     );
-  }, 120000);
+  }, 420000);
 
   it('rejects a missing required site and a missing player start', () => {
     let contentDir = copyProductionContent();
@@ -362,7 +577,7 @@ describe('map compiler negative cases', () => {
     });
     report = validateCopy(contentDir).report;
     expectIssue(report, 'MAP-PLAYER-START', 'maps.starter-town.objects');
-  }, 120000);
+  }, 420000);
 
   it('rejects a transition whose target map or anchor does not exist', () => {
     let contentDir = copyProductionContent();
@@ -392,7 +607,7 @@ describe('map compiler negative cases', () => {
       'MAP-TRANSITION-ANCHOR',
       'maps.starter-town.objects.archive-door',
     );
-  }, 120000);
+  }, 420000);
 
   it('rejects a map over the 128-tile limit', () => {
     const contentDir = copyProductionContent();
@@ -404,7 +619,7 @@ describe('map compiler negative cases', () => {
     expect(
       report.issues.some((entry: any) => entry.code === 'MAP-SIZE' && entry.location === 'maps.starter-town'),
     ).toBe(true);
-  }, 120000);
+  }, 420000);
 
   it('derives collision from non-walkable tiles, blocking props, and NPCs', () => {
     const outDir = makeTempDir('map-collision');
@@ -427,5 +642,5 @@ describe('map compiler negative cases', () => {
       expect(town.collision[12 * town.width + 14]).toBe(false);
       expect(existsSync(chunkFile(outDir, manifest.chunks[0]!.contentHash))).toBe(true);
     });
-  }, 180000);
+  }, 420000);
 });

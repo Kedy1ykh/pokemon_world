@@ -1,0 +1,18 @@
+{
+  "id": "reshiram-clue-tally",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-clue-tally",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "reshiram-clue-tally-script",
+  "effects": [
+    {
+      "setFlag": "world.reshiram.clue-tally-read"
+    }
+  ]
+}

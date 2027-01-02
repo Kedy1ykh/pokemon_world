@@ -5,5 +5,22 @@
     "castId": "tilda"
   },
   "event": "interact",
-  "scriptId": "tilda-talk-script"
+  "scriptId": "tilda-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.harborline-vow-post"
+    },
+    {
+      "discoverQuest": "mythical.meloetta"
+    },
+    {
+      "setFlag": "world.meloetta.festival-master-heard"
+    },
+    {
+      "discoverQuest": "legendary.okidogi"
+    },
+    {
+      "setFlag": "world.okidogi.vow-keeper-heard"
+    }
+  ]
 }

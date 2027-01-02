@@ -1,0 +1,17 @@
+{
+  "id": "entei-vent-stones-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Ash Shrine's vent-stones are cracked down their seams; fresh heat breathes through them."
+        },
+        {
+          "kind": "line",
+          "text": "The mark beside the stones reads: when the mountain is newly born, give its first roar a throat."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "giratina-summit-reflection",
+  "target": {
+    "kind": "object",
+    "objectId": "giratina-summit-reflection",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.giratina",
+    "status": "active",
+    "beatId": "reverse-stair"
+  },
+  "handlerId": "legendary.giratina.mirror-step",
+  "scriptId": "giratina-summit-script"
+}

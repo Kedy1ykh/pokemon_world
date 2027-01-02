@@ -1,0 +1,13 @@
+{
+  "id": "glastrier-frost-scars-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Frost-scars climb the Ice Caves' threshold in the shape of a horse's track. The old marks say the winter tyrant wakes only for a root grown in frost."
+        }
+      ]
+    }
+  ]
+}

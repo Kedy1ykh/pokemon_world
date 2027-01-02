@@ -1,0 +1,21 @@
+{
+  "id": "yveltal-tide-marks-read",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-sea-wall-tide-marks",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "scriptId": "yveltal-tide-marks-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.yveltal"
+    },
+    {
+      "setFlag": "world.yveltal.tide-marks-read"
+    }
+  ]
+}

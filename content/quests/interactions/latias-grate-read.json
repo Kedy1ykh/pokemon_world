@@ -1,0 +1,21 @@
+{
+  "id": "latias-grate-read",
+  "target": {
+    "kind": "object",
+    "objectId": "sewers-works-drowned-grate",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "sewers-works"
+    }
+  },
+  "event": "interact",
+  "scriptId": "latias-grate-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.latias"
+    },
+    {
+      "setFlag": "world.latias.grate-read"
+    }
+  ]
+}

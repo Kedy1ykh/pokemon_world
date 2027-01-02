@@ -471,6 +471,81 @@ function evolutionOutcomeFor(
   return outcome;
 }
 
+function uniqueEvolutionOutcomeFor(
+  sourceSpeciesId: string,
+  targetSpeciesId: string,
+) {
+  const targetDefaultFormKey =
+    game.progression.species[targetSpeciesId]?.defaultFormKey;
+  const candidates = game.progression.evolutionOutcomes
+    .filter((outcome) => {
+      const source = game.progression.forms[outcome.sourceFormKey];
+      const target = game.progression.forms[outcome.targetFormKey];
+      return (
+        source?.speciesId === sourceSpeciesId &&
+        target?.speciesId === targetSpeciesId &&
+        outcome.uniqueSlotRule === 'fills-if-free'
+      );
+    })
+    .sort((left, right) => left.id.localeCompare(right.id));
+  const outcome =
+    candidates.find(
+      (candidate) => candidate.targetFormKey === targetDefaultFormKey,
+    ) ?? candidates[0];
+  if (outcome === undefined) {
+    throw new Error(
+      `Missing unique evolution "${sourceSpeciesId}" -> "${targetSpeciesId}".`,
+    );
+  }
+  return outcome;
+}
+
+function acquireAndEvolveUnique(
+  sourceSpeciesId: string,
+  targetSpeciesId: string,
+  instanceId: string,
+): SaveSnapshot {
+  const outcome = uniqueEvolutionOutcomeFor(sourceSpeciesId, targetSpeciesId);
+  let snapshot = acquireSpecies(
+    fixture,
+    sourceSpeciesId,
+    instanceId,
+    'gift',
+    { level: 60 },
+  ).snapshot;
+  if (outcome.itemUse !== undefined) {
+    snapshot = withBagItems(snapshot, [outcome.itemUse.itemId]);
+  }
+  const friendship = outcome.conditions.find(
+    (condition) => condition.kind === 'friendship',
+  );
+  if (friendship !== undefined) {
+    snapshot = withInstanceFriendship(
+      snapshot,
+      instanceId,
+      friendship.minimum,
+    );
+  }
+  return acquireOrThrow(game, snapshot, {
+    kind: 'evolution',
+    instanceId,
+    outcomeId: outcome.id,
+  }).snapshot;
+}
+
+function uniqueEvolutionPair(row: UniqueSlotMatrixRow): Array<{
+  readonly sourceSpeciesId: string;
+  readonly targetSpeciesId: string;
+}> {
+  return row.subjectIds.map((subject) => {
+    const [sourceSpeciesId, targetSpeciesId] = subject.split('->');
+    if (sourceSpeciesId === undefined || targetSpeciesId === undefined) {
+      throw new Error(`Malformed unique evolution route "${subject}".`);
+    }
+    return { sourceSpeciesId, targetSpeciesId };
+  });
+}
+
 function withBagItems(
   snapshot: SaveSnapshot,
   itemIds: readonly string[],
@@ -569,6 +644,127 @@ const ROW_HANDLERS: Partial<
       expect(instancesOf(afterEncounter, speciesId)).toHaveLength(1);
       expect(slotFor(afterEncounter, speciesId).state).toBe('acquired');
       await saveLoadBoundary(acquired, content.facts);
+    }
+  },
+
+  async U3(row) {
+    expect(row.subjectIds.length).toBeGreaterThan(0);
+    for (const questId of row.subjectIds) {
+      const quest = quests.quests[questId];
+      if (
+        quest === undefined ||
+        quest.kind !== 'legendary-mythical' ||
+        (quest.uniqueEncounter.acquisition !== 'gift' &&
+          quest.uniqueEncounter.acquisition !== 'choice')
+      ) {
+        throw new Error(
+          `Expected a gift/choice unique quest "${questId}".`,
+        );
+      }
+      const ready = questReadySnapshot(quest, [
+        { itemId: 'poke-ball', quantity: 1 },
+      ]);
+      const acquired = acquireUniqueInSnapshot(
+        ready,
+        quest.speciesId,
+        game,
+        quests,
+      );
+      expect(slotFor(acquired, quest.speciesId)).toEqual({
+        speciesId: quest.speciesId,
+        state: 'acquired',
+        ownerInstanceId: `unique-${quest.speciesId}`,
+      });
+      expect(instancesOf(acquired, quest.speciesId)).toHaveLength(1);
+      // Gift and choice acquisition does not spend a capture ball.
+      expect(acquired.bag).toEqual(ready.bag);
+      const completed = advanceUniqueQuest(acquired, quest);
+      expect(completed.quests[questId]).toEqual({
+        status: 'complete',
+        beatId: quest.beats[quest.beats.length - 1]!.id,
+      });
+      expect(instancesOf(completed, quest.speciesId)).toHaveLength(1);
+      expect(validateSaveSnapshot(completed, content.facts)).toEqual([]);
+      await saveLoadBoundary(completed, content.facts);
+    }
+  },
+
+  async U4(row) {
+    expect(row.subjectIds.length).toBeGreaterThan(0);
+    for (const { sourceSpeciesId, targetSpeciesId } of uniqueEvolutionPair(row)) {
+      const snapshot = acquireAndEvolveUnique(
+        sourceSpeciesId,
+        targetSpeciesId,
+        `${sourceSpeciesId}-${targetSpeciesId}-u4`,
+      );
+      expect(instancesOf(snapshot, sourceSpeciesId)).toEqual([]);
+      expect(instancesOf(snapshot, targetSpeciesId)).toHaveLength(1);
+      expect(slotFor(snapshot, targetSpeciesId)).toEqual({
+        speciesId: targetSpeciesId,
+        state: 'acquired',
+        ownerInstanceId: `${sourceSpeciesId}-${targetSpeciesId}-u4`,
+      });
+      expect(validateSaveSnapshot(snapshot, content.facts)).toEqual([]);
+      await saveLoadBoundary(snapshot, content.facts);
+    }
+  },
+
+  async U5(row) {
+    expect(row.subjectIds.length).toBeGreaterThan(0);
+    for (const { sourceSpeciesId, targetSpeciesId } of uniqueEvolutionPair(row)) {
+      const outcome = uniqueEvolutionOutcomeFor(
+        sourceSpeciesId,
+        targetSpeciesId,
+      );
+      const sourceId = `${sourceSpeciesId}-${targetSpeciesId}-u5-source`;
+      let snapshot = acquireSpecies(
+        fixture,
+        sourceSpeciesId,
+        sourceId,
+        'gift',
+        { level: 60 },
+      ).snapshot;
+      snapshot = acquireSpecies(
+        snapshot,
+        targetSpeciesId,
+        `${sourceSpeciesId}-${targetSpeciesId}-u5-owner`,
+        'gift',
+      ).snapshot;
+      if (outcome.itemUse !== undefined) {
+        snapshot = withBagItems(snapshot, [outcome.itemUse.itemId]);
+      }
+      const friendship = outcome.conditions.find(
+        (condition) => condition.kind === 'friendship',
+      );
+      if (friendship !== undefined) {
+        snapshot = withInstanceFriendship(
+          snapshot,
+          sourceId,
+          friendship.minimum,
+        );
+      }
+      const refused = acquire(snapshot, {
+        kind: 'evolution',
+        instanceId: sourceId,
+        outcomeId: outcome.id,
+      }, game);
+      expect(refused).toMatchObject({
+        ok: false,
+        reason: 'unique-slot-filled',
+      });
+      expect(
+        instancesOf(snapshot, sourceSpeciesId).some(
+          (instance) => instance.id === sourceId,
+        ),
+      ).toBe(true);
+      expect(instancesOf(snapshot, targetSpeciesId)).toHaveLength(1);
+      expect(slotFor(snapshot, targetSpeciesId)).toEqual({
+        speciesId: targetSpeciesId,
+        state: 'acquired',
+        ownerInstanceId: `${sourceSpeciesId}-${targetSpeciesId}-u5-owner`,
+      });
+      expect(validateSaveSnapshot(snapshot, content.facts)).toEqual([]);
+      await saveLoadBoundary(snapshot, content.facts);
     }
   },
 
@@ -1060,6 +1256,60 @@ const ROW_HANDLERS: Partial<
     }
   },
 
+  async U16(row) {
+    expect(row.subjectIds.length).toBeGreaterThan(0);
+    for (const targetSpeciesId of row.subjectIds) {
+      const route = [...(content.facts.uniqueEvolutionRoutes ?? [])]
+        .filter((candidate) => candidate.targetSpeciesId === targetSpeciesId)
+        .sort((left, right) =>
+          left.sourceSpeciesId.localeCompare(right.sourceSpeciesId),
+        )[0];
+      if (route === undefined) {
+        throw new Error(
+          `Missing unique evolution route into "${targetSpeciesId}".`,
+        );
+      }
+      const instanceId = `${route.sourceSpeciesId}-${targetSpeciesId}-u16`;
+      const evolved = acquireAndEvolveUnique(
+        route.sourceSpeciesId,
+        targetSpeciesId,
+        instanceId,
+      );
+      expect(slotFor(evolved, targetSpeciesId)).toEqual({
+        speciesId: targetSpeciesId,
+        state: 'acquired',
+        ownerInstanceId: instanceId,
+      });
+      const quest = uniqueQuestForSpecies(targetSpeciesId);
+      if (quest === null) {
+        throw new Error(`Missing unique quest for "${targetSpeciesId}".`);
+      }
+      const finalBeat = quest.beats[quest.beats.length - 1];
+      if (finalBeat === undefined) {
+        throw new Error('A quest needs a beat.');
+      }
+      const ready = replaceSaveBody(evolved, {
+        quests: {
+          ...evolved.quests,
+          [quest.id]: { status: 'active', beatId: finalBeat.id },
+        },
+      });
+      const completed = advanceUniqueQuest(ready, quest);
+      expect(completed.quests[quest.id]).toEqual({
+        status: 'complete',
+        beatId: finalBeat.id,
+      });
+      expect(instancesOf(completed, targetSpeciesId)).toHaveLength(1);
+      expect(slotFor(completed, targetSpeciesId)).toEqual({
+        speciesId: targetSpeciesId,
+        state: 'acquired',
+        ownerInstanceId: instanceId,
+      });
+      expect(validateSaveSnapshot(completed, content.facts)).toEqual([]);
+      await saveLoadBoundary(completed, content.facts);
+    }
+  },
+
   async U20(row) {
     for (const speciesId of row.subjectIds) {
       const acquired = acquireSpecies(
@@ -1236,119 +1486,8 @@ const ROW_HANDLERS: Partial<
     }
     await saveLoadBoundary(fixture, content.facts);
   },
-};
-
-const FIXTURE_ROW_HANDLERS: Partial<
-  Record<UniqueSlotMatrixRowId, (row: UniqueSlotMatrixRow) => Promise<void> | void>
-> = {
-  async U3() {
-    for (const acquisition of ['gift', 'choice'] as const) {
-      const { game: syntheticGame, snapshot: base } = syntheticBase();
-      const quest = syntheticQuest(
-        `mythical.fixture-${acquisition}`,
-        'unique-a',
-        acquisition,
-      );
-      const catalog = fixtureCatalog([quest]);
-      const ready = withActiveQuest(base, quest);
-      const acquired = acquireUniqueInSnapshot(
-        ready,
-        'unique-a',
-        syntheticGame,
-        catalog,
-      );
-      expect(slotFor(acquired, 'unique-a')).toEqual({
-        speciesId: 'unique-a',
-        state: 'acquired',
-        ownerInstanceId: 'unique-unique-a',
-      });
-      expect(instancesOf(acquired, 'unique-a')).toHaveLength(1);
-      const completed = completeFixtureQuest(
-        syntheticGame,
-        acquired,
-        quest,
-        catalog,
-      );
-      expect(completed.quests[quest.id]).toEqual({
-        status: 'complete',
-        beatId: 'confrontation',
-      });
-      expect(instancesOf(completed, 'unique-a')).toHaveLength(1);
-      expect(validateSaveSnapshot(completed, syntheticGame.save)).toEqual([]);
-      await saveLoadBoundary(completed, syntheticGame.save);
-    }
-  },
-
-  async U4() {
-    const { game: syntheticGame, snapshot: base } = syntheticBase();
-    const first = acquireSyntheticUnique(
-      syntheticGame,
-      base,
-      'unique-a',
-      'unique-a-1',
-    );
-    const evolved = acquireOrThrow(syntheticGame, first.snapshot, {
-      kind: 'evolution',
-      instanceId: 'unique-a-1',
-      outcomeId: 'evo-unique-a-unique-b',
-    });
-    expect(instancesOf(evolved.snapshot, 'unique-a')).toEqual([]);
-    expect(instancesOf(evolved.snapshot, 'unique-b')).toHaveLength(1);
-    expect(instancesOf(evolved.snapshot, 'unique-b')[0]!.id).toBe('unique-a-1');
-    expect(slotFor(evolved.snapshot, 'unique-a')).toEqual({
-      speciesId: 'unique-a',
-      state: 'acquired',
-      ownerInstanceId: 'unique-a-1',
-    });
-    expect(slotFor(evolved.snapshot, 'unique-b')).toEqual({
-      speciesId: 'unique-b',
-      state: 'acquired',
-      ownerInstanceId: 'unique-a-1',
-    });
-    expect(validateSaveSnapshot(evolved.snapshot, syntheticGame.save)).toEqual(
-      [],
-    );
-    await saveLoadBoundary(evolved.snapshot, syntheticGame.save);
-  },
-
-  async U5() {
-    const { game: syntheticGame, snapshot: base } = syntheticBase();
-    const withA = acquireSyntheticUnique(
-      syntheticGame,
-      base,
-      'unique-a',
-      'unique-a-1',
-    ).snapshot;
-    const withBoth = acquireSyntheticUnique(
-      syntheticGame,
-      withA,
-      'unique-b',
-      'unique-b-1',
-    ).snapshot;
-    const refused = acquire(withBoth, {
-      kind: 'evolution',
-      instanceId: 'unique-a-1',
-      outcomeId: 'evo-unique-a-unique-b',
-    }, syntheticGame);
-    expect(refused).toMatchObject({ ok: false, reason: 'unique-slot-filled' });
-    expect(instancesOf(withBoth, 'unique-a')).toHaveLength(1);
-    expect(instancesOf(withBoth, 'unique-a')[0]!.id).toBe('unique-a-1');
-    expect(instancesOf(withBoth, 'unique-b')).toHaveLength(1);
-    expect(slotFor(withBoth, 'unique-a').state).toBe('acquired');
-    expect(slotFor(withBoth, 'unique-a')).toEqual({
-      speciesId: 'unique-a',
-      state: 'acquired',
-      ownerInstanceId: 'unique-a-1',
-    });
-    expect(slotFor(withBoth, 'unique-b')).toEqual({
-      speciesId: 'unique-b',
-      state: 'acquired',
-      ownerInstanceId: 'unique-b-1',
-    });
-    await saveLoadBoundary(withBoth, syntheticGame.save);
-  },
-
-  async U10() {
+  async U10(row) {
+    expect(row.subjectIds.length).toBeGreaterThan(0);
     const uniqueForms = Object.values(game.progression.forms).filter(
       (form) =>
         content.facts.uniqueSpeciesIds.includes(form.speciesId) &&
@@ -1431,48 +1570,8 @@ const FIXTURE_ROW_HANDLERS: Partial<
     await saveLoadBoundary(after, content.facts);
   },
 
-  async U16() {
-    const { game: syntheticGame, snapshot: base } = syntheticBase();
-    const first = acquireSyntheticUnique(
-      syntheticGame,
-      base,
-      'unique-a',
-      'unique-a-1',
-    );
-    const evolved = acquireOrThrow(syntheticGame, first.snapshot, {
-      kind: 'evolution',
-      instanceId: 'unique-a-1',
-      outcomeId: 'evo-unique-a-unique-b',
-    }).snapshot;
-    const quest = syntheticQuest(
-      'mythical.fixture-evolution',
-      'unique-b',
-      'evolution',
-    );
-    const catalog = fixtureCatalog([quest]);
-    const ready = withActiveQuest(evolved, quest);
-    const completed = completeFixtureQuest(
-      syntheticGame,
-      ready,
-      quest,
-      catalog,
-    );
-    expect(completed.quests[quest.id]).toEqual({
-      status: 'complete',
-      beatId: 'confrontation',
-    });
-    expect(instancesOf(completed, 'unique-b')).toHaveLength(1);
-    expect(instancesOf(completed, 'unique-b')[0]!.id).toBe('unique-a-1');
-    expect(slotFor(completed, 'unique-b')).toEqual({
-      speciesId: 'unique-b',
-      state: 'acquired',
-      ownerInstanceId: 'unique-a-1',
-    });
-    expect(validateSaveSnapshot(completed, syntheticGame.save)).toEqual([]);
-    await saveLoadBoundary(completed, syntheticGame.save);
-  },
-
-  async U17() {
+  async U17(row) {
+    expect(row.subjectIds).toHaveLength(94);
     const authoredQuests = Object.values(quests.quests).filter(
       (quest): quest is Extract<Quest, { kind: 'legendary-mythical' }> =>
         quest.kind === 'legendary-mythical',
@@ -1499,7 +1598,8 @@ const FIXTURE_ROW_HANDLERS: Partial<
     }
   },
 
-  async U18() {
+  async U18(row) {
+    expect(row.subjectIds).toHaveLength(4);
     expect(content.facts.perSaveAlternatives).toHaveLength(4);
     for (const alternative of content.facts.perSaveAlternatives) {
       const alternativeForm =
@@ -1560,7 +1660,8 @@ const FIXTURE_ROW_HANDLERS: Partial<
     }
   },
 
-  async U19() {
+  async U19(row) {
+    expect(row.subjectIds.length).toBeGreaterThan(0);
     const typeNullIsUnique =
       content.facts.uniqueSpeciesIds.includes('type-null');
     const chains: Array<{
@@ -1779,6 +1880,159 @@ const FIXTURE_ROW_HANDLERS: Partial<
     expect(validateSaveSnapshot(evolved.snapshot, extended.save)).toEqual([]);
     await saveLoadBoundary(evolved.snapshot, extended.save);
   },
+
+};
+
+const FIXTURE_ROW_HANDLERS: Partial<
+  Record<UniqueSlotMatrixRowId, (row: UniqueSlotMatrixRow) => Promise<void> | void>
+> = {
+  async U3() {
+    for (const acquisition of ['gift', 'choice'] as const) {
+      const { game: syntheticGame, snapshot: base } = syntheticBase();
+      const quest = syntheticQuest(
+        `mythical.fixture-${acquisition}`,
+        'unique-a',
+        acquisition,
+      );
+      const catalog = fixtureCatalog([quest]);
+      const ready = withActiveQuest(base, quest);
+      const acquired = acquireUniqueInSnapshot(
+        ready,
+        'unique-a',
+        syntheticGame,
+        catalog,
+      );
+      expect(slotFor(acquired, 'unique-a')).toEqual({
+        speciesId: 'unique-a',
+        state: 'acquired',
+        ownerInstanceId: 'unique-unique-a',
+      });
+      expect(instancesOf(acquired, 'unique-a')).toHaveLength(1);
+      const completed = completeFixtureQuest(
+        syntheticGame,
+        acquired,
+        quest,
+        catalog,
+      );
+      expect(completed.quests[quest.id]).toEqual({
+        status: 'complete',
+        beatId: 'confrontation',
+      });
+      expect(instancesOf(completed, 'unique-a')).toHaveLength(1);
+      expect(validateSaveSnapshot(completed, syntheticGame.save)).toEqual([]);
+      await saveLoadBoundary(completed, syntheticGame.save);
+    }
+  },
+
+  async U4() {
+    const { game: syntheticGame, snapshot: base } = syntheticBase();
+    const first = acquireSyntheticUnique(
+      syntheticGame,
+      base,
+      'unique-a',
+      'unique-a-1',
+    );
+    const evolved = acquireOrThrow(syntheticGame, first.snapshot, {
+      kind: 'evolution',
+      instanceId: 'unique-a-1',
+      outcomeId: 'evo-unique-a-unique-b',
+    });
+    expect(instancesOf(evolved.snapshot, 'unique-a')).toEqual([]);
+    expect(instancesOf(evolved.snapshot, 'unique-b')).toHaveLength(1);
+    expect(instancesOf(evolved.snapshot, 'unique-b')[0]!.id).toBe('unique-a-1');
+    expect(slotFor(evolved.snapshot, 'unique-a')).toEqual({
+      speciesId: 'unique-a',
+      state: 'acquired',
+      ownerInstanceId: 'unique-a-1',
+    });
+    expect(slotFor(evolved.snapshot, 'unique-b')).toEqual({
+      speciesId: 'unique-b',
+      state: 'acquired',
+      ownerInstanceId: 'unique-a-1',
+    });
+    expect(validateSaveSnapshot(evolved.snapshot, syntheticGame.save)).toEqual(
+      [],
+    );
+    await saveLoadBoundary(evolved.snapshot, syntheticGame.save);
+  },
+
+  async U5() {
+    const { game: syntheticGame, snapshot: base } = syntheticBase();
+    const withA = acquireSyntheticUnique(
+      syntheticGame,
+      base,
+      'unique-a',
+      'unique-a-1',
+    ).snapshot;
+    const withBoth = acquireSyntheticUnique(
+      syntheticGame,
+      withA,
+      'unique-b',
+      'unique-b-1',
+    ).snapshot;
+    const refused = acquire(withBoth, {
+      kind: 'evolution',
+      instanceId: 'unique-a-1',
+      outcomeId: 'evo-unique-a-unique-b',
+    }, syntheticGame);
+    expect(refused).toMatchObject({ ok: false, reason: 'unique-slot-filled' });
+    expect(instancesOf(withBoth, 'unique-a')).toHaveLength(1);
+    expect(instancesOf(withBoth, 'unique-a')[0]!.id).toBe('unique-a-1');
+    expect(instancesOf(withBoth, 'unique-b')).toHaveLength(1);
+    expect(slotFor(withBoth, 'unique-a').state).toBe('acquired');
+    expect(slotFor(withBoth, 'unique-a')).toEqual({
+      speciesId: 'unique-a',
+      state: 'acquired',
+      ownerInstanceId: 'unique-a-1',
+    });
+    expect(slotFor(withBoth, 'unique-b')).toEqual({
+      speciesId: 'unique-b',
+      state: 'acquired',
+      ownerInstanceId: 'unique-b-1',
+    });
+    await saveLoadBoundary(withBoth, syntheticGame.save);
+  },
+
+  async U16() {
+    const { game: syntheticGame, snapshot: base } = syntheticBase();
+    const first = acquireSyntheticUnique(
+      syntheticGame,
+      base,
+      'unique-a',
+      'unique-a-1',
+    );
+    const evolved = acquireOrThrow(syntheticGame, first.snapshot, {
+      kind: 'evolution',
+      instanceId: 'unique-a-1',
+      outcomeId: 'evo-unique-a-unique-b',
+    }).snapshot;
+    const quest = syntheticQuest(
+      'mythical.fixture-evolution',
+      'unique-b',
+      'evolution',
+    );
+    const catalog = fixtureCatalog([quest]);
+    const ready = withActiveQuest(evolved, quest);
+    const completed = completeFixtureQuest(
+      syntheticGame,
+      ready,
+      quest,
+      catalog,
+    );
+    expect(completed.quests[quest.id]).toEqual({
+      status: 'complete',
+      beatId: 'confrontation',
+    });
+    expect(instancesOf(completed, 'unique-b')).toHaveLength(1);
+    expect(instancesOf(completed, 'unique-b')[0]!.id).toBe('unique-a-1');
+    expect(slotFor(completed, 'unique-b')).toEqual({
+      speciesId: 'unique-b',
+      state: 'acquired',
+      ownerInstanceId: 'unique-a-1',
+    });
+    expect(validateSaveSnapshot(completed, syntheticGame.save)).toEqual([]);
+    await saveLoadBoundary(completed, syntheticGame.save);
+  },
 };
 
 function expectedPendingRowsFromContent(): UniqueSlotMatrixRowId[] {
@@ -1793,14 +2047,29 @@ function expectedPendingRowsFromContent(): UniqueSlotMatrixRowId[] {
   if (!uniqueQuests.some((quest) => quest.uniqueEncounter.acquisition === 'capture' && questIds.has(quest.id) && scope.has(quest.speciesId))) {
     pending.push('U2');
   }
-  if (!uniqueQuests.some((quest) => (quest.uniqueEncounter.acquisition === 'gift' || quest.uniqueEncounter.acquisition === 'choice'))) {
+  if (
+    !uniqueQuests.some(
+      (quest) =>
+        (quest.uniqueEncounter.acquisition === 'gift' ||
+          quest.uniqueEncounter.acquisition === 'choice') &&
+        questIds.has(quest.id) &&
+        scope.has(quest.speciesId),
+    )
+  ) {
     pending.push('U3');
   }
   const routes = content.facts.uniqueEvolutionRoutes ?? [];
   if (!routes.some((route) => scope.has(route.sourceSpeciesId) && scope.has(route.targetSpeciesId))) {
     pending.push('U4', 'U5');
   }
-  if (!uniqueQuests.some((quest) => questIds.has(quest.id) && scope.has(quest.speciesId))) {
+  if (
+    !uniqueQuests.some(
+      (quest) =>
+        quest.uniqueEncounter.acquisition === 'capture' &&
+        questIds.has(quest.id) &&
+        scope.has(quest.speciesId),
+    )
+  ) {
     pending.push('U6', 'U7', 'U9');
   }
   if (!content.facts.uniqueSpeciesIds.some((speciesId) => scope.has(speciesId))) {
@@ -1883,93 +2152,57 @@ function expectedPendingRowsFromContent(): UniqueSlotMatrixRowId[] {
 }
 
 describe('U1–U21 content-derived uniqueness matrix', () => {
-  it('derives all 21 rows and reports pending content from the slice scope', () => {
+  it('derives all 21 rows green at the full 1,025-species / 99-flag / 94-quest scope', () => {
     expect(matrix.rows.map((row) => row.id)).toEqual([
       ...UNIQUE_SLOT_MATRIX_ROW_IDS,
     ]);
     expect(matrix.pendingRowIds).toEqual(expectedPendingRowsFromContent());
-    expect(matrix.pendingRowIds).toEqual([
-      'U3',
-      'U4',
-      'U5',
-      'U10',
-      'U16',
-      'U17',
-      'U18',
-      'U19',
-    ]);
-    for (const row of matrix.rows) {
-      if (row.status === 'pending-content') {
-        expect(row.pendingContentIds.length, row.id).toBeGreaterThan(0);
-      } else {
-        expect(row.pendingContentIds, row.id).toEqual([]);
-      }
-    }
-    expect(matrix.pendingContentIds).toEqual(
-      [...new Set(matrix.rows.flatMap((row) => row.pendingContentIds))].sort(),
+    expect(matrix.pendingRowIds).toEqual([]);
+    expect(matrix.pendingContentIds).toEqual([]);
+    expect(matrix.scope.speciesIds).toEqual(
+      content.facts.species.map((species) => species.id).sort(),
     );
-    const uniqueSpecies = new Set(content.facts.uniqueSpeciesIds);
-    const u3 = matrix.rows.find((row) => row.id === 'U3')!;
-    expect(u3.pendingContentIds).toEqual([...uniqueSpecies].sort());
-    const u17 = matrix.rows.find((row) => row.id === 'U17')!;
-    expect(u17.pendingContentIds).toEqual(
-      [...uniqueSpecies]
+    expect(matrix.scope.questIds).toEqual(
+      Object.values(quests.quests)
         .filter(
-          (speciesId) =>
-            !Object.values(quests.quests).some(
-              (quest) =>
-                quest.kind === 'legendary-mythical' &&
-                quest.speciesId === speciesId,
-            ),
+          (quest): quest is Extract<Quest, { kind: 'legendary-mythical' }> =>
+            quest.kind === 'legendary-mythical',
         )
+        .map((quest) => quest.id)
         .sort(),
     );
-    const u18 = matrix.rows.find((row) => row.id === 'U18')!;
-    expect(u18.pendingContentIds).toEqual(
-      content.facts.perSaveAlternatives
-        .flatMap((alternative) => [
-          alternative.baseFormKey,
-          alternative.alternativeFormKey,
-        ])
-        .sort(),
+    expect(matrix.scope.formKeys).toEqual(
+      content.facts.forms.map((form) => form.key).sort(),
     );
-    const u10 = matrix.rows.find((row) => row.id === 'U10')!;
-    expect(u10.pendingContentIds).toEqual(
-      content.facts.uniqueSpeciesIds
-        .flatMap((speciesId) => {
-          const speciesForms = content.facts.forms.filter(
-            (form) => form.speciesId === speciesId,
-          );
-          return speciesForms.length > 1
-            ? speciesForms.map((form) => form.key)
-            : [];
-        })
-        .sort(),
-    );
+    expect(matrix.scope.speciesIds).toHaveLength(1025);
+    expect(matrix.scope.questIds).toHaveLength(94);
+    expect(content.facts.uniqueSpeciesIds).toHaveLength(94);
+    for (const row of matrix.rows) {
+      expect(row.status, row.id).toBe('green');
+      expect(row.pendingContentIds, row.id).toEqual([]);
+      expect(row.subjectIds.length, row.id).toBeGreaterThan(0);
+    }
   });
 
   for (const rowId of UNIQUE_SLOT_MATRIX_ROW_IDS) {
-    it(`${rowId} is green on slice content or reported pending-content`, async () => {
+    it(`${rowId} executes on the full production scope`, async () => {
       const row = matrix.rows.find((candidate) => candidate.id === rowId);
       if (row === undefined) throw new Error(`Missing matrix row "${rowId}".`);
-      if (row.status === 'pending-content') {
-        expect(FIXTURE_ROW_HANDLERS[rowId]).toBeTypeOf('function');
-        return;
-      }
+      expect(row.status).toBe('green');
       const handler = ROW_HANDLERS[rowId];
       if (handler === undefined) {
         throw new Error(`Missing green-row handler for "${rowId}".`);
       }
       await handler(row);
     });
+  }
 
-    it(`${rowId} exercises its mechanics in the content fixtures`, async () => {
+  for (const rowId of Object.keys(
+    FIXTURE_ROW_HANDLERS,
+  ) as UniqueSlotMatrixRowId[]) {
+    it(`${rowId} also exercises its fixture-only mechanics`, async () => {
       const row = matrix.rows.find((candidate) => candidate.id === rowId);
       if (row === undefined) throw new Error(`Missing matrix row "${rowId}".`);
-      if (row.status === 'green') {
-        expect(ROW_HANDLERS[rowId]).toBeTypeOf('function');
-        return;
-      }
       const handler = FIXTURE_ROW_HANDLERS[rowId];
       if (handler === undefined) {
         throw new Error(`Missing fixture handler for "${rowId}".`);

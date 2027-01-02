@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-ring-return-oasis-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.treasure-oasis-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The oasis vault's stolen treasure sails through its ring, and the ring closes for good."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The oasis ring refuses; the stolen treasures must go back in the riddle reverse order."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "wayfarer-storyteller-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "wayfarer-storyteller-1",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

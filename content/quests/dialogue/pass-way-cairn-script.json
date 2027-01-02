@@ -1,0 +1,18 @@
+{
+  "id": "pass-way-cairn-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.pass-way-cairn" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the three waystones into the cairn in the order the old marks show."
+        },
+        {
+          "kind": "line",
+          "text": "The Pass way-cairn stands true again, its marker-stones catching the wind."
+        }
+      ]
+    }
+  ]
+}

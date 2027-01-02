@@ -1,0 +1,18 @@
+{
+  "id": "overgrown-temple-route-stone-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.planters-promise" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Overgrown Temple's waystone is furred with moss and old carving."
+        },
+        {
+          "kind": "line",
+          "text": "You read the jungle marks and mark the temple's place in your notes."
+        }
+      ]
+    }
+  ]
+}

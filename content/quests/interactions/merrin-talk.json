@@ -1,0 +1,44 @@
+{
+  "id": "merrin-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "merrin"
+  },
+  "event": "interact",
+  "scriptId": "merrin-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.mist-trail"
+    },
+    {
+      "discoverQuest": "legendary.cobalion"
+    },
+    {
+      "setFlag": "world.cobalion.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.tapu-bulu"
+    },
+    {
+      "setFlag": "world.tapu-bulu.orchard-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.zarude"
+    },
+    {
+      "setFlag": "world.zarude.orchard-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.xerneas"
+    },
+    {
+      "setFlag": "world.xerneas.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.wo-chien"
+    },
+    {
+      "setFlag": "world.wo-chien.orchard-keeper-heard"
+    }
+  ]
+}

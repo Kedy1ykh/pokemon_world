@@ -1,0 +1,24 @@
+{
+  "id": "raikou-lightning-crown-read",
+  "target": {
+    "kind": "object",
+    "objectId": "raikou-lightning-crown",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "scriptId": "raikou-lightning-crown-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.raikou"
+    },
+    {
+      "setFlag": "world.raikou.crown-read"
+    },
+    {
+      "recordDiscovery": "raikou-earthing-road"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "uxie-lake-read-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.uxie.index-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You read the second tag back to the lake. A second memory settles home, and the ice clears further."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lake refuses the reading. The tags knock together in your hand; the pages' margins still show the order: first, second, third."
+        }
+      ]
+    }
+  ]
+}

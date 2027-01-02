@@ -1,0 +1,19 @@
+{
+  "id": "reshiram-ring-3",
+  "target": {
+    "kind": "object",
+    "objectId": "reshiram-ring-3",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "tombs"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.reshiram",
+    "status": "active",
+    "beatId": "ringing-testimony"
+  },
+  "handlerId": "legendary.reshiram.ringing-testimony",
+  "scriptId": "reshiram-ring-3-script"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-wake-flood-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.yveltal.wake-flood-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The flood Year-Reed sinks into the cocoon. The last lamp goes dark and the cocoon opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cocoon rejects the wake out of tide order. All three lamps relight and the wake resets."
+        }
+      ]
+    }
+  ]
+}

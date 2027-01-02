@@ -1,0 +1,14 @@
+{
+  "id": "ice-fishing-town-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "ice-fishing-town-shopkeeper",
+          "text": "The Frostveil shelves carry T3 stock: balls, medicine, TMs, and cold-weather travel goods."
+        }
+      ]
+    }
+  ]
+}

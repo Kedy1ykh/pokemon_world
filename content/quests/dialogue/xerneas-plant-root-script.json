@@ -1,0 +1,30 @@
+{
+  "id": "xerneas-plant-root-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.xerneas.plant-root-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.xerneas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The root Grove-Token settles into the third root-garden. The tree-form stirs and the dial chamber opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The roots refuse the token out of the giving order. The garden withers back and resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-drain-flood",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-drain-flood",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "sea-wall-drains"
+  },
+  "handlerId": "legendary.yveltal.sea-wall-drains",
+  "scriptId": "yveltal-drain-flood-script"
+}

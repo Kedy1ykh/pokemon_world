@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-key-cornerstone-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.key-cornerstone-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third face matches the Cornerstone lock-symbol; the Old Cemetery shrine is marked. The rite is complete."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The niche-key's faces slip; the mask-bench resets. Set them in the ballad's order."
+        }
+      ]
+    }
+  ]
+}

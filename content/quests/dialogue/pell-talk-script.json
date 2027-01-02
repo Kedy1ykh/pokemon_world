@@ -1,0 +1,48 @@
+{
+  "id": "pell-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.the-first-lantern",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.the-first-lantern",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.the-first-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "You found the ledger, then? The first lantern of the festival is older than the festival itself."
+        },
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "Bring it to me and I'll light it. I keep the lanterns dry till dawn."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "I read the snows before dawn and keep the festival lanterns dry."
+        },
+        {
+          "kind": "line",
+          "speakerId": "pell",
+          "text": "The lake is not the only thing that freezes shut."
+        }
+      ]
+    }
+  ]
+}

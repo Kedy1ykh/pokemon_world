@@ -1,0 +1,13 @@
+{
+  "id": "victini-unnumbered-pass-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An unnumbered pass rests on the sill. Its borrowed victory-aura warms your hand."
+        }
+      ]
+    }
+  ]
+}

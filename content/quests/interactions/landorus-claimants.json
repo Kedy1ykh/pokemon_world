@@ -1,0 +1,23 @@
+{
+  "id": "landorus-claimants",
+  "target": {
+    "kind": "object",
+    "objectId": "landorus-claimants",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.landorus",
+    "status": "active",
+    "beatId": "cracked-boundaries"
+  },
+  "scriptId": "landorus-claimants-script",
+  "effects": [
+    {
+      "setFlag": "world.landorus.claimants-heard"
+    }
+  ]
+}

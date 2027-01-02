@@ -1,0 +1,32 @@
+{
+  "id": "isla-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "isla"
+  },
+  "event": "interact",
+  "scriptId": "isla-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.ebb-tide-offerings"
+    },
+    {
+      "discoverQuest": "legendary.tapu-fini"
+    },
+    {
+      "setFlag": "world.tapu-fini.shrine-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.phione"
+    },
+    {
+      "setFlag": "world.phione.tide-priest-heard"
+    },
+    {
+      "discoverQuest": "mythical.manaphy"
+    },
+    {
+      "setFlag": "world.manaphy.tide-priest-heard"
+    }
+  ]
+}

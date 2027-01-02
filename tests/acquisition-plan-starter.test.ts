@@ -32,5 +32,5 @@ describe('slice acquisition plan starter', () => {
     expect(roll.candidates.map((candidate) => candidate.speciesId)).toContain(
       plan.starter.speciesId,
     );
-  });
+  }, 420_000);
 });

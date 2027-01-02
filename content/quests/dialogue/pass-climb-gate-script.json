@@ -1,0 +1,17 @@
+{
+  "id": "pass-climb-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The path above the pass turns to sheer rock."
+        },
+        {
+          "kind": "line",
+          "text": "Climb would let you cross to the Upper Range."
+        }
+      ]
+    }
+  ]
+}

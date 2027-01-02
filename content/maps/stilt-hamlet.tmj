@@ -8692,6 +8692,77 @@
           "width": 16,
           "x": 672,
           "y": 128
+        },
+        {
+          "height": 16,
+          "name": "mirewood-fen-warden",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fen-warden"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "suicune-fen-warden-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 288,
+          "id": 135
+        },
+        {
+          "name": "mesprit-joy-act",
+          "type": "prop",
+          "x": 240,
+          "y": 192,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:mirewood-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Kept festival ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "mesprit-joy-act"
+            }
+          ],
+          "id": 136
         }
       ],
       "opacity": 1,
@@ -8702,7 +8773,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 135,
+  "nextobjectid": 137,
   "orientation": "orthogonal",
   "properties": [
     {

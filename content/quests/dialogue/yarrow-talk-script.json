@@ -1,0 +1,86 @@
+{
+  "id": "yarrow-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.bathhouse-spring",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.bathhouse-spring" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "The bathhouse's warm pool has gone cold, and the old channel with it."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "Three spring-stones feed it — by the bathhouse, at the Boiling Crown's foot, and on the Lava Tubes' ash shelf. They have been knocked loose."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.unclaimed-token",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.unclaimed-token" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "You found the token without a mate? Follow its marks up the shrine road — the old ash-pilgrims carried the other half."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.bathhouse-spring",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.unclaimed-token",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.bathhouse-spring" },
+        { "questId": "side.unclaimed-token" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "The pools run warm again, and the tale-board has its pair at last."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "Stay as long as the water holds you."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "The bathhouse has a pool for every temper, and the water is hot enough to trade a story for."
+        },
+        {
+          "kind": "line",
+          "speakerId": "yarrow",
+          "text": "Sit wherever the steam finds you."
+        }
+      ]
+    }
+  ]
+}

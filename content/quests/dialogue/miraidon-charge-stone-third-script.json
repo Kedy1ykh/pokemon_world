@@ -1,0 +1,30 @@
+{
+  "id": "miraidon-charge-stone-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.miraidon.charge-stone-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.miraidon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third charge-stone to the storm mark; the future side slows a little."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third charge-stone overloads and resets; the future side races on."
+        }
+      ]
+    }
+  ]
+}

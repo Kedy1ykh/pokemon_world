@@ -1,0 +1,9 @@
+{
+  "id": "spireward-warden-bell",
+  "title": "The Warden's Bell at the Pass",
+  "prose": "The gate-wardens of the Spireward Pass once rang this bell to time a traveller's breath before the climb. Each warden added a mark to the rim, and the wear on the bracket shows how the clapper was checked at dawn. When the clapper fell, the bell went mute and the marks were forgotten; hung true again, it carries a range-old greeting down the pass.",
+  "site": {
+    "zoneId": "spireward",
+    "subAreaId": "pass"
+  }
+}

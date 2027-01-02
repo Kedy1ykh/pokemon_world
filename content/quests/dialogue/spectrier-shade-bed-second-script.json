@@ -1,0 +1,30 @@
+{
+  "id": "spectrier-shade-bed-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.spectrier.shade-bed-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.spectrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shade bank is set and the night-water sinks into the bed."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The shade-root bed re-frosts at the wrong tending; the second step resets."
+        }
+      ]
+    }
+  ]
+}

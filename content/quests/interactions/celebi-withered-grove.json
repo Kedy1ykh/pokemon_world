@@ -1,0 +1,21 @@
+{
+  "id": "celebi-withered-grove",
+  "target": {
+    "kind": "object",
+    "objectId": "celebi-withered-grove",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "celebi-withered-grove-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.celebi"
+    },
+    {
+      "setFlag": "world.celebi.grove-read"
+    }
+  ]
+}

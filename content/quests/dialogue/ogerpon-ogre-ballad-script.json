@@ -1,0 +1,13 @@
+{
+  "id": "ogerpon-ogre-ballad-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The festival's 'ogre' ballad names four masks, and its three stolen-mask verses set their order."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "legendary.ting-lu",
+  "kind": "legendary-mythical",
+  "speciesId": "ting-lu",
+  "title": "The Fissure Walk",
+  "journal": {
+    "lead": "The works-engineer says the Spoil Mines' ground has begun to split under the old shafts, and a cracked ritual vessel is wedged in the newest fault. Four old stakes stand along the crack, and the vessel's broken sides ring with three different fears."
+  },
+  "leads": [
+    {
+      "id": "hollis-talk-social-lead",
+      "kind": "social",
+      "source": {
+        "interactionId": "hollis-talk"
+      }
+    },
+    {
+      "id": "ting-lu-fresh-fissure-environmental-lead",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ting-lu-fresh-fissure"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "splitting-ground",
+      "role": "lead",
+      "title": "The Splitting Ground",
+      "goal": "Learn why the Spoil Mines' ground is splitting.",
+      "objectives": [
+        {
+          "id": "hear-works-engineer",
+          "text": "Hear the Cinderworks works-engineer",
+          "doneWhen": {
+            "flag": "world.ting-lu.works-engineer-heard"
+          }
+        },
+        {
+          "id": "find-the-fault",
+          "text": "Find the fresh fissure under the spoil",
+          "doneWhen": {
+            "flag": "world.ting-lu.fault-found"
+          }
+        },
+        {
+          "id": "see-the-vessel",
+          "text": "Examine the cracked ritual vessel wedged in the fault",
+          "doneWhen": {
+            "flag": "world.ting-lu.vessel-seen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vessels-note",
+      "role": "trial",
+      "title": "The Vessel's Note",
+      "goal": "Read the vessel and learn which fear woke it.",
+      "objectives": [
+        {
+          "id": "sound-the-true-note",
+          "text": "Sound the vessel’s true note at the old assay-table",
+          "doneWhen": {
+            "flag": "legendary.ting-lu.vessel-note-held"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ting-lu.stake-order-learned"
+        }
+      ]
+    },
+    {
+      "id": "four-shrine-stakes",
+      "role": "trial",
+      "title": "The Four Shrine-Stakes",
+      "goal": "Free the four Groundblight shrine-stakes from the fault.",
+      "objectives": [
+        {
+          "id": "prop-four-stakes",
+          "text": "Set the pit-props at the four fault-stakes in the vessel’s order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.ting-lu.stake-one-held",
+                "legendary.ting-lu.stake-two-held",
+                "legendary.ting-lu.stake-three-held",
+                "legendary.ting-lu.stake-four-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.ting-lu.stake-one-held",
+              "legendary.ting-lu.stake-two-held",
+              "legendary.ting-lu.stake-three-held",
+              "legendary.ting-lu.stake-four-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ting-lu.outer-seal-open"
+        }
+      ]
+    },
+    {
+      "id": "fissure-walk",
+      "role": "trial",
+      "title": "The Fissure Walk",
+      "goal": "Walk the narrowing fissure to the inner shrine.",
+      "signatureId": "legendary.ting-lu.fissure-walk",
+      "objectives": [
+        {
+          "id": "hold-three-bends",
+          "text": "Set the three vessel-shards at the fissure’s three bends",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.ting-lu.fissure-bend-one-held",
+                "legendary.ting-lu.fissure-bend-two-held",
+                "legendary.ting-lu.fissure-bend-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.ting-lu.fissure-bend-one-held",
+              "legendary.ting-lu.fissure-bend-two-held",
+              "legendary.ting-lu.fissure-bend-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ting-lu.fissure-walk"
+        },
+        {
+          "setFlag": "legendary.ting-lu.groundblight-shrine-open"
+        }
+      ]
+    },
+    {
+      "id": "groundblight-shrine",
+      "role": "confrontation",
+      "title": "The Groundblight Shrine",
+      "goal": "Meet and capture Ting-Lu in the Groundblight Shrine.",
+      "objectives": [
+        {
+          "id": "capture-ting-lu",
+          "text": "Capture Ting-Lu",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "ting-lu",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "ting-lu"
+          }
+        },
+        {
+          "setFlag": "legendary.ting-lu.fault-knits"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "ting-lu",
+    "site": {
+      "lairId": "spoil-mines-lair"
+    },
+    "level": 22,
+    "acquisition": "capture"
+  }
+}

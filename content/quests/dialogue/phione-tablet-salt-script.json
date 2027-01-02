@@ -1,0 +1,47 @@
+{
+  "id": "phione-tablet-salt-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.phione.tablet-salt-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The salt-mark tablet brightens. Three dark markers across the islets kindle in answer."
+        }
+      ]
+    },
+    {
+      "id": "unread",
+      "condition": {
+        "flag": "mythical.phione.tablet-salt-unheld"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.phione"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The salt-mark tablet stays dull. The reading has not reached it yet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The salt-mark tablet stands last in the tide-priest's reading: salt seals what the current returns."
+        }
+      ]
+    }
+  ]
+}

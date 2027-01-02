@@ -1,0 +1,19 @@
+{
+  "id": "cosmog-lamp-light",
+  "target": {
+    "kind": "object",
+    "objectId": "cosmog-lamp-light",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.cosmog",
+    "status": "active",
+    "beatId": "oasis-lamps"
+  },
+  "handlerId": "legendary.cosmog.oasis-lamps",
+  "scriptId": "cosmog-lamp-light-script"
+}

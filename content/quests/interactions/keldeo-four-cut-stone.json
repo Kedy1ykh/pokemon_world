@@ -1,0 +1,21 @@
+{
+  "id": "keldeo-four-cut-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-four-cut-stone",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "keldeo-four-cut-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.keldeo"
+    },
+    {
+      "setFlag": "world.keldeo.four-cut-mark-read"
+    }
+  ]
+}

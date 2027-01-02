@@ -3,8 +3,10 @@ import {
   FIELD_TASKS_FAMILY_ID,
   GLASSHOUSE_EXHIBIT_FAMILY_ID,
   GYMS_FAMILY_ID,
+  isLeagueOpponentCategory,
   MAPS_FAMILY_ID,
   QUEST_FAMILY_IDS,
+  SEAM_LAYERS,
   SPECIES_FAMILY_ID,
   STARTERS_FAMILY_ID,
   UNIQUE_SPECIES_FAMILY_ID,
@@ -176,6 +178,18 @@ function familyRecordCount(
   return Object.keys(familyRecords(families, familyId)).length;
 }
 
+/**
+ * League opponents are the Elite Four and Champion only. The field-lead
+ * record shares the family but is never counted as a League opponent.
+ */
+function leagueOpponentCount(
+  families: ReadonlyMap<string, FamilyRecords>,
+): number {
+  return Object.values(familyRecords(families, 'league')).filter((record) =>
+    isLeagueOpponentCategory(String(record['category'] ?? '')),
+  ).length;
+}
+
 function countRosterRows(families: ReadonlyMap<string, FamilyRecords>): number {
   let total = 0;
   for (const record of Object.values(
@@ -279,8 +293,10 @@ export function deriveM3CorpusReport(input: M3CorpusInput): M3CorpusReport {
   for (const [familyId, expected] of Object.entries(
     expectations.familyCounts,
   )) {
-    const actual = familyRecordCount(families, familyId);
-    familyCountsActual[familyId] = actual;
+    const rawCount = familyRecordCount(families, familyId);
+    const actual =
+      familyId === 'league' ? leagueOpponentCount(families) : rawCount;
+    familyCountsActual[familyId] = rawCount;
     const category = FAMILY_CATEGORIES[familyId];
     const categoryId = category?.id ?? `family.${familyId}`;
     const label = category?.label ?? `records in family "${familyId}"`;
@@ -317,7 +333,12 @@ export function deriveM3CorpusReport(input: M3CorpusInput): M3CorpusReport {
   ).size;
   const seamLayers = new Set(
     maps
-      .filter((map) => map.zoneId === expectations.world.seamZoneId)
+      .filter(
+        (map) =>
+          map.zoneId === expectations.world.seamZoneId &&
+          typeof map.subAreaId === 'string' &&
+          (SEAM_LAYERS as readonly string[]).includes(map.subAreaId),
+      )
       .map((map) => `${String(map.zoneId)}/${String(map.subAreaId)}`),
   ).size;
 
@@ -607,7 +628,7 @@ export function deriveM3CorpusReport(input: M3CorpusInput): M3CorpusReport {
     trainerRosters: familyRecordCount(families, 'trainer-rosters'),
     trainerPlacements: familyRecordCount(families, 'trainer-placements'),
     rivalBattles: familyRecordCount(families, 'rival-battles'),
-    leagueOpponents: familyRecordCount(families, 'league'),
+    leagueOpponents: leagueOpponentCount(families),
     maps: { subAreas, confrontationRooms },
     lairs,
     seamLayers,

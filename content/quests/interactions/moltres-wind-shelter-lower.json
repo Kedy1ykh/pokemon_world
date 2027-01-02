@@ -1,0 +1,19 @@
+{
+  "id": "moltres-wind-shelter-lower",
+  "target": {
+    "kind": "object",
+    "objectId": "moltres-wind-shelter-lower",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.moltres",
+    "status": "active",
+    "beatId": "borrowed-ember"
+  },
+  "handlerId": "legendary.moltres.borrowed-ember",
+  "scriptId": "moltres-borrowed-ember-script"
+}

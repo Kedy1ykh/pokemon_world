@@ -47,6 +47,7 @@ function evolution(
     id,
     sourceFormKey,
     targetFormKey,
+    method: 'level-up',
     conditions: [{ kind: 'level', level: 16 }],
     ...overrides,
   };
@@ -78,6 +79,7 @@ function input(overrides: Partial<AcquisitionPlannerInput> = {}): AcquisitionPla
         id: 'evo-gamma',
         sourceFormKey: 'beta',
         targetFormKey: 'gamma',
+        method: 'level-up',
         conditions: [{ kind: 'level', level: 16 }],
       },
     ],
@@ -184,9 +186,11 @@ describe('synthetic acquisition plan', () => {
       ],
       evolutions: [
         evolution('evo-gamma', 'beta', 'gamma', {
+          method: 'use-item',
           itemUse: { itemId: 'scroll', consumed: true },
         }),
         evolution('evo-delta', 'beta', 'delta', {
+          method: 'use-item',
           itemUse: { itemId: 'scroll', consumed: true },
         }),
       ],
@@ -264,6 +268,7 @@ describe('synthetic acquisition plan', () => {
       scope: { ...base.scope, itemIds: ['poke-ball', 'coin'] },
       evolutions: [
         evolution('evo-gamma', 'beta', 'gamma', {
+          method: 'use-item',
           conditions: [
             { kind: 'level', level: 16 },
             { kind: 'coins', itemId: 'coin', minimum: 999 },
@@ -282,6 +287,58 @@ describe('synthetic acquisition plan', () => {
     )!;
     expect(evolutionStep.consumes).toEqual([{ itemId: 'coin', quantity: 999 }]);
     expect(evolutionStep.requires).toEqual([{ itemId: 'coin', quantity: 999 }]);
+  });
+
+  it('folds an add-on outcome into the main evolution step instead of planning a second source', () => {
+    const base = input();
+    const withAddOn = input({
+      scope: {
+        ...base.scope,
+        evolutionOutcomeIds: ['evo-gamma', 'evo-delta'],
+      },
+      species: [...base.species, species('delta')],
+      forms: [
+        ...base.forms,
+        form('delta', { acquisition: { kind: 'evolution' } }),
+      ],
+      evolutions: [
+        ...base.evolutions,
+        evolution('evo-delta', 'beta', 'delta', {
+          method: 'special',
+          conditions: [
+            { kind: 'level', level: 16 },
+            { kind: 'party', requirement: { kind: 'free-slot' } },
+          ],
+          itemUse: { itemId: 'poke-ball', consumed: true },
+        }),
+      ],
+    });
+    const result = deriveAcquisitionPlan(withAddOn);
+    expect(result.issues).toEqual([]);
+    const plan = result.plan!;
+    expect(plan.targets.speciesIds).toEqual([
+      'alpha',
+      'beta',
+      'delta',
+      'gamma',
+    ]);
+    expect(plan.steps.map((step) => [step.kind, step.target.speciesId])).toEqual([
+      ['starter', 'alpha'],
+      ['wild', 'beta'],
+      ['evolution', 'gamma'],
+    ]);
+    expect(plan.steps.some((step) => step.id === 'species:delta')).toBe(false);
+    expect(
+      plan.steps.some((step) => step.id.startsWith('materialize:beta')),
+    ).toBe(false);
+    const main = plan.steps.find((step) => step.id === 'species:gamma')!;
+    expect(main.routeId).toBe('evo-gamma');
+    expect(main.covers).toEqual([
+      { kind: 'species', id: 'gamma' },
+      { kind: 'species', id: 'delta' },
+    ]);
+    expect(main.consumes).toEqual([{ itemId: 'poke-ball', quantity: 1 }]);
+    expect(main.requires).toEqual([]);
   });
 
   it('chooses the declared per-save alternative branch and never the base form', () => {
@@ -741,6 +798,118 @@ describe('synthetic acquisition plan', () => {
       expect.objectContaining({
         code: 'ACQUISITION-PLAN-STARTER',
         location: 'acquisition-plan.starter',
+      }),
+    );
+  });
+
+  it('materializes an extra intermediate source instance through its evolution chain', () => {
+    const base = input();
+    const chained = input({
+      scope: {
+        ...base.scope,
+        wildEntryIds: ['w-alpha'],
+        evolutionOutcomeIds: ['evo-beta', 'evo-gamma', 'evo-delta'],
+      },
+      species: [
+        species('alpha'),
+        species('beta'),
+        species('gamma'),
+        species('delta'),
+      ],
+      forms: [
+        form('alpha'),
+        form('beta', { acquisition: { kind: 'evolution' } }),
+        form('gamma', { acquisition: { kind: 'evolution' } }),
+        form('delta', { acquisition: { kind: 'evolution' } }),
+      ],
+      evolutions: [
+        evolution('evo-beta', 'alpha', 'beta'),
+        evolution('evo-gamma', 'beta', 'gamma'),
+        evolution('evo-delta', 'beta', 'delta'),
+      ],
+      wildEntries: [{ id: 'w-alpha', speciesId: 'alpha', formKey: 'alpha' }],
+      zoneAppearances: [
+        { entryId: 'w-alpha', zoneId: 'zone-a', placement: 'primary' },
+      ],
+      starterPoolIds: ['alpha'],
+    });
+    const result = deriveAcquisitionPlan(chained);
+    expect(result.issues).toEqual([]);
+    const plan = result.plan!;
+    const betaSupplies = plan.steps.filter(
+      (step) => step.target.formKey === 'beta',
+    );
+    expect(betaSupplies.map((step) => step.id).sort()).toEqual([
+      'materialize:beta:2',
+      'species:beta',
+    ]);
+    expect(
+      betaSupplies.find((step) => step.id === 'materialize:beta:2')!.kind,
+    ).toBe('evolution');
+    expect(
+      plan.steps.some(
+        (step) =>
+          step.id === 'materialize:alpha:2' && step.kind === 'wild',
+      ),
+    ).toBe(true);
+    const gamma = plan.steps.find(
+      (step) => step.target.speciesId === 'gamma',
+    )!;
+    const delta = plan.steps.find(
+      (step) => step.target.speciesId === 'delta',
+    )!;
+    const betaIds = new Set(betaSupplies.map((step) => step.id));
+    expect(gamma.dependsOn.some((dependency) => betaIds.has(dependency))).toBe(
+      true,
+    );
+    expect(delta.dependsOn.some((dependency) => betaIds.has(dependency))).toBe(
+      true,
+    );
+    expect(gamma.dependsOn[0]).not.toBe(delta.dependsOn[0]);
+  });
+
+  it('fails a required species target with no route instead of shrinking the target set', () => {
+    const base = input();
+    const result = deriveAcquisitionPlan(
+      input({
+        requiredSpeciesIds: ['delta'],
+        species: [...base.species, species('delta')],
+        forms: [
+          ...base.forms,
+          form('delta', { acquisition: { kind: 'quest' } }),
+        ],
+      }),
+    );
+    expect(result.plan).toBeNull();
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'ACQUISITION-PLAN-UNOBTAINABLE',
+        location: 'acquisition-plan.species.delta',
+      }),
+    );
+  });
+
+  it('fails a required variant form with no admitted route', () => {
+    const base = input();
+    const result = deriveAcquisitionPlan(
+      input({
+        requiredVariantFormKeys: ['beta-fire'],
+        forms: [
+          ...base.forms,
+          form('beta-fire', {
+            speciesId: 'beta',
+            kind: 'persistent',
+            variantFlag: true,
+            acquisition: { kind: 'form-change', itemIds: ['catalog'] },
+          }),
+        ],
+      }),
+    );
+    expect(result.plan).toBeNull();
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'ACQUISITION-PLAN-UNOBTAINABLE',
+        location: 'acquisition-plan.variant-form.beta-fire',
       }),
     );
   });

@@ -1,0 +1,21 @@
+{
+  "id": "fezandipiti-grotto-tidepools",
+  "target": {
+    "kind": "object",
+    "objectId": "fezandipiti-grotto-tidepools",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "scriptId": "fezandipiti-grotto-tidepools-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.fezandipiti"
+    },
+    {
+      "setFlag": "world.fezandipiti.tidepools-read"
+    }
+  ]
+}

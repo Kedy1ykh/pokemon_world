@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-stake-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.stake-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Spring-water quenches the first stake and hardens a lava-bridge to the next."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The quench order fails; the bridge re-melts and the stake resets."
+        }
+      ]
+    }
+  ]
+}

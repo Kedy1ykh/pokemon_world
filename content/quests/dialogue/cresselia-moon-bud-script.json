@@ -1,0 +1,13 @@
+{
+  "id": "cresselia-moon-bud-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-bud is closed tight. A thin thread of moonlight traces its seam."
+        }
+      ]
+    }
+  ]
+}

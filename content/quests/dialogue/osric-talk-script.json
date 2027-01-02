@@ -1,0 +1,48 @@
+{
+  "id": "osric-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.wayfarer-crooked-star",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.wayfarer-crooked-star",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "You have been reading the crooked star from the Stair's foot."
+        },
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "The terrace keeps its twin, and the Tombs keep its record. Read stone and sky together, and the count comes out right."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "The Testament stanzas keep a rhythm even where the stone is broken."
+        },
+        {
+          "kind": "line",
+          "speakerId": "osric",
+          "text": "I read them aloud at the dig camp. I will not guess at a missing line."
+        }
+      ]
+    }
+  ]
+}

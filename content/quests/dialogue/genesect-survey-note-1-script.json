@@ -1,0 +1,24 @@
+{
+  "id": "genesect-survey-note-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.genesect.note-one-held" },
+      "budgetFor": [{ "questId": "mythical.genesect" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first torn survey note records the strata order and the start of the four-tool sequence: douse first."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The survey note is incomplete here. Reading the cuts in order will recover its sequence."
+        }
+      ]
+    }
+  ]
+}

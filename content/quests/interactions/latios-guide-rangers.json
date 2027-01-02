@@ -1,0 +1,19 @@
+{
+  "id": "latios-guide-rangers",
+  "target": {
+    "kind": "object",
+    "objectId": "latios-guide-rangers",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.latios",
+    "status": "active",
+    "beatId": "sight-sharing-rite"
+  },
+  "handlerId": "legendary.latios.sight-sharing-rite",
+  "scriptId": "latios-guide-rangers-script"
+}

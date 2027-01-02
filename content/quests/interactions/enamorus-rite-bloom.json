@@ -1,0 +1,19 @@
+{
+  "id": "enamorus-rite-bloom",
+  "target": {
+    "kind": "object",
+    "objectId": "enamorus-rite-bloom",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.enamorus",
+    "status": "active",
+    "beatId": "thaw-rite"
+  },
+  "handlerId": "legendary.enamorus.thaw-rite",
+  "scriptId": "enamorus-rite-bloom-script"
+}

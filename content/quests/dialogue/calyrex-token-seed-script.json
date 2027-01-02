@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-token-seed-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.token-seed-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seed token follows the crown; the second strand is learned."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The terrace-shrine refuses the wrong order; the seed token resets."
+        }
+      ]
+    }
+  ]
+}

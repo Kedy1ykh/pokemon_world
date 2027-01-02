@@ -1,0 +1,9 @@
+{
+  "id": "oasis-town-shop",
+  "target": {
+    "kind": "npc",
+    "castId": "sunscar-shopkeeper"
+  },
+  "event": "interact",
+  "handlerId": "world.shop"
+}

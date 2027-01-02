@@ -1,0 +1,16 @@
+{
+  "id": "meloetta-set-verse-two",
+  "target": {
+    "kind": "object",
+    "objectId": "meloetta-tide-chime-2",
+    "site": { "zoneId": "harborline", "subAreaId": "market-port" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.meloetta",
+    "status": "active",
+    "beatId": "three-verses"
+  },
+  "handlerId": "mythical.meloetta.three-verses",
+  "scriptId": "meloetta-set-verse-two-script"
+}

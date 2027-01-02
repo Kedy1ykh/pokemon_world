@@ -67,6 +67,13 @@
       "scriptId": "dabney-siding-script"
     },
     {
+      "id": "storm-warden",
+      "name": "Storm-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "storm-warden-talk-script"
+    },
+    {
       "id": "bracken",
       "name": "Bracken",
       "kind": "supporting",
@@ -181,6 +188,620 @@
       "kind": "one-off",
       "overworldSpriteRow": 7,
       "scriptId": "market-port-healer-script"
+    },
+    {
+      "id": "merrin",
+      "name": "Merrin",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 1,
+      "scriptId": "merrin-talk-script"
+    },
+    {
+      "id": "thistle",
+      "name": "Thistle",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "thistle-talk-script"
+    },
+    {
+      "id": "terraced-camp-shopkeeper",
+      "name": "Terraced Camp shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "terraced-camp-shop-script"
+    },
+    {
+      "id": "terraced-camp-healer",
+      "name": "Terraced Camp healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "terraced-camp-healing-script"
+    },
+    {
+      "id": "yarrow",
+      "name": "Yarrow",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "yarrow-talk-script"
+    },
+    {
+      "id": "nell",
+      "name": "Nell",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "nell-talk-script"
+    },
+    {
+      "id": "rhea",
+      "name": "Rhea",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "rhea-talk-script"
+    },
+    {
+      "id": "hot-springs-town-shopkeeper",
+      "name": "Hot-Springs shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hot-springs-town-shopkeeper-script"
+    },
+    {
+      "id": "hot-springs-town-healer",
+      "name": "Hot-Springs healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "hot-springs-town-healer-script"
+    },
+    {
+      "id": "hedda",
+      "name": "Hedda",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "hedda-talk-script"
+    },
+    {
+      "id": "pell",
+      "name": "Pell",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "pell-talk-script"
+    },
+    {
+      "id": "ice-fishing-town-shopkeeper",
+      "name": "Frostveil shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "ice-fishing-town-shopkeeper-script"
+    },
+    {
+      "id": "ice-fishing-town-healer",
+      "name": "Frostveil healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "ice-fishing-town-healer-script"
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "kestrel-talk-script"
+    },
+    {
+      "id": "crown-shopkeeper",
+      "name": "The Crown shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "crown-shopkeeper-script"
+    },
+    {
+      "id": "crown-healer",
+      "name": "The Crown healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-healer-script"
+    },
+    {
+      "id": "hollis",
+      "name": "Hollis",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "hollis-talk-script"
+    },
+    {
+      "id": "gorse",
+      "name": "Gorse",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "gorse-talk-script"
+    },
+    {
+      "id": "industrial-town-shopkeeper",
+      "name": "Cinderworks shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "industrial-town-shopkeeper-script"
+    },
+    {
+      "id": "industrial-town-healer",
+      "name": "Cinderworks healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "industrial-town-healer-script"
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "quill-talk-script"
+    },
+    {
+      "id": "osric",
+      "name": "Osric",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "osric-talk-script"
+    },
+    {
+      "id": "dig-camp-shopkeeper",
+      "name": "Dig-camp shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "dig-camp-shopkeeper-script"
+    },
+    {
+      "id": "dig-camp-healer",
+      "name": "Dig-camp healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "dig-camp-healer-script"
+    },
+    {
+      "id": "isla",
+      "name": "Isla",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "isla-talk-script"
+    },
+    {
+      "id": "heron",
+      "name": "Heron",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "heron-talk-script"
+    },
+    {
+      "id": "fishing-hamlet-shopkeeper",
+      "name": "Tideglass shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "fishing-hamlet-shopkeeper-script"
+    },
+    {
+      "id": "fishing-hamlet-healer",
+      "name": "Tideglass healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "fishing-hamlet-healer-script"
+    },
+    {
+      "id": "vesper",
+      "name": "Vesper",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "vesper-talk-script"
+    },
+    {
+      "id": "tobin",
+      "name": "Tobin",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "tobin-talk-script"
+    },
+    {
+      "id": "sunscar-shopkeeper",
+      "name": "Sunscar shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "sunscar-shopkeeper-script"
+    },
+    {
+      "id": "sunscar-healer",
+      "name": "Sunscar healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "sunscar-healer-script"
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "bram-talk-script"
+    },
+    {
+      "id": "niv",
+      "name": "Niv",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "niv-talk-script"
+    },
+    {
+      "id": "emrys",
+      "name": "Emrys",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "emrys-talk-script"
+    },
+    {
+      "id": "garnet",
+      "name": "Garnet",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 2,
+      "scriptId": "garnet-talk-script"
+    },
+    {
+      "id": "entrance-post-shopkeeper",
+      "name": "Deepreach shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "entrance-post-shopkeeper-script"
+    },
+    {
+      "id": "entrance-post-healer",
+      "name": "Deepreach healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "entrance-post-healer-script"
+    },
+    {
+      "id": "nim",
+      "name": "Nim",
+      "kind": "supporting",
+      "supportingRole": "zone-local",
+      "overworldSpriteRow": 3,
+      "scriptId": "nim-talk-script"
+    },
+    {
+      "id": "mica",
+      "name": "Mica",
+      "kind": "supporting",
+      "supportingRole": "site-resident",
+      "overworldSpriteRow": 1,
+      "scriptId": "mica-talk-script"
+    },
+    {
+      "id": "cloudspire-observatory-shopkeeper",
+      "name": "Cloudspire Observatory shopkeeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "cloudspire-observatory-shopkeeper-script"
+    },
+    {
+      "id": "cloudspire-observatory-healer",
+      "name": "Cloudspire Observatory healer",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "cloudspire-observatory-healer-script"
+    },
+    {
+      "id": "ciel",
+      "name": "Ciel",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "ciel-talk-script"
+    },
+    {
+      "id": "maren",
+      "name": "Maren",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "maren-talk-script"
+    },
+    {
+      "id": "corwin",
+      "name": "Corwin",
+      "kind": "supporting",
+      "supportingRole": "arc-role",
+      "overworldSpriteRow": 3,
+      "scriptId": "corwin-talk-script"
+    },
+    {
+      "id": "alaric",
+      "name": "Alaric",
+      "kind": "supporting",
+      "supportingRole": "arc-role",
+      "overworldSpriteRow": 1,
+      "scriptId": "alaric-talk-script"
+    },
+    {
+      "id": "edda",
+      "name": "Edda",
+      "kind": "supporting",
+      "supportingRole": "arc-role",
+      "overworldSpriteRow": 2,
+      "scriptId": "edda-talk-script"
+    },
+    {
+      "id": "kett",
+      "name": "Kett",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "kett-talk-script"
+    },
+    {
+      "id": "winter-guide",
+      "name": "Winter guide",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "articuno-winter-guide-script"
+    },
+    {
+      "id": "storm-watch-researcher",
+      "name": "Storm-watch researcher",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "zapdos-storm-watch-script"
+    },
+    {
+      "id": "hot-springs-keeper-moltres",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "moltres-hot-springs-keeper-script"
+    },
+    {
+      "id": "hale",
+      "name": "Hale",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-hale-script"
+    },
+    {
+      "id": "rook",
+      "name": "Rook",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-rook-script"
+    },
+    {
+      "id": "oriel",
+      "name": "Oriel",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-oriel-script"
+    },
+    {
+      "id": "linnet",
+      "name": "Linnet",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-linnet-script"
+    },
+    {
+      "id": "tarn",
+      "name": "Tarn",
+      "kind": "battle",
+      "overworldSpriteRow": 4,
+      "scriptId": "league-tarn-script"
+    },
+    {
+      "id": "cinderworks-engineer",
+      "name": "Cinderworks engineer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "cinderworks-engineer-talk-script"
+    },
+    {
+      "id": "hot-springs-keeper",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "hot-springs-keeper-talk-script"
+    },
+    {
+      "id": "mirewood-fen-warden",
+      "name": "Fen-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "mirewood-fen-warden-talk-script"
+    },
+    {
+      "id": "meloetta-boat-song-singer",
+      "name": "Retired boat-song singer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-boat-song-singer-script"
+    },
+    {
+      "id": "meloetta-tune-keeper",
+      "name": "Dockside tune-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-tune-keeper-script"
+    },
+    {
+      "id": "tideglass-boatwright",
+      "name": "Tideglass boatwright",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "tideglass-boatwright-talk-script"
+    },
+    {
+      "id": "hollowheart-forest-keeper",
+      "name": "Hollowheart forest-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 6,
+      "scriptId": "hollowheart-forest-keeper-talk-script"
+    },
+    {
+      "id": "crown-shrine-keeper",
+      "name": "Crown Shrine keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 7,
+      "scriptId": "crown-shrine-keeper-talk-script"
+    },
+    {
+      "id": "canopy-grove-keeper",
+      "name": "Canopy Reach grove-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "canopy-grove-keeper-talk-script"
+    },
+    {
+      "id": "director",
+      "name": "The Concord Director",
+      "kind": "core"
+    },
+    {
+      "id": "concord-field-lead",
+      "name": "The Concord field lead",
+      "kind": "core",
+      "overworldSpriteRow": 4
+    },
+    {
+      "id": "sunscar-tomb-keeper",
+      "name": "Sunscar tomb-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "sunscar-tomb-keeper-talk-script"
+    },
+    {
+      "id": "harbor-warden",
+      "name": "Harborline harbor-warden",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harbor-warden-talk-script"
+    },
+    {
+      "id": "canopy-ranger",
+      "name": "Canopy ranger",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "canopy-ranger-talk-script"
+    },
+    {
+      "id": "tideglass-tide-priest",
+      "name": "Tide-priest",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "tideglass-tide-priest-talk-script"
+    },
+    {
+      "id": "sunscar-well-keeper",
+      "name": "Well-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "sunscar-well-keeper-talk-script"
+    },
+    {
+      "id": "cloudspire-sky-reader",
+      "name": "Sky-reader",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "cloudspire-sky-reader-talk-script"
+    },
+    {
+      "id": "sunscar-lamplighter",
+      "name": "Sunscar lamplighter",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "jirachi-lamplighter-script"
+    },
+    {
+      "id": "entrance-post-geologist",
+      "name": "Entrance-post geologist",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "deoxys-geologist-script"
+    },
+    {
+      "id": "frostveil-night-watch",
+      "name": "Frostveil night-watch",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "frostveil-night-watch-talk-script"
+    },
+    {
+      "id": "spireward-harvest-keeper",
+      "name": "Spireward harvest-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "spireward-harvest-keeper-talk-script"
+    },
+    {
+      "id": "harborline-fortune-tellers",
+      "name": "Harborline fortune-tellers",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harborline-fortune-tellers-script"
+    },
+    {
+      "id": "harborline-robbed-contestant",
+      "name": "Robbed beauty contestant",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "harborline-robbed-contestant-script"
+    },
+    {
+      "id": "sunscar-vault-keeper",
+      "name": "Vault-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "hoopa-vault-keeper-script"
+    },
+    {
+      "id": "spireward-spring-keeper",
+      "name": "Spring-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "volcanion-spring-keeper-script"
+    },
+    {
+      "id": "rival-school-master",
+      "name": "Rival school's master",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "rival-school-master-talk-script"
+    },
+    {
+      "id": "meteor-field-star-prospector",
+      "name": "Meteor Field star-prospector",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meteor-field-star-prospector-talk-script"
+    },
+    {
+      "id": "old-cemetery-sexton",
+      "name": "Old Cemetery sexton",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "old-cemetery-sexton-talk-script"
+    },
+    {
+      "id": "antique-shop-keeper",
+      "name": "Antique-shop keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "pecharunt-antique-shop-keeper-talk-script"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "lunar-solar-observatory-terrace-chart-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.wayfarer-crooked-star" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The terrace star chart has a gap where one bright star should stand."
+        },
+        {
+          "kind": "line",
+          "text": "Lay the crooked mark against the gap, and it fits exactly. Its point turns toward the Tombs."
+        }
+      ]
+    }
+  ]
+}

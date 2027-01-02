@@ -8380,6 +8380,437 @@
      "width": 16,
      "x": 304,
      "y": 80
+    },
+    {
+     "height": 16,
+     "id": 121,
+     "name": "moss-shrines-to-snowbound-ruins",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "frostveil"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "snowbound-ruins"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "snowbound-ruins-from-moss-shrines"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Snowbound Ruins"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 688,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 122,
+     "name": "moss-shrines-from-snowbound-ruins",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "moss-shrines-from-snowbound-ruins"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 672,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 123,
+     "name": "moss-shrines-to-written-stair",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "wayfarer"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "written-stair"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "written-stair-from-moss-shrines"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Wayfarer Ruins"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 672,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "id": 124,
+     "name": "moss-shrines-from-written-stair",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "moss-shrines-from-written-stair"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 656,
+     "y": 128
+    },
+    {
+     "height": 16,
+     "name": "shaymin-gracidea-bud",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The ash-dusted Gracidea bud"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-gracidea-bud"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 528,
+     "y": 144,
+     "id": 125
+    },
+    {
+     "height": 16,
+     "name": "shaymin-gratitude-bed-1",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The first empty gratitude-bed"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-gratitude-bed-1"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 560,
+     "y": 144,
+     "id": 126
+    },
+    {
+     "height": 16,
+     "name": "shaymin-gratitude-bed-2",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The second empty gratitude-bed"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-gratitude-bed-2"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 144,
+     "id": 127
+    },
+    {
+     "height": 16,
+     "name": "shaymin-gratitude-bed-3",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The third empty gratitude-bed"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-gratitude-bed-3"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 592,
+     "y": 144,
+     "id": 128
+    },
+    {
+     "height": 16,
+     "name": "shaymin-gratitude-bloom",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The gratitude bud"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "shaymin-gratitude-bloom"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 576,
+     "y": 160,
+     "id": 129
+    },
+    {
+     "height": 16,
+     "name": "shaymin-garden-blossoms",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The garden blooms and Glimmerwood air clears"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.shaymin.air-clears"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "planter"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 592,
+     "y": 160,
+     "id": 130
+    },
+    {
+     "height": 16,
+     "name": "moss-shrines-gratitude-garden-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "glimmerwood"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "moss-shrines-gratitude-garden"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "moss-shrines-gratitude-garden-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Gratitude Garden"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "mythical.shaymin.garden-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 544,
+     "y": 176,
+     "id": 131
+    },
+    {
+     "height": 16,
+     "name": "moss-shrines-gratitude-garden-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "moss-shrines-gratitude-garden-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 560,
+     "y": 176,
+     "id": 132
     }
    ],
    "opacity": 1,
@@ -8390,7 +8821,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 121,
+ "nextobjectid": 133,
  "orientation": "orthogonal",
  "properties": [
   {

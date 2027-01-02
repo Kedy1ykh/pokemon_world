@@ -1,0 +1,91 @@
+{
+  "id": "vesper-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.star-roof-chart",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.star-roof-chart" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "The sandstorm took the star-chart from the Star-Roof Observatory. Its glass broke and blew clear across the badlands."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "Three shards: one by the oasis pool, one into the Bone Quarry dig, one out to the Starfall Sinkhole. Tobin at the Fossil Lab can seat what you bring back."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.star-socket",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.star-socket" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "You have been to the Sun-Tombs' inner shrine? Its star-socket has been waiting for its iron a long time."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "The loose iron was set on the Starfall Sinkhole's rim. Seat it to face the shrine and the socket will answer."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.star-roof-chart",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.star-socket",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.star-roof-chart" },
+        { "questId": "side.star-socket" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "You have given the desert's old signs a little of their light back."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "Ask a good question and I will read the right omen for it."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "I chart the desert night from the oasis roof."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "Ask a good question and I will read the right omen for it."
+        }
+      ]
+    }
+  ]
+}

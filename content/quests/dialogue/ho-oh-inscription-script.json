@@ -1,0 +1,13 @@
+{
+  "id": "ho-oh-inscription-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The inscription is old: the rainbow comes to the pure of heart, not to the grasping hand."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "zapdos-storm-watch-script",
+  "variants": [
+    {
+      "id": "lead",
+      "condition": {
+        "questStatus": "legendary.zapdos",
+        "status": "active",
+        "beatId": "split-vane"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm has circled the spires since the lightning-vane split, and the bird that rides it has not come down.",
+          "speakerId": "storm-watch-researcher"
+        },
+        {
+          "kind": "line",
+          "text": "I recovered three coils from the old conductor, but I cannot climb the spires myself. Take them up with you.",
+          "speakerId": "storm-watch-researcher"
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.zapdos",
+            "status": "active",
+            "beatId": "struck-spire"
+          },
+          {
+            "questStatus": "legendary.zapdos",
+            "status": "active",
+            "beatId": "two-songs"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Climb the spires and set the coils at the windward, leeward, and crown notches. Then ring the storm-vane from the platform and let the storm strike it.",
+          "speakerId": "storm-watch-researcher"
+        },
+        {
+          "kind": "line",
+          "text": "If the storm pushes you back, start again at the last notch you set.",
+          "speakerId": "storm-watch-researcher"
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "condition": {
+        "questStatus": "legendary.zapdos",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-eye is open and the season has turned. The bird rides the summer storm again.",
+          "speakerId": "storm-watch-researcher"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-watch never sleeps. The vane tells us what the sky intends.",
+          "speakerId": "storm-watch-researcher"
+        }
+      ]
+    }
+  ]
+}

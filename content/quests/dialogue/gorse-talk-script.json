@@ -1,0 +1,37 @@
+{
+  "id": "gorse-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": { "flag": "side.cold-joint.joint-forged" },
+      "budgetFor": [{ "questId": "side.cold-joint" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "That joint will hold another winter now. Good steel knows when it has been set right."
+        },
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "Bring me a stubborn piece of the line sometime. I will judge how it holds."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "Metal tells you what it is when you put it under heat."
+        },
+        {
+          "kind": "line",
+          "speakerId": "gorse",
+          "text": "People are much the same. Stand closer to the forge and I’ll show you."
+        }
+      ]
+    }
+  ]
+}

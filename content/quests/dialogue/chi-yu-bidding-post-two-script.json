@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-bidding-post-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.bidding-post-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second post cools; the bidding falls again."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The post re-heats before the water reaches it; the envy-fire flares and resets."
+        }
+      ]
+    }
+  ]
+}

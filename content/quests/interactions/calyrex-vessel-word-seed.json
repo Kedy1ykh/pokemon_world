@@ -1,0 +1,19 @@
+{
+  "id": "calyrex-vessel-word-seed",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-vessel-word-seed",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.calyrex",
+    "status": "active",
+    "beatId": "borrowed-vessel"
+  },
+  "handlerId": "legendary.calyrex.borrowed-vessel",
+  "scriptId": "calyrex-vessel-word-seed-script"
+}

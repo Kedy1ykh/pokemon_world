@@ -72,6 +72,18 @@ const TIER_RANK: Readonly<Record<RosterTier, number>> = {
   T4: 4,
 };
 
+/**
+ * The accepted Kingambit evolution requires defeating three Bisharp in one
+ * battle. The T4 Duelist roster is the authored production opponent: its
+ * Deepreach placement fields level-62/64 Bisharp, where the species is
+ * obtainable. This is the only trainer roster that may repeat a species and
+ * field Bisharp outside the tier's wild-root locality.
+ */
+const KINGAMBIT_OPPONENT_CLASS_ID = 'duelist';
+const KINGAMBIT_OPPONENT_TIER: RosterTier = 'T4';
+const KINGAMBIT_OPPONENT_SPECIES_ID = 'bisharp';
+const KINGAMBIT_OPPONENT_COUNT = 3;
+
 const trainerClassesDesignFileSchema = z.strictObject({
   family: z.literal(TRAINER_CLASSES_FAMILY_ID),
   schemaVersion: z.literal(TRAINER_CLASS_SCHEMA_VERSION),
@@ -908,6 +920,16 @@ function validateRoster(
   const minLevel =
     tierTop === null ? null : ordinaryTrainerLevel(tierTop, roster.variant);
   const seenSpecies = new Set<string>();
+  const kingambitOpponent =
+    roster.classId === KINGAMBIT_OPPONENT_CLASS_ID &&
+    roster.tier === KINGAMBIT_OPPONENT_TIER;
+  const bisharpCount = roster.rows.filter(
+    (row) => row.speciesId === KINGAMBIT_OPPONENT_SPECIES_ID,
+  ).length;
+  const isKingambitBisharp = (speciesId: string): boolean =>
+    kingambitOpponent &&
+    speciesId === KINGAMBIT_OPPONENT_SPECIES_ID &&
+    bisharpCount === KINGAMBIT_OPPONENT_COUNT;
   const aceIsItemized =
     roster.variant === 'rematch' &&
     (roster.tier === 'T2' || roster.tier === 'T3' || roster.tier === 'T4');
@@ -926,7 +948,7 @@ function validateRoster(
       );
       return;
     }
-    if (seenSpecies.has(row.speciesId)) {
+    if (seenSpecies.has(row.speciesId) && !isKingambitBisharp(row.speciesId)) {
       issues.push(
         validationIssue(
           'TRAINER-SPECIES-DUPLICATE',
@@ -965,7 +987,11 @@ function validateRoster(
         ),
       );
     }
-    if (tier !== undefined && !tier.localSpecies.has(row.speciesId)) {
+    if (
+      tier !== undefined &&
+      !tier.localSpecies.has(row.speciesId) &&
+      !isKingambitBisharp(row.speciesId)
+    ) {
       issues.push(
         validationIssue(
           'TRAINER-SPECIES-NOT-LOCAL',
@@ -978,7 +1004,8 @@ function validateRoster(
     }
     if (
       minLevel !== null &&
-      !legalAtLevel(locality.evolutions, row.speciesId, minLevel)
+      !legalAtLevel(locality.evolutions, row.speciesId, minLevel) &&
+      !isKingambitBisharp(row.speciesId)
     ) {
       issues.push(
         validationIssue(

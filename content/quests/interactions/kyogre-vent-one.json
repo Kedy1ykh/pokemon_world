@@ -1,0 +1,19 @@
+{
+  "id": "kyogre-vent-one",
+  "target": {
+    "kind": "object",
+    "objectId": "kyogre-vent-one",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyogre",
+    "status": "active",
+    "beatId": "pressure-gate"
+  },
+  "handlerId": "legendary.kyogre.pressure-gate",
+  "scriptId": "kyogre-vent-one-script"
+}

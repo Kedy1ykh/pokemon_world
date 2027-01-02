@@ -1,0 +1,18 @@
+{
+  "id": "wren-battle-6",
+  "target": { "kind": "npc", "castId": "wren" },
+  "event": "interact",
+  "condition": {
+    "all": [
+      { "badgeAtLeast": 6 },
+      {
+        "subArea": {
+          "zoneId": "cinder-caldera",
+          "subAreaId": "hot-springs-town"
+        }
+      }
+    ]
+  },
+  "handlerId": "world.rival",
+  "scriptId": "wren-battle-6-script"
+}

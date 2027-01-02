@@ -29,7 +29,8 @@ export function CertificateScreen({
     ...(pokedex === undefined ? {} : { pokedex }),
     ...(quests === undefined ? {} : { quests }),
   });
-  const offerCredits = creditsOfferPending(state.save);
+  const offerCredits =
+    state.completionOffer || creditsOfferPending(state.save);
 
   return (
     <MenuFrame

@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-shelf-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.shelf-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the second prism-shelf to the book's second note; the crystals chime true and the next step opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second prism-shelf cracks its light and resets; the way stays closed."
+        }
+      ]
+    }
+  ]
+}

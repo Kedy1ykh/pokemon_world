@@ -1,0 +1,30 @@
+{
+  "id": "cobalion-command-shelter-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cobalion.command-shelter-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cobalion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You give the command to shelter. The herd crowds toward the fire-scar wall."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The herd scatters at the wrong command; the sanctuary court resets."
+        }
+      ]
+    }
+  ]
+}

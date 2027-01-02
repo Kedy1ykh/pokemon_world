@@ -1,0 +1,19 @@
+{
+  "id": "fezandipiti-mirror-1",
+  "target": {
+    "kind": "object",
+    "objectId": "fezandipiti-mirror-1",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight-reflecting-grotto"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.fezandipiti",
+    "status": "active",
+    "beatId": "flattering-glass"
+  },
+  "handlerId": "legendary.fezandipiti.flattering-glass",
+  "scriptId": "fezandipiti-mirror-1-script"
+}

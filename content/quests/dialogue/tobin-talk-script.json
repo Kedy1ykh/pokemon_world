@@ -1,0 +1,37 @@
+{
+  "id": "tobin-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": { "flag": "side.star-roof-chart.chart-refitted" },
+      "budgetFor": [{ "questId": "side.star-roof-chart" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "The star-chart's glass is seated in its frame! Every shard caught a different piece of the night."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "I gave each one a careful capital in the lab ledger. The Star-Roof Observatory can read the desert again."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "I label fossil trays in careful capitals."
+        },
+        {
+          "kind": "line",
+          "speakerId": "tobin",
+          "text": "The desert buries its old bones deep, but a good label brings them back to the light."
+        }
+      ]
+    }
+  ]
+}

@@ -234,14 +234,17 @@ The full contract is covered by `tests/save-*.test.ts`, `tests/autosave.test.ts`
   sprite chain (dex → battle → `placeholder:art`). A completion mark newly
   added during play queues a transient acknowledgement; once the beat is safe
   (no battle, dialogue, post-battle box, evolution scene, menu, or blocker),
-  the certificate opens reading the three marks and credits-seen. Dismissing
-  the certificate's credits offer, or closing the credits screen, sets the
-  existing credits-seen field and writes the current snapshot. Credits are
-  skippable and replayable from the title and pause hub, show the save's
-  species seen/caught, badges, main-quest chapters, and playtime, and never
-  close the save. No new save field or authored completion/credits content is
-  added; M3 fills the completion/credits content and M4 finalizes
-  credits/ASSETS.
+  the certificate opens reading the three marks and credits-seen. Each newly
+  acknowledged mark also opens the certificate with a transient credits offer
+  (`completionOffer`), so each completion re-offers the one shared roll
+  without per-track save state. Dismissing the certificate's credits offer, or
+  closing the credits screen, records the existing credits-seen field when it
+  is not yet set and writes the current snapshot. Credits are skippable and
+  replayable from the title and pause hub, show the save's species seen/caught,
+  badges, main-quest chapters, and playtime, and never close the save. M3
+  authors the three per-track acknowledgements and the shared credits-roll
+  prose in the UI string catalog; no new save field, mark, or content family
+  is added, and M4 finalizes the release credits/ASSETS package.
 - **Assets.** `content/assets/manifest/*.json` carries stable logical IDs,
   provenance, license, local vendored files, fallback chains, audio metadata,
   and derived slice-form/UI/ball coverage. `content:build` copies local files

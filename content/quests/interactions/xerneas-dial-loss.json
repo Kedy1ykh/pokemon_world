@@ -1,0 +1,19 @@
+{
+  "id": "xerneas-dial-loss",
+  "target": {
+    "kind": "object",
+    "objectId": "rootheart-dial-loss",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "canopy-cave-rootheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "turning-read"
+  },
+  "handlerId": "legendary.xerneas.turning-read",
+  "scriptId": "xerneas-dial-loss-script"
+}

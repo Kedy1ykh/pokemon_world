@@ -1,0 +1,21 @@
+{
+  "id": "zekrom-street-lamp-3",
+  "target": {
+    "kind": "object",
+    "objectId": "zekrom-street-lamp-3",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "industrial-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zekrom-street-lamp-3-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zekrom"
+    },
+    {
+      "setFlag": "world.zekrom.lamp-3-read"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cinder-caldera-ridgewalker-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "cinder-caldera-ridgewalker-1",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

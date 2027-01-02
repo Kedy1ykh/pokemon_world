@@ -1,0 +1,30 @@
+{
+  "id": "ogerpon-stand-cornerstone-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.ogerpon.stand-cornerstone-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.ogerpon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Cornerstone Mask takes the third place; its mask-light kindles."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stand dims; the masks must be set in the Maskwright's ballad order."
+        }
+      ]
+    }
+  ]
+}

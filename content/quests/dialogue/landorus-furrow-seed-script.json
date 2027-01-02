@@ -1,0 +1,30 @@
+{
+  "id": "landorus-furrow-seed-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.furrow-seed-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seed-token closes the final furrow. The plow's spiral wakes the field-shrine, and the Under-Barrow's outer stones shift open."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seed-token falls into an unplowed turn. The furrow resets."
+        }
+      ]
+    }
+  ]
+}

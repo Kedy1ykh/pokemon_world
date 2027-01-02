@@ -163,6 +163,7 @@ function toTitle(state: AppState): AppState {
     progressBox: null,
     exitAfterSave: false,
     completionAck: null,
+    completionOffer: false,
   };
 }
 
@@ -229,6 +230,7 @@ function presentCompletionAcknowledgement(state: AppState): AppState {
   return {
     ...state,
     completionAck: null,
+    completionOffer: true,
     screen: 'certificate',
     menuStack: ['certificate'],
     menuReturnFocus: null,
@@ -828,6 +830,22 @@ function finishDialogue(
               rivalId: dialogue.battleRivalId,
             },
           ]),
+      ...(dialogue.battleLeagueId === undefined
+        ? []
+        : [
+            {
+              type: 'battle.startLeague' as const,
+              leagueId: dialogue.battleLeagueId,
+            },
+          ]),
+      ...(dialogue.battleFieldLeadId === undefined
+        ? []
+        : [
+            {
+              type: 'battle.startFieldLead' as const,
+              fieldLeadId: dialogue.battleFieldLeadId,
+            },
+          ]),
       ...(dialogue.battleClassTrainer === undefined
         ? []
         : [
@@ -1175,6 +1193,7 @@ function handleAppCommandFrom(
           messageLog: emptyMessageLogRuntime(),
           handoffStage: 'ready',
           completionAck: null,
+          completionOffer: false,
         },
         effects: [{ type: 'save.listSlots' }],
       };
@@ -1714,6 +1733,12 @@ function handleAppCommandFrom(
         ...(command.battleRivalId === undefined
           ? {}
           : { battleRivalId: command.battleRivalId }),
+        ...(command.battleLeagueId === undefined
+          ? {}
+          : { battleLeagueId: command.battleLeagueId }),
+        ...(command.battleFieldLeadId === undefined
+          ? {}
+          : { battleFieldLeadId: command.battleFieldLeadId }),
         ...(command.battleClassTrainer === undefined
           ? {}
           : { battleClassTrainer: command.battleClassTrainer }),
@@ -1890,9 +1915,14 @@ function handleAppCommandFrom(
       let nextSave = state.save;
       const effects: AppEffect[] = [];
       const leaving = state.screen;
+      const certificateOfferPending =
+        state.completionOffer || creditsOfferPending(nextSave);
       const markCreditsSeen =
-        (leaving === 'credits' && creditsSeenPending(nextSave)) ||
-        (leaving === 'certificate' && creditsOfferPending(nextSave));
+        leaving === 'credits'
+          ? creditsSeenPending(nextSave)
+          : leaving === 'certificate' &&
+            certificateOfferPending &&
+            creditsSeenPending(nextSave);
       if (markCreditsSeen && nextSave !== null) {
         nextSave = replaceSaveBody(nextSave, {
           completion: { ...nextSave.completion, creditsSeen: true },
@@ -1900,7 +1930,11 @@ function handleAppCommandFrom(
         effects.push({ type: 'save.writeCurrent' });
       }
       return {
-        state: unwindMenuScreen({ ...state, save: nextSave }),
+        state: unwindMenuScreen({
+          ...state,
+          save: nextSave,
+          completionOffer: false,
+        }),
         effects,
       };
     }
@@ -2796,6 +2830,7 @@ function handleAppCommandFrom(
             menuReturnFocus: null,
             exitAfterSave: false,
             completionAck: null,
+            completionOffer: false,
             notice:
               result.outcome === 'recovered'
                 ? appMessage('notice.recovered')
@@ -2889,6 +2924,7 @@ function handleAppCommandFrom(
               messageLog: emptyMessageLogRuntime(),
               handoffStage: 'ready',
               completionAck: null,
+              completionOffer: false,
             },
             effects: [],
           };
@@ -2925,6 +2961,7 @@ function handleAppCommandFrom(
               messageLog: emptyMessageLogRuntime(),
               handoffStage: 'ready',
               completionAck: null,
+              completionOffer: false,
               notice: appMessage('notice.imported'),
             },
             effects: [],
@@ -3445,6 +3482,7 @@ function handleAppCommandFrom(
         revealRequested: false,
         committed: false,
         uniqueSlotFilled: false,
+        companions: [],
         done: false,
         skipRequested: false,
       };
@@ -3720,6 +3758,7 @@ function handleAppCommandFrom(
         ...scene,
         committed: true,
         uniqueSlotFilled: command.uniqueSlotFilled,
+        companions: command.companions ?? scene.companions,
       };
       if (committed.done || committed.skipRequested) {
         return finishEvolutionScene(

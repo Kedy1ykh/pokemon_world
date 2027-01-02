@@ -1,0 +1,21 @@
+{
+  "id": "regirock-fallen-lintel",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-fallen-lintel",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regirock-fallen-lintel-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regirock"
+    },
+    {
+      "setFlag": "world.regirock.lintel-read"
+    }
+  ]
+}

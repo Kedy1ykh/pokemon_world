@@ -1,0 +1,17 @@
+{
+  "id": "necrozma-light-ledger-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Light Ledger's cracked tablet speaks of a Blinding One whose light was stolen and now takes light to live."
+        },
+        {
+          "kind": "line",
+          "text": "It lists three places where the light pools: the Crystal Gallery's prism shelf, the Sun-Tombs' sun-lamp, and the Tideglass Deep's moon-lantern."
+        }
+      ]
+    }
+  ]
+}

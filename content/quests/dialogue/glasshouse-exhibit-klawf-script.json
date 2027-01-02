@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-klawf-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The canyon bed's stone is scoured pale around a red cliff."
+        },
+        {
+          "kind": "line",
+          "text": "A Klawf, Lv. 45, shifts its grip on the rock."
+        }
+      ]
+    }
+  ]
+}

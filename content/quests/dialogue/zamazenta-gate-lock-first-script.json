@@ -1,0 +1,30 @@
+{
+  "id": "zamazenta-gate-lock-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zamazenta.gate-lock-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zamazenta"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first gate-post takes its band and locks one arm of the gate."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wrong gate-band springs loose. The first gate-post resets."
+        }
+      ]
+    }
+  ]
+}

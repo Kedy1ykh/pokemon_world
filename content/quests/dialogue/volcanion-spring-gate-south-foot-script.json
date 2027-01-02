@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-spring-gate-south-foot-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.spring-gate-south-foot-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The South Foot spring-gate swings open, and hot water returns to the pass."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The South Foot gate backs up, and the spring stays cold."
+        }
+      ]
+    }
+  ]
+}

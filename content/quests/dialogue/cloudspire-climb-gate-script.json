@@ -1,0 +1,17 @@
+{
+  "id": "cloudspire-climb-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spire path is too sheer to scale without Climb."
+        },
+        {
+          "kind": "line",
+          "text": "A worn handhold route would make the summit climb."
+        }
+      ]
+    }
+  ]
+}

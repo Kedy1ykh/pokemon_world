@@ -1,0 +1,30 @@
+{
+  "id": "kubfu-trail-strike-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kubfu.trail-strike-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kubfu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third training post bears the strike-mark. The trial post opens at the First Marker."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The trail-stone rejects the strike order. The third post resets."
+        }
+      ]
+    }
+  ]
+}

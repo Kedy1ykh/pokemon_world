@@ -1,0 +1,13 @@
+{
+  "id": "glastrier-locked-lake-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lake lies locked under a skin of new ice, out of season. Nothing has moved on it."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-balance-loss-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zygarde.stone-loss-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The loss cell seats in the second balance-stone and the stone lights."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone rejects the cell out of the script order and resets."
+        }
+      ]
+    }
+  ]
+}

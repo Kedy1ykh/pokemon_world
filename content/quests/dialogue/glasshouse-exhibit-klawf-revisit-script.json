@@ -1,0 +1,17 @@
+{
+  "id": "glasshouse-exhibit-klawf-revisit-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Klawf exhibit is just as you left it."
+        },
+        {
+          "kind": "line",
+          "text": "The Klawf clicks one claw and keeps its hold."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "zygarde-balance-script-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Wayfarers' balance-script is cut into the rock at the Underthroat foot."
+        },
+        {
+          "kind": "line",
+          "text": "It reads: life, loss, order \u2014 count them, do not hurry them."
+        }
+      ]
+    }
+  ]
+}

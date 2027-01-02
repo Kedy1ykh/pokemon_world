@@ -1,0 +1,30 @@
+{
+  "id": "regirock-socket-torso-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regirock.torso-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The torso stone seats in the second socket. A cracked seam closes across the plinth's face."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The socket refuses the stone out of order. The socket resets."
+        }
+      ]
+    }
+  ]
+}

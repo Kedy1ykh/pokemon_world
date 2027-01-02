@@ -1,0 +1,17 @@
+{
+  "id": "crown-climb-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The final wall to the Crown is too steep to free-climb."
+        },
+        {
+          "kind": "line",
+          "text": "Climb would let you cross to the Crown."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-bidding-post-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.bidding-post-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Spring-water cools the first bidding-post; the envy-fire dips and its collectors quiet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The post re-heats before the water reaches it; the envy-fire flares and resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "underthroat-climb-gate-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Underthroat drops away in a long, sheer descent."
+        },
+        {
+          "kind": "line",
+          "text": "Climb would make the drop safe."
+        }
+      ]
+    }
+  ]
+}

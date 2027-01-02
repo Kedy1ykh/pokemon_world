@@ -1,0 +1,21 @@
+{
+  "id": "overgrown-temple-route-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "overgrown-temple-route-stone",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "enter",
+  "scriptId": "overgrown-temple-route-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "side.planters-promise"
+    },
+    {
+      "setFlag": "world.canopy.overgrown-temple-route-read"
+    }
+  ]
+}

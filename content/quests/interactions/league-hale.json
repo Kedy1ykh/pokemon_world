@@ -1,0 +1,7 @@
+{
+  "id": "league-hale",
+  "target": { "kind": "npc", "castId": "hale" },
+  "event": "interact",
+  "handlerId": "world.league",
+  "scriptId": "league-hale-script"
+}

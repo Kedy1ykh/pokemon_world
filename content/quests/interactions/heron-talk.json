@@ -1,0 +1,23 @@
+{
+  "id": "heron-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "heron"
+  },
+  "event": "interact",
+  "scriptId": "heron-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.mew"
+    },
+    {
+      "setFlag": "world.mew.fisher-heard"
+    },
+    {
+      "discoverQuest": "legendary.tapu-koko"
+    },
+    {
+      "setFlag": "world.tapu-koko.storm-watch-fisher-heard"
+    }
+  ]
+}

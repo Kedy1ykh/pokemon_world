@@ -1,0 +1,18 @@
+{
+  "id": "pecharunt-display-stand",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-display-stand",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port-antique-shop"
+    }
+  },
+  "event": "interact",
+  "scriptId": "pecharunt-display-stand-script",
+  "effects": [
+    {
+      "setFlag": "world.pecharunt.display-stand-read"
+    }
+  ]
+}

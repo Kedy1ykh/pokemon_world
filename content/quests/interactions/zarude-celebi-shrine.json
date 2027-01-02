@@ -1,0 +1,21 @@
+{
+  "id": "zarude-celebi-shrine",
+  "target": {
+    "kind": "object",
+    "objectId": "zarude-celebi-shrine",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "overgrown-temple"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zarude-celebi-shrine-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.zarude"
+    },
+    {
+      "setFlag": "world.zarude.celebi-shrine-read"
+    }
+  ]
+}

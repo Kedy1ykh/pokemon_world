@@ -1,0 +1,14 @@
+{
+  "id": "yarrow-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "yarrow"
+  },
+  "event": "interact",
+  "scriptId": "yarrow-talk-script",
+  "effects": [
+    { "discoverQuest": "side.bathhouse-spring" },
+    { "discoverQuest": "legendary.azelf" },
+    { "setFlag": "world.azelf.hot-springs-keeper-heard" }
+  ]
+}

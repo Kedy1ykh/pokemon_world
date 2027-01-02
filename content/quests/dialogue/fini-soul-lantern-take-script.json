@@ -1,0 +1,30 @@
+{
+  "id": "fini-soul-lantern-take-script",
+  "variants": [
+    {
+      "id": "taken",
+      "condition": {
+        "flag": "world.tapu-fini.soul-lantern-taken"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You lift the soul-lantern from the gate. Its small light steadies, as if it has been waiting for a hand."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The soul-lantern rests at the gate, waiting to be carried."
+        }
+      ]
+    }
+  ]
+}

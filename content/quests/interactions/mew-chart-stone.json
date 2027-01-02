@@ -1,0 +1,21 @@
+{
+  "id": "mew-chart-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "mew-chart-stone",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "mew-chart-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.mew"
+    },
+    {
+      "setFlag": "world.mew.chart-stone-read"
+    }
+  ]
+}

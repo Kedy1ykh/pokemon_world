@@ -1,0 +1,19 @@
+{
+  "id": "tapu-lele-graft-first",
+  "target": {
+    "kind": "object",
+    "objectId": "tapu-lele-graft-first",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "drowned-bell"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-lele",
+    "status": "active",
+    "beatId": "life-mending"
+  },
+  "handlerId": "legendary.tapu-lele.life-mending",
+  "scriptId": "tapu-lele-graft-first-script"
+}

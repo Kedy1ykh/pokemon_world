@@ -1,0 +1,17 @@
+{
+  "id": "kyogre-tide-priest-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "tideglass-tide-priest"
+  },
+  "event": "interact",
+  "scriptId": "tideglass-tide-priest-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kyogre"
+    },
+    {
+      "setFlag": "world.kyogre.tide-priest-heard"
+    }
+  ]
+}

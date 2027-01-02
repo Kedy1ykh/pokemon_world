@@ -1,0 +1,30 @@
+{
+  "id": "keldeo-cup-terrakion-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.keldeo.cup-terrakion-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.keldeo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You pour the second gourd into the second hoof-cup. The basin takes Terrakion's weight."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cup cannot be poured before the first. The water spills and resets."
+        }
+      ]
+    }
+  ]
+}

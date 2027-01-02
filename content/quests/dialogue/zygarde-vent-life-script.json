@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-vent-life-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zygarde.vent-life-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The life vent closes and returns the water to its proper mark."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vent reopens out of the script order and resets."
+        }
+      ]
+    }
+  ]
+}

@@ -29,6 +29,7 @@ export {
   MAP_DIRECTION_OFFSETS,
   POSITION_ANCHOR_PREFIX,
   enteredInteractionObject,
+  interactionCandidates,
   interactionLabel,
   interactionTarget,
   isTileBlocked,
@@ -56,3 +57,4 @@ export * from './exploration';
 export * from './gyms';
 export * from './trainers';
 export * from './rivals';
+export * from './league';

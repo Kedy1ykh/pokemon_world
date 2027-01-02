@@ -1,0 +1,17 @@
+{
+  "id": "starfall-sinkhole-rim-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The observatory rim looks down into the Starfall Sinkhole."
+        },
+        {
+          "kind": "line",
+          "text": "A star-fall scar spirals down into the dark."
+        }
+      ]
+    }
+  ]
+}

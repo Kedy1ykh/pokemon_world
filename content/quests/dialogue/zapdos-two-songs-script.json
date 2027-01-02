@@ -1,0 +1,54 @@
+{
+  "id": "zapdos-two-songs-script",
+  "variants": [
+    {
+      "id": "choose-form",
+      "condition": {
+        "questStatus": "legendary.zapdos",
+        "status": "active",
+        "beatId": "two-songs"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zapdos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the roost threshold, the restored vane hums with two songs."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which storm-song will the vane carry? The choice is permanent for this save.",
+          "options": [
+            {
+              "label": "Strike the High Storm fork (base form)",
+              "effects": [
+                {
+                  "choose": "legendary.zapdos.form-base"
+                }
+              ]
+            },
+            {
+              "label": "Strike the Far Flight fork (Galarian form)",
+              "effects": [
+                {
+                  "choose": "legendary.zapdos.form-galar"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vane hums with no chosen song."
+        }
+      ]
+    }
+  ]
+}

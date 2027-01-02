@@ -1,0 +1,13 @@
+{
+  "id": "spireward-campsite-keeper-1-battle",
+  "target": {
+    "kind": "object",
+    "objectId": "spireward-campsite-keeper-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "handlerId": "world.trainer"
+}

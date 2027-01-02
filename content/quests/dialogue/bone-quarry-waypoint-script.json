@@ -1,0 +1,13 @@
+{
+  "id": "bone-quarry-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Bone Quarry's waypoint settles onto your map.\nThe old rail bed remembers the dead line."
+        }
+      ]
+    }
+  ]
+}

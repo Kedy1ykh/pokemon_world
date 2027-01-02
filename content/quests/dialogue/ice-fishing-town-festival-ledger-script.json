@@ -1,0 +1,18 @@
+{
+  "id": "ice-fishing-town-festival-ledger-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-first-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The festival ledger lies open on its stand, its pages stiff with old snow-melt."
+        },
+        {
+          "kind": "line",
+          "text": "The first entry reads: carry the first lantern to the lake at dusk, and keep it dry until dawn."
+        }
+      ]
+    }
+  ]
+}

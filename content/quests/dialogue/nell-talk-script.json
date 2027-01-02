@@ -1,0 +1,48 @@
+{
+  "id": "nell-talk-script",
+  "variants": [
+    {
+      "id": "changed",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.unclaimed-token",
+            "status": "active"
+          },
+          {
+            "questStatus": "side.unclaimed-token",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [{ "questId": "side.unclaimed-token" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "That token on the tale-board has been waiting ages for its mate. If you find it, I want the whole tale first."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "Every traveller leaves a token and takes a tale. You have just given the bathhouse both."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "Every traveller leaves a token and takes a tale. That is how the bathhouse keeps its collection."
+        },
+        {
+          "kind": "line",
+          "speakerId": "nell",
+          "text": "Yarrow says I collect gossip. I say I collect weather in bottles."
+        }
+      ]
+    }
+  ]
+}

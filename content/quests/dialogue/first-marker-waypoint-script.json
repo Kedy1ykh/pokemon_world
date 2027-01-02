@@ -1,0 +1,13 @@
+{
+  "id": "first-marker-waypoint-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The First Marker's waypoint settles onto your map.\nThe range road begins here."
+        }
+      ]
+    }
+  ]
+}

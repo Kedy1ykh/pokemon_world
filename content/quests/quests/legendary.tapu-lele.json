@@ -1,0 +1,231 @@
+{
+  "id": "legendary.tapu-lele",
+  "kind": "legendary-mythical",
+  "speciesId": "tapu-lele",
+  "title": "The Life-Mending",
+  "journal": {
+    "lead": "The spring-keeper says the Drowned Bell's spring turned bitter the week the bell stopped ringing, and three bell-blossom stems lie torn beside the altar. The bog's pools still hold living cuttings, if anyone could read the old stem-rings."
+  },
+  "leads": [
+    {
+      "id": "spring-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "sedge-talk"
+      }
+    },
+    {
+      "id": "soured-spring-stems",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "tapu-lele-soured-spring"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "soured-spring",
+      "role": "lead",
+      "title": "The Soured Spring",
+      "goal": "Learn why the Drowned Bell's spring has soured and the shrine's life-light is dimming.",
+      "objectives": [
+        {
+          "id": "hear-spring-keeper",
+          "text": "Hear the Mirewood stilt hamlet's spring-keeper",
+          "doneWhen": {
+            "flag": "world.tapu-lele.spring-keeper-heard"
+          }
+        },
+        {
+          "id": "read-spring",
+          "text": "Examine the soured spring and the three torn bell-blossom stems at the altar",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tapu-lele.spring-read",
+                "world.tapu-lele.torn-stem-one-read",
+                "world.tapu-lele.torn-stem-two-read",
+                "world.tapu-lele.torn-stem-three-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tapu-lele.spring-read",
+              "world.tapu-lele.torn-stem-one-read",
+              "world.tapu-lele.torn-stem-two-read",
+              "world.tapu-lele.torn-stem-three-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-bell-stems",
+      "role": "trial",
+      "title": "The Three Bell-Stems",
+      "goal": "Learn the grafting order and gather three living cuttings.",
+      "objectives": [
+        {
+          "id": "read-stem-rings",
+          "text": "Read the three stem-rings at the Drowned Bell's altar",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.tapu-lele.stem-ring-one-read",
+                "world.tapu-lele.stem-ring-two-read",
+                "world.tapu-lele.stem-ring-three-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.tapu-lele.stem-ring-one-read",
+              "world.tapu-lele.stem-ring-two-read",
+              "world.tapu-lele.stem-ring-three-read"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "take-cuttings",
+          "text": "Take the matching bell-blossom cuttings from the bog's three pools",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-lele.cutting-first-held",
+                "legendary.tapu-lele.cutting-second-held",
+                "legendary.tapu-lele.cutting-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-lele.cutting-first-held",
+              "legendary.tapu-lele.cutting-second-held",
+              "legendary.tapu-lele.cutting-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "life-mending",
+      "role": "trial",
+      "title": "The Life-Mending",
+      "goal": "Mend the three bell-blossoms and restore the spring.",
+      "objectives": [
+        {
+          "id": "graft-cuttings",
+          "text": "Graft the three cuttings in the spring order at the Drowned Bell cradle",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-lele.graft-first-held",
+                "legendary.tapu-lele.graft-second-held",
+                "legendary.tapu-lele.graft-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-lele.graft-first-held",
+              "legendary.tapu-lele.graft-second-held",
+              "legendary.tapu-lele.graft-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.tapu-lele.life-mending",
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-lele.life-bell-rung"
+        },
+        {
+          "setFlag": "legendary.tapu-lele.spring-chamber-open"
+        }
+      ]
+    },
+    {
+      "id": "soured-outlets",
+      "role": "trial",
+      "title": "The Soured Outlets",
+      "goal": "Clear the spring's three outlets.",
+      "objectives": [
+        {
+          "id": "clear-outlets",
+          "text": "Clear the spring's three outlets in the spring order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.tapu-lele.outlet-first-held",
+                "legendary.tapu-lele.outlet-second-held",
+                "legendary.tapu-lele.outlet-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.tapu-lele.outlet-first-held",
+              "legendary.tapu-lele.outlet-second-held",
+              "legendary.tapu-lele.outlet-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.tapu-lele.spring-steady"
+        }
+      ]
+    },
+    {
+      "id": "life-spring",
+      "role": "confrontation",
+      "title": "The Life-Spring",
+      "goal": "Meet and capture Tapu Lele in the spring chamber.",
+      "objectives": [
+        {
+          "id": "capture-tapu-lele",
+          "text": "Capture Tapu Lele",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "tapu-lele",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "tapu-lele"
+          }
+        },
+        {
+          "setFlag": "legendary.tapu-lele.spring-healed"
+        },
+        {
+          "setFlag": "legendary.tapu-lele.life-light-returns"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "tapu-lele",
+    "site": {
+      "lairId": "drowned-bell-lair"
+    },
+    "level": 14,
+    "acquisition": "capture"
+  }
+}

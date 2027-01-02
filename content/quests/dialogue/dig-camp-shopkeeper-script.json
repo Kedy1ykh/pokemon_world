@@ -1,0 +1,14 @@
+{
+  "id": "dig-camp-shopkeeper-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "dig-camp-shopkeeper",
+          "text": "The dig-camp shelves carry T3 stock: balls, medicine, TMs, and the plateau’s usual travel goods."
+        }
+      ]
+    }
+  ]
+}

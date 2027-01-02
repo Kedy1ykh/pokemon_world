@@ -192,6 +192,18 @@ describe('The Moss-Clock (G1 Request)', () => {
     expect(state.save?.quests).toEqual({
       'side.moss-clock': { status: 'active', beatId: 'clear-channel' },
       'side.high-walk': { status: 'active', beatId: 'free-hatch' },
+      'legendary.thundurus': {
+        status: 'active',
+        beatId: 'storm-that-stays',
+      },
+      'legendary.virizion': {
+        status: 'active',
+        beatId: 'sparks-in-the-roots',
+      },
+      'mythical.shaymin': {
+        status: 'active',
+        beatId: 'withered-garden',
+      },
     });
     expect(state.save?.quests['side.lantern-in-the-flower-glade']).toBeUndefined();
     const moneyBefore = state.save!.player.money;
@@ -737,6 +749,7 @@ describe('Tansy gym content', () => {
             'sleep-powder',
             'confusion',
             'gust',
+            'morning-sun',
             'absorb',
             'twineedle',
             'rage',
@@ -744,13 +757,6 @@ describe('Tansy gym content', () => {
         },
       },
     });
-    // Source conflict: research/17-gym-teams.csv lists Beautifly's Stun Spore
-    // (level 15) and Morning Sun (level 17) and Beedrill's Focus Energy
-    // (level 20) at top level 14. The accepted game validator requires every
-    // gym move to be a level-up move at or below the member's level, so those
-    // three entries are omitted rather than changing the level or relaxing the
-    // rule; Butterfree keeps its four accepted moves. See
-    // docs/m3-tansy-team-deviation.md.
     expect(gym.roster).toEqual([
       {
         speciesId: 'butterfree',
@@ -768,7 +774,7 @@ describe('Tansy gym content', () => {
         abilityId: 'swarm',
         natureId: 'modest',
         heldItemId: 'sitrus-berry',
-        moves: ['absorb', 'gust'],
+        moves: ['absorb', 'gust', 'stun-spore', 'morning-sun'],
       },
       {
         speciesId: 'beedrill',
@@ -777,7 +783,7 @@ describe('Tansy gym content', () => {
         abilityId: 'sniper',
         natureId: 'jolly',
         heldItemId: 'silver-powder',
-        moves: ['rage', 'fury-attack', 'twineedle'],
+        moves: ['rage', 'fury-attack', 'twineedle', 'focus-energy'],
       },
     ]);
     const highestLevel = Math.max(...gym.roster.map((member) => member.level));

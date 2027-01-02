@@ -478,6 +478,7 @@ describe('admitted alternate form loader lookups', () => {
         { slot: 1, abilityId: 'keen-eye', hidden: false },
         { slot: 2, abilityId: 'vital-spirit', hidden: false },
         { slot: 3, abilityId: 'steadfast', hidden: true },
+        { slot: 4, abilityId: 'own-tempo', hidden: true },
       ],
       design: { kind: 'default', variantFlag: false },
     });

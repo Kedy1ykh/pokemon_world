@@ -1,0 +1,30 @@
+{
+  "id": "regidrago-crystal-seam-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regidrago.seam-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regidrago"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You take the first dragon-crystal from its seam in the crystal-order; the crystal line sings."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first crystal seam resets; the order is wrong."
+        }
+      ]
+    }
+  ]
+}

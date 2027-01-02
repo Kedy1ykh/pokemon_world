@@ -1,0 +1,18 @@
+{
+  "id": "tanglefall-trail-read-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.mist-trail" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A weathered marker stands where the mist trail splits."
+        },
+        {
+          "kind": "line",
+          "text": "Thistle's scratch-marks show the safe way above the falls."
+        }
+      ]
+    }
+  ]
+}

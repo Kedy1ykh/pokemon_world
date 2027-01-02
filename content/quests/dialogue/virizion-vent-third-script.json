@@ -1,0 +1,47 @@
+{
+  "id": "virizion-vent-third-script",
+  "variants": [
+    {
+      "id": "open",
+      "condition": {
+        "flag": "legendary.virizion.gale-gallery-open"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third vent closes; the draft dies and the Gale Gallery opens."
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.virizion.vent-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.virizion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You strike the third ember-vent at the spark's beat."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spark-line scatters past your strike; the vent resets."
+        }
+      ]
+    }
+  ]
+}

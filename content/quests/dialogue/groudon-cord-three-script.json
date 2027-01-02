@@ -1,0 +1,30 @@
+{
+  "id": "groudon-cord-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.groudon.cord-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cord ties the Ash Knot whole. The land settles, and the Red Vault's door opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third cord will not take; the weather-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

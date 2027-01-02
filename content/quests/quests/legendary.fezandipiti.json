@@ -1,0 +1,237 @@
+{
+  "id": "legendary.fezandipiti",
+  "kind": "legendary-mythical",
+  "speciesId": "fezandipiti",
+  "title": "The Flattering Glass",
+  "journal": {
+    "lead": "Harborline's beauty contestants keep being charmed and robbed, and a lovely song drifts out of the Sea Caves' reflecting grotto. The Maskwright's heir says the 'beautiful hero' Fezandipiti was a dull pheasant given beauty by a mochi-chain, and he cannot stop looking at his own reflection."
+  },
+  "leads": [
+    {
+      "id": "fezandipiti-heir-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "corwin-talk"
+      }
+    },
+    {
+      "id": "fezandipiti-contestants-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "harborline-robbed-contestant-talk"
+      }
+    },
+    {
+      "id": "fezandipiti-grotto-tidepools",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "fezandipiti-grotto-tidepools"
+      }
+    },
+    {
+      "id": "fezandipiti-echo-song",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "fezandipiti-grotto-song"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "beauty-contest",
+      "role": "lead",
+      "title": "The Beauty Contest",
+      "goal": "Learn why the festival's beauty contestants are being charmed and robbed.",
+      "objectives": [
+        {
+          "id": "hear-witnesses",
+          "text": "Hear the Maskwright's heir and the robbed contestants",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.fezandipiti.heir-heard",
+                "world.fezandipiti.contestant-heard"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.fezandipiti.heir-heard",
+              "world.fezandipiti.contestant-heard"
+            ],
+            "target": 2
+          }
+        },
+        {
+          "id": "read-grotto",
+          "text": "Examine the stolen trinkets in the tide-pools and hear the echo-cove's song",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.fezandipiti.tidepools-read",
+                "world.fezandipiti.song-heard"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.fezandipiti.tidepools-read",
+              "world.fezandipiti.song-heard"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-trinkets",
+      "role": "trial",
+      "title": "The Three Trinkets",
+      "goal": "Recover the stolen trinkets from the grotto's tide-pools.",
+      "objectives": [
+        {
+          "id": "return-trinkets",
+          "text": "Lift each trinket at the tide-turn and return it to its mirror-pedestal",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.fezandipiti.trinket-1-held",
+                "legendary.fezandipiti.trinket-2-held",
+                "legendary.fezandipiti.trinket-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.fezandipiti.trinket-1-held",
+              "legendary.fezandipiti.trinket-2-held",
+              "legendary.fezandipiti.trinket-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.fezandipiti.trinkets-returned"
+        }
+      ]
+    },
+    {
+      "id": "echo-cove",
+      "role": "trial",
+      "title": "The Echo-Cove",
+      "goal": "Quiet the charming song enough to reach the mirrors.",
+      "objectives": [
+        {
+          "id": "quiet-echoes",
+          "text": "Set the tide-plugs in the order the song's own echoes show",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.fezandipiti.echo-1-held",
+                "legendary.fezandipiti.echo-2-held",
+                "legendary.fezandipiti.echo-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.fezandipiti.echo-1-held",
+              "legendary.fezandipiti.echo-2-held",
+              "legendary.fezandipiti.echo-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.fezandipiti.mirror-path-open"
+        }
+      ]
+    },
+    {
+      "id": "flattering-glass",
+      "role": "trial",
+      "title": "The Flattering Glass",
+      "goal": "Turn each mirror away from the flattering face to see the truth behind it.",
+      "signatureId": "legendary.fezandipiti.flattering-glass",
+      "objectives": [
+        {
+          "id": "turn-mirrors",
+          "text": "Turn each mirror at the tide's turn to show the chain-mark behind it",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.fezandipiti.mirror-1-held",
+                "legendary.fezandipiti.mirror-2-held",
+                "legendary.fezandipiti.mirror-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.fezandipiti.mirror-1-held",
+              "legendary.fezandipiti.mirror-2-held",
+              "legendary.fezandipiti.mirror-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.fezandipiti.mask-niche-revealed"
+        },
+        {
+          "setFlag": "legendary.fezandipiti.inner-grotto-open"
+        }
+      ]
+    },
+    {
+      "id": "reflecting-grotto",
+      "role": "confrontation",
+      "title": "The Reflecting Grotto",
+      "goal": "Enter the opened inner grotto and capture Fezandipiti.",
+      "objectives": [
+        {
+          "id": "capture-fezandipiti",
+          "text": "Capture Fezandipiti",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "fezandipiti",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "fezandipiti"
+          }
+        },
+        {
+          "setFlag": "legendary.fezandipiti.charm-broken"
+        },
+        {
+          "setFlag": "legendary.fezandipiti.song-quieted"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "fezandipiti",
+    "site": {
+      "lairId": "sea-caves-lair"
+    },
+    "level": 18,
+    "acquisition": "capture"
+  }
+}

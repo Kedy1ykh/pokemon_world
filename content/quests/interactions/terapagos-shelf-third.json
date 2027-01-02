@@ -1,0 +1,19 @@
+{
+  "id": "terapagos-shelf-third",
+  "target": {
+    "kind": "object",
+    "objectId": "terapagos-shelf-third",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "crystal-gallery"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.terapagos",
+    "status": "active",
+    "beatId": "crystal-steps"
+  },
+  "scriptId": "terapagos-shelf-third-script",
+  "handlerId": "legendary.terapagos.crystal-steps"
+}

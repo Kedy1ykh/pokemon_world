@@ -1,0 +1,29 @@
+{
+  "id": "pell-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "pell"
+  },
+  "event": "interact",
+  "scriptId": "pell-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.glastrier"
+    },
+    {
+      "setFlag": "world.glastrier.ice-festival-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.regice"
+    },
+    {
+      "setFlag": "world.regice.keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.chien-pao"
+    },
+    {
+      "setFlag": "world.chien-pao.avalanche-watch-heard"
+    }
+  ]
+}

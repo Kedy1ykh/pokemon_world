@@ -1,0 +1,91 @@
+{
+  "id": "kestrel-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.pass-way-cairn",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.pass-way-cairn" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The storm pulled the three marker-stones from the way-cairn below the trial bells. They rolled down to the South Foot, the heal-spring, and the old gate."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "Bring them back to the cairn and set it true. Travellers read that cairn before the climb."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.warden-bell",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.warden-bell" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The old warden's bell at the Pass hangs without its clapper."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The wardens rang it to measure a traveller's breath. I heard the clapper came down near the First Marker."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.pass-way-cairn",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.warden-bell",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.pass-way-cairn" },
+        { "questId": "side.warden-bell" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "You leave the pass better marked than you found it."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "A true road and a clear bell are small mercies on a long climb."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "The pass gate and the trial bells are mine to keep."
+        },
+        {
+          "kind": "line",
+          "speakerId": "kestrel",
+          "text": "Climb when you are ready; the range will measure your breath."
+        }
+      ]
+    }
+  ]
+}

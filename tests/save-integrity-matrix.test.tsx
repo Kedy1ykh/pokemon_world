@@ -1805,6 +1805,66 @@ const SUBCASE_HANDLERS: Record<string, SubcaseHandler> = {
     expect(keys.filter((key) => /weather/i.test(key))).toEqual([]);
   },
 
+  async 'S13.completion-autosave'(_row, subcase) {
+    expect(subcase.pendingContentIds).toEqual([]);
+    expect(subcase.subjectIds).toEqual(
+      content.facts.species.map((species) => species.id).sort(),
+    );
+    const game = testGameContent();
+    const state: AppState = {
+      ...createInitialAppState(),
+      phase: 'overworld',
+      screen: 'overworld',
+      save: testCommittedSnapshot(),
+      activeSlotId: 'slot-1',
+      world: testWorldRuntime(),
+    };
+    const result = handleAppCommand(
+      state,
+      {
+        type: 'internal.interactionEffects',
+        effects: [{ setCompletionMark: 'champion' }],
+      },
+      { game, facts: testSaveFacts() },
+    );
+    expect(result.state.save?.completion.marks).toContain('champion');
+    expect(result.state.completionAck).toContain('champion');
+    expect(result.effects).toEqual([
+      { type: 'save.autosave', trigger: 'quest-beat' },
+    ]);
+  },
+
+  async 'S15.derived-battle-form-state'(_row, subcase) {
+    expect(subcase.pendingContentIds).toEqual([]);
+    const battleForms = content.facts.forms.filter(
+      (form) => form.kind === 'battle',
+    );
+    expect(battleForms.length).toBeGreaterThan(0);
+    expect(subcase.subjectIds).toEqual(
+      battleForms.map((form) => form.key).sort(),
+    );
+    const battleFormKeys = new Set(battleForms.map((form) => form.key));
+    for (const instance of [
+      ...fixtureV2.party.instances,
+      ...fixtureV2.boxes.boxes.flatMap((box) => box.instances),
+    ]) {
+      expect(battleFormKeys.has(instance.formKey)).toBe(false);
+    }
+    const battle = battleForms[0]!;
+    const instance = {
+      ...fixtureV2.party.instances[0]!,
+      speciesId: battle.speciesId,
+      formKey: battle.key,
+    };
+    const snapshot = replaceSaveBody(fixtureV2, {
+      party: { instances: [instance] },
+    });
+    const codes = validateSaveSnapshot(snapshot, content.facts).map(
+      (issue) => issue.code,
+    );
+    expect(codes).toContain('SAVE-INSTANCE-BATTLE-FORM');
+  },
+
   async 'S16.raw-export-and-new-game'() {
     let rejectAll = false;
     const harness = await renderUiApp({
@@ -1920,60 +1980,7 @@ const SUBCASE_HANDLERS: Record<string, SubcaseHandler> = {
   },
 };
 
-const PENDING_SUBCASE_HANDLERS: Record<string, SubcaseHandler> = {
-  async 'S13.completion-autosave'() {
-    const game = testGameContent();
-    const state: AppState = {
-      ...createInitialAppState(),
-      phase: 'overworld',
-      screen: 'overworld',
-      save: testCommittedSnapshot(),
-      activeSlotId: 'slot-1',
-      world: testWorldRuntime(),
-    };
-    const result = handleAppCommand(
-      state,
-      {
-        type: 'internal.interactionEffects',
-        effects: [{ setCompletionMark: 'champion' }],
-      },
-      { game, facts: testSaveFacts() },
-    );
-    expect(result.state.save?.completion.marks).toContain('champion');
-    expect(result.state.completionAck).toContain('champion');
-    expect(result.effects).toEqual([
-      { type: 'save.autosave', trigger: 'quest-beat' },
-    ]);
-  },
-
-  async 'S15.derived-battle-form-state'(_row, subcase) {
-    expect(subcase.pendingContentIds).not.toEqual([]);
-    const battleForms = content.facts.forms.filter(
-      (form) => form.kind === 'battle',
-    );
-    expect(battleForms.length).toBeGreaterThan(0);
-    const battleFormKeys = new Set(battleForms.map((form) => form.key));
-    for (const instance of [
-      ...fixtureV2.party.instances,
-      ...fixtureV2.boxes.boxes.flatMap((box) => box.instances),
-    ]) {
-      expect(battleFormKeys.has(instance.formKey)).toBe(false);
-    }
-    const battle = battleForms[0]!;
-    const instance = {
-      ...fixtureV2.party.instances[0]!,
-      speciesId: battle.speciesId,
-      formKey: battle.key,
-    };
-    const snapshot = replaceSaveBody(fixtureV2, {
-      party: { instances: [instance] },
-    });
-    const codes = validateSaveSnapshot(snapshot, content.facts).map(
-      (issue) => issue.code,
-    );
-    expect(codes).toContain('SAVE-INSTANCE-BATTLE-FORM');
-  },
-};
+const PENDING_SUBCASE_HANDLERS: Record<string, SubcaseHandler> = {};
 
 function okWrite(): SaveWriteResult {
   return {
@@ -2086,17 +2093,21 @@ async function createBridgeHarness(): Promise<{
 }
 
 describe('S1–S16 content-derived save-integrity matrix', () => {
-  it('derives all 16 rows and reports the exact slice pending subcases', () => {
+  it('derives all 16 rows green at the full 1,025-species / 99-flag scope', () => {
     expect(matrix.rows.map((row) => row.id)).toEqual([
       ...SAVE_INTEGRITY_MATRIX_ROW_IDS,
     ]);
     expect(matrix.contentVersion).toBe(content.contentVersion);
     expect(matrix.saveSchemaVersion).toBe(SAVE_SCHEMA_VERSION);
     expect(matrix.pendingRowIds).toEqual([]);
-    expect(matrix.pendingSubcaseIds).toEqual([
-      'S13.completion-autosave',
-      'S15.derived-battle-form-state',
-    ]);
+    expect(matrix.pendingSubcaseIds).toEqual([]);
+    expect(matrix.scope.speciesIds).toEqual(
+      content.facts.species.map((species) => species.id).sort(),
+    );
+    expect(matrix.scope.formKeys).toEqual(
+      content.facts.forms.map((form) => form.key).sort(),
+    );
+    expect(matrix.scope.speciesIds).toHaveLength(1025);
 
     const scopeSpecies = new Set(matrix.scope.speciesIds);
     const missingSpecies = content.facts.species
@@ -2108,11 +2119,9 @@ describe('S1–S16 content-derived save-integrity matrix', () => {
       .filter((form) => form.kind === 'battle' && !scopeForms.has(form.key))
       .map((form) => form.key)
       .sort();
-    expect(missingSpecies).toHaveLength(953);
-    expect(missingBattleForms).toHaveLength(19);
-    expect(matrix.pendingContentIds).toEqual(
-      [...new Set([...missingSpecies, ...missingBattleForms])].sort(),
-    );
+    expect(missingSpecies).toEqual([]);
+    expect(missingBattleForms).toEqual([]);
+    expect(matrix.pendingContentIds).toEqual([]);
 
     for (const row of matrix.rows) {
       expect(row.passCriteria.length, row.id).toBeGreaterThan(0);
@@ -2134,9 +2143,9 @@ describe('S1–S16 content-derived save-integrity matrix', () => {
       }
     }
     const s13 = matrix.rows.find((row) => row.id === 'S13')!;
-    expect(s13.pendingContentIds).toEqual(missingSpecies);
+    expect(s13.pendingContentIds).toEqual([]);
     const s15 = matrix.rows.find((row) => row.id === 'S15')!;
-    expect(s15.pendingContentIds).toEqual(missingBattleForms);
+    expect(s15.pendingContentIds).toEqual([]);
     const s11 = matrix.rows.find((row) => row.id === 'S11')!;
     expect(s11.browserHooks).toEqual([...SAVE_INTEGRITY_BROWSER_HOOKS]);
   });

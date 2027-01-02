@@ -1,0 +1,20 @@
+{
+  "id": "hollowheart-forest-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "hollowheart-forest-keeper"
+  },
+  "event": "interact",
+  "scriptId": "hollowheart-forest-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ho-oh"
+    },
+    {
+      "setFlag": "world.ho-oh.forest-keeper-heard"
+    },
+    {
+      "setFlag": "world.ho-oh.prism-quill"
+    }
+  ]
+}

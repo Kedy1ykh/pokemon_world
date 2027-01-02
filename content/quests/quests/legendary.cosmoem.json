@@ -1,0 +1,216 @@
+{
+  "id": "legendary.cosmoem",
+  "kind": "legendary-mythical",
+  "speciesId": "cosmoem",
+  "title": "The Heavy Star",
+  "journal": {
+    "lead": "The star-counter says the Meteor Field's mirrors went dark the night a new weight settled in the crater, and starlight has been bending toward it since. Three mirrors ring the crater; a cocoon the size of a millstone drinks the dark."
+  },
+  "leads": [
+    {
+      "id": "star-counter-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "nim-talk"
+      }
+    },
+    {
+      "id": "dark-mirrors-and-cocoon",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "cosmoem-star-mirrors-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "heavy-star",
+      "role": "lead",
+      "title": "The Heavy Star",
+      "goal": "Learn why the Meteor Field's star-mirrors have gone dark and a heavy cocoon sits at the field's center.",
+      "objectives": [
+        {
+          "id": "hear-star-counter",
+          "text": "Hear the star-counter's account",
+          "doneWhen": {
+            "flag": "world.cosmoem.star-counter-heard"
+          }
+        },
+        {
+          "id": "read-mirrors-and-cocoon",
+          "text": "Examine the three dark star-mirrors and the cocoon's faint glow",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.cosmoem.star-mirrors-read",
+                "world.cosmoem.cocoon-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.cosmoem.star-mirrors-read",
+              "world.cosmoem.cocoon-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-star-mirrors",
+      "role": "trial",
+      "title": "The Three Star-Mirrors",
+      "goal": "Learn the constellation order and realign the three star-mirrors.",
+      "objectives": [
+        {
+          "id": "aim-three-mirrors",
+          "text": "Realign the crater rim's three star-mirrors to their constellation stars in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cosmoem.mirror-first-held",
+                "legendary.cosmoem.mirror-second-held",
+                "legendary.cosmoem.mirror-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cosmoem.mirror-first-held",
+              "legendary.cosmoem.mirror-second-held",
+              "legendary.cosmoem.mirror-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cosmoem.mirrors-aimed"
+        },
+        {
+          "setFlag": "legendary.cosmoem.constellation-order-learned"
+        }
+      ]
+    },
+    {
+      "id": "starlight-tithe",
+      "role": "trial",
+      "signatureId": "legendary.cosmoem.starlight-tithe",
+      "title": "The Starlight Tithe",
+      "goal": "Feed the cocoon and open its inner chamber.",
+      "objectives": [
+        {
+          "id": "feed-the-cocoon",
+          "text": "Aim the three star-mirrors in the constellation order so their starlight falls on the cocoon",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cosmoem.tithe-first-held",
+                "legendary.cosmoem.tithe-second-held",
+                "legendary.cosmoem.tithe-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cosmoem.tithe-first-held",
+              "legendary.cosmoem.tithe-second-held",
+              "legendary.cosmoem.tithe-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cosmoem.starlight-tithe"
+        },
+        {
+          "setFlag": "legendary.cosmoem.cocoon-fed"
+        },
+        {
+          "setFlag": "legendary.cosmoem.star-cocoon-open"
+        }
+      ]
+    },
+    {
+      "id": "meteor-wards",
+      "role": "trial",
+      "title": "The Meteor Wards",
+      "goal": "Keep the stirred meteor shower from striking the field.",
+      "objectives": [
+        {
+          "id": "set-three-wards",
+          "text": "Set the three meteor-wards on the field's paths in the constellation order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cosmoem.ward-first-held",
+                "legendary.cosmoem.ward-second-held",
+                "legendary.cosmoem.ward-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cosmoem.ward-first-held",
+              "legendary.cosmoem.ward-second-held",
+              "legendary.cosmoem.ward-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cosmoem.meteor-wards-set"
+        },
+        {
+          "setFlag": "legendary.cosmoem.field-calm"
+        }
+      ]
+    },
+    {
+      "id": "star-cocoon",
+      "role": "confrontation",
+      "title": "The Star-Cocoon",
+      "goal": "Meet and capture Cosmoem in the Star-Cocoon.",
+      "objectives": [
+        {
+          "id": "capture-cosmoem",
+          "text": "Capture Cosmoem",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "cosmoem",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "cosmoem"
+          }
+        },
+        {
+          "setFlag": "legendary.cosmoem.mirrors-shine"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "cosmoem",
+    "site": {
+      "lairId": "meteor-field-lair"
+    },
+    "level": 58,
+    "acquisition": "capture"
+  }
+}

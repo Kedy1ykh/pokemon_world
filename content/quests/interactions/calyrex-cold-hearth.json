@@ -1,0 +1,21 @@
+{
+  "id": "calyrex-cold-hearth",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-cold-hearth",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "scriptId": "calyrex-cold-hearth-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.calyrex"
+    },
+    {
+      "setFlag": "world.calyrex.cold-hearth-read"
+    }
+  ]
+}

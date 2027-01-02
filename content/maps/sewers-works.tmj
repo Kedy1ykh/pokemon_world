@@ -6187,6 +6187,632 @@
           "width": 16,
           "x": 448,
           "y": 224
+        },
+        {
+          "height": 16,
+          "id": 56,
+          "name": "sewers-works-to-cinderworks",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinderworks"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "industrial-town"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "industrial-town-from-sewers-works"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cinderworks works road"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 688,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 57,
+          "name": "sewers-works-from-cinderworks",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sewers-works-from-cinderworks"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 672,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-drowned-grate",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The locked drowned-tier grate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-grate-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 336,
+          "id": 58
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-light-step-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The first refracted step"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-light-step-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 336,
+          "id": 59
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-light-step-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The second refracted step"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-light-step-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 336,
+          "id": 60
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-light-step-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The third refracted step"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "latias-light-step-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 336,
+          "id": 61
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-drowned-roost-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sewers-works-drowned-roost"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "drowned-roost-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Drowned Roost"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.latias.roost-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 336,
+          "id": 62
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-drowned-roost-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sewers-works-drowned-roost-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 336,
+          "id": 63
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-roost-glow",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The drowned roost glows"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.latias.collector-exposed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 320,
+          "id": 64
+        },
+        {
+          "height": 16,
+          "name": "munkidori-well-rattle",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fortune-Well rim"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "munkidori-well-rattle"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 320,
+          "id": 65
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-carving-drowned-tier",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drowned Tier mask-niche carving"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-carving-drowned-tier"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 320,
+          "id": 66
+        },
+        {
+          "height": 16,
+          "name": "munkidori-forecast-success",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Forecast-stone: success"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "munkidori-forecast-success"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 320,
+          "id": 67
+        },
+        {
+          "height": 16,
+          "name": "munkidori-forecast-safety",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Forecast-stone: safety"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "munkidori-forecast-safety"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 320,
+          "id": 68
+        },
+        {
+          "height": 16,
+          "name": "munkidori-forecast-rival",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Forecast-stone: a rival's fall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "munkidori-forecast-rival"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320,
+          "id": 69
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-lock-drowned-tier",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drowned Tier mask-niche lock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-lock-drowned-tier"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 320,
+          "id": 70
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-fortune-well-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sewers-works-fortune-well"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "fortune-well-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Fortune-Well"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.munkidori.stair-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 336,
+          "id": 71
+        },
+        {
+          "height": 16,
+          "name": "sewers-works-fortune-well-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sewers-works-fortune-well-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 320,
+          "id": 72
         }
       ],
       "opacity": 1,
@@ -6197,7 +6823,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 56,
+  "nextobjectid": 73,
   "orientation": "orthogonal",
   "properties": [
     {

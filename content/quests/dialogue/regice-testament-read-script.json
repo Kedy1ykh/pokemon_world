@@ -1,0 +1,36 @@
+{
+  "id": "regice-testament-read-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.regice.testament-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The frost rubbing matches the chamber wall. The Ice Caves' stanza reads: the frost that keeps its heart keeps the glacier; the warm vent borrows the melt."
+        },
+        {
+          "kind": "line",
+          "speakerId": "quill",
+          "text": "The Wayfarers keyed the seal to the heart. The Everlasting Heart will open now."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The frost rubbing is blank to the chamber light; there is nothing to read yet."
+        }
+      ]
+    }
+  ]
+}

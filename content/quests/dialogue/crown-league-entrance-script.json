@@ -1,0 +1,31 @@
+{
+  "id": "crown-league-entrance-script",
+  "variants": [
+    {
+      "id": "eight-badges",
+      "condition": { "badgeAtLeast": 8 },
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The League complex crowns the plateau."
+        },
+        {
+          "kind": "line",
+          "text": "Eight badges rest in your name. The gate will open for you."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The League complex crowns the plateau."
+        },
+        {
+          "kind": "line",
+          "text": "Its doors wait for challengers who have proven themselves."
+        }
+      ]
+    }
+  ]
+}

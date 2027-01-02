@@ -1,0 +1,28 @@
+{
+  "id": "boiling-crown-lair-gate",
+  "target": {
+    "kind": "object",
+    "objectId": "boiling-crown-lair",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "enter",
+  "condition": {
+    "all": [
+      {
+        "fieldAbility": "climb"
+      },
+      {
+        "fieldAbility": "glide"
+      }
+    ]
+  },
+  "scriptId": "boiling-crown-lair-script",
+  "effects": [
+    {
+      "setFlag": "world.cinder-caldera.boiling-crown-lair-reached"
+    }
+  ]
+}

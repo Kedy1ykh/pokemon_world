@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-valve-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.valve-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first tide-valve turns, and the flooded hold drops a step. The seafloor stair shows below."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first valve will not budge; the tide-mark says another comes before it."
+        }
+      ]
+    }
+  ]
+}

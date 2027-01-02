@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-cairn-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.cairn-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You return the piled mochi to the offering-stone; the first cairn clears, and a stretch of the shell's track shows beneath it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mochi piles back at the first cairn; the track stays hidden."
+        }
+      ]
+    }
+  ]
+}

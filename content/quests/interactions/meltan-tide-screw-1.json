@@ -1,0 +1,19 @@
+{
+  "id": "meltan-tide-screw-1",
+  "target": {
+    "kind": "object",
+    "objectId": "meltan-tide-screw-1",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "millrace-run"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.meltan",
+    "status": "active",
+    "beatId": "three-seals"
+  },
+  "handlerId": "mythical.meltan.sluice-box",
+  "scriptId": "meltan-tide-screws-script"
+}

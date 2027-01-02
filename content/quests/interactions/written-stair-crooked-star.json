@@ -1,0 +1,14 @@
+{
+  "id": "written-stair-crooked-star",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-crooked-star",
+    "site": { "zoneId": "wayfarer", "subAreaId": "written-stair" }
+  },
+  "event": "interact",
+  "scriptId": "written-stair-crooked-star-script",
+  "effects": [
+    { "discoverQuest": "side.wayfarer-crooked-star" },
+    { "setFlag": "world.wayfarer.star-mark-read" }
+  ]
+}

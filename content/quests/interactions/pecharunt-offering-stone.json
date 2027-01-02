@@ -1,0 +1,13 @@
+{
+  "id": "pecharunt-offering-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "pecharunt-offering-stone",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "scriptId": "pecharunt-offering-stone-script"
+}

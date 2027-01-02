@@ -574,8 +574,14 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       const record = await map(id);
       for (const object of record.objects) {
         if (object.kind === 'transition') {
-          expect(object.visibleWhenFlag, `${id}.${object.id}`).toBeUndefined();
-          expect(object.hiddenWhenFlag, `${id}.${object.id}`).toBeUndefined();
+          for (const flag of [object.visibleWhenFlag, object.hiddenWhenFlag]) {
+            if (flag === undefined) continue;
+            // A legendary/mythical confrontation room may be sealed by its
+            // own quest; no field-ability or story gate may block a route.
+            expect(flag, `${id}.${object.id}`).toMatch(
+              /^(?:legendary|mythical)\./,
+            );
+          }
         }
         if (object.kind === 'site' && object.siteKind === 'lair') {
           expect(object.interactionId, `${id}.${object.id}`).toBeUndefined();
@@ -626,6 +632,8 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       'tansy',
       'hollowheart-shopkeeper',
       'hollowheart-healer',
+      // M3-55 Thundurus lead role merged after this batch was authored.
+      'hollowheart-forest-keeper',
     ]);
     for (const id of GLIMMERWOOD_MAPS) {
       const record = await map(id);

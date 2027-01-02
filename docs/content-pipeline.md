@@ -107,6 +107,7 @@ content/pokemon/
   design/trainer-rosters.json                # 96 T1-T4 base/rematch rosters + tier zones + type-boost item map
   design/trainer-placements.json             # placed ordinary trainers: class/tier + map NPC binding
   design/rival-battles.json                  # rival battles: cast, fixed partners, milestone, site, win flag
+  design/league.json                         # League gauntlet: Elite Four/Champion plus the main quest field lead
   design/encounters/<zone-slug>.json          # 15 zone files: zone definition + its appearances
   design/encounters/habitats.json             # 27 habitat ids: 25 natural + 2 Seam special
   design/encounters/wild-entries.json         # 487 research sp-/rf-/pf- wild entries
@@ -153,10 +154,61 @@ partners, the itemless first two battles, holdable/obtainable later items, and
 exactly one `world.rival` interaction at the record's site. The win flag must
 not refresh on rest, so a loss leaves the battle available and a win never
 rematches; it is written once inside the battle-end snapshot.
+All five Wren battles are authored: the 0-badge Starter Town battle plus the
+2/4/6-badge battles at Market Port, Industrial Town, and Hot-Springs Town, and
+the 8-badge final battle at The Crown beside the League gate. Each later
+interaction carries its site sub-area and `badgeAtLeast` milestone (no prior
+rival win is required) and uses the same accepted Wren pre/post battle lines,
+with an `after-win` variant keyed to that battle's own win flag. Fixed
+partners keep their accepted #40 facts; their four moves are accepted from
+the form's latest canonical learnset by any admitted method (level-up,
+machine, tutor, egg), matching the accepted #17 roster rule. The separately
+rolled starter ace still derives its four moves from level-up moves at or
+below the battle level, with no held item.
 The Starter Town Wren is gated with `visibleWhenFlag: world.handoff-complete`,
 and the archive handoff Wren keeps its M2 talk interaction with
 `hiddenWhenFlag: world.handoff-complete`, so Wren's handoff presence is
 preserved and the battle appears only after the starter handoff.
+
+The League family is `league` (`design/league.json`): one record per Elite Four
+Keeper or Champion, plus the main quest's `field-lead` fixed Boss story
+battle. Each record carries its category, gauntlet order, cast, site binding,
+fixed Boss team/plan, and persistent win flag. The accepted
+Elite Four roster is five Pokémon at orders 1–4 (levels 55, 59, 63, 67); the
+Champion is six Pokémon at level 68–70 with the level-70 ace last. The
+validator enforces order/category/team-size/level anchors, ordinary
+default-form members, abilities on the form, natures, fixed holdable/obtainable
+items, Boss plan moves, no repeated species within a team, and no species
+shared with a gym or another League team. The `field-lead` record carries no
+gauntlet order: the validator requires the accepted six members at levels
+46–48 with the level-48 ace last, a core-cast entry, and exactly one
+`world.field-lead` interaction at the site. Gym, rival, League, and field-lead
+moves are accepted when they appear in the form's latest canonical learnset by
+any admitted method (level-up, machine, tutor, egg), matching the accepted #17
+roster rule; moves absent from that learnset fail. Ordinary trainers are
+unaffected: they author no moves and derive their level-up movesets at battle
+time.
+
+`world.league` interactions bind a Keeper/Champion NPC, and the controller
+starts the fixed Boss battle only with all eight badges and after every earlier
+Keeper's win flag is set. The `world.league` win flags
+(`world.league.<recordId>.won`) are written once inside the battle-end
+snapshot; the Champion victory also sets `progress.league.championDefeated` and
+the `champion` completion mark in that same snapshot. The eight-badge entry
+gate is content: a `badgeAtLeast: 8` interaction sets `world.league.admitted`,
+and the League-hall transition is `visibleWhenFlag` that flag. The M3
+League-opponent gate count includes only `elite-four` and `champion` records;
+the `field-lead` record shares the family (and its own
+`world.field-lead` handler/flag namespace) but never counts as a League
+opponent. Quest progression is barred from reading League gauntlet state
+(`world.league.*`); the field-lead win record is main-quest progress and the
+main quest reads it through its own battle objective.
+
+`world.field-lead` starts the fixed Boss story battle with no badge, League
+order, or quest gate. Its win flag (`world.field-lead.<recordId>.won`) is
+written once in the battle-end snapshot; the controller advances the main
+quest in an `afterVictory` hook in that same snapshot, and a loss leaves every
+fact unchanged so the battle can be retried.
 
 Generated files use sorted object keys, sorted record ids, no timestamps, no paths, and no build metadata, and end with a newline. Repeated imports are byte-identical.
 
@@ -231,7 +283,8 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 - **Zones.** The 15 encounter zones are the 14 continent zones plus `seam` (The Seam). Here "zone" is the encounter-data grouping (see the **Encounter zone** glossary term), not a redefinition of the 14-Zone continent model; The Seam remains a sealed instanced complex. Each zone record carries the continent-layout id, display name, level band, the four-phase `dawn`/`day`/`dusk`/`night` weather cycle, its habitat set, its signature habitat set, and a `firstHourBelt` marker. `hearthplain`, `glimmerwood`, and `mirewood` are the first-hour belt; The Seam is 60–70 and not in the belt. Zone files are `design/encounters/<zone-slug>.json` with the authored envelope `{ schemaVersion, family: "zones", records: [zone], appearances: [...] }`.
 - **Habitats.** `habitats.json` has 27 habitat ids: the 25 natural habitats with `natural: true` and the two Seam encounter habitats (`ultra_space_wormhole_alien_world`, `time_space_anomalies`) with `natural: false`. `distortion_reverse_world` is reserved for quest confrontations: it remains in The Seam's allowed habitat set but has no habitat table row and no wild appearance. All 25 natural habitats must be used by at least one primary wild appearance.
 - **Two-level wild model.** `wild-entries.json` has 487 entries keeping the research `sp-`/`rf-`/`pf-` ids: 453 species roots, 26 regional forms, and 8 persistent forms. An entry carries `kind` (`species`, `regional-form`, or `persistent-form`), `speciesId`, and `formKey` (the default form for species roots, the admitted alternate form for forms). `zone-appearances` has 833 records: 487 primary and 346 secondary. Each carries zone, habitat, rarity, fixed level, tier weight (the 50/30/15/5 rarity share), per-appearance spawn weight, active spawn range, optional time or weather gate, placement, respawn rule, optional spawn anchor, and optional encounter-level ability guarantee. Appearance ids are game-owned slug ids derived from the research ids; `crosswalk/zone-appearances.json` maps each game id back to the exact research appearance id.
-- **Special routes.** Own Tempo Rockruff stays an ability guarantee on the fixed primary Spireward Range mountain appearance at dusk; no Own Tempo form exists. Ursaluna Bloodmoon is the single wild level exception: the fixed level-40 Mirewood Basin marsh night very-rare apex. The 94 Legendary/Mythical confrontations are never wild entries. Respawns refresh after leaving the sub-area or resting; no real-time timer exists.
+- **Special routes.** Own Tempo Rockruff stays an ability guarantee on the fixed primary Spireward Range mountain appearance at dusk; the base Rockruff form admits Own Tempo as a hidden fourth ability slot so that guaranteed individual can be captured, battled, and evolved into Lycanroc Dusk, and no Own Tempo form exists. Ursaluna Bloodmoon is the single wild level exception: the fixed level-40 Mirewood Basin marsh night very-rare apex. The 94 Legendary/Mythical confrontations are never wild entries. Respawns refresh after leaving the sub-area or resting; no real-time timer exists.
+- **Fixed item sources and Chest loop.** Millrace Run's flower meadow authors the one-time Oricorio Nectar pickup and Steamheart's old energy vein authors the one-time Rotom Catalog pickup; both are non-blocking props with a `hiddenWhenFlag` flag, an interact effect that grants the reusable item and sets the flag, and a short examine script. Base Gimmighoul (Chest) remains the wild form in the Tombs; defeating or capturing it pays 100 Gimmighoul Coins in the same battle-end snapshot, capped by the 999 per-save limit, and its ordinary appearance refreshes under the respawn rule.
 - **Glasshouse.** `glasshouse.json` has 8 exhibits, two in each biome: Rhyhorn 22 and Tauros 22 (savanna), Lapras 32 and Dondozo 16 (coastal), Aerodactyl 53 and Klawf 45 (canyon), Eiscue 32 and Cryogonal 32 (polar). Each references an admitted species; every exhibit species also has a standard wild route. The Glasshouse is a venue, not a zone, and its exhibits are not wild appearances.
 - **Validation.** Validation fixes 15 zones, 487 wild entries, 833 appearances, 8 exhibits, the zone level bands and weather cycles, habitat sets, signature-habitat use, the 25-natural-habitat coverage, four rarity tiers per zone, the 25–35 primary-root quota (The Seam exactly 30), the Bloodmoon/Glasshouse level exceptions, gate support against zone weather cycles, tier and spawn weight sums, primary/secondary placement rules, the Seam Ultra Beast/Paradox partition, the Rockruff guarantee, the Glasshouse roster, and the research crosswalk. Stable codes are `ENCOUNTER-*`, including `ENCOUNTER-QUOTA`, `ENCOUNTER-HABITAT`, `ENCOUNTER-RARITY`, `ENCOUNTER-LEVEL`, `ENCOUNTER-CONDITION`, `ENCOUNTER-WEIGHT`, `ENCOUNTER-PLACEMENT`, and `ENCOUNTER-EXHIBIT`.
 
@@ -239,6 +292,7 @@ Raw snapshots live at `.cache/upstream/<sourceId>/<repo-relative-path>` and are 
 
 - **Design outcomes.** `design/evolutions.json` carries the 522 offline outcomes, one per target form. Each record names `sourceFormKey`, `targetFormKey`, a closed `method` (`level-up`, `use-item`, `friendship`, `level-up-move`, `special`, or `choice`), typed `conditions`, `cancellable`, and optional `itemUse`, `choiceGroup`, and `uniqueSlotRule` fields. `designText` keeps the research prose for audit only.
 - **Typed conditions.** The `EVOLUTION_METHODS` and condition union in `packages/core/src/content/records/evolutions.ts` are closed. Every condition is a fact the shipped game can supply from the owned instance, party, zone, or zone cycle: level, friendship, known move or move type, time phase, zone, weather, gender, stat comparison, party composition or free slot, ability, nature, recoil damage, defeated species, damage taken, critical hits, and coins. Trade, connectivity, a second game, and external clocks are not representable; an external-only condition fails with `EVOLUTION-CONDITION-EXTERNAL`.
+- **Kingambit opponent route.** The accepted `three-defeated-bisharp` condition reads the current battle's defeated-species count. The T4 Duelist roster fields three Bisharp; its Deepreach placement (`deepreach-duelist-1`) is reachable with the complete waypoint/field-ability access state and fights at level 62 (base) or 64 (rematch), where Bisharp is obtainable. Both the base and rematch rosters carry the trio; the shared Spireward Duelist placement uses the same roster at its lower band. Bisharp is the only repeated species and tier-non-local species admitted in an ordinary trainer roster. A Bisharp-led party that wins the Deepreach Duelist's base battle receives the Kingambit evolution offer.
 - **Item use, choices, and unique slots.** `itemUse.itemId` must resolve to an admitted item and marks the item consumed; evolution-role items must carry that role. Choice outcomes group their branches so exactly one can be selected. Outcomes that fill a Legendary/Mythical unique slot carry `uniqueSlotRule: "fills-if-free"`; the core `canEvolutionFillUniqueSlot` helper refuses to fill an acquired slot.
 - **Canonical provenance.** `canonical/evolutions.json` retains the raw PokeAPI `pokemon_evolution` rows and `canonical/evolution-graph.json` is the normalized source/target graph (522 edges). Validation cross-checks every design outcome against the graph, rejects missing or unexpected edges, and checks identity, source, and trigger agreement.
 - **Offline routes.** Every species default form and every admitted persistent form resolves through shipped content: 487 wild forms + 522 evolution targets + 91 quest-only forms (88 Legendary/Mythical defaults plus 3 per-save alternative regional birds) + 24 form-change forms + 19 battle forms = 1,143 forms. Battle forms are derived and never acquired. The six unique species with evolution routes use the same species-level slot, and the route classes are validated on both the design and loader surfaces.
@@ -557,6 +611,9 @@ M3 changes the live content scope and the live acceptance plan, so #156
   `trainer-classes`, `trainer-rosters`, `rival-battles`, and `league`; the
   trainer-roster row expectation counts each `rows` array on `trainer-rosters`
   records, and the battle-cast expectation is the gym plus League cast total.
+  The `league` family count counts only `elite-four`/`champion` records; the
+  `field-lead` record is reported in the raw family count but never
+  as a League opponent.
   The M3 report also counts `trainer-placements` as `trainerPlacements`; the
   accepted corpus quantities do not fix a placement count, so that family is
   validated by its own placement rules instead of a fixed gate expectation.
@@ -585,21 +642,28 @@ M1/M2/slice failure.
 ## Single-save acquisition plan (M2-24)
 
 `pnpm acquisition:plan` (CLI `acquisition-plan`) derives the deterministic
-single-save plan for the current content scope. The planner lives in
-`@pokeworld/core` (`deriveAcquisitionPlan`) so the content validator and the
-acceptance pilots share one implementation. Its inputs are content facts
-plus the manifest's pinned bootstrap seed: slice coverage supplies the zones,
-wild entries, items, balls, and satisfiable evolution outcomes; the design
-files supply forms, evolutions, quests, per-save limits, and starter
-selection. Nothing in the planner names a species, form, route, item, or
-zone.
+full-corpus single-save plan. The planner lives in `@pokeworld/core`
+(`deriveAcquisitionPlan`) so the content validator and the acceptance pilots
+share one implementation. Its inputs are content facts plus the manifest's
+pinned bootstrap seed: the live content supplies all zones, every primary
+wild entry, every obtainable item, all 23 balls, all 522 admitted evolution
+outcomes, and all 94 Legendary/Mythical quests; the design files supply
+forms, evolutions, quests, per-save limits, and starter selection. Nothing in
+the planner names a species, form, route, item, or zone.
 
 The content pipeline rolls the six offered starters exactly as the acceptance
 bootstrap does (same pool order, nature order, and shared seeded PRNG from
 core), and the plan records the first rolled candidate as the chosen starter.
-The target set is the slice-authored acquisition scope (wild entries and slice
-quest species) plus the chosen starter and its reachable forms/evolutions,
-closed over reachable evolutions and form-change forms. The plan:
+The target set is the complete admitted corpus: every species, every
+persistent variant form, and every Legendary/Mythical quest. Those targets are
+content-derived and required, so a lost route fails the plan instead of
+shrinking the targets. The M2 slice target is still derivable for the pinned
+M2 gate. The full plan's accounting is exactly 1,025 species (the starter plus
+the other 1,024 acquisitions), 99 persistent variant-form flags (one chosen
+branch of each of the four per-save alternatives, never both), and 94
+Legendary/Mythical quests. The six quest-routed species with evolution routes
+resolve their quests against the owned instance when the evolution is the
+chosen route. The plan:
 
 - records the first of the six rolled starters and includes its reachable
   line even when it is outside the slice world content;
@@ -608,7 +672,10 @@ closed over reachable evolutions and form-change forms. The plan:
 - keeps one branch of every per-save form alternative, choosing the declared
   alternative and never the base form;
 - adds extra source instances for branching evolutions through a repeatable
-  wild route (for example Eevee's three evolutions need three Eevee);
+  wild route (for example Eevee's three evolutions need three Eevee) or, for
+  an evolution-only intermediate form, through the evolution chain that
+  produces it (for example a second Dartrix is a second Rowlet evolved into
+  Dartrix);
 - adds a resolve-owned quest step when a unique species is acquired by a route
   other than its quest, and never fills a unique slot twice;
 - orders evolutions, form changes, and quest resolution after their source
@@ -616,17 +683,18 @@ closed over reachable evolutions and form-change forms. The plan:
 - checks consumed item quantities against the named per-save item limits and
   treats form-change items as reusable.
 
-The plan hash is `sha256` over the canonical plan. `pnpm validate:m2-gate`
-derives the plan, fails with `ACQUISITION-PLAN-*` when no valid plan exists,
-and checks that the checked-in `design/m2-gate.json` pin records the same
-plan and hash (the M2 slice acceptance plan it preserves). Passing
-`--acceptance-manifest <path>` makes the gate check that manifest instead,
-which is the negative-fixture seam. The live `acceptance/manifest.json`
-carries the plan itself so the headless and browser pilots consume the
-validated plan directly; M3 updates it as a reviewable change and M3-74 wires
-the full-corpus plan into the M3 gate. The M1 gate also reports plan failures,
-but only the M2/M3 gates check a recorded plan. The full 1,025-species /
-99-flag / 94-quest plan remains the M3 scope; M2 derives the slice plan.
+The plan hash is `sha256` over the canonical plan. `pnpm validate:m3-gate`
+derives the full plan, fails with `ACQUISITION-PLAN-*` when no valid plan
+exists, and checks that `acceptance/manifest.json` records the same plan and
+hash. `pnpm validate:m2-gate` derives the slice plan and checks that the
+checked-in `design/m2-gate.json` pin records the same plan and hash (the M2
+slice acceptance plan it preserves). Passing `--acceptance-manifest <path>`
+makes either gate check that manifest instead, which is the
+negative-fixture seam. The live `acceptance/manifest.json` carries the full
+plan itself so the headless and browser pilots consume the validated plan
+directly. The M1 gate also reports plan failures, but only the M2/M3 gates
+check a recorded plan. The default `pnpm validate` remains the M2 gate until
+the close-out ticket flips it.
 
 Plan issue codes are `ACQUISITION-PLAN-MISSING`,
 `ACQUISITION-PLAN-UNOBTAINABLE`, `ACQUISITION-PLAN-QUEST`,
@@ -817,6 +885,13 @@ branch. A spawn role of `unique` names the confronted species in its
 quest's confrontation beat and the unique slot, never from a wild entry. The
 Heart-Cut's interior is the first authored lair room.
 
+Unique confrontation rooms inside the Seam are separate interior maps in zone
+`seam` whose `subAreaId` is the room id, not `warp`, `rift`, or `inverse`. The
+M3 gate counts `seamLayers` only from the three accepted Seam layer sub-areas
+(`SEAM_LAYERS` in `@pokeworld/core`) and counts every distinct map with a
+`role: unique` spawn as `maps.confrontationRooms`, so extra Seam rooms never
+inflate the layer count while still counting as rooms.
+
 ## Test-only fixture family
 
 The M0-01 walking-skeleton fixture remains at `packages/content-pipeline/fixtures/fixture-family/` and its commands remain for test-only use:
@@ -945,6 +1020,35 @@ battle-end acquisition write. Flee, defeat, and knockout leave the slot
 unacquired, the quest on the confrontation beat, and the same node available.
 The quest grants no inventory item, currency, form choice, Mega form, or
 Diancite.
+
+### Unique capture closure and non-capture routes
+
+On a successful unique capture, the capture closure applies the final beat's
+full effect list and the quest's `rewards` through the shared effect path in
+the same battle-end autosave that fills the unique slot, records the Dex
+state, closes the quest, and writes the static final-beat flags. Items, money,
+discoveries, field abilities, discovered waypoints, completion marks, flags,
+and `choose` effects all land in that one snapshot. A failed, fled, or
+knocked-out capture attempt applies none of them and leaves the same node
+available.
+
+A quest or its final beat may declare `handlerId`. The capture closure invokes
+each declared handler through `runQuestHandler` with the owning quest's scope
+and the declaration's allowed effect kinds and flag writes. The handlers run
+after the acquisition and the static final-beat effects/rewards, against that
+completed snapshot, so they can read this quest's own inventory and flags;
+their returned effects are applied in the same commit. A handler failure
+aborts the capture commit instead of saving a partial state. Use a handler for
+conditional or shared deliveries (for example, grant an item only while the
+bag has none, or grant the item selected by an earlier choice flag); leave
+unconditional delivery in the final beat or `rewards`.
+
+Non-capture unique encounters (`acquisition` `gift`, `choice`, or `evolution`)
+never activate a map `role: unique` battle node; their authored
+interaction/hatch completes the quest. The confrontation room still carries
+the `role: unique` spawn for the room gate. When an active capture node has a
+`formChoice`, the spawn uses the option whose `flagId` is set in the save and
+falls back to the species' default form when none is set.
 
 ### Human review checks
 

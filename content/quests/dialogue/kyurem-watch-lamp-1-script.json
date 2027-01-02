@@ -1,0 +1,30 @@
+{
+  "id": "kyurem-watch-lamp-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyurem.watch-lamp-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyurem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You light the first watch-lamp with the empty scale's cold flame. The first marked stone glows ahead."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cold flame will not take a later lamp. It gutters and the passage resets."
+        }
+      ]
+    }
+  ]
+}

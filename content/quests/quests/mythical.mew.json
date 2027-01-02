@@ -1,0 +1,129 @@
+{
+  "id": "mythical.mew",
+  "kind": "legendary-mythical",
+  "speciesId": "mew",
+  "title": "The Island on No Chart",
+  "journal": {
+    "lead": "The fisher says a ninth island rises in the right fog, and that a pink shape once watched the boats from its trees. The chart stone at the Island Shrines is worn, but its tide-marks look like a bearing."
+  },
+  "leads": [
+    {
+      "id": "fisher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "heron-talk"
+      }
+    },
+    {
+      "id": "chart-stone",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "mew-chart-stone"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ninth-island",
+      "role": "lead",
+      "title": "The Ninth Island",
+      "goal": "Learn of the island that is not on the charts.",
+      "objectives": [
+        {
+          "id": "hear-fisher",
+          "text": "Hear the Tideglass fisher's account at the fishing hamlet",
+          "doneWhen": {
+            "flag": "world.mew.fisher-heard"
+          }
+        },
+        {
+          "id": "read-chart-stone",
+          "text": "Examine the tide-marked chart stone at the Island Shrines",
+          "doneWhen": {
+            "flag": "world.mew.chart-stone-read"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.mew.chart-taken"
+        }
+      ]
+    },
+    {
+      "id": "mirage-census",
+      "role": "trial",
+      "signatureId": "mythical.mew.mirage-census",
+      "title": "The Mirage Census",
+      "goal": "Tell the true Mew from the mirages by restoring the three tide-shrines on the outer islets.",
+      "objectives": [
+        {
+          "id": "restore-shrines",
+          "text": "Restore the three neglected tide-shrines",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.mew.restoration-tide-charm",
+                "mythical.mew.restoration-net",
+                "mythical.mew.restoration-offering"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.mew.restoration-tide-charm",
+              "mythical.mew.restoration-net",
+              "mythical.mew.restoration-offering"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.mew.chart-complete"
+        },
+        {
+          "setFlag": "mythical.mew.ninth-island-open"
+        }
+      ]
+    },
+    {
+      "id": "ancestor",
+      "role": "confrontation",
+      "title": "The Ancestor",
+      "goal": "Follow the completed chart to the Ninth Island Grove and capture Mew.",
+      "objectives": [
+        {
+          "id": "capture-mew",
+          "text": "Capture Mew",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "mew",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "mew"
+          }
+        },
+        {
+          "setFlag": "mythical.mew.ancestor-found"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "mew",
+    "site": {
+      "lairId": "island-shrines-lair"
+    },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}

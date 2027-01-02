@@ -1,0 +1,21 @@
+{
+  "id": "kubfu-scroll-niche-waters",
+  "target": {
+    "kind": "object",
+    "objectId": "kubfu-scroll-niche-waters",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "kubfu-scroll-niche-waters-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.kubfu"
+    },
+    {
+      "setFlag": "world.kubfu.water-niche-read"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "island-shrines-offering-bowl-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.ebb-tide-offerings" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The offering bowl is dry and bare, its cord-rings empty."
+        },
+        {
+          "kind": "line",
+          "text": "You set the three salt-offerings back in the bowl. The shrine gate settles as if the tide had just turned."
+        }
+      ]
+    }
+  ]
+}

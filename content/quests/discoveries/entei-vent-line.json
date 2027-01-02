@@ -1,0 +1,9 @@
+{
+  "id": "entei-vent-line",
+  "title": "The Old Vent-Line",
+  "prose": "The Ash Shrine's vent-stones are cracked by a mountain being born anew. The Wayfarers' old vent-line runs through three sealed flues \u2014 the Ash Shrine, the Lava Tubes' outer flue, and the walkable foot of the Boiling Crown \u2014 and the mark reads: when the mountain is newly born, give its first roar a throat.",
+  "site": {
+    "zoneId": "cinder-caldera",
+    "subAreaId": "ash-shrine"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "jirachi-tag-rack-read",
+  "target": {
+    "kind": "object",
+    "objectId": "jirachi-tag-rack",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "jirachi-tag-rack-script",
+  "effects": [
+    {
+      "setFlag": "world.jirachi.tag-rack-read"
+    }
+  ]
+}

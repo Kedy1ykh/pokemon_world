@@ -1,0 +1,13 @@
+{
+  "id": "zapdos-split-vane-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lightning-vane lies split at the Cloudspire's foot. Three coil notches stand empty, and the old mark reads: give it the sky's fire and it will give you the season."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "storm-wreck-storm-watch-lantern-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.storm-watch-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-watch lantern lies wedged in the cove rocks, its glass unbroken and its wick dry."
+        },
+        {
+          "kind": "line",
+          "text": "You work it free and carry it back toward the fishing hamlet."
+        }
+      ]
+    }
+  ]
+}

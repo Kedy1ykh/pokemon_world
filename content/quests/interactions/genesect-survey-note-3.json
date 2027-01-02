@@ -1,0 +1,16 @@
+{
+  "id": "genesect-survey-note-3",
+  "target": {
+    "kind": "object",
+    "objectId": "genesect-survey-note-3",
+    "site": { "zoneId": "sunscar", "subAreaId": "bone-quarry" }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.genesect",
+    "status": "active",
+    "beatId": "survey-notes"
+  },
+  "handlerId": "mythical.genesect.survey-notes",
+  "scriptId": "genesect-survey-note-3-script"
+}

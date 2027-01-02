@@ -14,7 +14,7 @@ import {
 } from './support/content-fixtures';
 import { loadProductionSaveContent } from './support/save-content';
 
-afterEach(cleanupTempDirs);
+afterEach(cleanupTempDirs, 300_000);
 
 function validateCopy(
   mutate: (gyms: any) => void,
@@ -34,10 +34,10 @@ describe('Marlow gym content', () => {
   it('is a generic slice root with the fixed team, held items, Boss plan, and badge', async () => {
     const report = await runProductionValidation(productionContentPath);
     expect(report.ok).toBe(true);
-    expect(report.counts.gyms).toBe(2);
+    expect(report.counts.gyms).toBe(8);
 
     const content = await loadProductionSaveContent();
-    expect(await content.session.listGyms()).toHaveLength(2);
+    expect(await content.session.listGyms()).toHaveLength(8);
     const gym = await content.session.getGym('gym-hearthplain');
     expect(gym).toMatchObject({
       id: 'gym-hearthplain',
@@ -126,7 +126,7 @@ describe('Marlow gym content', () => {
         },
       }),
     );
-  });
+  }, 420_000);
 
   it('resolves the gym root and its team handlers through slice coverage', async () => {
     const report = await runProductionCoverage(productionContentPath);
@@ -158,7 +158,7 @@ describe('Marlow gym content', () => {
 });
 
 describe('gym validation negative cases', () => {
-  it('rejects an unknown or non-level-up move', () => {
+  it('rejects an unknown move and a move absent from the latest-generation learnset', () => {
     const unknownMove = validateCopy((gyms) => {
       gyms.records[0].roster[0].moves[2] = 'not-a-move';
     });
@@ -169,17 +169,39 @@ describe('gym validation negative cases', () => {
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
 
-    const futureMove = validateCopy((gyms) => {
-      // Lillipup learns Crunch at level 24, above its authored level 10.
-      gyms.records[0].roster[0].moves[2] = 'crunch';
+    const offLearnsetMove = validateCopy((gyms) => {
+      // Lillipup has no latest-generation learnset method for Spore.
+      gyms.records[0].roster[0].moves[2] = 'spore';
     });
-    expect(futureMove.result.status).toBe(1);
+    expect(offLearnsetMove.result.status).toBe(1);
     expectIssue(
-      futureMove.report,
+      offLearnsetMove.report,
       'GYM-MOVE-ILLEGAL',
       'design/gyms.json.records.gym-hearthplain.roster[0].moves[2]',
     );
-  });
+  }, 420_000);
+
+  it('accepts above-level level-up moves and machine moves from the latest learnset', () => {
+    const aboveLevel = validateCopy((gyms) => {
+      // Lillipup learns Crunch at level 24; the accepted rule is not
+      // level-gated, so the move is legal at the authored level 10. Replace
+      // Leer, which the authored Boss plan does not reference.
+      gyms.records[0].roster[0].moves[1] = 'crunch';
+    });
+    expect(aboveLevel.result.status).toBe(0);
+    expect(aboveLevel.report.ok).toBe(true);
+
+    const machineMove = validateCopy((gyms) => {
+      const cloudspire = gyms.records.find(
+        (gym: { id: string }) => gym.id === 'gym-cloudspire',
+      );
+      // Shadow Ball is a latest-generation machine move for Bronzong. Replace
+      // Psychic, which the authored Boss plan does not reference.
+      cloudspire.roster[2].moves[2] = 'shadow-ball';
+    });
+    expect(machineMove.result.status).toBe(0);
+    expect(machineMove.report.ok).toBe(true);
+  }, 420_000);
 
   it('rejects an unknown species/form, an ability off the form, an unknown nature, and an unknown item', () => {
     const species = validateCopy((gyms) => {
@@ -226,7 +248,7 @@ describe('gym validation negative cases', () => {
       'GYM-ITEM-UNKNOWN',
       'design/gyms.json.records.gym-hearthplain.roster[0].heldItemId',
     );
-  });
+  }, 600_000);
 
   it('rejects a level outside the zone band and a non-holdable held item', () => {
     const level = validateCopy((gyms) => {
@@ -258,7 +280,7 @@ describe('gym validation negative cases', () => {
       'GYM-LEVEL-TOP',
       'design/gyms.json.records.gym-hearthplain.roster',
     );
-  });
+  }, 420_000);
 
   it('rejects a Boss plan that names moves or items the team does not have', () => {
     const opening = validateCopy((gyms) => {
@@ -291,7 +313,7 @@ describe('gym validation negative cases', () => {
       'GYM-PLAN-ITEM',
       'design/gyms.json.records.gym-hearthplain.ai.plan.healingItemIds[0]',
     );
-  });
+  }, 420_000);
 
   it('rejects a gym without exactly one world.gym interaction at its site', () => {
     const contentDir = copyProductionContent();
@@ -309,7 +331,7 @@ describe('gym validation negative cases', () => {
       'GYM-BINDING',
       'design/gyms.json.records.gym-hearthplain.objectId',
     );
-  });
+  }, 300_000);
 
   it('reports the gym slice root as pending when its record is removed', () => {
     const contentDir = copyProductionContent();
@@ -328,5 +350,5 @@ describe('gym validation negative cases', () => {
       'SLICE-ROOT-PENDING',
       'slice.root.gym.gym-hearthplain',
     );
-  });
+  }, 300_000);
 });

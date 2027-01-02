@@ -1,0 +1,85 @@
+{
+  "id": "emrys-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.tremor-log",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.tremor-log" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "The post runs on three brass sounders: one here, one at the Underthroat's top landing, one down in the Crystal Gallery."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "All three have gone quiet at once. Knock each one and bring me its count, and I will file the tremor log again."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.lost-hour",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.lost-hour" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "So the Gallery's count ran a beat short."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "Garnet catalogues those hours. Find the slow crystal and the post will want the corrected count."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          { "questStatus": "side.tremor-log", "status": "complete" },
+          { "questStatus": "side.lost-hour", "status": "complete" }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.tremor-log" },
+        { "questId": "side.lost-hour" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "The post's ledgers read a little straighter since you came down."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "Tremors logged, hours counted — the deep sends up fewer surprises today."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "Watchful at the post, I log every tremor the Underthroat sends up."
+        },
+        {
+          "kind": "line",
+          "speakerId": "emrys",
+          "text": "If you are headed down, the descent wants Climb and the lower lake wants Swim/Dive."
+        }
+      ]
+    }
+  ]
+}

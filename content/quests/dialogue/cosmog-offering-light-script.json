@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-offering-light-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmog.offering-light-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the star-lamp in the first ring. A part of the wormhole settles and stops shivering."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wormhole flares. The star-lamp must be set first."
+        }
+      ]
+    }
+  ]
+}

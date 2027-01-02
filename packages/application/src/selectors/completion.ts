@@ -38,9 +38,12 @@ export interface CompletionViewOptions {
 }
 
 /**
- * The optional credits offer is still pending while a completion mark exists
- * and the save has not yet resolved the one-time offer. Dismissing the
- * certificate offer or closing the credits screen resolves it.
+ * The save-level credits offer is still unresolved while a completion mark
+ * exists and the save has not yet recorded credits-seen. Dismissing the
+ * certificate offer or closing the credits screen resolves it. A certificate
+ * opened for a newly acknowledged mark also re-offers the one shared roll
+ * through the transient completionOffer state, so every new completion offers
+ * the credits again without adding any per-track save field.
  */
 export function creditsOfferPending(save: SaveSnapshot | null): boolean {
   return (

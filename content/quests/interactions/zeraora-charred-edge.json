@@ -1,0 +1,21 @@
+{
+  "id": "zeraora-charred-edge",
+  "target": {
+    "kind": "object",
+    "objectId": "zeraora-charred-edge",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "pass"
+    }
+  },
+  "event": "interact",
+  "scriptId": "zeraora-pass-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.zeraora"
+    },
+    {
+      "setFlag": "world.zeraora.charred-edge-read"
+    }
+  ]
+}

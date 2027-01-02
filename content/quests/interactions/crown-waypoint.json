@@ -1,0 +1,18 @@
+{
+  "id": "crown-waypoint",
+  "target": {
+    "kind": "object",
+    "objectId": "crown-waypoint",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "crown"
+    }
+  },
+  "event": "enter",
+  "scriptId": "crown-waypoint-script",
+  "effects": [
+    {
+      "discoverWaypoint": "crown-waypoint"
+    }
+  ]
+}

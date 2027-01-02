@@ -1,0 +1,19 @@
+{
+  "id": "entei-flue-boiling-crown",
+  "target": {
+    "kind": "object",
+    "objectId": "entei-flue-boiling-crown",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.entei",
+    "status": "active",
+    "beatId": "mountains-throat"
+  },
+  "handlerId": "legendary.entei.mountains-throat",
+  "scriptId": "entei-flue-boiling-crown-script"
+}

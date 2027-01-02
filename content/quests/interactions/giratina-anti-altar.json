@@ -1,0 +1,19 @@
+{
+  "id": "giratina-anti-altar",
+  "target": {
+    "kind": "object",
+    "objectId": "giratina-anti-altar",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "inverse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.giratina",
+    "status": "active",
+    "beatId": "anti-altar"
+  },
+  "handlerId": "legendary.giratina.mirror-step",
+  "scriptId": "giratina-anti-altar-script"
+}

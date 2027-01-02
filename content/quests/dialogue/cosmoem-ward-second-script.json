@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-ward-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.ward-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second ward takes its path and another meteor is turned aside."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ward fails and the path flares. The second ward waits for the first."
+        }
+      ]
+    }
+  ]
+}

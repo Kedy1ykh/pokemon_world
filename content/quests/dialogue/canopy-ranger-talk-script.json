@@ -1,0 +1,97 @@
+{
+  "id": "canopy-ranger-talk-script",
+  "variants": [
+    {
+      "id": "latios-lead",
+      "condition": {
+        "questStatus": "legendary.latios",
+        "status": "active",
+        "beatId": "blue-jet-at-the-tanglefall"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A camp child slipped into the mist below the Tanglefall, and the blue jet that rides the thermals will not let the search close.",
+          "speakerId": "canopy-ranger"
+        },
+        {
+          "kind": "line",
+          "text": "Fresh ropes hang at the basin's three terraces, and the child's traces all end in mist.",
+          "speakerId": "canopy-ranger"
+        },
+        {
+          "kind": "line",
+          "text": "Set search-lines at all three terraces so my rangers can rule them out. Then find what will let the blue jet look our way.",
+          "speakerId": "canopy-ranger"
+        }
+      ]
+    },
+    {
+      "id": "latios-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.latios",
+            "status": "active",
+            "beatId": "search-below-the-falls"
+          },
+          {
+            "questStatus": "legendary.latios",
+            "status": "active",
+            "beatId": "sight-sharing-rite"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Set the search-lines at the three lower terraces. The true ledge is hidden in the mist.",
+          "speakerId": "canopy-ranger"
+        },
+        {
+          "kind": "line",
+          "text": "The blue jet only shares its sight with a gentle hand. Free what the nets have caught at the mist sill.",
+          "speakerId": "canopy-ranger"
+        }
+      ]
+    },
+    {
+      "id": "latios-world",
+      "condition": {
+        "questStatus": "legendary.latios",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latios"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The child is back at the camp, and the blue jet has its roost again. Thank you.",
+          "speakerId": "canopy-ranger"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mist below the Tanglefall keeps its own counsel. Mind the ropes.",
+          "speakerId": "canopy-ranger"
+        }
+      ]
+    }
+  ]
+}

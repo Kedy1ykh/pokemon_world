@@ -9664,6 +9664,1184 @@
           "width": 16,
           "x": 736,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 149,
+          "name": "harborlight-vow-ribbon-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Loose tide-ribbon"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "harborlight-vow-ribbon-3"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.vow-ribbon.3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 150,
+          "name": "harborlight-tidepage",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Low-water page"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "log"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "harborlight-tidepage"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "world.harborline.low-water-page-found"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "id": 151,
+          "name": "harborlight-low-water-mark",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Low-water mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "world.harborline.tide-table-restored"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 320
+        },
+        {
+          "height": 16,
+          "name": "harborlight-liberty-grotto-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sea-caves-liberty-grotto"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "liberty-grotto-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Liberty Grotto"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.victini.liberty-grotto-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 112,
+          "id": 152
+        },
+        {
+          "height": 16,
+          "name": "harborlight-liberty-grotto-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-liberty-grotto-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 112,
+          "id": 153
+        },
+        {
+          "height": 16,
+          "name": "victini-old-mark",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Old harbor mark"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-old-mark"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 640,
+          "y": 128,
+          "id": 154
+        },
+        {
+          "height": 16,
+          "name": "victini-lamp-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drowned victory-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-lamp-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 320,
+          "id": 155
+        },
+        {
+          "height": 16,
+          "name": "victini-lamp-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drowned victory-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-lamp-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 320,
+          "id": 156
+        },
+        {
+          "height": 16,
+          "name": "victini-lamp-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Drowned victory-lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-lamp-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 320,
+          "id": 157
+        },
+        {
+          "height": 16,
+          "name": "victini-flame-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sealed flame-niche"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-flame-niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 128,
+          "id": 158
+        },
+        {
+          "height": 16,
+          "name": "victini-unnumbered-pass",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Unnumbered Pass"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-unnumbered-pass"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 656,
+          "y": 128,
+          "id": 159
+        },
+        {
+          "height": 16,
+          "name": "victini-child-scene",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fisher's child"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-child-scene"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "bench"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 464,
+          "y": 256,
+          "id": 160
+        },
+        {
+          "height": 16,
+          "name": "victini-dockhand-scene",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dockhand"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-dockhand-scene"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 256,
+          "id": 161
+        },
+        {
+          "height": 16,
+          "name": "victini-trail-guide-scene",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Trail guide"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-trail-guide-scene"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 256,
+          "id": 162
+        },
+        {
+          "height": 16,
+          "name": "victini-niche-give-first",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First lamp's victory"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-niche-give-first"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 128,
+          "id": 163
+        },
+        {
+          "height": 16,
+          "name": "victini-niche-give-second",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second lamp's victory"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-niche-give-second"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 128,
+          "id": 164
+        },
+        {
+          "height": 16,
+          "name": "victini-niche-give-third",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third lamp's victory"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-niche-give-third"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 592,
+          "y": 128,
+          "id": 165
+        },
+        {
+          "height": 16,
+          "name": "victini-champion-lamp",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Champion's lamp"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "victini-champion-lamp"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 128,
+          "id": 166
+        },
+        {
+          "height": 16,
+          "name": "harborlight-festival-lamps",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival lamps relit"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.victini.festival-returned"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 320,
+          "id": 167
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-grotto-tidepools",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Trinkets in the tide-pools"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-grotto-tidepools"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 272,
+          "id": 168
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-grotto-song",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Song from the echo-cove"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-grotto-song"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 272,
+          "id": 169
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-carving-sea-caves",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sea Caves mask-niche carving"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-carving-sea-caves"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 112,
+          "id": 170
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-tidepool-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-pool trinket I"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-tidepool-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 304,
+          "id": 171
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-tidepool-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-pool trinket II"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-tidepool-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 432,
+          "y": 304,
+          "id": 172
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-tidepool-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tide-pool trinket III"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-tidepool-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 448,
+          "y": 304,
+          "id": 173
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-echo-hole-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-hole I"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-echo-hole-1"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 480,
+          "y": 304,
+          "id": 174
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-echo-hole-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-hole II"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-echo-hole-2"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 304,
+          "id": 175
+        },
+        {
+          "height": 16,
+          "name": "fezandipiti-echo-hole-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Echo-hole III"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "fezandipiti-echo-hole-3"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 304,
+          "id": 176
+        },
+        {
+          "height": 16,
+          "name": "ogerpon-niche-lock-sea-caves",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:harborline-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sea Caves mask-niche lock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "ogerpon-niche-lock-sea-caves"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 96,
+          "y": 96,
+          "id": 177
+        },
+        {
+          "height": 16,
+          "name": "harborlight-reflecting-grotto-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "harborline"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "harborlight-reflecting-grotto"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "reflecting-grotto-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Reflecting Grotto"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.fezandipiti.mirror-path-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 112,
+          "id": 178
+        },
+        {
+          "height": 16,
+          "name": "harborlight-reflecting-grotto-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "harborlight-reflecting-grotto-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 96,
+          "id": 179
         }
       ],
       "opacity": 1,
@@ -9674,7 +10852,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 149,
+  "nextobjectid": 180,
   "orientation": "orthogonal",
   "properties": [
     {

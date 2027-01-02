@@ -1,0 +1,21 @@
+{
+  "id": "ogerpon-niche-carving-sea-caves",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-niche-carving-sea-caves",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "scriptId": "ogerpon-niche-carving-sea-caves-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.ogerpon"
+    },
+    {
+      "setFlag": "world.ogerpon.niche-sea-caves-read"
+    }
+  ]
+}

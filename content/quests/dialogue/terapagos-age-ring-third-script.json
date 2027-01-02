@@ -1,0 +1,30 @@
+{
+  "id": "terapagos-age-ring-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.terapagos.age-ring-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.terapagos"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the third age-ring to the last sleep; the shell softens another layer."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third age-ring closes and resets; the shell hardens again."
+        }
+      ]
+    }
+  ]
+}

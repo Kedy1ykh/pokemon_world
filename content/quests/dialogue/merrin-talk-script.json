@@ -1,0 +1,91 @@
+{
+  "id": "merrin-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.mist-trail",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.mist-trail" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The mist slid Thistle's markers up the Tanglefall again. The upper terraces need that path."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "Read the marker where the trail splits, then set the upper cairn above the falls."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.planters-promise",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.planters-promise" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "So you found the Overgrown Temple waystone."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The old planters cut their promises into that stone. The jungle carvings may hold the rest."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "all": [
+          {
+            "questStatus": "side.mist-trail",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.planters-promise",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.mist-trail" },
+        { "questId": "side.planters-promise" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "You read the waystone and walked Thistle's mist trail."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The terraced orchards owe you a harvest's worth of thanks. The promise is kept."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "The terraced orchards climb the slopes one shelf at a time."
+        },
+        {
+          "kind": "line",
+          "speakerId": "merrin",
+          "text": "I remember every seedling. Tell me if the Tanglefall mist hides anything new."
+        }
+      ]
+    }
+  ]
+}

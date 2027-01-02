@@ -1,0 +1,30 @@
+{
+  "id": "mewtwo-annex-vat-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.mewtwo.vat-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.mewtwo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third splice-vat closes. The echo's voices thin to a single recitation."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The echo pushes back. The third vat's clamp slips and it springs open."
+        }
+      ]
+    }
+  ]
+}

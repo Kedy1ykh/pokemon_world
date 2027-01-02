@@ -1,0 +1,19 @@
+{
+  "id": "calyrex-token-seed",
+  "target": {
+    "kind": "object",
+    "objectId": "calyrex-token-seed",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "upper-range"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.calyrex",
+    "status": "active",
+    "beatId": "three-harvest-tokens"
+  },
+  "handlerId": "legendary.calyrex.three-harvest-tokens",
+  "scriptId": "calyrex-token-seed-script"
+}

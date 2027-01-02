@@ -1,0 +1,82 @@
+{
+  "id": "melmetal-forge-marks-script",
+  "variants": [
+    {
+      "id": "cold-forge-read",
+      "condition": {
+        "flag": "world.melmetal.cold-forge-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The forge-shrine's crucible is cold, its bronze black. Three empty hearts ring it, and something huge lies rusted in the slag."
+        }
+      ]
+    },
+    {
+      "id": "empty-heart-1-read",
+      "condition": {
+        "flag": "world.melmetal.empty-heart-1-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first forge-heart is an empty socket. An old mark beside it reads as the first step of the forge order."
+        }
+      ]
+    },
+    {
+      "id": "empty-heart-2-read",
+      "condition": {
+        "flag": "world.melmetal.empty-heart-2-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second forge-heart is empty too. Its mark gives the middle step."
+        }
+      ]
+    },
+    {
+      "id": "empty-heart-3-read",
+      "condition": {
+        "flag": "world.melmetal.empty-heart-3-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.melmetal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third forge-heart's mark closes the forge order. The hearts themselves must lie out at the mine's seams."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The forge-shrine waits cold. The empty hearts still mark its ring."
+        }
+      ]
+    }
+  ]
+}

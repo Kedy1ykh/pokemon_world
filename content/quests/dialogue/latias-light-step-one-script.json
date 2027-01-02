@@ -1,0 +1,30 @@
+{
+  "id": "latias-light-step-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.latias.step-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The down's light bends across the dark water and picks out the first safe step. You set your foot where it lands."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The light bends wrong here; you return to the last light."
+        }
+      ]
+    }
+  ]
+}

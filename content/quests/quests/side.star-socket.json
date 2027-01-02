@@ -1,0 +1,55 @@
+{
+  "id": "side.star-socket",
+  "kind": "side",
+  "shape": "mystery",
+  "zoneId": "sunscar",
+  "title": "The Star-Socket at the Sun-Tombs",
+  "journal": {
+    "lead": "The Sun-Tombs' inner shrine holds an empty star-socket cut for a fallen star's iron. Its carvings point to a loose star-plinth at the Starfall Sinkhole rim, where the missing iron was set."
+  },
+  "leads": [
+    {
+      "id": "sun-tombs-star-socket-clue",
+      "kind": "environmental",
+      "source": { "interactionId": "sun-tombs-star-socket" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "read-star-socket",
+      "title": "Read the star-socket",
+      "goal": "Examine the empty star-socket in the Sun-Tombs' inner shrine and follow its carvings.",
+      "objectives": [
+        {
+          "id": "read-star-socket",
+          "text": "Read the Sun-Tombs star-socket",
+          "doneWhen": { "flag": "world.sunscar.star-socket-examined" },
+          "assistHint": "The star-socket sits inside the Sun-Tombs' inner shrine."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.star-socket.clue-found" }
+      ]
+    },
+    {
+      "id": "set-star-iron",
+      "title": "Set the fallen star-iron",
+      "goal": "Find the loose star-iron on the Starfall Sinkhole's rim and seat it so it faces the Sun-Tombs.",
+      "objectives": [
+        {
+          "id": "set-star-iron",
+          "text": "Set the star-iron at the Starfall Sinkhole rim",
+          "doneWhen": { "flag": "world.sunscar.star-plinth-set" },
+          "assistHint": "The old star-plinth stands on the rim beside the sinkhole."
+        }
+      ],
+      "effects": [
+        { "setFlag": "side.star-socket.star-iron-set" }
+      ]
+    }
+  ],
+  "rewards": [
+    { "recordDiscovery": "sunscar-star-socket" },
+    { "grantItem": { "itemId": "dusk-ball", "quantity": 1 } }
+  ]
+}

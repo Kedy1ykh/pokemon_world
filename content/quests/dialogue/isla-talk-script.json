@@ -1,0 +1,86 @@
+{
+  "id": "isla-talk-script",
+  "variants": [
+    {
+      "id": "request",
+      "condition": {
+        "questStatus": "side.ebb-tide-offerings",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.ebb-tide-offerings" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The spring tide lifted the shrine's three salt-offerings out of the bowl and carried them out along the reef."
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "One lies on the Island Shrines' outer shelf, one in the Storm-Wreck cove, one at the reef-island shelter in the Deep. Gather them and set them back in the bowl."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "condition": {
+        "questStatus": "side.storm-watch-lantern",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "side.storm-watch-lantern" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "A storm-watch tally at the moorings, and the old lantern gone from the pier?"
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "Ask Heron what the squall took. The harbor cannot keep its watch in the dark."
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "side.ebb-tide-offerings",
+            "status": "complete"
+          },
+          {
+            "questStatus": "side.storm-watch-lantern",
+            "status": "complete"
+          }
+        ]
+      },
+      "budgetFor": [
+        { "questId": "side.ebb-tide-offerings" },
+        { "questId": "side.storm-watch-lantern" }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The tide reads kinder now. What the sea took, the archipelago has given back."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "The Island Shrines keep the archipelago's oldest promises."
+        },
+        {
+          "kind": "line",
+          "speakerId": "isla",
+          "text": "If the tide lets you, read the waystone there."
+        }
+      ]
+    }
+  ]
+}

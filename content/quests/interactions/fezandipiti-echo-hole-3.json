@@ -1,0 +1,19 @@
+{
+  "id": "fezandipiti-echo-hole-3",
+  "target": {
+    "kind": "object",
+    "objectId": "fezandipiti-echo-hole-3",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "harborlight"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.fezandipiti",
+    "status": "active",
+    "beatId": "echo-cove"
+  },
+  "handlerId": "legendary.fezandipiti.flattering-glass",
+  "scriptId": "fezandipiti-echo-hole-3-script"
+}

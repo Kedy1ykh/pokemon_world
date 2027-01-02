@@ -1,0 +1,21 @@
+{
+  "id": "keldeo-pledge-basin",
+  "target": {
+    "kind": "object",
+    "objectId": "keldeo-pledge-basin",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "scriptId": "keldeo-pledge-basin-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.keldeo"
+    },
+    {
+      "setFlag": "world.keldeo.pledge-basin-dry"
+    }
+  ]
+}

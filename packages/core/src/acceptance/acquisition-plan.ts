@@ -3,6 +3,7 @@ import { canonicalJson } from '../canonical-json';
 import type {
   EvolutionCondition,
   EvolutionItemUse,
+  EvolutionMethod,
 } from '../content/records/evolutions';
 import type { FormDesignRule } from '../content/records/forms';
 import type {
@@ -142,6 +143,7 @@ export interface AcquisitionPlanEvolution {
   readonly id: string;
   readonly sourceFormKey: string;
   readonly targetFormKey: string;
+  readonly method: EvolutionMethod;
   readonly conditions: readonly EvolutionCondition[];
   readonly itemUse?: EvolutionItemUse;
 }
@@ -175,6 +177,14 @@ export interface AcquisitionPlanQuest {
 export interface AcquisitionPlannerInput {
   readonly contentVersion: string;
   readonly scope: AcquisitionPlanScope;
+  /**
+   * The full-corpus plan's target set. These are content-derived target ids
+   * that every plan must cover; a missing route fails the plan instead of
+   * silently shrinking the target list. The slice plan leaves them absent and
+   * derives its targets from the slice reachability.
+   */
+  readonly requiredSpeciesIds?: readonly string[];
+  readonly requiredVariantFormKeys?: readonly string[];
   readonly species: readonly AcquisitionPlanSpecies[];
   readonly forms: readonly AcquisitionPlanForm[];
   readonly evolutions: readonly AcquisitionPlanEvolution[];
@@ -526,6 +536,20 @@ export function deriveAcquisitionPlan(
     if (rule !== undefined) speciesTargets.add(rule.speciesId);
   }
 
+  for (const speciesId of sortedUnique(input.requiredSpeciesIds ?? [])) {
+    if (!speciesById.has(speciesId)) {
+      addIssue(
+        'ACQUISITION-PLAN-UNOBTAINABLE',
+        `acquisition-plan.species.${speciesId}`,
+        `Required target species "${speciesId}" has no admitted content record.`,
+        'an admitted species record',
+        null,
+      );
+      continue;
+    }
+    speciesTargets.add(speciesId);
+  }
+
   const variantFormTargets = new Set<string>();
   for (const formKey of reachableForms) {
     const rule = formsById.get(formKey);
@@ -533,6 +557,63 @@ export function deriveAcquisitionPlan(
     if (!rule.variantFlag) continue;
     if (rule.kind === 'battle' || rule.acquisition.kind === 'derived') continue;
     variantFormTargets.add(formKey);
+  }
+
+  for (const formKey of sortedUnique(input.requiredVariantFormKeys ?? [])) {
+    const rule = formsById.get(formKey);
+    if (rule === undefined || rule.variantFlag !== true) {
+      addIssue(
+        'ACQUISITION-PLAN-UNOBTAINABLE',
+        `acquisition-plan.variant-form.${formKey}`,
+        `Required variant form "${formKey}" is not an admitted persistent variant form.`,
+        'an admitted persistent variant form',
+        null,
+      );
+      continue;
+    }
+    variantFormTargets.add(formKey);
+  }
+
+  // An add-on outcome is an evolution that joins as an extra instance beside
+  // a main evolution from the same source, never as a selected target of its
+  // own. It is represented as a companion of the main step: the main step
+  // covers the add-on's target and absorbs its item use, and no standalone
+  // step or extra source instance is planned for the add-on.
+  const isAddOnEvolution = (outcome: AcquisitionPlanEvolution): boolean =>
+    outcome.method !== 'use-item' && outcome.itemUse !== undefined;
+  const admittedEvolutionOutcome = (
+    outcome: AcquisitionPlanEvolution,
+  ): boolean =>
+    scopeEvolutionIds.has(outcome.id) &&
+    reachableForms.has(outcome.sourceFormKey) &&
+    formsById.has(outcome.targetFormKey) &&
+    (outcome.itemUse === undefined ||
+      scopeItemIds.has(outcome.itemUse.itemId));
+  const addOnOutcomes = input.evolutions
+    .filter(
+      (outcome) =>
+        isAddOnEvolution(outcome) && admittedEvolutionOutcome(outcome),
+    )
+    .sort((left, right) => compare(left.id, right.id));
+  const hostOutcomesFor = (
+    addOn: AcquisitionPlanEvolution,
+  ): AcquisitionPlanEvolution[] =>
+    input.evolutions
+      .filter(
+        (outcome) =>
+          !isAddOnEvolution(outcome) &&
+          outcome.sourceFormKey === addOn.sourceFormKey &&
+          admittedEvolutionOutcome(outcome),
+      )
+      .sort((left, right) => compare(left.id, right.id));
+  const companionTargetSpecies = new Set<string>();
+  const companionTargetVariantForms = new Set<string>();
+  for (const addOn of addOnOutcomes) {
+    const targetForm = formsById.get(addOn.targetFormKey);
+    if (targetForm === undefined) continue;
+    if (hostOutcomesFor(addOn).length === 0) continue;
+    companionTargetSpecies.add(targetForm.speciesId);
+    if (targetForm.variantFlag) companionTargetVariantForms.add(targetForm.id);
   }
 
   const alternativesBySpecies = new Map<string, AcquisitionPlanForm[]>();
@@ -654,6 +735,7 @@ export function deriveAcquisitionPlan(
           if (outcome.targetFormKey !== formKey) continue;
           if (!scopeEvolutionIds.has(outcome.id)) continue;
           if (!reachableForms.has(outcome.sourceFormKey)) continue;
+          if (isAddOnEvolution(outcome)) continue;
           if (
             outcome.itemUse !== undefined &&
             !scopeItemIds.has(outcome.itemUse.itemId)
@@ -796,6 +878,14 @@ export function deriveAcquisitionPlan(
       );
       continue;
     }
+    if (
+      companionTargetSpecies.has(speciesId) &&
+      speciesId !== starterSpeciesId
+    ) {
+      // Covered by the main evolution step the add-on joins; selecting a
+      // second route here would materialize an unnecessary source instance.
+      continue;
+    }
     const alternatives = alternativesBySpecies.get(speciesId);
     if (alternatives !== undefined && alternatives.length > 1) continue;
     let candidateForms: string[];
@@ -878,7 +968,12 @@ export function deriveAcquisitionPlan(
       .map(([, selected]) => selected.formKey),
   );
   for (const formKey of [...variantFormTargets].sort(compare)) {
-    if (coveredVariantForms.has(formKey)) continue;
+    if (
+      coveredVariantForms.has(formKey) ||
+      companionTargetVariantForms.has(formKey)
+    ) {
+      continue;
+    }
     const rule = formsById.get(formKey);
     const species = rule === undefined ? undefined : speciesById.get(rule.speciesId);
     if (rule === undefined || species === undefined) {
@@ -929,6 +1024,80 @@ export function deriveAcquisitionPlan(
     });
   }
 
+  for (const addOn of addOnOutcomes) {
+    const targetForm = formsById.get(addOn.targetFormKey);
+    if (targetForm === undefined) continue;
+    const hostOutcomes = hostOutcomesFor(addOn);
+    const host = steps
+      .filter(
+        (step) =>
+          step.kind === 'evolution' &&
+          hostOutcomes.some((outcome) => outcome.id === step.routeId),
+      )
+      .sort((left, right) => compare(left.id, right.id))[0];
+    if (host === undefined) {
+      addIssue(
+        'ACQUISITION-PLAN-UNOBTAINABLE',
+        `acquisition-plan.species.${targetForm.speciesId}`,
+        `Add-on evolution "${addOn.id}" has no selected main evolution step from "${addOn.sourceFormKey}" to join.`,
+        'a selected main evolution step from the same source form',
+        addOn.id,
+      );
+      continue;
+    }
+    if (
+      !host.covers.some(
+        (cover) =>
+          cover.kind === 'species' && cover.id === targetForm.speciesId,
+      )
+    ) {
+      host.covers.push({ kind: 'species', id: targetForm.speciesId });
+    }
+    if (
+      targetForm.variantFlag &&
+      !host.covers.some(
+        (cover) =>
+          cover.kind === 'variant-form' && cover.id === targetForm.id,
+      )
+    ) {
+      host.covers.push({ kind: 'variant-form', id: targetForm.id });
+    }
+    const coinCondition = addOn.conditions.find(
+      (
+        condition,
+      ): condition is Extract<EvolutionCondition, { kind: 'coins' }> =>
+        condition.kind === 'coins' &&
+        condition.itemId === addOn.itemUse?.itemId,
+    );
+    if (addOn.itemUse !== undefined) {
+      host.consumes.splice(
+        0,
+        host.consumes.length,
+        ...normalizeItemUses([
+          ...host.consumes,
+          {
+            itemId: addOn.itemUse.itemId,
+            quantity: coinCondition?.minimum ?? 1,
+          },
+        ]),
+      );
+    }
+    const requires: AcquisitionPlanItemUse[] = [];
+    for (const condition of addOn.conditions) {
+      if (condition.kind !== 'coins') continue;
+      if (!scopeItemIds.has(condition.itemId)) continue;
+      requires.push({ itemId: condition.itemId, quantity: condition.minimum });
+    }
+    if (requires.length > 0) {
+      host.requires.splice(
+        0,
+        host.requires.length,
+        ...normalizeItemUses([...host.requires, ...requires]),
+      );
+    }
+    speciesStepIds.set(targetForm.speciesId, host.id);
+  }
+
   for (const quest of [...input.quests].sort((left, right) => compare(left.id, right.id))) {
     if (!input.scope.questIds.includes(quest.id)) continue;
     const encounter = quest.uniqueEncounter;
@@ -967,7 +1136,7 @@ export function deriveAcquisitionPlan(
   }
 
   const supplyStepsByForm = new Map<string, string[]>();
-  const addMaterializeWildStep = (
+  const addMaterializeStep = (
     formKey: string,
     index: number,
     route: Route,
@@ -976,7 +1145,7 @@ export function deriveAcquisitionPlan(
     const id = `materialize:${formKey}:${index}`;
     steps.push({
       id,
-      kind: 'wild',
+      kind: route.kind === 'wild' ? 'wild' : 'evolution',
       target: {
         speciesId: rule.speciesId,
         formKey,
@@ -988,11 +1157,12 @@ export function deriveAcquisitionPlan(
       commandPath: route.commandPath,
       handlerIds: [],
       dependsOn: [],
-      consumes: [],
-      requires: [],
+      consumes: normalizeItemUses(route.consumes),
+      requires: normalizeItemUses(route.requires),
       covers: [],
       requiresBall: route.requiresBall,
-      sourceFormKey: null,
+      sourceFormKey:
+        route.kind === 'evolution' ? route.sourceFormKey : null,
       baseFormKey: null,
     });
     return id;
@@ -1004,55 +1174,87 @@ export function deriveAcquisitionPlan(
     supplyStepsByForm.set(step.target.formKey, bucket);
   }
   for (const bucket of supplyStepsByForm.values()) bucket.sort(compare);
+  // A branch whose source form is not wild-caught needs another instance of
+  // that source. Walk the evolution graph backwards so the extra instance is
+  // itself materialized through the chain (for example a second Dartrix is a
+  // second Rowlet evolved into Dartrix). Every added step is a supply for its
+  // target form and, when it is an evolution, a demand on its own source.
+  const reportedSupplyForms = new Set<string>();
+  const supplyRoundLimit = formsById.size * 4 + 16;
+  let supplyRounds = 0;
+  let suppliesChanged = true;
+  while (suppliesChanged) {
+    suppliesChanged = false;
+    supplyRounds += 1;
+    if (supplyRounds > supplyRoundLimit) {
+      addIssue(
+        'ACQUISITION-PLAN-ORDER',
+        'acquisition-plan.instance',
+        'The extra source instances cannot be materialized without a cycle.',
+        'an acyclic source supply',
+        null,
+      );
+      break;
+    }
+    const demandByForm = new Map<string, number>();
+    for (const step of steps) {
+      if (step.kind !== 'evolution' || step.sourceFormKey === null) continue;
+      demandByForm.set(
+        step.sourceFormKey,
+        (demandByForm.get(step.sourceFormKey) ?? 0) + 1,
+      );
+    }
+    for (const [formKey, demand] of [...demandByForm.entries()].sort(
+      ([left], [right]) => compare(left, right),
+    )) {
+      const supplies = supplyStepsByForm.get(formKey) ?? [];
+      if (supplies.length >= demand) continue;
+      const rule = formsById.get(formKey);
+      const species =
+        rule === undefined ? undefined : speciesById.get(rule.speciesId);
+      if (rule === undefined || species === undefined) continue;
+      if (isUniqueSpecies(rule.speciesId)) {
+        if (!reportedSupplyForms.has(formKey)) {
+          reportedSupplyForms.add(formKey);
+          addIssue(
+            'ACQUISITION-PLAN-UNIQUE',
+            `acquisition-plan.instance.${formKey}`,
+            `Unique species form "${formKey}" cannot supply more than one evolution.`,
+            'at most one owned instance',
+            demand,
+          );
+        }
+        continue;
+      }
+      const routes = routesForForm(formKey);
+      const repeatable =
+        routes.find((route) => route.kind === 'wild') ??
+        routes.find((route) => route.kind === 'evolution');
+      if (repeatable === undefined) {
+        if (!reportedSupplyForms.has(formKey)) {
+          reportedSupplyForms.add(formKey);
+          addIssue(
+            'ACQUISITION-PLAN-UNOBTAINABLE',
+            `acquisition-plan.instance.${formKey}`,
+            `Form "${formKey}" needs ${demand} instances but no repeatable route supplies them.`,
+            'a repeatable route for extra source instances',
+            null,
+          );
+        }
+        continue;
+      }
+      const added: string[] = [];
+      for (let index = supplies.length; index < demand; index += 1) {
+        added.push(addMaterializeStep(formKey, index + 1, repeatable));
+      }
+      supplyStepsByForm.set(formKey, [...supplies, ...added]);
+      suppliesChanged = true;
+    }
+  }
+
   const evolutionSteps = steps
     .filter((step) => step.kind === 'evolution')
     .sort((left, right) => compare(left.id, right.id));
-  const demandByForm = new Map<string, number>();
-  for (const step of evolutionSteps) {
-    if (step.sourceFormKey === null) continue;
-    demandByForm.set(step.sourceFormKey, (demandByForm.get(step.sourceFormKey) ?? 0) + 1);
-  }
-  for (const [formKey, demand] of [...demandByForm.entries()].sort(([left], [right]) =>
-    compare(left, right),
-  )) {
-    const supplies = supplyStepsByForm.get(formKey) ?? [];
-    if (supplies.length >= demand) continue;
-    const rule = formsById.get(formKey);
-    const species = rule === undefined ? undefined : speciesById.get(rule.speciesId);
-    if (rule === undefined || species === undefined) continue;
-    if (isUniqueSpecies(rule.speciesId)) {
-      addIssue(
-        'ACQUISITION-PLAN-UNIQUE',
-        `acquisition-plan.instance.${formKey}`,
-        `Unique species form "${formKey}" cannot supply more than one evolution.`,
-        'at most one owned instance',
-        demand,
-      );
-      continue;
-    }
-    const repeatable = routesForForm(formKey).find((route) => route.kind === 'wild');
-    if (repeatable === undefined) {
-      addIssue(
-        'ACQUISITION-PLAN-UNOBTAINABLE',
-        `acquisition-plan.instance.${formKey}`,
-        `Form "${formKey}" needs ${demand} instances but no repeatable route supplies them.`,
-        'a repeatable route for extra source instances',
-        null,
-      );
-      continue;
-    }
-    for (let index = supplies.length; index < demand; index += 1) {
-      addMaterializeWildStep(formKey, index + 1, repeatable);
-    }
-    supplyStepsByForm.set(formKey, [
-      ...supplies,
-      ...Array.from(
-        { length: demand - supplies.length },
-        (_, offset) => `materialize:${formKey}:${supplies.length + offset + 1}`,
-      ),
-    ]);
-  }
-
   const supplyCursor = new Map<string, number>();
   for (const step of evolutionSteps) {
     const formKey = step.sourceFormKey;
@@ -1089,7 +1291,7 @@ export function deriveAcquisitionPlan(
         );
         if (repeatable !== undefined) {
           const index = supplies.length + 1;
-          supplyId = addMaterializeWildStep(baseFormKey, index, repeatable);
+          supplyId = addMaterializeStep(baseFormKey, index, repeatable);
           supplyStepsByForm.set(baseFormKey, [...supplies, supplyId]);
         }
       }

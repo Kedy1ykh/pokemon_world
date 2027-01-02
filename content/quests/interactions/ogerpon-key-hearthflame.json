@@ -1,0 +1,19 @@
+{
+  "id": "ogerpon-key-hearthflame",
+  "target": {
+    "kind": "object",
+    "objectId": "ogerpon-key-hearthflame",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "market-port"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.ogerpon",
+    "status": "active",
+    "beatId": "maskwrights-rite"
+  },
+  "handlerId": "legendary.ogerpon.four-mask-ballad",
+  "scriptId": "ogerpon-key-hearthflame-script"
+}

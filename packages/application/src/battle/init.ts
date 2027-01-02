@@ -12,9 +12,11 @@ import {
   type BattleStyle,
   type GameContent,
   type GymRecord,
+  type LeagueRecord,
   type PokemonGender,
   type RivalBattleRecord,
   type SaveSnapshot,
+  type TrainerKind,
   type TrainerRosterRecord,
   resolveRivalBattleRoster,
   resolveOrdinaryTrainerRoster,
@@ -229,6 +231,172 @@ export interface BuildRivalBattleInitOptions {
   readonly content: BattleContent;
   /** Device battle style; Shift is the accepted default. */
   readonly style?: BattleStyle;
+}
+
+export interface BuildLeagueBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshot;
+  readonly opponent: LeagueRecord;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
+}
+
+export interface BuildFieldLeadBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshot;
+  readonly opponent: LeagueRecord;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  /** Device battle style; Shift is the accepted default. */
+  readonly style?: BattleStyle;
+}
+
+interface FixedTeamBattleInitOptions {
+  readonly battleId: string;
+  readonly save: SaveSnapshot;
+  readonly opponent: LeagueRecord;
+  readonly game: GameContent;
+  readonly content: BattleContent;
+  readonly style?: BattleStyle;
+  readonly trainerKind: TrainerKind;
+  readonly instancePrefix: 'league' | 'field-lead';
+}
+
+/**
+ * Build a fixed-team authored trainer battle. The two callers differ only in
+ * the category they accept, the TrainerKind the engine sees, and the
+ * instance-id prefix; the roster, plan, and battle rules are shared.
+ */
+function buildFixedTeamBattleInit(
+  options: FixedTeamBattleInitOptions,
+): BattleInit | null {
+  const {
+    battleId,
+    save,
+    opponent,
+    game,
+    content,
+    trainerKind,
+    instancePrefix,
+  } = options;
+  const player = playerCombatants(save);
+  const activeIndex = activeLeadIndex(save.party.instances);
+  if (activeIndex < 0) return null;
+  const label =
+    instancePrefix === 'field-lead' ? 'Field-lead' : 'League opponent';
+  if (instancePrefix === 'field-lead') {
+    if (opponent.category !== 'field-lead') {
+      throw new Error(
+        `Field-lead "${opponent.id}" must be a field-lead record.`,
+      );
+    }
+  } else if (
+    opponent.category !== 'elite-four' &&
+    opponent.category !== 'champion'
+  ) {
+    throw new Error(
+      `League opponent "${opponent.id}" must be elite-four or champion.`,
+    );
+  }
+  const seed = spawnSeed(`${battleId}|${opponent.id}`);
+  const party = opponent.roster.map((member, index) => {
+    if (game.progression.forms[member.formKey] === undefined) {
+      throw new Error(`Unknown ${label.toLowerCase()} form "${member.formKey}".`);
+    }
+    const moves = member.moves.map((moveId) => {
+      const move = content.moves[moveId];
+      if (move === undefined) {
+        throw new Error(`Unknown ${label.toLowerCase()} move "${moveId}".`);
+      }
+      return { moveId, pp: move.pp };
+    });
+    return {
+      instanceId: `${instancePrefix}-${battleId}-${index + 1}`,
+      speciesId: member.speciesId,
+      formKey: member.formKey,
+      level: member.level,
+      abilityId: member.abilityId,
+      natureId: member.natureId,
+      gender: pickGender(
+        content,
+        member.speciesId,
+        spawnSeed(`${seed}|${index}`),
+      ),
+      moves,
+      heldItemId: member.heldItemId ?? null,
+    };
+  });
+  return {
+    battleId,
+    kind: 'trainer',
+    style: options.style ?? 'shift',
+    player: { party: player, activeIndex },
+    opponent: {
+      trainerName: opponent.trainerName,
+      trainerKind,
+      party,
+      activeIndex: 0,
+    },
+    ai: { tier: opponent.ai.tier, plan: opponent.ai.plan },
+  };
+}
+
+/**
+ * Start one authored League gauntlet battle. The fixed team, levels, items,
+ * abilities, natures, moves, and Boss plan all come from the League record;
+ * the engine owns the doubled elite-four/champion prize and every rule
+ * (capture/Run refusal, Shift prompt, Boss AI). A field-lead record is
+ * rejected here: it is built by the story battle seam, never as a League
+ * opponent.
+ */
+export function buildLeagueBattleInit(
+  options: BuildLeagueBattleInitOptions,
+): BattleInit | null {
+  if (
+    options.opponent.category !== 'elite-four' &&
+    options.opponent.category !== 'champion'
+  ) {
+    // Match the historical contract: a field-lead record is rejected by the
+    // League builder even when the party is empty.
+    if (activeLeadIndex(options.save.party.instances) >= 0) {
+      throw new Error(
+        `League opponent "${options.opponent.id}" must be elite-four or champion.`,
+      );
+    }
+    return null;
+  }
+  return buildFixedTeamBattleInit({
+    ...options,
+    trainerKind: options.opponent.category,
+    instancePrefix: 'league',
+  });
+}
+
+/**
+ * Start the main quest's one required field-lead story battle. The fixed six
+ * at 46-48, the held items, abilities, natures, moves, and Boss plan all come
+ * from the accepted #40 record; the engine owns the doubled prize and every
+ * standard battle rule (capture/Run refusal, Shift prompt, Boss AI). No badge
+ * or League state gates the build.
+ */
+export function buildFieldLeadBattleInit(
+  options: BuildFieldLeadBattleInitOptions,
+): BattleInit | null {
+  if (
+    options.opponent.category !== 'field-lead' &&
+    activeLeadIndex(options.save.party.instances) >= 0
+  ) {
+    throw new Error(
+      `Field-lead "${options.opponent.id}" must be a field-lead record.`,
+    );
+  }
+  return buildFixedTeamBattleInit({
+    ...options,
+    trainerKind: 'field-lead',
+    instancePrefix: 'field-lead',
+  });
 }
 
 /**

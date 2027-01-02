@@ -1,0 +1,18 @@
+{
+  "id": "xerneas-orchard-token",
+  "target": {
+    "kind": "object",
+    "objectId": "terraced-camp-orchard-root-bowl",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "terraced-camp"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.xerneas",
+    "status": "active",
+    "beatId": "three-grove-tokens"
+  },
+  "scriptId": "xerneas-orchard-token-script"
+}

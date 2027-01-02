@@ -1,0 +1,13 @@
+{
+  "id": "kubfu-water-scroll-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The water scroll reads: Rapid Strike. The cub's breath turns to a river."
+        }
+      ]
+    }
+  ]
+}

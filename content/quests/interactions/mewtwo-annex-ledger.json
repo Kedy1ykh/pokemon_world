@@ -1,0 +1,13 @@
+{
+  "id": "mewtwo-annex-ledger",
+  "target": {
+    "kind": "object",
+    "objectId": "mewtwo-annex-ledger",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library-sealed-annex"
+    }
+  },
+  "event": "interact",
+  "scriptId": "mewtwo-annex-ledger-script"
+}

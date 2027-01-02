@@ -1,0 +1,41 @@
+{
+  "id": "hollis-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "hollis"
+  },
+  "event": "interact",
+  "scriptId": "hollis-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.cold-joint"
+    },
+    {
+      "setFlag": "world.cinderworks.cold-joint-heard"
+    },
+    {
+      "discoverQuest": "legendary.zekrom"
+    },
+    {
+      "setFlag": "world.zekrom.engineer-heard"
+    },
+    {
+      "discoverQuest": "legendary.type-null"
+    },
+    {
+      "setFlag": "world.type-null.rail-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.regieleki"
+    },
+    {
+      "setFlag": "world.regieleki.engineer-heard"
+    },
+    {
+      "discoverQuest": "legendary.ting-lu"
+    },
+    {
+      "setFlag": "world.ting-lu.works-engineer-heard"
+    }
+  ]
+}

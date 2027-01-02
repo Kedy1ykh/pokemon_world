@@ -1,0 +1,18 @@
+{
+  "id": "cloudspire-observatory-great-tally-script",
+  "variants": [
+    {
+      "budgetFor": [{ "questId": "side.the-standing-stars" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The great tally is a broad star-board, its markers half a night out of true."
+        },
+        {
+          "kind": "line",
+          "text": "You set the markers to the drift you read and tighten them. The board stands still."
+        }
+      ]
+    }
+  ]
+}

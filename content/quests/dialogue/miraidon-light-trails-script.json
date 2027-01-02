@@ -1,0 +1,13 @@
+{
+  "id": "miraidon-light-trails-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Racing light-trails circle the future side, all running through three charge-stones."
+        }
+      ]
+    }
+  ]
+}

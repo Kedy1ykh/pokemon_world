@@ -1,0 +1,14 @@
+{
+  "id": "hedda-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "hedda"
+  },
+  "event": "interact",
+  "scriptId": "hedda-talk-script",
+  "effects": [
+    { "discoverQuest": "side.naming-the-winter" },
+    { "discoverQuest": "legendary.uxie" },
+    { "setFlag": "world.uxie.memory-keeper-heard" }
+  ]
+}

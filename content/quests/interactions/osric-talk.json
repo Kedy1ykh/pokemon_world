@@ -1,0 +1,32 @@
+{
+  "id": "osric-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "osric"
+  },
+  "event": "interact",
+  "scriptId": "osric-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.cresselia"
+    },
+    {
+      "setFlag": "world.cresselia.observatory-keeper-heard"
+    },
+    {
+      "discoverQuest": "mythical.darkrai"
+    },
+    {
+      "setFlag": "world.darkrai.observatory-keeper-heard"
+    },
+    {
+      "setFlag": "world.darkrai.newmoon-card-given"
+    },
+    {
+      "discoverQuest": "legendary.lunala"
+    },
+    {
+      "setFlag": "world.lunala.observatory-keeper-heard"
+    }
+  ]
+}

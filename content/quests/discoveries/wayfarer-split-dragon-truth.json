@@ -1,0 +1,9 @@
+{
+  "id": "wayfarer-split-dragon-truth",
+  "title": "The Split Dragon: The Elder's Truth",
+  "prose": "The Wayfarers' chronicle says the founding dragon split when two heirs quarrelled over an unfinished bargain. The elder heir stood for truth, and Reshiram is that half — the dragon that could bear only what the judgment-bell proves. The Tombs' court kept the elder's testimony in the Light Shard; with the bell ringing true, the first part of the chronicle reads whole again.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "tombs"
+  }
+}

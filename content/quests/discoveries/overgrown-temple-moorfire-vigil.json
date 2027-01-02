@@ -1,0 +1,9 @@
+{
+  "id": "overgrown-temple-moorfire-vigil",
+  "title": "The Standing Vigil",
+  "prose": "The Overgrown Temple's vigil remembers the Moorfire. Cobalion, the leader of the Swords, stood between the fleeing herd and the scorched wall and held the line until the last of them passed. The temple's first carve still says: stand, do not chase.",
+  "site": {
+    "zoneId": "canopy",
+    "subAreaId": "overgrown-temple"
+  }
+}

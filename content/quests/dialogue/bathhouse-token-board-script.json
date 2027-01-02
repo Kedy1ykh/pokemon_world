@@ -1,0 +1,19 @@
+{
+  "id": "bathhouse-token-board-script",
+  "variants": [
+    {
+      "id": "read-token",
+      "budgetFor": [{ "questId": "side.unclaimed-token" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bathhouse tale-board is crowded with guest tokens, each carved with a small tale."
+        },
+        {
+          "kind": "line",
+          "text": "One token hangs alone, split down its edge, and its marks point up the old shrine road toward the Ash Shrine."
+        }
+      ]
+    }
+  ]
+}

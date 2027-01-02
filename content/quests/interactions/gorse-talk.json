@@ -1,0 +1,29 @@
+{
+  "id": "gorse-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "gorse"
+  },
+  "event": "interact",
+  "scriptId": "gorse-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.terrakion"
+    },
+    {
+      "setFlag": "world.terrakion.forge-master-heard"
+    },
+    {
+      "discoverQuest": "legendary.registeel"
+    },
+    {
+      "setFlag": "world.registeel.forge-master-heard"
+    },
+    {
+      "discoverQuest": "mythical.melmetal"
+    },
+    {
+      "setFlag": "world.melmetal.forge-master-heard"
+    }
+  ]
+}

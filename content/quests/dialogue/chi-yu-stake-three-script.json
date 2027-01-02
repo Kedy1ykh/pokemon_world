@@ -1,0 +1,30 @@
+{
+  "id": "chi-yu-stake-three-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.chi-yu.stake-three-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.chi-yu"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stake quenches and its lava-bridge hardens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The quench order fails; the bridge re-melts and the stake resets."
+        }
+      ]
+    }
+  ]
+}

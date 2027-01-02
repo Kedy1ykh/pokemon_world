@@ -1,0 +1,208 @@
+{
+  "id": "legendary.chien-pao",
+  "kind": "legendary-mythical",
+  "speciesId": "chien-pao",
+  "title": "The Hundred-Ton Snow Play",
+  "journal": {
+    "lead": "The avalanche-watch says the slides have been coming down 'in play' — curling away at the last moment — since the Icerend Shrine's seal cracked. Two broken blade-halves lie out on the snow-field, and something has been sliding the snow for fun."
+  },
+  "leads": [
+    {
+      "id": "pell-talk-social-lead",
+      "kind": "social",
+      "source": {
+        "interactionId": "pell-talk"
+      }
+    },
+    {
+      "id": "chien-pao-seal-stone-environmental-lead",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "chien-pao-seal-stone"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "playful-avalanche",
+      "role": "lead",
+      "title": "The Playful Avalanche",
+      "goal": "Learn why the slides are coming down in play.",
+      "objectives": [
+        {
+          "id": "hear-avalanche-watch",
+          "text": "Hear the Frostveil ice-fishing town’s avalanche-watch",
+          "doneWhen": {
+            "flag": "world.chien-pao.avalanche-watch-heard"
+          }
+        },
+        {
+          "id": "see-cracked-seal",
+          "text": "Find the cracked seal-stone beside the shrine’s outer door",
+          "doneWhen": {
+            "flag": "world.chien-pao.cracked-seal-seen"
+          }
+        },
+        {
+          "id": "recover-first-half",
+          "text": "Recover the first sword-half at the seal-stone",
+          "doneWhen": {
+            "flag": "world.chien-pao.first-sword-half"
+          }
+        },
+        {
+          "id": "follow-slide-scars",
+          "text": "Read the slide-scars across the snow-field",
+          "doneWhen": {
+            "flag": "world.chien-pao.slide-scars-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "other-half",
+      "role": "trial",
+      "title": "The Other Half",
+      "goal": "Find the second sword-half and read whose hatred woke the treasure.",
+      "objectives": [
+        {
+          "id": "join-the-sword-halves",
+          "text": "Find the second sword-half and set the two halves together at the old battlefield mark",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.chien-pao.second-half-held",
+                "legendary.chien-pao.blade-memory-held"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.chien-pao.second-half-held",
+              "legendary.chien-pao.blade-memory-held"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.chien-pao.stake-sites-shown"
+        }
+      ]
+    },
+    {
+      "id": "four-shrine-stakes",
+      "role": "trial",
+      "title": "The Four Shrine-Stakes",
+      "goal": "Free the four shrine-stakes from the slide-snow.",
+      "objectives": [
+        {
+          "id": "free-four-stakes",
+          "text": "Set the snow-brakes at the four stake-burrows",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.chien-pao.stake-one-held",
+                "legendary.chien-pao.stake-two-held",
+                "legendary.chien-pao.stake-three-held",
+                "legendary.chien-pao.stake-four-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.chien-pao.stake-one-held",
+              "legendary.chien-pao.stake-two-held",
+              "legendary.chien-pao.stake-three-held",
+              "legendary.chien-pao.stake-four-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.chien-pao.outer-seal-open"
+        }
+      ]
+    },
+    {
+      "id": "hundred-ton-snow-play",
+      "role": "trial",
+      "title": "The Hundred-Ton Snow Play",
+      "goal": "End the avalanche-play without hurting the beast.",
+      "signatureId": "legendary.chien-pao.hundred-ton-snow-play",
+      "objectives": [
+        {
+          "id": "bowl-three-slides",
+          "text": "Bowl the three playful slides into the old snow-bowl",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.chien-pao.slide-path-one-held",
+                "legendary.chien-pao.slide-path-two-held",
+                "legendary.chien-pao.slide-path-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.chien-pao.slide-path-one-held",
+              "legendary.chien-pao.slide-path-two-held",
+              "legendary.chien-pao.slide-path-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.chien-pao.hundred-ton-snow-play"
+        },
+        {
+          "setFlag": "legendary.chien-pao.icerend-shrine-open"
+        }
+      ]
+    },
+    {
+      "id": "icerend-shrine",
+      "role": "confrontation",
+      "title": "The Icerend Shrine",
+      "goal": "Meet and capture Chien-Pao in the Icerend Shrine.",
+      "objectives": [
+        {
+          "id": "capture-chien-pao",
+          "text": "Capture Chien-Pao",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "chien-pao",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "chien-pao"
+          }
+        },
+        {
+          "setFlag": "legendary.chien-pao.slides-still"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "chien-pao",
+    "site": {
+      "lairId": "ice-caves-lair"
+    },
+    "level": 36,
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "legendary.mewtwo",
+  "kind": "legendary-mythical",
+  "speciesId": "mewtwo",
+  "title": "The Unfinished Work",
+  "journal": {
+    "lead": "The Academy librarian says the old wing was sealed after a researcher vanished, and the manifests were moved upstairs. The door to the sealed annex carries a double-helix plate; the manifest beside it lists 'Subject: Ancestor.'"
+  },
+  "leads": [
+    {
+      "id": "librarian-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "cora-talk"
+      }
+    },
+    {
+      "id": "annex-door-and-manifest",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "mewtwo-annex-door"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sealed-annex",
+      "role": "lead",
+      "title": "The Sealed Annex",
+      "goal": "Trace the unexplained readings in the Academy's old wing.",
+      "objectives": [
+        {
+          "id": "hear-librarian",
+          "text": "Hear the Academy librarian's account of the sealed sub-basement",
+          "doneWhen": {
+            "flag": "world.mewtwo.librarian-heard"
+          }
+        },
+        {
+          "id": "read-annex",
+          "text": "Inspect the annex door's double-helix plate and the manifest listing 'Subject: Ancestor'",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.mewtwo.annex-door-read",
+                "world.mewtwo.manifest-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.mewtwo.annex-door-read",
+              "world.mewtwo.manifest-read"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.mewtwo.annex-access"
+        }
+      ]
+    },
+    {
+      "id": "creators-echo",
+      "role": "trial",
+      "signatureId": "legendary.mewtwo.creators-echo",
+      "title": "The Creators' Echo",
+      "goal": "Read the ledgers, close the three splice-vats in the order they show, and seal the last sample rather than taking it.",
+      "objectives": [
+        {
+          "id": "close-vats",
+          "text": "Close the three splice-vats in the order the ledgers show",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.mewtwo.vat-1-held",
+                "legendary.mewtwo.vat-2-held",
+                "legendary.mewtwo.vat-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.mewtwo.vat-1-held",
+              "legendary.mewtwo.vat-2-held",
+              "legendary.mewtwo.vat-3-held"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "seal-sample",
+          "text": "Seal the last sample in its case",
+          "doneWhen": {
+            "flag": "legendary.mewtwo.sample-sealed"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.mewtwo.annex-sealed"
+        }
+      ]
+    },
+    {
+      "id": "quiet-descent",
+      "role": "trial",
+      "title": "The Quiet Descent",
+      "goal": "Descend to the Crystal Gallery and mute the echo crystals in the ledgers' order to open the inner vault.",
+      "objectives": [
+        {
+          "id": "mute-echo-crystals",
+          "text": "Mute the two echo crystals in the ledgers' order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.mewtwo.echo-west-held",
+                "legendary.mewtwo.echo-east-held"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.mewtwo.echo-west-held",
+              "legendary.mewtwo.echo-east-held"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.mewtwo.vault-open"
+        }
+      ]
+    },
+    {
+      "id": "clones-cradle",
+      "role": "confrontation",
+      "title": "The Clone's Cradle",
+      "goal": "Enter the inner vault and capture Mewtwo.",
+      "objectives": [
+        {
+          "id": "capture-mewtwo",
+          "text": "Capture Mewtwo",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "mewtwo",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "mewtwo"
+          }
+        },
+        {
+          "setFlag": "legendary.mewtwo.project-closed"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "mewtwo",
+    "site": {
+      "lairId": "crystal-gallery-lair"
+    },
+    "level": 64,
+    "acquisition": "capture"
+  }
+}

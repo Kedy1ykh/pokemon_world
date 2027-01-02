@@ -1,0 +1,17 @@
+{
+  "id": "yveltal-cocoon-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A black cocoon lies in the fresh grave, its surface cold and faintly ridged."
+        },
+        {
+          "kind": "line",
+          "text": "Three grief-lamps burn at its head, though no one lit them, and a soft drain pulls at the air."
+        }
+      ]
+    }
+  ]
+}

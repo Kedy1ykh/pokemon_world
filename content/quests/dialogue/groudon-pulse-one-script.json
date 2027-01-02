@@ -1,0 +1,30 @@
+{
+  "id": "groudon-pulse-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.groudon.pulse-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.groudon"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first land-nail bites into the pulse point. A section of the badlands settles."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first pulse shudders and the nail will not seat; the heat-shimmer shows another pulse first."
+        }
+      ]
+    }
+  ]
+}

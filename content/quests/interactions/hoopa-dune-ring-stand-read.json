@@ -1,0 +1,18 @@
+{
+  "id": "hoopa-dune-ring-stand-read",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-dune-ring-stand",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "oasis-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "hoopa-dune-ring-stand-script",
+  "effects": [
+    {
+      "setFlag": "world.hoopa.dune-ring-stand-read"
+    }
+  ]
+}

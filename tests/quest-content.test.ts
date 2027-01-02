@@ -222,7 +222,7 @@ describe('quest content family registration', () => {
     for (const chunk of manifest.chunks) {
       expect(referenced.has(chunk.id), chunk.id).toBe(true);
     }
-  });
+  }, 600000);
 
   it('validates the production slice cast, flags, dialogue, and interactions', () => {
     const result = runCli('validate', ['--content-dir', productionContent]);
@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 10,
-        cast: 25,
-        flags: 107,
-        dialogue: 91,
-        discoveries: 3,
-        interactions: 111,
+        quests: 126,
+        cast: 111,
+        flags: 2597,
+        dialogue: 1238,
+        discoveries: 42,
+        interactions: 1456,
       },
     });
   });
@@ -299,7 +299,7 @@ describe('quest content family registration', () => {
     editJson(
       path.join(fourLineBox, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[0].text = 'one\ntwo\nthree\nfour';
+        value.variants[2].statements[0].text = 'one\ntwo\nthree\nfour';
       },
     );
     const fourLineResult = validateQuests(fourLineBox);
@@ -307,14 +307,14 @@ describe('quest content family registration', () => {
     expectIssue(
       fourLineResult.report,
       'QST-DIALOGUE',
-      'dialogue/starter-handoff.json.variants[1].statements[0].text',
+      'dialogue/starter-handoff.json.variants[2].statements[0].text',
     );
 
     const unknownItem = copyProductionQuests();
     editJson(
       path.join(unknownItem, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects[0].grantItem.itemId =
+        value.variants[2].statements[4].options[0].effects[0].grantItem.itemId =
           'not-an-item';
       },
     );
@@ -324,7 +324,7 @@ describe('quest content family registration', () => {
       expect.objectContaining({
         code: 'QST-ID',
         location: expect.stringContaining(
-          'dialogue/starter-handoff.json.variants[1].statements[4].options[0].effects[0].grantItem.itemId',
+          'dialogue/starter-handoff.json.variants[2].statements[4].options[0].effects[0].grantItem.itemId',
         ),
       }),
     );
@@ -333,8 +333,8 @@ describe('quest content family registration', () => {
     editJson(
       path.join(missingProducer, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects =
-          value.variants[1].statements[4].options[0].effects.slice(0, 2);
+        value.variants[2].statements[4].options[0].effects =
+          value.variants[2].statements[4].options[0].effects.slice(0, 2);
       },
     );
     const missingProducerResult = validateQuests(missingProducer);
@@ -499,7 +499,7 @@ describe('quest content family registration', () => {
     await expect(
       session.getRecord('quests', 'missing.quest', questSchema),
     ).rejects.toMatchObject({ code: 'CONTENT-UNKNOWN-RECORD' });
-  });
+  }, 420000);
 
   it('builds quest content deterministically', () => {
     const firstOut = makeTempDir();
@@ -518,7 +518,7 @@ describe('quest content family registration', () => {
       JSON.parse(first.stdout).contentVersion,
     );
     expect(snapshotTree(secondOut)).toEqual(snapshotTree(firstOut));
-  }, 120000);
+  }, 600000);
 });
 
 describe('quest blocking codes', () => {
@@ -602,7 +602,9 @@ describe('quest blocking codes', () => {
       'QST-ID',
       expect.stringContaining('condition.all[8].uniqueSlot.speciesId'),
     );
-  });
+    // This case runs five full corpus validations; the merged wave-2 corpus
+    // can exceed the default 120s budget on a loaded parallel host.
+  }, 600_000);
 
   it('emits QST-ID when quest progression counts another quest objective', () => {
     const dir = copyQuestCorpus();
@@ -1037,8 +1039,184 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.rival',
       'world.mini-boss',
       'world.trainer',
+      'world.league',
+      'world.field-lead',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
+      'legendary.articuno.whiteout-passage',
+      'legendary.zapdos.struck-spire',
+      'legendary.moltres.borrowed-ember',
+      'legendary.mewtwo.creators-echo',
+      'legendary.mewtwo.quiet-descent',
+      'mythical.mew.mirage-census',
+      'legendary.landorus.tails-furrow',
+      'legendary.landorus.reveal-glass',
+      'legendary.kyurem.unfilled-seat',
+      'mythical.keldeo.pledge-basin',
+      'mythical.victini.given-victory',
+      'legendary.cobalion.still-command',
+      'legendary.cobalion.vigil-read',
+      'legendary.terrakion.shielded-small',
+      'legendary.terrakion.escape-gate',
+      'legendary.virizion.quick-paths',
+      'legendary.virizion.gale-run',
+      'legendary.virizion.vigil-of-green',
+      'legendary.tornadus.turning-gale',
+      'legendary.tornadus.reveal-glass',
+      'legendary.thundurus.enriching-bolt',
+      'legendary.thundurus.reveal-glass',
+      'legendary.reshiram.three-testimonies',
+      'legendary.reshiram.ringing-testimony',
+      'legendary.zekrom.three-substations',
+      'legendary.zekrom.unlit-district',
+      'legendary.raikou.earthing-circuit',
+      'legendary.raikou.crown-unmade',
+      'legendary.entei.mountains-throat',
+      'legendary.entei.summer-beacon',
+      'legendary.suicune.cleansed-walk',
+      'mythical.meloetta.three-verses',
+      'mythical.meloetta.three-part-round',
+      'mythical.genesect.survey-notes',
+      'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
+      'legendary.regirock.three-borrowed-stones',
+      'legendary.regirock.stonewrought-body',
+      'legendary.regirock.testament-read',
+      'legendary.regice.three-melt-veins',
+      'legendary.regice.everlasting-ice',
+      'legendary.regice.cold-socket',
+      'legendary.regice.testament-read',
+      'legendary.registeel.ringing-shaft',
+      'legendary.registeel.ringing-hammers',
+      'legendary.registeel.testament-read',
+      'legendary.latias.collectors-net',
+      'legendary.latias.freely-given-down',
+      'legendary.latios.search-below-the-falls',
+      'legendary.latios.sight-sharing-rite',
+      'legendary.kyogre.three-tide-valves',
+      'legendary.kyogre.pressure-gate',
+      'legendary.kyogre.tide-knot',
+      'legendary.groudon.three-land-nails',
+      'legendary.groudon.fault-walk',
+      'legendary.groudon.ash-knot',
+      'legendary.rayquaza.three-wind-vanes',
+      'legendary.rayquaza.sky-watch',
+      'legendary.rayquaza.sky-knot',
+      'mythical.jirachi.three-true-wishes',
+      'mythical.jirachi.thousand-year-song',
+      'mythical.deoxys.aurora-gate',
+      'mythical.deoxys.four-faces',
+      'legendary.palkia.folded-districts',
+      'legendary.heatran.magma-tide',
+      'legendary.regigigas.seven-eyed-pattern',
+      'legendary.giratina.mirror-step',
+      'legendary.uxie.forbidden-index',
+      'legendary.mesprit.roaming-heart',
+      'legendary.azelf.three-refusals',
+      'legendary.dialga.repeating-noon',
+      'legendary.glastrier.frozen-lake',
+      'legendary.glastrier.ice-root-beds',
+      'legendary.glastrier.iceroot-harvest',
+      'legendary.spectrier.three-night-bells',
+      'legendary.spectrier.shade-root-bed',
+      'legendary.spectrier.midnight-ride',
+      'legendary.calyrex.three-harvest-tokens',
+      'legendary.calyrex.borrowed-vessel',
+      'legendary.calyrex.steed-tellings',
+      'legendary.enamorus.three-thaws',
+      'legendary.enamorus.fourth-offering',
+      'legendary.enamorus.thaw-rite',
+      'legendary.enamorus.reveal-glass',
+      'mythical.darkrai.newmoon-vigil',
+      'mythical.darkrai.dreamers-fear',
+      'mythical.shaymin.three-thanks',
+      'mythical.shaymin.gratitude-bloom',
+      'mythical.arceus.six-stanzas',
+      'mythical.arceus.unwritten-type',
+      'legendary.type-null.suppression-array',
+      'legendary.silvally.memory-cradle',
+      'legendary.tapu-koko.storm-duel',
+      'legendary.tapu-lele.life-mending',
+      'legendary.solgaleo.sun-reed-dawn',
+      'legendary.lunala.moon-phase-vigil',
+      'legendary.necrozma.prism-wound',
+      'mythical.magearna.soul-heart-winding',
+      'legendary.tapu-bulu.festival-seeds',
+      'legendary.tapu-bulu.harvest-offerings',
+      'legendary.tapu-bulu.festival-kindling',
+      'legendary.tapu-fini.tide-marks',
+      'legendary.tapu-fini.soul-lantern',
+      'legendary.tapu-fini.mist-passage',
+      'legendary.cosmog.star-signs',
+      'legendary.cosmog.cradle-calm',
+      'legendary.cosmog.oasis-lamps',
+      'legendary.cosmoem.star-mirrors',
+      'legendary.cosmoem.starlight-tithe',
+      'legendary.cosmoem.meteor-wards',
+      'mythical.hoopa.three-ring-marks',
+      'mythical.hoopa.ringed-hoard',
+      'mythical.hoopa.hoard-returned',
+      'mythical.volcanion.three-survey-marks',
+      'mythical.volcanion.level-ground-vent',
+      'mythical.volcanion.springs-return',
+      'legendary.cresselia.lunar-bower',
+      'mythical.phione.seas-legend',
+      'mythical.manaphy.sea-crown',
+      'mythical.manaphy.prince-of-the-sea',
+      'mythical.marshadow.shadow-trace',
+      'mythical.zeraora.lightning-redirection',
+      'mythical.meltan.sluice-box',
+      'mythical.melmetal.living-forge',
+      'legendary.urshifu.armors-purpose',
+      'legendary.urshifu.champion-form',
+      'legendary.urshifu.cliff-race',
+      'mythical.zarude.packs-trust',
+      'mythical.zarude.green-pact',
+      'legendary.regieleki.three-pylons',
+      'legendary.regieleki.ringed-current',
+      'legendary.regieleki.later-stanza',
+      'legendary.regidrago.three-crystal-seams',
+      'legendary.regidrago.unfinished-head',
+      'legendary.regidrago.later-stanza',
+      'legendary.zacian.three-illusion-marks',
+      'legendary.zacian.weald-of-illusions',
+      'legendary.zamazenta.three-gate-locks',
+      'legendary.zamazenta.held-gate',
+      'legendary.eternatus.three-star-wells',
+      'legendary.eternatus.star-wardens-seal',
+      'legendary.eternatus.star-rain-descent',
+      'legendary.kubfu.three-breaths',
+      'legendary.kubfu.cubs-trail',
+      'legendary.kubfu.deliver-scroll',
+      'legendary.xerneas.rootheart-planting',
+      'legendary.xerneas.turning-read',
+      'legendary.yveltal.three-borrowed-years',
+      'legendary.yveltal.last-lantern-wake',
+      'legendary.yveltal.sea-wall-drains',
+      'legendary.zygarde.three-cell-caches',
+      'legendary.zygarde.ordering-count',
+      'legendary.zygarde.flooded-verdict',
+      'legendary.okidogi.small-dogs-paw',
+      'legendary.munkidori.whispering-well',
+      'legendary.fezandipiti.flattering-glass',
+      'legendary.ogerpon.four-mask-ballad',
+      'mythical.pecharunt.request-table',
+      'mythical.pecharunt.mochi-trail',
+      'mythical.pecharunt.rolling-peach',
+      'legendary.koraidon.past-echo',
+      'legendary.koraidon.two-kings-standoff',
+      'legendary.miraidon.future-echo',
+      'legendary.miraidon.currents-ground',
+      'legendary.terapagos.crystal-steps',
+      'legendary.terapagos.harness',
+      'legendary.terapagos.long-sleeps-end',
+      'legendary.wo-chien.scribes-last-line',
+      'legendary.chien-pao.hundred-ton-snow-play',
+      'legendary.ting-lu.fissure-walk',
+      'legendary.chi-yu.jade-swim',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1061,11 +1239,268 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(8)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[8],
+    ).toMatchObject({
+      id: 'world.league',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[9],
+    ).toMatchObject({
+      id: 'world.field-lead',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10, 12)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
-
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(12).map((declaration) => [
+        declaration.id,
+        declaration.scope,
+        declaration.milestone,
+      ]),
+    ).toEqual([
+      ['legendary.articuno.whiteout-passage', 'legendary.articuno', 'M3'],
+      ['legendary.zapdos.struck-spire', 'legendary.zapdos', 'M3'],
+      ['legendary.moltres.borrowed-ember', 'legendary.moltres', 'M3'],
+      ['legendary.mewtwo.creators-echo', 'legendary.mewtwo', 'M3'],
+      ['legendary.mewtwo.quiet-descent', 'legendary.mewtwo', 'M3'],
+      ['mythical.mew.mirage-census', 'mythical.mew', 'M3'],
+      ['legendary.landorus.tails-furrow', 'legendary.landorus', 'M3'],
+      ['legendary.landorus.reveal-glass', 'legendary.landorus', 'M3'],
+      ['legendary.kyurem.unfilled-seat', 'legendary.kyurem', 'M3'],
+      ['mythical.keldeo.pledge-basin', 'mythical.keldeo', 'M3'],
+      ['mythical.victini.given-victory', 'mythical.victini', 'M3'],
+      ['legendary.cobalion.still-command', 'legendary.cobalion', 'M3'],
+      ['legendary.cobalion.vigil-read', 'legendary.cobalion', 'M3'],
+      ['legendary.terrakion.shielded-small', 'legendary.terrakion', 'M3'],
+      ['legendary.terrakion.escape-gate', 'legendary.terrakion', 'M3'],
+      ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
+      ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.tornadus.turning-gale', 'legendary.tornadus', 'M3'],
+      ['legendary.tornadus.reveal-glass', 'legendary.tornadus', 'M3'],
+      ['legendary.thundurus.enriching-bolt', 'legendary.thundurus', 'M3'],
+      ['legendary.thundurus.reveal-glass', 'legendary.thundurus', 'M3'],
+      ['legendary.reshiram.three-testimonies', 'legendary.reshiram', 'M3'],
+      ['legendary.reshiram.ringing-testimony', 'legendary.reshiram', 'M3'],
+      ['legendary.zekrom.three-substations', 'legendary.zekrom', 'M3'],
+      ['legendary.zekrom.unlit-district', 'legendary.zekrom', 'M3'],
+      ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
+      ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
+      ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
+      ['legendary.entei.summer-beacon', 'legendary.entei', 'M3'],
+      ['legendary.suicune.cleansed-walk', 'legendary.suicune', 'M3'],
+      ['mythical.meloetta.three-verses', 'mythical.meloetta', 'M3'],
+      ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
+      ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
+      ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
+      ['legendary.regirock.three-borrowed-stones', 'legendary.regirock', 'M3'],
+      ['legendary.regirock.stonewrought-body', 'legendary.regirock', 'M3'],
+      ['legendary.regirock.testament-read', 'legendary.regirock', 'M3'],
+      ['legendary.regice.three-melt-veins', 'legendary.regice', 'M3'],
+      ['legendary.regice.everlasting-ice', 'legendary.regice', 'M3'],
+      ['legendary.regice.cold-socket', 'legendary.regice', 'M3'],
+      ['legendary.regice.testament-read', 'legendary.regice', 'M3'],
+      ['legendary.registeel.ringing-shaft', 'legendary.registeel', 'M3'],
+      ['legendary.registeel.ringing-hammers', 'legendary.registeel', 'M3'],
+      ['legendary.registeel.testament-read', 'legendary.registeel', 'M3'],
+      ['legendary.latias.collectors-net', 'legendary.latias', 'M3'],
+      ['legendary.latias.freely-given-down', 'legendary.latias', 'M3'],
+      ['legendary.latios.search-below-the-falls', 'legendary.latios', 'M3'],
+      ['legendary.latios.sight-sharing-rite', 'legendary.latios', 'M3'],
+      ['legendary.kyogre.three-tide-valves', 'legendary.kyogre', 'M3'],
+      ['legendary.kyogre.pressure-gate', 'legendary.kyogre', 'M3'],
+      ['legendary.kyogre.tide-knot', 'legendary.kyogre', 'M3'],
+      ['legendary.groudon.three-land-nails', 'legendary.groudon', 'M3'],
+      ['legendary.groudon.fault-walk', 'legendary.groudon', 'M3'],
+      ['legendary.groudon.ash-knot', 'legendary.groudon', 'M3'],
+      ['legendary.rayquaza.three-wind-vanes', 'legendary.rayquaza', 'M3'],
+      ['legendary.rayquaza.sky-watch', 'legendary.rayquaza', 'M3'],
+      ['legendary.rayquaza.sky-knot', 'legendary.rayquaza', 'M3'],
+      ['mythical.jirachi.three-true-wishes', 'mythical.jirachi', 'M3'],
+      ['mythical.jirachi.thousand-year-song', 'mythical.jirachi', 'M3'],
+      ['mythical.deoxys.aurora-gate', 'mythical.deoxys', 'M3'],
+      ['mythical.deoxys.four-faces', 'mythical.deoxys', 'M3'],
+      ['legendary.palkia.folded-districts', 'legendary.palkia', 'M3'],
+      ['legendary.heatran.magma-tide', 'legendary.heatran', 'M3'],
+      ['legendary.regigigas.seven-eyed-pattern', 'legendary.regigigas', 'M3'],
+      ['legendary.giratina.mirror-step', 'legendary.giratina', 'M3'],
+      ['legendary.uxie.forbidden-index', 'legendary.uxie', 'M3'],
+      ['legendary.mesprit.roaming-heart', 'legendary.mesprit', 'M3'],
+      ['legendary.azelf.three-refusals', 'legendary.azelf', 'M3'],
+      ['legendary.dialga.repeating-noon', 'legendary.dialga', 'M3'],
+      ['legendary.glastrier.frozen-lake', 'legendary.glastrier', 'M3'],
+      ['legendary.glastrier.ice-root-beds', 'legendary.glastrier', 'M3'],
+      ['legendary.glastrier.iceroot-harvest', 'legendary.glastrier', 'M3'],
+      ['legendary.spectrier.three-night-bells', 'legendary.spectrier', 'M3'],
+      ['legendary.spectrier.shade-root-bed', 'legendary.spectrier', 'M3'],
+      ['legendary.spectrier.midnight-ride', 'legendary.spectrier', 'M3'],
+      ['legendary.calyrex.three-harvest-tokens', 'legendary.calyrex', 'M3'],
+      ['legendary.calyrex.borrowed-vessel', 'legendary.calyrex', 'M3'],
+      ['legendary.calyrex.steed-tellings', 'legendary.calyrex', 'M3'],
+      ['legendary.enamorus.three-thaws', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.fourth-offering', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.thaw-rite', 'legendary.enamorus', 'M3'],
+      ['legendary.enamorus.reveal-glass', 'legendary.enamorus', 'M3'],
+      ['mythical.darkrai.newmoon-vigil', 'mythical.darkrai', 'M3'],
+      ['mythical.darkrai.dreamers-fear', 'mythical.darkrai', 'M3'],
+      ['mythical.shaymin.three-thanks', 'mythical.shaymin', 'M3'],
+      ['mythical.shaymin.gratitude-bloom', 'mythical.shaymin', 'M3'],
+      ['mythical.arceus.six-stanzas', 'mythical.arceus', 'M3'],
+      ['mythical.arceus.unwritten-type', 'mythical.arceus', 'M3'],
+      ['legendary.type-null.suppression-array', 'legendary.type-null', 'M3'],
+      ['legendary.silvally.memory-cradle', 'legendary.silvally', 'M3'],
+      ['legendary.tapu-koko.storm-duel', 'legendary.tapu-koko', 'M3'],
+      ['legendary.tapu-lele.life-mending', 'legendary.tapu-lele', 'M3'],
+      ['legendary.solgaleo.sun-reed-dawn', 'legendary.solgaleo', 'M3'],
+      ['legendary.lunala.moon-phase-vigil', 'legendary.lunala', 'M3'],
+      ['legendary.necrozma.prism-wound', 'legendary.necrozma', 'M3'],
+      ['mythical.magearna.soul-heart-winding', 'mythical.magearna', 'M3'],
+      ['legendary.tapu-bulu.festival-seeds', 'legendary.tapu-bulu', 'M3'],
+      ['legendary.tapu-bulu.harvest-offerings', 'legendary.tapu-bulu', 'M3'],
+      ['legendary.tapu-bulu.festival-kindling', 'legendary.tapu-bulu', 'M3'],
+      ['legendary.tapu-fini.tide-marks', 'legendary.tapu-fini', 'M3'],
+      ['legendary.tapu-fini.soul-lantern', 'legendary.tapu-fini', 'M3'],
+      ['legendary.tapu-fini.mist-passage', 'legendary.tapu-fini', 'M3'],
+      ['legendary.cosmog.star-signs', 'legendary.cosmog', 'M3'],
+      ['legendary.cosmog.cradle-calm', 'legendary.cosmog', 'M3'],
+      ['legendary.cosmog.oasis-lamps', 'legendary.cosmog', 'M3'],
+      ['legendary.cosmoem.star-mirrors', 'legendary.cosmoem', 'M3'],
+      ['legendary.cosmoem.starlight-tithe', 'legendary.cosmoem', 'M3'],
+      ['legendary.cosmoem.meteor-wards', 'legendary.cosmoem', 'M3'],
+      ['mythical.hoopa.three-ring-marks', 'mythical.hoopa', 'M3'],
+      ['mythical.hoopa.ringed-hoard', 'mythical.hoopa', 'M3'],
+      ['mythical.hoopa.hoard-returned', 'mythical.hoopa', 'M3'],
+      ['mythical.volcanion.three-survey-marks', 'mythical.volcanion', 'M3'],
+      ['mythical.volcanion.level-ground-vent', 'mythical.volcanion', 'M3'],
+      ['mythical.volcanion.springs-return', 'mythical.volcanion', 'M3'],
+      ['legendary.cresselia.lunar-bower', 'legendary.cresselia', 'M3'],
+      ['mythical.phione.seas-legend', 'mythical.phione', 'M3'],
+      ['mythical.manaphy.sea-crown', 'mythical.manaphy', 'M3'],
+      ['mythical.manaphy.prince-of-the-sea', 'mythical.manaphy', 'M3'],
+      ['mythical.marshadow.shadow-trace', 'mythical.marshadow', 'M3'],
+      ['mythical.zeraora.lightning-redirection', 'mythical.zeraora', 'M3'],
+      ['mythical.meltan.sluice-box', 'mythical.meltan', 'M3'],
+      ['mythical.melmetal.living-forge', 'mythical.melmetal', 'M3'],
+      ['legendary.urshifu.armors-purpose', 'legendary.urshifu', 'M3'],
+      ['legendary.urshifu.champion-form', 'legendary.urshifu', 'M3'],
+      ['legendary.urshifu.cliff-race', 'legendary.urshifu', 'M3'],
+      ['mythical.zarude.packs-trust', 'mythical.zarude', 'M3'],
+      ['mythical.zarude.green-pact', 'mythical.zarude', 'M3'],
+      ['legendary.regieleki.three-pylons', 'legendary.regieleki', 'M3'],
+      ['legendary.regieleki.ringed-current', 'legendary.regieleki', 'M3'],
+      ['legendary.regieleki.later-stanza', 'legendary.regieleki', 'M3'],
+      ['legendary.regidrago.three-crystal-seams', 'legendary.regidrago', 'M3'],
+      ['legendary.regidrago.unfinished-head', 'legendary.regidrago', 'M3'],
+      ['legendary.regidrago.later-stanza', 'legendary.regidrago', 'M3'],
+      ['legendary.zacian.three-illusion-marks', 'legendary.zacian', 'M3'],
+      ['legendary.zacian.weald-of-illusions', 'legendary.zacian', 'M3'],
+      ['legendary.zamazenta.three-gate-locks', 'legendary.zamazenta', 'M3'],
+      ['legendary.zamazenta.held-gate', 'legendary.zamazenta', 'M3'],
+      ['legendary.eternatus.three-star-wells', 'legendary.eternatus', 'M3'],
+      ['legendary.eternatus.star-wardens-seal', 'legendary.eternatus', 'M3'],
+      ['legendary.eternatus.star-rain-descent', 'legendary.eternatus', 'M3'],
+      ['legendary.kubfu.three-breaths', 'legendary.kubfu', 'M3'],
+      ['legendary.kubfu.cubs-trail', 'legendary.kubfu', 'M3'],
+      ['legendary.kubfu.deliver-scroll', 'legendary.kubfu', 'M3'],
+      ['legendary.xerneas.rootheart-planting', 'legendary.xerneas', 'M3'],
+      ['legendary.xerneas.turning-read', 'legendary.xerneas', 'M3'],
+      ['legendary.yveltal.three-borrowed-years', 'legendary.yveltal', 'M3'],
+      ['legendary.yveltal.last-lantern-wake', 'legendary.yveltal', 'M3'],
+      ['legendary.yveltal.sea-wall-drains', 'legendary.yveltal', 'M3'],
+      ['legendary.zygarde.three-cell-caches', 'legendary.zygarde', 'M3'],
+      ['legendary.zygarde.ordering-count', 'legendary.zygarde', 'M3'],
+      ['legendary.zygarde.flooded-verdict', 'legendary.zygarde', 'M3'],
+      ['legendary.okidogi.small-dogs-paw', 'legendary.okidogi', 'M3'],
+      ['legendary.munkidori.whispering-well', 'legendary.munkidori', 'M3'],
+      ['legendary.fezandipiti.flattering-glass', 'legendary.fezandipiti', 'M3'],
+      ['legendary.ogerpon.four-mask-ballad', 'legendary.ogerpon', 'M3'],
+      ['mythical.pecharunt.request-table', 'mythical.pecharunt', 'M3'],
+      ['mythical.pecharunt.mochi-trail', 'mythical.pecharunt', 'M3'],
+      ['mythical.pecharunt.rolling-peach', 'mythical.pecharunt', 'M3'],
+      ['legendary.koraidon.past-echo', 'legendary.koraidon', 'M3'],
+      ['legendary.koraidon.two-kings-standoff', 'legendary.koraidon', 'M3'],
+      ['legendary.miraidon.future-echo', 'legendary.miraidon', 'M3'],
+      ['legendary.miraidon.currents-ground', 'legendary.miraidon', 'M3'],
+      ['legendary.terapagos.crystal-steps', 'legendary.terapagos', 'M3'],
+      ['legendary.terapagos.harness', 'legendary.terapagos', 'M3'],
+      ['legendary.terapagos.long-sleeps-end', 'legendary.terapagos', 'M3'],
+      ['legendary.wo-chien.scribes-last-line', 'legendary.wo-chien', 'M3'],
+      ['legendary.chien-pao.hundred-ton-snow-play', 'legendary.chien-pao', 'M3'],
+      ['legendary.ting-lu.fissure-walk', 'legendary.ting-lu', 'M3'],
+      ['legendary.chi-yu.jade-swim', 'legendary.chi-yu', 'M3'],
+    ]);
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.landorus',
+        'legendary.kyurem',
+        'mythical.keldeo',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(22, 30)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'mythical.victini',
+        'legendary.cobalion',
+        'legendary.terrakion',
+        'legendary.virizion',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(30, 38)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.tornadus',
+        'legendary.thundurus',
+        'legendary.reshiram',
+        'legendary.zekrom',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(38, 43)) {
+      expect(declaration.milestone).toBe('M3');
+      expect([
+        'legendary.raikou',
+        'legendary.entei',
+        'legendary.suicune',
+      ]).toContain(declaration.scope);
+    }
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(43, 47)) {
+      expect(declaration.milestone).toBe('M3');
+      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
+        declaration.scope,
+      );
+    }
+    expect(PRODUCTION_QUEST_HANDLER_REGISTRY.slice(47, 51)).toMatchObject([
+      {
+        id: 'legendary.lugia.partners-bell',
+        scope: 'legendary.lugia',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.rite-of-seven-colors',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'legendary.ho-oh.quill-returned',
+        scope: 'legendary.ho-oh',
+        milestone: 'M3',
+      },
+      {
+        id: 'mythical.celebi.threefold-grove',
+        scope: 'mythical.celebi',
+        milestone: 'M3',
+      },
+    ]);
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
       value.beats[0].handlerId = 'fixture.lost-lamp-beat';

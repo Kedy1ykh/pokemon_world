@@ -1,0 +1,19 @@
+{
+  "id": "regidrago-testament-read",
+  "target": {
+    "kind": "object",
+    "objectId": "written-stair-regidrago-stanza",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regidrago",
+    "status": "active",
+    "beatId": "later-stanza"
+  },
+  "handlerId": "legendary.regidrago.later-stanza",
+  "scriptId": "regidrago-testament-read-script"
+}

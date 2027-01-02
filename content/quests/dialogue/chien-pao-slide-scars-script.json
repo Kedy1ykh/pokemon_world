@@ -1,0 +1,17 @@
+{
+  "id": "chien-pao-slide-scars-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Broad slide-scars curve across the snow-field and stop at the old battlefield mark."
+        },
+        {
+          "kind": "line",
+          "text": "The snow has been pushed in play, not in anger."
+        }
+      ]
+    }
+  ]
+}

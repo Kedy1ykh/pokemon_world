@@ -1,0 +1,44 @@
+{
+  "id": "emrys-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "emrys"
+  },
+  "event": "interact",
+  "scriptId": "emrys-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "side.tremor-log"
+    },
+    {
+      "discoverQuest": "legendary.silvally"
+    },
+    {
+      "setFlag": "world.silvally.beast-watcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.zygarde"
+    },
+    {
+      "setFlag": "world.zygarde.cell-watcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.koraidon"
+    },
+    {
+      "setFlag": "world.koraidon.researcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.miraidon"
+    },
+    {
+      "setFlag": "world.miraidon.researcher-heard"
+    },
+    {
+      "discoverQuest": "legendary.terapagos"
+    },
+    {
+      "setFlag": "world.terapagos.researcher-heard"
+    }
+  ]
+}

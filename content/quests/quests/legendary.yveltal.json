@@ -1,0 +1,183 @@
+{
+  "id": "legendary.yveltal",
+  "kind": "legendary-mythical",
+  "speciesId": "yveltal",
+  "title": "The Unearthed Cocoon",
+  "journal": {
+    "lead": "The sexton says the cemetery's yews began to wither the night a fresh grave was opened without a name, and a black cocoon lies in the turned earth. Three grief-lamps burn at its head though no one lit them; the sea-wall tide-marks show the order of the old wake."
+  },
+  "leads": [
+    {
+      "id": "sexton-account",
+      "kind": "social",
+      "source": { "interactionId": "old-cemetery-sexton-talk" }
+    },
+    {
+      "id": "cocoon-and-tide-marks",
+      "kind": "environmental",
+      "source": { "interactionId": "yveltal-cocoon-read" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "unearthed-cocoon",
+      "role": "lead",
+      "title": "The Unearthed Cocoon",
+      "goal": "Learn why the cemetery's yews and the city's stores are withering.",
+      "objectives": [
+        {
+          "id": "hear-sexton",
+          "text": "Hear the Old Cemetery's sexton",
+          "doneWhen": { "flag": "world.yveltal.sexton-heard" }
+        },
+        {
+          "id": "read-cocoon-and-tide-marks",
+          "text": "Examine the unearthed black cocoon, the three grief-lamps at its head, and the sea-wall tide-marks",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.yveltal.cocoon-read",
+                "world.yveltal.grief-lamps-read",
+                "world.yveltal.tide-marks-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.yveltal.cocoon-read",
+              "world.yveltal.grief-lamps-read",
+              "world.yveltal.tide-marks-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-borrowed-years",
+      "role": "trial",
+      "title": "The Three Borrowed Years",
+      "goal": "Draw out the three borrowed years and learn the tide order: ebb, slack, flood.",
+      "objectives": [
+        {
+          "id": "draw-three-years",
+          "text": "Read each grave's tide-mark and draw its borrowed year from the grief-lamp at the fisher's, scholar's, and child's graves",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.yveltal.year-reed-fisher",
+                "legendary.yveltal.year-reed-scholar",
+                "legendary.yveltal.year-reed-child"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.yveltal.year-reed-fisher",
+              "legendary.yveltal.year-reed-scholar",
+              "legendary.yveltal.year-reed-child"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "last-lantern-wake",
+      "role": "trial",
+      "signatureId": "legendary.yveltal.last-lantern-wake",
+      "title": "The Last-Lantern Wake",
+      "goal": "Return the three borrowed years to the cocoon in tide order: ebb, slack, flood.",
+      "objectives": [
+        {
+          "id": "return-three-years",
+          "text": "Give the three Year-Reeds back to the cocoon's lamps in tide order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.yveltal.wake-ebb-held",
+                "legendary.yveltal.wake-slack-held",
+                "legendary.yveltal.wake-flood-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.yveltal.wake-ebb-held",
+              "legendary.yveltal.wake-slack-held",
+              "legendary.yveltal.wake-flood-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.yveltal.cocoon-open" },
+        { "setFlag": "legendary.yveltal.decay-stopped" }
+      ]
+    },
+    {
+      "id": "sea-wall-drains",
+      "role": "trial",
+      "title": "The Sea-Wall Drains",
+      "goal": "Seal the three sea-wall drains in tide order and keep the harbor safe.",
+      "objectives": [
+        {
+          "id": "set-three-plugs",
+          "text": "Set the three tide-plugs in the sea-wall drains in the tide order the graves showed",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.yveltal.drain-ebb-held",
+                "legendary.yveltal.drain-slack-held",
+                "legendary.yveltal.drain-flood-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.yveltal.drain-ebb-held",
+              "legendary.yveltal.drain-slack-held",
+              "legendary.yveltal.drain-flood-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.yveltal.drains-sealed" },
+        { "setFlag": "legendary.yveltal.harbor-safe" }
+      ]
+    },
+    {
+      "id": "cocoon",
+      "role": "confrontation",
+      "title": "The Cocoon",
+      "goal": "Meet and capture Yveltal at the open cocoon.",
+      "objectives": [
+        {
+          "id": "capture-yveltal",
+          "text": "Capture Yveltal",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "yveltal", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "yveltal" } },
+        { "setFlag": "legendary.yveltal.yews-recovered" },
+        { "setFlag": "legendary.yveltal.wake-restored" }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "yveltal",
+    "site": { "lairId": "old-cemetery-lair" },
+    "level": 18,
+    "acquisition": "capture"
+  }
+}

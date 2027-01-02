@@ -1,0 +1,30 @@
+{
+  "id": "pecharunt-cairn-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.pecharunt.cairn-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.pecharunt"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You return the piled mochi to the offering-stone; the third cairn clears, and the track runs on to the grove's heart."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The mochi piles back at the third cairn; the track stays hidden."
+        }
+      ]
+    }
+  ]
+}

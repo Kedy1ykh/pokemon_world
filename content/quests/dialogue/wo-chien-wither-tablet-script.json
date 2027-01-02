@@ -1,0 +1,17 @@
+{
+  "id": "wo-chien-wither-tablet-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wooden tablet of the Gilded King’s deeds comes free of the roots."
+        },
+        {
+          "kind": "line",
+          "text": "Three lines are whole: the king’s greed, the scribe’s warning, the kingdom’s fall. The last line has been gnawed away."
+        }
+      ]
+    }
+  ]
+}

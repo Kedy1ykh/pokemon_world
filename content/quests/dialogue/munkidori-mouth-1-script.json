@@ -1,0 +1,30 @@
+{
+  "id": "munkidori-mouth-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.munkidori.mouth-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.munkidori"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first mouth whispers a rival's future, but no chain rattles beneath it."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A flattering voice floods the gallery; the whisper-gallery re-floods. Listen again from the first mouth."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-underthroat-cache-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.zygarde.cell-underthroat"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Underthroat cache opens and its cell settles into the Ordering-lamp."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Underthroat cache is dim and will not open yet."
+        }
+      ]
+    }
+  ]
+}

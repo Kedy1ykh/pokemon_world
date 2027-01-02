@@ -1,0 +1,217 @@
+{
+  "id": "legendary.dialga",
+  "kind": "legendary-mythical",
+  "speciesId": "dialga",
+  "title": "The Repeating Noon",
+  "journal": {
+    "lead": "The epigrapher says noon has repeated at the Written Stair since the Rift opened, and every attempt to mark the time ends at the same shadow. The sun-dial has stopped; the hour-stone reads: three marks change, one second remains."
+  },
+  "leads": [
+    {
+      "id": "same-noon-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "same-noon-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "dialga-noon-shadow"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "same-noon",
+      "role": "lead",
+      "title": "The Same Noon",
+      "goal": "Learn why noon repeats at the Wayfarer Ruins.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the Wayfarer Ruins dig-camp epigrapher",
+          "doneWhen": {
+            "flag": "world.dialga.epigrapher-heard"
+          }
+        },
+        {
+          "id": "read-the-stair",
+          "text": "Examine the frozen noon-shadow, the stopped sun-dial, and the hour-stone on the Written Stair",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.dialga.noon-shadow-read",
+                "world.dialga.sun-dial-read",
+                "world.dialga.hour-stone-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.dialga.noon-shadow-read",
+              "world.dialga.sun-dial-read",
+              "world.dialga.hour-stone-read"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.dialga.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "three-changing-marks",
+      "role": "trial",
+      "title": "The Three Changing Marks",
+      "goal": "Find the three things that change each loop and mark their order on the hour-stone.",
+      "objectives": [
+        {
+          "id": "mark-three-changes",
+          "text": "Mark the water drop, the bell tone, and the shadow's edge in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.dialga.mark-water-held",
+                "legendary.dialga.mark-bell-held",
+                "legendary.dialga.mark-shadow-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.dialga.mark-water-held",
+              "legendary.dialga.mark-bell-held",
+              "legendary.dialga.mark-shadow-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeating-noon",
+      "role": "trial",
+      "signatureId": "legendary.dialga.repeating-noon",
+      "title": "The Repeating Noon",
+      "goal": "Live the same loop three times and carry one changed action forward each time.",
+      "objectives": [
+        {
+          "id": "carry-the-loop",
+          "text": "Catch the water drop, move the bell rope, and step into the shadow's edge on the beat",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.dialga.loop-water-held",
+                "legendary.dialga.loop-bell-held",
+                "legendary.dialga.loop-shadow-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.dialga.loop-water-held",
+              "legendary.dialga.loop-bell-held",
+              "legendary.dialga.loop-shadow-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.dialga.hourglass-open"
+        }
+      ]
+    },
+    {
+      "id": "first-second",
+      "role": "trial",
+      "title": "The First Second",
+      "goal": "Set the Hourglass's three hands to the three marks in reverse order.",
+      "objectives": [
+        {
+          "id": "set-three-hands",
+          "text": "Set the Hourglass's hands in reverse mark order and let the sand fall",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.dialga.hand-shadow-held",
+                "legendary.dialga.hand-bell-held",
+                "legendary.dialga.hand-water-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.dialga.hand-shadow-held",
+              "legendary.dialga.hand-bell-held",
+              "legendary.dialga.hand-water-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.dialga.lair-open"
+        }
+      ]
+    },
+    {
+      "id": "hourglass",
+      "role": "confrontation",
+      "title": "The Hourglass",
+      "goal": "Meet and capture Dialga in the Hourglass.",
+      "objectives": [
+        {
+          "id": "capture-dialga",
+          "text": "Capture Dialga",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "dialga",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "dialga"
+          }
+        },
+        {
+          "setFlag": "legendary.dialga.noon-loop-broken"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "grantItem": {
+        "itemId": "adamant-crystal",
+        "quantity": 1
+      }
+    },
+    {
+      "recordDiscovery": "first-egg-time"
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "dialga",
+    "site": {
+      "seamLayer": "rift"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

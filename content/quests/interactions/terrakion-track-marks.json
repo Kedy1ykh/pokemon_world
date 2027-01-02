@@ -1,0 +1,21 @@
+{
+  "id": "terrakion-track-marks",
+  "target": {
+    "kind": "object",
+    "objectId": "terrakion-track-marks",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "terrakion-track-marks-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.terrakion"
+    },
+    {
+      "setFlag": "world.terrakion.track-marks-read"
+    }
+  ]
+}

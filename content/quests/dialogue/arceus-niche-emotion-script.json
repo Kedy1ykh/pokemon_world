@@ -1,0 +1,18 @@
+{
+  "id": "arceus-niche-emotion-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "At the emotion-niche, the second voice answers:\nWhat is a thing worth, and how may it be felt?"
+        }
+      ],
+      "budgetFor": [
+        {
+          "questId": "mythical.arceus"
+        }
+      ]
+    }
+  ]
+}

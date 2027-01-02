@@ -1,0 +1,14 @@
+{
+  "id": "dead-line-lab-car-ledger",
+  "target": {
+    "kind": "object",
+    "objectId": "dead-line-lab-car-ledger",
+    "site": { "zoneId": "cinderworks", "subAreaId": "dead-line" }
+  },
+  "event": "interact",
+  "scriptId": "dead-line-lab-car-ledger-script",
+  "effects": [
+    { "discoverQuest": "side.steamheart-second-gauge" },
+    { "setFlag": "world.cinderworks.lab-car-log-read" }
+  ]
+}

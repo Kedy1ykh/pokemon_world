@@ -1,0 +1,9 @@
+{
+  "id": "rayquaza-third-sky",
+  "title": "The Third Sky",
+  "prose": "A warm front from Sunscar and a wet front from Tideglass are meeting over Skyreach, and the cloud sea has split along the seam. Three wind-vanes lie fallen on the Sky Ruins' terraces, and the cracked sky-mirror's mark says: when two skies meet, the dragon comes only to a third.",
+  "site": {
+    "zoneId": "skyreach",
+    "subAreaId": "sky-ruins"
+  }
+}

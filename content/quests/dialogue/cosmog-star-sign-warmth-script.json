@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-star-sign-warmth-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.cosmog.star-sign-warmth"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second star-sign shows the warmth-mark: the second calm."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-sign is blank in this light."
+        }
+      ]
+    }
+  ]
+}

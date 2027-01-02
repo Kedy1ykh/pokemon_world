@@ -1,0 +1,30 @@
+{
+  "id": "tapu-koko-hold-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-koko.tide-mark-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-koko"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third hold yields a shell-statue piece. Its tide-mark names the last step of the trial order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third hold refuses your hand out of turn. The piece settles back and its tide-mark fades."
+        }
+      ]
+    }
+  ]
+}

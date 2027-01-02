@@ -7,9 +7,29 @@
   "event": "interact",
   "scriptId": "sedge-talk-script",
   "effects": [
-    { "discoverQuest": "side.lock-keepers-float" },
-    { "discoverQuest": "side.net-house" },
-    { "setFlag": "world.mirewood.lock-keepers-float-heard" },
-    { "setFlag": "world.mirewood.net-house-heard" }
+    {
+      "discoverQuest": "side.lock-keepers-float"
+    },
+    {
+      "discoverQuest": "side.net-house"
+    },
+    {
+      "discoverQuest": "legendary.mesprit"
+    },
+    {
+      "setFlag": "world.mirewood.lock-keepers-float-heard"
+    },
+    {
+      "setFlag": "world.mirewood.net-house-heard"
+    },
+    {
+      "setFlag": "world.mesprit.fen-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.tapu-lele"
+    },
+    {
+      "setFlag": "world.tapu-lele.spring-keeper-heard"
+    }
   ]
 }

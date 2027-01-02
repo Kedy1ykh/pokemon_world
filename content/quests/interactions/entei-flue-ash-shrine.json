@@ -1,0 +1,19 @@
+{
+  "id": "entei-flue-ash-shrine",
+  "target": {
+    "kind": "object",
+    "objectId": "entei-flue-ash-shrine",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.entei",
+    "status": "active",
+    "beatId": "mountains-throat"
+  },
+  "handlerId": "legendary.entei.mountains-throat",
+  "scriptId": "entei-flue-ash-shrine-script"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "chien-pao-slide-scars",
+  "target": {
+    "kind": "object",
+    "objectId": "chien-pao-slide-scars",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "chien-pao-slide-scars-script",
+  "effects": [
+    {
+      "setFlag": "world.chien-pao.slide-scars-read"
+    }
+  ]
+}

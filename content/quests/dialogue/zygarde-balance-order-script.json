@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-balance-order-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zygarde.stone-order-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The order cell seats in the third balance-stone. The lake drains and the Core plinth rises."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone rejects the cell out of the script order and resets."
+        }
+      ]
+    }
+  ]
+}

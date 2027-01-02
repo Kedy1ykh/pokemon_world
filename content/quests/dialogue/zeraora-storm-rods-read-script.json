@@ -1,0 +1,65 @@
+{
+  "id": "zeraora-storm-rods-read-script",
+  "variants": [
+    {
+      "id": "storm-rod-1-read",
+      "condition": {
+        "flag": "world.zeraora.storm-rod-1-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first storm-rod is cold and dark. A faint key-mark is cut into its collar."
+        }
+      ]
+    },
+    {
+      "id": "storm-rod-2-read",
+      "condition": {
+        "flag": "world.zeraora.storm-rod-2-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second storm-rod hangs silent. Its collar carries the next mark of the redirection order."
+        }
+      ]
+    },
+    {
+      "id": "storm-rod-3-read",
+      "condition": {
+        "flag": "world.zeraora.storm-rod-3-read"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.zeraora"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third storm-rod has not hummed in years. Its key-mark completes the order."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The storm-rod stands dark. The marks on the wall are the only guide left."
+        }
+      ]
+    }
+  ]
+}

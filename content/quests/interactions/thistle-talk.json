@@ -1,0 +1,23 @@
+{
+  "id": "thistle-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "thistle"
+  },
+  "event": "interact",
+  "scriptId": "thistle-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.keldeo"
+    },
+    {
+      "setFlag": "world.keldeo.falls-warden-heard"
+    },
+    {
+      "discoverQuest": "legendary.zacian"
+    },
+    {
+      "setFlag": "world.zacian.weald-warden-heard"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "yveltal-wake-slack-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.yveltal.wake-slack-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slack Year-Reed sinks into the cocoon. A second grief-lamp goes dark and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The cocoon rejects the wake out of tide order. All three lamps relight and the wake resets."
+        }
+      ]
+    }
+  ]
+}

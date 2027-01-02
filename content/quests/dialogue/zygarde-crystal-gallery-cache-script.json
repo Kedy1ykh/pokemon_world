@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-crystal-gallery-cache-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.zygarde.cell-crystal"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Crystal Gallery shelf cache opens and its cell settles into the Ordering-lamp."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Crystal Gallery shelf cache is dim and will not open yet."
+        }
+      ]
+    }
+  ]
+}

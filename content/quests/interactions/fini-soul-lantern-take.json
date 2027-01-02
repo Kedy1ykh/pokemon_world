@@ -1,0 +1,23 @@
+{
+  "id": "fini-soul-lantern-take",
+  "target": {
+    "kind": "object",
+    "objectId": "fini-soul-lantern",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.tapu-fini",
+    "status": "active",
+    "beatId": "soul-lanterns-way"
+  },
+  "scriptId": "fini-soul-lantern-take-script",
+  "effects": [
+    {
+      "setFlag": "world.tapu-fini.soul-lantern-taken"
+    }
+  ]
+}

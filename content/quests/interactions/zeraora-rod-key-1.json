@@ -1,0 +1,19 @@
+{
+  "id": "zeraora-rod-key-1",
+  "target": {
+    "kind": "object",
+    "objectId": "zeraora-rod-key-1",
+    "site": {
+      "zoneId": "spireward",
+      "subAreaId": "south-foot"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.zeraora",
+    "status": "active",
+    "beatId": "three-storm-rods"
+  },
+  "handlerId": "mythical.zeraora.lightning-redirection",
+  "scriptId": "zeraora-rod-key-script"
+}

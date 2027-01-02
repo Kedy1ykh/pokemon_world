@@ -1,0 +1,30 @@
+{
+  "id": "jirachi-song-lab-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.jirachi.song-lab-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.jirachi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You sing the old life's wish last. The shell at the sinkhole's heart opens like a dawn."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-chime sounds the wrong wish. The comet's light waits for the old life last."
+        }
+      ]
+    }
+  ]
+}

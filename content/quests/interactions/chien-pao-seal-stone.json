@@ -1,0 +1,24 @@
+{
+  "id": "chien-pao-seal-stone",
+  "target": {
+    "kind": "object",
+    "objectId": "chien-pao-seal-stone",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "chien-pao-seal-stone-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.chien-pao"
+    },
+    {
+      "setFlag": "world.chien-pao.cracked-seal-seen"
+    },
+    {
+      "setFlag": "world.chien-pao.first-sword-half"
+    }
+  ]
+}

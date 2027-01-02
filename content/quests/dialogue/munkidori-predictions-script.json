@@ -1,0 +1,13 @@
+{
+  "id": "munkidori-predictions-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three identical predictions are pinned on the notice-posts, each for a different fee."
+        }
+      ]
+    }
+  ]
+}

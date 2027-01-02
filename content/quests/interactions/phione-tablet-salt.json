@@ -1,0 +1,33 @@
+{
+  "id": "phione-tablet-salt",
+  "target": {
+    "kind": "object",
+    "objectId": "phione-tablet-salt",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "island-shrines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "any": [
+      {
+        "questStatus": "mythical.phione",
+        "status": "active",
+        "beatId": "cold-shallows"
+      },
+      {
+        "questStatus": "mythical.phione",
+        "status": "active",
+        "beatId": "seas-legend"
+      }
+    ]
+  },
+  "handlerId": "mythical.phione.seas-legend",
+  "scriptId": "phione-tablet-salt-script",
+  "effects": [
+    {
+      "setFlag": "world.phione.tablet-3-examined"
+    }
+  ]
+}

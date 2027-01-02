@@ -1,0 +1,22 @@
+{
+  "id": "darkrai-watch-fire-2",
+  "target": {
+    "kind": "object",
+    "objectId": "darkrai-watch-fire-2",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "lunar-solar-observatory"
+    }
+  },
+  "event": "interact",
+  "handlerId": "mythical.darkrai.newmoon-vigil",
+  "scriptId": "darkrai-watch-fire-2-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.darkrai"
+    },
+    {
+      "setFlag": "world.darkrai.watch-fire.2"
+    }
+  ]
+}

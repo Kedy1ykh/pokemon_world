@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-mirror-third-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.mirror-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third star-mirror takes its star. All three mirrors hold the constellation order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third mirror waits for the first two."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "wo-chien-deed-greed-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.wo-chien.deed-greed-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.wo-chien"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tablet’s greed-line matches the relief, and the carved king’s hand brightens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The line does not match this relief. The carving dims and the tablet’s ink fades back."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "zamazenta-wave-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zamazenta.wave-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zamazenta"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You ring the gate-bell over the second wave, and the pass-folk reach the gate."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second wave breaks the wrong watch and resets."
+        }
+      ]
+    }
+  ]
+}
