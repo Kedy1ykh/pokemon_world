@@ -1,0 +1,19 @@
+{
+  "id": "uxie-open-eyes",
+  "target": {
+    "kind": "object",
+    "objectId": "uxie-open-eyes",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves-remembering-pool"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.uxie",
+    "status": "active",
+    "beatId": "closed-eyes"
+  },
+  "scriptId": "uxie-open-eyes-script",
+  "handlerId": "legendary.uxie.forbidden-index"
+}

@@ -534,6 +534,10 @@ describe('The Fair Copy (Request)', () => {
     state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'take-rubbings' },
+      'legendary.dialga': {
+        status: 'active',
+        beatId: 'same-noon',
+      },
       'legendary.reshiram': {
         status: 'active',
         beatId: 'court-forgot-verdict',
@@ -556,6 +560,18 @@ describe('The Fair Copy (Request)', () => {
             current: 0,
             target: 3,
           }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.dialga',
+        category: 'legendary-mythical',
+        title: 'The Repeating Noon',
+        status: 'active',
+        beatId: 'same-noon',
+        objectives: [
+          expect.objectContaining({ id: 'hear-epigrapher', done: true }),
+          expect.objectContaining({ id: 'read-the-stair', done: false }),
         ],
       }),
       expect.objectContaining({
@@ -925,17 +941,28 @@ describe('Wayfarer ticket boundaries', () => {
         .map((quest) => quest.id),
     ).toEqual([
       'legendary.articuno',
+      'legendary.azelf',
       'legendary.cobalion',
+      'legendary.dialga',
       'legendary.entei',
+      'legendary.giratina',
+      'legendary.groudon',
+      'legendary.heatran',
       'legendary.ho-oh',
+      'legendary.kyogre',
       'legendary.kyurem',
       'legendary.landorus',
       'legendary.latias',
+      'legendary.latios',
       'legendary.lugia',
+      'legendary.mesprit',
       'legendary.mewtwo',
       'legendary.moltres',
+      'legendary.palkia',
       'legendary.raikou',
+      'legendary.rayquaza',
       'legendary.regice',
+      'legendary.regigigas',
       'legendary.regirock',
       'legendary.registeel',
       'legendary.reshiram',
@@ -943,17 +970,20 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.terrakion',
       'legendary.thundurus',
       'legendary.tornadus',
+      'legendary.uxie',
       'legendary.virizion',
       'legendary.zapdos',
       'legendary.zekrom',
       'mythical.celebi',
+      'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.jirachi',
       'mythical.keldeo',
       'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
-    ]);
+]);
     expect(
       Object.values(quests.quests)
         .filter((quest) => quest.kind === 'main')

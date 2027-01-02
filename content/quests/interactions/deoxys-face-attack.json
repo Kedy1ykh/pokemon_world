@@ -1,0 +1,19 @@
+{
+  "id": "deoxys-face-attack",
+  "target": {
+    "kind": "object",
+    "objectId": "deoxys-face-attack",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.deoxys",
+    "status": "active",
+    "beatId": "four-faces"
+  },
+  "handlerId": "mythical.deoxys.four-faces",
+  "scriptId": "deoxys-face-attack-script"
+}

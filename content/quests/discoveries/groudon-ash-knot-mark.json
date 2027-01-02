@@ -1,0 +1,9 @@
+{
+  "id": "groudon-ash-knot-mark",
+  "title": "The Ash-Knot Mark",
+  "prose": "Sunscar's wells have dropped since the Bone Quarry's floor cracked, and the badlands' old boundary stones have been thrown from their sockets. The new fault runs from the quarry rim, and the old mark at its lip reads: when the land forgets its rest, the ash-knot calls its keeper.",
+  "site": {
+    "zoneId": "sunscar",
+    "subAreaId": "bone-quarry"
+  }
+}

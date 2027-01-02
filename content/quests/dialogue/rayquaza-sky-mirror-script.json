@@ -1,0 +1,17 @@
+{
+  "id": "rayquaza-sky-mirror-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sky-mirror is cracked across its old script."
+        },
+        {
+          "kind": "line",
+          "text": "The mark reads: when two skies meet, the dragon comes only to a third."
+        }
+      ]
+    }
+  ]
+}

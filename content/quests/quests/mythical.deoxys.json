@@ -1,0 +1,167 @@
+{
+  "id": "mythical.deoxys",
+  "kind": "legendary-mythical",
+  "speciesId": "deoxys",
+  "title": "The Fallen Star",
+  "journal": {
+    "lead": "The entrance-post geologist says a meteor fell toward Deepreach and the Seam's floor has been pulsing ever since. The fresh star-scar at the Meteor Field holds a sliver that points down toward the chasm; the Rift beyond the Seam is beating like a heart."
+  },
+  "leads": [
+    {
+      "id": "geologist-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "deoxys-geologist-talk"
+      }
+    },
+    {
+      "id": "star-scar-and-rift-pulse",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "deoxys-star-scar-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fallen-star",
+      "role": "lead",
+      "title": "The Fallen Star",
+      "goal": "Learn why a meteor fell toward Deepreach and the Seam's chasm is pulsing.",
+      "objectives": [
+        {
+          "id": "hear-geologist",
+          "text": "Hear the Deepreach entrance-post geologist",
+          "doneWhen": {
+            "flag": "world.deoxys.geologist-heard"
+          }
+        },
+        {
+          "id": "read-fallen-star",
+          "text": "Examine the fresh star-scar at the Meteor Field and the pulsing Rift gate at the Seam Approach",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.deoxys.star-scar-read",
+                "world.deoxys.rift-pulse-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.deoxys.star-scar-read",
+              "world.deoxys.rift-pulse-read"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.deoxys.aurora-sliver"
+        }
+      ]
+    },
+    {
+      "id": "aurora-gate",
+      "role": "trial",
+      "title": "The Aurora Gate",
+      "goal": "Seat the Aurora Sliver in the Rift's signal-array and open the gate.",
+      "objectives": [
+        {
+          "id": "seat-aurora-sliver",
+          "text": "Seat the Aurora Sliver in the Rift's signal-array",
+          "doneWhen": {
+            "flag": "mythical.deoxys.sliver-seated"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.deoxys.rift-gate-open"
+        }
+      ]
+    },
+    {
+      "id": "four-faces",
+      "role": "trial",
+      "signatureId": "mythical.deoxys.four-faces",
+      "title": "The Four Faces",
+      "goal": "Pass the four faces of the fallen star in the Rift's signal chambers.",
+      "objectives": [
+        {
+          "id": "pass-four-faces",
+          "text": "Pass Speed, Attack, Defense, and the Normal-form Wit",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.deoxys.face-speed",
+                "mythical.deoxys.face-attack",
+                "mythical.deoxys.face-defense",
+                "mythical.deoxys.face-wit"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.deoxys.face-speed",
+              "mythical.deoxys.face-attack",
+              "mythical.deoxys.face-defense",
+              "mythical.deoxys.face-wit"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.deoxys.star-core-open"
+        }
+      ]
+    },
+    {
+      "id": "star-core",
+      "role": "confrontation",
+      "title": "The Star-Core",
+      "goal": "Meet and capture Deoxys in the Rift's Star-Core.",
+      "objectives": [
+        {
+          "id": "capture-deoxys",
+          "text": "Capture Deoxys",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "deoxys",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "deoxys"
+          }
+        },
+        {
+          "setFlag": "mythical.deoxys.rift-pulse-stilled"
+        },
+        {
+          "grantItem": {
+            "itemId": "meteorite",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "deoxys",
+    "site": {
+      "seamLayer": "rift"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

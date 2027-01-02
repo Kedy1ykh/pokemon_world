@@ -1,0 +1,19 @@
+{
+  "id": "uxie-lake-read-3",
+  "target": {
+    "kind": "object",
+    "objectId": "uxie-lake-read-3",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.uxie",
+    "status": "active",
+    "beatId": "forbidden-index"
+  },
+  "scriptId": "uxie-lake-read-3-script",
+  "handlerId": "legendary.uxie.forbidden-index"
+}

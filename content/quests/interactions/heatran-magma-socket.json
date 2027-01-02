@@ -1,0 +1,21 @@
+{
+  "id": "heatran-magma-socket",
+  "target": {
+    "kind": "object",
+    "objectId": "heatran-magma-socket",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "scriptId": "heatran-socket-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.heatran"
+    },
+    {
+      "setFlag": "world.heatran.magma-socket-read"
+    }
+  ]
+}

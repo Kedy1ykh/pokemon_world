@@ -46,6 +46,45 @@ const LAYERS = [
 const WARP_HABITAT = 'ultra_space_wormhole_alien_world';
 const RIFT_HABITAT = 'time_space_anomalies';
 const POD_INTERACTION_ID = 'seam-warp-deep-sea-pod-gate';
+/**
+ * Wave-3 Legendary/Mythical quests author their trials on the Seam layers.
+ * These interactions belong to `legendary.palkia`, `legendary.giratina`,
+ * `mythical.deoxys`, and `legendary.dialga`; the Seam's own field content
+ * still adds no other interaction.
+ */
+const SEAM_QUEST_INTERACTION_IDS = [
+  'dialga-hand-bell',
+  'dialga-hand-shadow',
+  'dialga-hand-water',
+  'dialga-loop-bell',
+  'dialga-loop-shadow',
+  'dialga-loop-water',
+  'dialga-mark-bell',
+  'dialga-mark-shadow',
+  'dialga-mark-water',
+  'deoxys-face-attack',
+  'deoxys-face-defense',
+  'deoxys-face-speed',
+  'deoxys-face-wit',
+  'deoxys-signal-array-seat',
+  'palkia-folded-threshold',
+  'palkia-fragment-street',
+  'palkia-fragment-stair',
+  'palkia-fragment-rail',
+  'palkia-hinge-street',
+  'palkia-hinge-stair',
+  'palkia-hinge-rail',
+  'palkia-fold-street',
+  'palkia-fold-stair',
+  'palkia-fold-rail',
+  'palkia-seam-1',
+  'palkia-seam-2',
+  'palkia-seam-3',
+  'giratina-crack-1',
+  'giratina-crack-2',
+  'giratina-crack-3',
+  'giratina-anti-altar',
+] as const;
 
 let content: ProductionSaveContent;
 
@@ -125,9 +164,26 @@ describe('Seam layers and the Deepreach entrance', () => {
       [...content.session.listMapIds()].sort().map((id) => mapRecord(id)),
     );
     const seamMaps = maps.filter((record) => record.zoneId === 'seam');
-    expect(seamMaps.map((record) => record.id).sort()).toEqual(
+    const seamLayers = seamMaps.filter((record) =>
+      LAYERS.some((layer) => layer.id === record.id),
+    );
+    expect(seamLayers.map((record) => record.id).sort()).toEqual(
       LAYERS.map((layer) => layer.id).sort(),
     );
+    // Wave-3 Legendary/Mythical quests add distinct confrontation-room
+    // interiors inside the Seam; they are interior maps with their own
+    // room-specific sub-area and a unique spawn, never additional layers.
+    for (const room of seamMaps.filter(
+      (record) => !LAYERS.some((layer) => layer.id === record.id),
+    )) {
+      expect(room, room.id).toMatchObject({
+        environment: 'interior',
+        subAreaId: room.id,
+      });
+      expect(room.spawns.some((spawn) => spawn.role === 'unique'), room.id).toBe(
+        true,
+      );
+    }
 
     const ruin = await mapRecord('sealed-ruin');
     const ruinPortals = ruin.objects.filter(
@@ -470,7 +526,7 @@ describe('Seam gates and services', () => {
     }
   });
 
-  it('adds no Seam services, trainers, unique rooms, or extra interactions', async () => {
+  it('keeps the three Seam layers free of services, trainers, and unique spawns', async () => {
     for (const layer of LAYERS) {
       const record = await mapRecord(layer.id);
       expect(record.objects.some((object) => object.kind === 'site'), layer.id).toBe(
@@ -518,8 +574,8 @@ describe('Seam gates and services', () => {
       (record) =>
         record.target.kind !== 'npc' && record.target.site.zoneId === 'seam',
     );
-    expect(seamInteractions.map((record) => record.id)).toEqual([
-      POD_INTERACTION_ID,
-    ]);
+    expect(
+      seamInteractions.map((record) => record.id).sort(),
+    ).toEqual([POD_INTERACTION_ID, ...SEAM_QUEST_INTERACTION_IDS].sort());
   });
 });

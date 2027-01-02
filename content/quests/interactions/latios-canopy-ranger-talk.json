@@ -1,0 +1,17 @@
+{
+  "id": "latios-canopy-ranger-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "canopy-ranger"
+  },
+  "event": "interact",
+  "scriptId": "canopy-ranger-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.latios"
+    },
+    {
+      "setFlag": "world.latios.ranger-heard"
+    }
+  ]
+}

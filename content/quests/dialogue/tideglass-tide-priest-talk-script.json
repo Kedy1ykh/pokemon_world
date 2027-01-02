@@ -1,0 +1,102 @@
+{
+  "id": "tideglass-tide-priest-talk-script",
+  "variants": [
+    {
+      "id": "kyogre-lead",
+      "condition": {
+        "questStatus": "legendary.kyogre",
+        "status": "active",
+        "beatId": "sea-that-will-not-fall"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sea has not fallen at the Storm-Wreck in three tides, and the storm-island is slipping under.",
+          "speakerId": "tideglass-tide-priest"
+        },
+        {
+          "kind": "line",
+          "text": "The wreck's tide-shrine holds an unknotted blue cord. The old weather-mark says the tide-knot calls its keeper when the sea forgets its shore.",
+          "speakerId": "tideglass-tide-priest"
+        },
+        {
+          "kind": "line",
+          "text": "Set the tide-valves, equalize the pressure gate, and retie the knot. Only then will the sea listen.",
+          "speakerId": "tideglass-tide-priest"
+        }
+      ]
+    },
+    {
+      "id": "kyogre-trial",
+      "condition": {
+        "any": [
+          {
+            "questStatus": "legendary.kyogre",
+            "status": "active",
+            "beatId": "three-tide-valves"
+          },
+          {
+            "questStatus": "legendary.kyogre",
+            "status": "active",
+            "beatId": "pressure-gate"
+          },
+          {
+            "questStatus": "legendary.kyogre",
+            "status": "active",
+            "beatId": "tide-knot"
+          }
+        ]
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide-mark gives the order. A wrong valve or vent only resets itself, so read the mark before you pull.",
+          "speakerId": "tideglass-tide-priest"
+        },
+        {
+          "kind": "line",
+          "text": "Once the pressure is equal and the blue knot is tied, the Seafloor Vault will open.",
+          "speakerId": "tideglass-tide-priest"
+        }
+      ]
+    },
+    {
+      "id": "kyogre-world",
+      "condition": {
+        "questStatus": "legendary.kyogre",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The swell has fallen and the storm-island sits easy. The sea remembers its shore.",
+          "speakerId": "tideglass-tide-priest"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The tide is wrong today. Stay off the wreck's low decks.",
+          "speakerId": "tideglass-tide-priest"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "deoxys-face-wit-script",
+  "variants": [
+    {
+      "id": "passed",
+      "condition": {
+        "flag": "mythical.deoxys.face-wit"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You align the four signal-eyes to the star-script, and the Wit-face smiles through the Normal-form projection. Wit's signal tower tunes, and the star-script is written into your journal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The four signal-eyes wait to be aligned to the star-script."
+        }
+      ]
+    }
+  ]
+}

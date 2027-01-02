@@ -1,0 +1,19 @@
+{
+  "id": "groudon-pulse-one",
+  "target": {
+    "kind": "object",
+    "objectId": "groudon-pulse-one",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.groudon",
+    "status": "active",
+    "beatId": "fault-walk"
+  },
+  "handlerId": "legendary.groudon.fault-walk",
+  "scriptId": "groudon-pulse-one-script"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dialga-loop-bell",
+  "target": {
+    "kind": "object",
+    "objectId": "dialga-loop-bell",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.dialga",
+    "status": "active",
+    "beatId": "repeating-noon"
+  },
+  "scriptId": "dialga-loop-bell-script",
+  "handlerId": "legendary.dialga.repeating-noon"
+}

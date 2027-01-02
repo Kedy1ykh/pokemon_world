@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-cord-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.rayquaza.cord-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cord holds, and the sky above the ruins steadies."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second cord will not take; the weather-pattern gives a different order."
+        }
+      ]
+    }
+  ]
+}

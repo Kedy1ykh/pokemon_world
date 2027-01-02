@@ -1,0 +1,167 @@
+{
+  "id": "legendary.latios",
+  "kind": "legendary-mythical",
+  "speciesId": "latios",
+  "title": "The Blue Jet at the Tanglefall",
+  "journal": {
+    "lead": "The ranger says a camp child slipped into the mist below the Tanglefall, and the blue jet that rides the thermals will not let the search close. Fresh ropes hang at the basin's three terraces; the child's traces all end in mist."
+  },
+  "leads": [
+    {
+      "id": "blue-jet-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "latios-canopy-ranger-talk"
+      }
+    },
+    {
+      "id": "blue-jet-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "latios-slip-marks-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "blue-jet-at-the-tanglefall",
+      "role": "lead",
+      "title": "The Blue Jet at the Tanglefall",
+      "goal": "Learn why the thermals are watched and a child is lost.",
+      "objectives": [
+        {
+          "id": "hear-ranger",
+          "text": "Hear the Canopy Reach canopy-ranger at the terraced camp",
+          "doneWhen": {
+            "flag": "world.latios.ranger-heard"
+          }
+        },
+        {
+          "id": "read-basin-marks",
+          "text": "Read the slip-marks and abandoned search-ropes at the Tanglefall's lower basin",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.latios.slip-marks-read",
+                "world.latios.search-ropes-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.latios.slip-marks-read",
+              "world.latios.search-ropes-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "search-below-the-falls",
+      "role": "trial",
+      "title": "The Search Below the Falls",
+      "goal": "Set search-lines at the misty basin's three terraces so the false traces can be ruled out.",
+      "objectives": [
+        {
+          "id": "set-three-search-lines",
+          "text": "Set the search-lines at the three lower terraces",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.latios.search-line-one",
+                "legendary.latios.search-line-two",
+                "legendary.latios.search-line-three"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.latios.search-line-one",
+              "legendary.latios.search-line-two",
+              "legendary.latios.search-line-three"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.latios.search-lines-set"
+        }
+      ]
+    },
+    {
+      "id": "sight-sharing-rite",
+      "role": "trial",
+      "title": "The Sight-Sharing Rite",
+      "goal": "Free the trapped swift at the mist sill and share Latios's sight to find the child on the hidden ledge.",
+      "objectives": [
+        {
+          "id": "share-the-sight",
+          "text": "Free the swift and guide the rangers to the hidden ledge",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.latios.sight-shared-held",
+                "legendary.latios.child-rescued-held"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.latios.sight-shared-held",
+              "legendary.latios.child-rescued-held"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "signatureId": "legendary.latios.sight-sharing-rite",
+      "effects": [
+        {
+          "setFlag": "legendary.latios.roost-open"
+        }
+      ]
+    },
+    {
+      "id": "mist-bough",
+      "role": "confrontation",
+      "title": "The Mist-Bough",
+      "goal": "Meet and capture Latios in the Mist-Bough.",
+      "objectives": [
+        {
+          "id": "capture-latios",
+          "text": "Capture Latios",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "latios",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "latios"
+          }
+        },
+        {
+          "setFlag": "legendary.latios.child-returned"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "latios",
+    "site": {
+      "lairId": "tanglefall-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

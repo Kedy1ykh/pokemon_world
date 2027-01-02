@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-pattern-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.rayquaza.pattern-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second vane turns, and the clear band widens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second vane will not turn; the mirror's script gives another order."
+        }
+      ]
+    }
+  ]
+}

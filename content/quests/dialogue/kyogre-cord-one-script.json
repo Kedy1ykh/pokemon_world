@@ -1,0 +1,30 @@
+{
+  "id": "kyogre-cord-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.kyogre.cord-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.kyogre"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cord of the blue knot draws tight and the water above the wreck stills."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first cord will not take; the tide-mark gives a different order."
+        }
+      ]
+    }
+  ]
+}

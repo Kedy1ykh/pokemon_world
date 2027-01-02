@@ -1,0 +1,21 @@
+{
+  "id": "giratina-brass-shadow",
+  "target": {
+    "kind": "object",
+    "objectId": "giratina-brass-shadow",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "giratina-shadow-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.giratina"
+    },
+    {
+      "setFlag": "world.giratina.brass-shadow-read"
+    }
+  ]
+}

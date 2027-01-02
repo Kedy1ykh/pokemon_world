@@ -1,0 +1,21 @@
+{
+  "id": "giratina-mirror-shard",
+  "target": {
+    "kind": "object",
+    "objectId": "giratina-mirror-shard",
+    "site": {
+      "zoneId": "wayfarer",
+      "subAreaId": "written-stair"
+    }
+  },
+  "event": "interact",
+  "scriptId": "giratina-shard-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.giratina"
+    },
+    {
+      "setFlag": "world.giratina.mirror-shard"
+    }
+  ]
+}

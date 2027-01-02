@@ -1,0 +1,17 @@
+{
+  "id": "kyogre-tide-mark-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The raised tide-mark stands a full hand above the old line on the wreck's shrine."
+        },
+        {
+          "kind": "line",
+          "text": "The mark beside it reads: when the sea forgets its shore, the tide-knot calls its keeper."
+        }
+      ]
+    }
+  ]
+}

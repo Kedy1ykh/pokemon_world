@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-vane-sun-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.rayquaza.vane-sun"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun-set vane stands in its socket, and the warm front stirs above the ruins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sun-set vane still lies toppled from its socket."
+        }
+      ]
+    }
+  ]
+}

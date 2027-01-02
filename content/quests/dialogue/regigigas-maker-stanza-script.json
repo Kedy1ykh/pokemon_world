@@ -1,0 +1,17 @@
+{
+  "id": "regigigas-maker-stanza-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "In the Testament Chamber beneath the Written Stair, the Maker stanza reads: the Maker set the giants to keep the continent's slow heart, and gave the last of them seven eyes to watch the long beat."
+        },
+        {
+          "kind": "line",
+          "text": "The stanza points onward to a seven-eye seal in the Snowbound Ruins."
+        }
+      ]
+    }
+  ]
+}

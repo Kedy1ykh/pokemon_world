@@ -1,0 +1,21 @@
+{
+  "id": "deoxys-star-scar-read",
+  "target": {
+    "kind": "object",
+    "objectId": "deoxys-star-scar",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "scriptId": "deoxys-star-scar-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.deoxys"
+    },
+    {
+      "setFlag": "world.deoxys.star-scar-read"
+    }
+  ]
+}

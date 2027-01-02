@@ -1,0 +1,210 @@
+{
+  "id": "legendary.kyogre",
+  "kind": "legendary-mythical",
+  "speciesId": "kyogre",
+  "title": "The Sea That Will Not Fall",
+  "journal": {
+    "lead": "The tide-priest says the sea has not fallen at the Storm-Wreck in three tides, and the storm-island is slipping under. The wreck's tide-shrine holds an unknotted blue cord; the old weather-mark says the tide-knot calls its keeper when the sea forgets its shore."
+  },
+  "leads": [
+    {
+      "id": "sea-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "kyogre-tide-priest-talk"
+      }
+    },
+    {
+      "id": "sea-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "kyogre-tide-mark-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "sea-that-will-not-fall",
+      "role": "lead",
+      "title": "The Sea That Will Not Fall",
+      "goal": "Learn why the sea will not fall around the Storm-Wreck.",
+      "objectives": [
+        {
+          "id": "hear-tide-priest",
+          "text": "Hear the Tideglass tide-priest at the fishing hamlet",
+          "doneWhen": {
+            "flag": "world.kyogre.tide-priest-heard"
+          }
+        },
+        {
+          "id": "read-tide-marks",
+          "text": "Read the raised tide-mark and the unknotted blue cord at the Storm-Wreck's tide-shrine",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.kyogre.tide-mark-read",
+                "world.kyogre.unknotted-cord-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.kyogre.tide-mark-read",
+              "world.kyogre.unknotted-cord-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-tide-valves",
+      "role": "trial",
+      "title": "The Three Tide-Valves",
+      "goal": "Draw down the water in the wreck's flooded hold by setting three tide-valves in the tide-mark's order.",
+      "objectives": [
+        {
+          "id": "lower-the-water",
+          "text": "Set the three tide-valves in the tide-mark's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kyogre.valve-one-held",
+                "legendary.kyogre.valve-two-held",
+                "legendary.kyogre.valve-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kyogre.valve-one-held",
+              "legendary.kyogre.valve-two-held",
+              "legendary.kyogre.valve-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.kyogre.stair-revealed"
+        }
+      ]
+    },
+    {
+      "id": "pressure-gate",
+      "role": "trial",
+      "title": "The Pressure Gate",
+      "goal": "Open the seafloor shrine's three vents in the tide-mark's sequence to equalize the pressure.",
+      "objectives": [
+        {
+          "id": "equalize-pressure",
+          "text": "Open the seafloor shrine's three vents in the tide-mark's sequence",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kyogre.vent-one-held",
+                "legendary.kyogre.vent-two-held",
+                "legendary.kyogre.vent-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kyogre.vent-one-held",
+              "legendary.kyogre.vent-two-held",
+              "legendary.kyogre.vent-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.kyogre.pressure-gate",
+      "effects": [
+        {
+          "setFlag": "legendary.kyogre.pressure-equalized"
+        },
+        {
+          "setFlag": "legendary.kyogre.shrine-open"
+        }
+      ]
+    },
+    {
+      "id": "tide-knot",
+      "role": "trial",
+      "title": "The Tide Knot",
+      "goal": "Retie the blue knot's three cords in the tide-mark's order to summon the sea-maker.",
+      "objectives": [
+        {
+          "id": "retie-tide-knot",
+          "text": "Retie the blue knot's three cords in the tide-mark's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.kyogre.cord-one-held",
+                "legendary.kyogre.cord-two-held",
+                "legendary.kyogre.cord-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.kyogre.cord-one-held",
+              "legendary.kyogre.cord-two-held",
+              "legendary.kyogre.cord-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.kyogre.tide-knot"
+        },
+        {
+          "setFlag": "legendary.kyogre.seafloor-vault-open"
+        }
+      ]
+    },
+    {
+      "id": "seafloor-vault",
+      "role": "confrontation",
+      "title": "The Seafloor Vault",
+      "goal": "Meet and capture Kyogre in the Seafloor Vault.",
+      "objectives": [
+        {
+          "id": "capture-kyogre",
+          "text": "Capture Kyogre",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "kyogre",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "kyogre"
+          }
+        },
+        {
+          "setFlag": "legendary.kyogre.sea-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "kyogre",
+    "site": {
+      "lairId": "storm-wreck-lair"
+    },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}

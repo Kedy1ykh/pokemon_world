@@ -1,0 +1,19 @@
+{
+  "id": "latios-search-line-three",
+  "target": {
+    "kind": "object",
+    "objectId": "latios-search-line-three",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.latios",
+    "status": "active",
+    "beatId": "search-below-the-falls"
+  },
+  "handlerId": "legendary.latios.search-below-the-falls",
+  "scriptId": "latios-search-line-three-script"
+}

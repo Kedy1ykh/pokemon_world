@@ -1,0 +1,18 @@
+{
+  "id": "mesprit-empty-seat",
+  "target": {
+    "kind": "object",
+    "objectId": "mesprit-empty-seat",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "bog-sinkhole"
+    }
+  },
+  "event": "interact",
+  "scriptId": "mesprit-empty-seat-script",
+  "effects": [
+    {
+      "setFlag": "world.mesprit.empty-seat-read"
+    }
+  ]
+}

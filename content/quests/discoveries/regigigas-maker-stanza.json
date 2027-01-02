@@ -1,0 +1,9 @@
+{
+  "id": "regigigas-maker-stanza",
+  "title": "The Maker Stanza of the Giant Testament",
+  "prose": "The Maker stanza, read in the Testament Chamber beneath the Written Stair: the Maker shaped the giants in its own image and set them to keep the continent's slow heart. The last of them was given seven eyes to watch the long beat, and the Wayfarers sealed it at Snowbound Ruins with a seven-eye pattern.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "written-stair"
+  }
+}

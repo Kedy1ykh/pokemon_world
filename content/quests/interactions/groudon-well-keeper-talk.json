@@ -1,0 +1,17 @@
+{
+  "id": "groudon-well-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "sunscar-well-keeper"
+  },
+  "event": "interact",
+  "scriptId": "sunscar-well-keeper-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.groudon"
+    },
+    {
+      "setFlag": "world.groudon.well-keeper-heard"
+    }
+  ]
+}

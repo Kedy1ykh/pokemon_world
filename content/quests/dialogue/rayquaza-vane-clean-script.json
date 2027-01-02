@@ -1,0 +1,30 @@
+{
+  "id": "rayquaza-vane-clean-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.rayquaza.vane-clean"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.rayquaza"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clean-set vane stands in its socket, and the air above the ruins goes still."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clean-set vane still lies toppled from its socket."
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import {
   type AppCommand,
 } from '@pokeworld/application';
 import {
+  COMPLETION_MARK_IDS,
   replaceSaveBody,
   setSaveLocation,
   validateSaveSnapshot,
@@ -53,9 +54,10 @@ function withMark(
   });
 }
 
-async function renderSaveApp(): Promise<UiHarness> {
+async function renderSaveApp(
+  snapshot: SaveSnapshot = completionSnapshot(),
+): Promise<UiHarness> {
   const facts = testGameSaveFacts();
-  const snapshot = completionSnapshot();
   const harness = await renderUiApp({
     facts,
     game: testGameContent(),
@@ -75,6 +77,37 @@ async function renderSaveApp(): Promise<UiHarness> {
     expect(state.world).not.toBeNull();
   });
   return harness;
+}
+
+function renderCertificate(snapshot: SaveSnapshot): AppCommand[] {
+  const dispatched: AppCommand[] = [];
+  render(
+    <CertificateScreen
+      state={{
+        ...createInitialAppState(),
+        phase: 'overworld',
+        screen: 'certificate',
+        menuStack: ['certificate'],
+        save: snapshot,
+      }}
+      dispatch={(command) => {
+        dispatched.push(command);
+      }}
+      catalog={testStarterCatalog()}
+      pokedex={testPokedexCatalog()}
+    />,
+  );
+  return dispatched;
+}
+
+function trackNote(
+  certificate: HTMLElement,
+  mark: CompletionMarkId,
+): string {
+  const track = certificate.querySelector<HTMLElement>(
+    `[data-completion-track="${mark}"]`,
+  );
+  return track?.querySelector('p')?.textContent ?? '';
 }
 
 describe('completion certificate and credits', () => {
@@ -175,7 +208,91 @@ describe('completion certificate and credits', () => {
     expect(dispatched).toEqual([{ type: 'completion.leave' }]);
   });
 
-  it('acknowledges a new mark, offers credits once, and keeps the save open', async () => {
+  it('authors a distinct acknowledgement for each completion track', () => {
+    const acknowledgements = UI_STRINGS.completion.acknowledgements;
+    expect(Object.keys(acknowledgements).sort()).toEqual(
+      [...COMPLETION_MARK_IDS].sort(),
+    );
+    const texts = COMPLETION_MARK_IDS.map((mark) => acknowledgements[mark]);
+    for (const text of texts) {
+      expect(text.trim().length).toBeGreaterThan(20);
+    }
+    expect(new Set(texts).size).toBe(3);
+    expect(texts).not.toContain(UI_STRINGS.completion.lockedNote);
+  });
+
+  it('shows only the achieved track acknowledgement and never leaks across tracks', () => {
+    const expectations = [
+      {
+        mark: 'renewed-bargain',
+        keyword: /Hearthmark/,
+        forbidden: /Champion|League|Pokédex|1,025|badge/i,
+      },
+      {
+        mark: 'champion',
+        keyword: /Champion/,
+        forbidden: /Hearthmark|Pokédex|1,025|Archivist/i,
+      },
+      {
+        mark: 'pokedex-complete',
+        keyword: /1,025|Pokédex/,
+        forbidden: /Hearthmark|Champion|League|badge/i,
+      },
+    ] as const;
+    for (const expectation of expectations) {
+      cleanup();
+      renderCertificate(withMark(completionSnapshot(), expectation.mark));
+      const certificate = screen.getByRole('dialog', {
+        name: 'Completion certificate',
+      });
+      for (const mark of COMPLETION_MARK_IDS) {
+        const note = trackNote(certificate, mark);
+        if (mark === expectation.mark) {
+          expect(note).toMatch(expectation.keyword);
+          expect(note).not.toMatch(expectation.forbidden);
+        } else {
+          expect(note).toBe(UI_STRINGS.completion.lockedNote);
+        }
+      }
+    }
+    cleanup();
+    renderCertificate(
+      replaceSaveBody(completionSnapshot(), {
+        completion: { marks: [...COMPLETION_MARK_IDS], creditsSeen: false },
+      }),
+    );
+    const all = screen.getByRole('dialog', {
+      name: 'Completion certificate',
+    });
+    for (const expectation of expectations) {
+      expect(trackNote(all, expectation.mark)).toMatch(expectation.keyword);
+    }
+  });
+
+  it('shows the shared credits roll content with journey facts and track names', async () => {
+    const harness = await renderSaveApp();
+    harness.controller.dispatch({ type: 'menu.open' });
+    const paused = await screen.findByRole('dialog', { name: 'Paused' });
+    fireEvent.click(within(paused).getByRole('button', { name: 'Credits' }));
+    const credits = await screen.findByRole('dialog', { name: 'Credits' });
+    const copy = UI_STRINGS.menus.credits;
+    expect(
+      within(credits).getByText(copy.acknowledgementsHeading),
+    ).toBeTruthy();
+    for (const line of copy.acknowledgements) {
+      expect(within(credits).getByText(line)).toBeTruthy();
+    }
+    expect(within(credits).getByText(copy.closing)).toBeTruthy();
+    expect(within(credits).getByText('Journey')).toBeTruthy();
+    for (const mark of COMPLETION_MARK_IDS) {
+      const track = credits.querySelector<HTMLElement>(
+        `[data-completion-track="${mark}"]`,
+      );
+      expect(track?.textContent).toContain(UI_STRINGS.completionMarks[mark]);
+    }
+  });
+
+  it('acknowledges new marks, re-offers the shared credits, and keeps the save open', async () => {
     const harness = await renderSaveApp();
     const before = harness.controller.store.getState().save!;
     harness.controller.dispatch({
@@ -274,15 +391,26 @@ describe('completion certificate and credits', () => {
       )?.dataset.achieved,
     ).toBe('true');
     expect(
-      within(second).queryByRole('button', { name: 'Skip credits' }),
-    ).toBeNull();
+      within(second).getByRole('button', { name: 'Skip credits' }),
+    ).toBeTruthy();
     expect(
       within(second).getByRole('button', { name: 'Replay credits' }),
     ).toBeTruthy();
-    fireEvent.click(within(second).getByRole('button', { name: 'Continue' }));
+    expect(
+      within(second).getByText(UI_STRINGS.menus.certificate.creditsOffer),
+    ).toBeTruthy();
+    fireEvent.click(
+      within(second).getByRole('button', { name: 'Skip credits' }),
+    );
     await waitFor(() =>
       expect(harness.controller.store.getState().screen).toBe('overworld'),
     );
+    const afterSecond = harness.controller.store.getState();
+    expect(afterSecond.save?.completion).toEqual({
+      marks: ['champion', 'pokedex-complete'],
+      creditsSeen: true,
+    });
+    expect(afterSecond.completionOffer).toBe(false);
   });
 
   it('skips the certificate offer and marks credits seen', async () => {
@@ -312,5 +440,39 @@ describe('completion certificate and credits', () => {
           .creditsSeen,
       ).toBe(true),
     );
+  });
+
+  it('keeps marks and credits-seen across a reload without re-acknowledging', async () => {
+    const first = await renderSaveApp();
+    const before = first.controller.store.getState().save!;
+    first.controller.dispatch({
+      type: 'internal.gameplaySnapshot',
+      snapshot: withMark(before, 'renewed-bargain'),
+    });
+    const certificate = await screen.findByRole('dialog', {
+      name: 'Completion certificate',
+    });
+    fireEvent.click(
+      within(certificate).getByRole('button', { name: 'Skip credits' }),
+    );
+    await waitFor(() =>
+      expect(
+        first.memory.stored.get('slot-1')?.[0]?.snapshot.completion,
+      ).toEqual({ marks: ['renewed-bargain'], creditsSeen: true }),
+    );
+    const stored = first.memory.stored.get('slot-1')![0]!.snapshot;
+    cleanup();
+    const second = await renderSaveApp(stored);
+    await waitFor(() =>
+      expect(second.controller.store.getState().screen).toBe('overworld'),
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const reloaded = second.controller.store.getState();
+    expect(reloaded.save?.completion).toEqual({
+      marks: ['renewed-bargain'],
+      creditsSeen: true,
+    });
+    expect(reloaded.completionAck).toBeNull();
+    expect(reloaded.completionOffer).toBe(false);
   });
 });

@@ -1,0 +1,21 @@
+{
+  "id": "mesprit-feeling-bowl-1",
+  "target": {
+    "kind": "object",
+    "objectId": "mesprit-feeling-bowl-1",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "bog-sinkhole"
+    }
+  },
+  "event": "interact",
+  "scriptId": "mesprit-feeling-bowl-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.mesprit"
+    },
+    {
+      "setFlag": "world.mesprit.feeling-bowl.1"
+    }
+  ]
+}

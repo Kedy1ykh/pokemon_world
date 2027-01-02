@@ -1,0 +1,30 @@
+{
+  "id": "uxie-lake-read-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.uxie.index-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You read the first tag back to the lake. A villager's name returns to its owner, and the ice below the lake thins."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lake refuses the reading. The tags knock together in your hand; the pages' margins still show the order: first, second, third."
+        }
+      ]
+    }
+  ]
+}

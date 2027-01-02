@@ -1,0 +1,24 @@
+{
+  "id": "jirachi-comet-shell-read",
+  "target": {
+    "kind": "object",
+    "objectId": "jirachi-comet-shell",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "scriptId": "jirachi-comet-shell-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.jirachi"
+    },
+    {
+      "setFlag": "world.jirachi.comet-shell-read"
+    },
+    {
+      "recordDiscovery": "jirachi-wish-song"
+    }
+  ]
+}

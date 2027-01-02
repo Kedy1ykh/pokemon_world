@@ -1,0 +1,19 @@
+{
+  "id": "kyogre-cord-one",
+  "target": {
+    "kind": "object",
+    "objectId": "kyogre-cord-one",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyogre",
+    "status": "active",
+    "beatId": "tide-knot"
+  },
+  "handlerId": "legendary.kyogre.tide-knot",
+  "scriptId": "kyogre-cord-one-script"
+}

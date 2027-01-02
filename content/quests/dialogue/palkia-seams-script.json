@@ -1,0 +1,65 @@
+{
+  "id": "palkia-seams-script",
+  "variants": [
+    {
+      "id": "seam-3-held",
+      "condition": {
+        "flag": "legendary.palkia.seam-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The last seam closes behind you, and the Torn Ribbon's door stands open."
+        }
+      ]
+    },
+    {
+      "id": "seam-2-held",
+      "condition": {
+        "flag": "legendary.palkia.seam-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second seam closes behind you; the third waits ahead."
+        }
+      ]
+    },
+    {
+      "id": "seam-1-held",
+      "condition": {
+        "flag": "legendary.palkia.seam-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first seam closes behind you; the path holds straight."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Rift's geometry shifts and folds you back to the last seam."
+        }
+      ]
+    }
+  ]
+}

@@ -10839,7 +10839,45 @@
           "y": 384
         },
         {
+          "height": 16,
           "id": 151,
+          "name": "deoxys-rift-pulse",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Pulsing Rift gate"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "gate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "deoxys-rift-pulse-read"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 736,
+          "y": 256
+        },
+        {
+          "id": 152,
           "name": "sealed-ruin-cell-cache",
           "type": "prop",
           "visible": true,
@@ -10885,7 +10923,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 152,
+  "nextobjectid": 153,
   "orientation": "orthogonal",
   "properties": [
     {
