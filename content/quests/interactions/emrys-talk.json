@@ -7,6 +7,14 @@
   "event": "interact",
   "scriptId": "emrys-talk-script",
   "effects": [
-    { "discoverQuest": "side.tremor-log" }
+    {
+      "discoverQuest": "side.tremor-log"
+    },
+    {
+      "discoverQuest": "legendary.zygarde"
+    },
+    {
+      "setFlag": "world.zygarde.cell-watcher-heard"
+    }
   ]
 }

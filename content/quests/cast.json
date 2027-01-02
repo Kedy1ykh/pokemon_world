@@ -683,6 +683,13 @@
       "kind": "one-off",
       "overworldSpriteRow": 5,
       "scriptId": "harbor-warden-talk-script"
+    },
+    {
+      "id": "old-cemetery-sexton",
+      "name": "Old Cemetery sexton",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "old-cemetery-sexton-talk-script"
     }
   ]
 }

@@ -17364,6 +17364,82 @@
           "x": 176,
           "y": 96,
           "id": 306
+        },
+        {
+          "id": 307,
+          "name": "tanglefall-mist-tree-root-bowl",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 288,
+          "y": 160,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Mist-grove root-bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "xerneas-mist-token"
+            }
+          ]
+        },
+        {
+          "id": 308,
+          "name": "tanglefall-mist-grove-bloomed",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 288,
+          "y": 176,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The mist-grove blooms"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.xerneas.mist-bloomed"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -17374,7 +17450,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 307,
+  "nextobjectid": 309,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-balance-life-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zygarde.stone-life-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The life cell seats in the first balance-stone and the stone lights."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone rejects the cell out of the script order and resets."
+        }
+      ]
+    }
+  ]
+}

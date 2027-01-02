@@ -10837,6 +10837,44 @@
           "width": 16,
           "x": 768,
           "y": 384
+        },
+        {
+          "id": 151,
+          "name": "sealed-ruin-cell-cache",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 128,
+          "y": 288,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:deepreach-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sealed Ruin threshold cache"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zygarde-sealed-ruin-cache"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -10847,7 +10885,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 151,
+  "nextobjectid": 152,
   "orientation": "orthogonal",
   "properties": [
     {

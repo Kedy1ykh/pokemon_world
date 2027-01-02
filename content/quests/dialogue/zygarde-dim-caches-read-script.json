@@ -1,0 +1,17 @@
+{
+  "id": "zygarde-dim-caches-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three cell-caches pulse faintly in the Underthroat wall, their glow nearly spent."
+        },
+        {
+          "kind": "line",
+          "text": "Each bears a balance-mark; the wall itself seems to be listening."
+        }
+      ]
+    }
+  ]
+}

@@ -66,6 +66,7 @@ describe('authored map sources compile to runtime scene data', () => {
   it('builds all authored maps, boots only the index, and emits one lazy chunk per map', async () => {
     const mapIds = [
       'academy-library',
+      'academy-library-cocoon',
       'academy-library-sealed-annex',
       'ash-shrine',
       'aurora-spire',
@@ -78,6 +79,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'bone-quarry-deep-cradle',
       'bram-gym',
       'canopy-cave',
+      'canopy-cave-rootheart',
       'ciel-gym',
       'cloudspire',
       'cloudspire-observatory',
@@ -190,6 +192,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'tombs',
       'tombs-hall-of-true-testimony',
       'underground-lake',
+      'underground-lake-ordering-deep',
       'underthroat',
       'upper-range',
       'upper-range-rainbow-nave',

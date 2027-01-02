@@ -1,0 +1,184 @@
+{
+  "id": "legendary.xerneas",
+  "kind": "legendary-mythical",
+  "speciesId": "xerneas",
+  "title": "The Browning Terraces",
+  "journal": {
+    "lead": "The grove-keeper says the terraces have browned from the top down since the old tree in Canopy Cave stopped giving its life. Three saplings wither in a ring at the terrace edge, and a Turning-stone reads: a life withheld is a life unmade."
+  },
+  "leads": [
+    {
+      "id": "grove-keeper-account",
+      "kind": "social",
+      "source": { "interactionId": "merrin-talk" }
+    },
+    {
+      "id": "withered-saplings-and-turning-stone",
+      "kind": "environmental",
+      "source": { "interactionId": "xerneas-saplings" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "browning-terraces",
+      "role": "lead",
+      "title": "The Browning Terraces",
+      "goal": "Learn why the terraced groves are browning from the top down.",
+      "objectives": [
+        {
+          "id": "hear-grove-keeper",
+          "text": "Hear the Terraced Camp's grove-keeper",
+          "doneWhen": { "flag": "world.xerneas.grove-keeper-heard" }
+        },
+        {
+          "id": "read-the-terrace-edge",
+          "text": "Examine the three withered saplings and the Turning-stone at the terrace edge",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.xerneas.saplings-read",
+                "world.xerneas.turning-stone-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.xerneas.saplings-read",
+              "world.xerneas.turning-stone-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-grove-tokens",
+      "role": "trial",
+      "title": "The Three Grove-Tokens",
+      "goal": "Recover the three Grove-Tokens and learn the giving order.",
+      "objectives": [
+        {
+          "id": "recover-three-tokens",
+          "text": "Take each grove's Grove-Token from its root-bowl at the terraced orchard, the Tanglefall's mist-grove, and Canopy Cave's root-garden",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.xerneas.token-orchard-held",
+                "legendary.xerneas.token-mist-held",
+                "legendary.xerneas.token-root-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.xerneas.token-orchard-held",
+              "legendary.xerneas.token-mist-held",
+              "legendary.xerneas.token-root-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [{ "setFlag": "legendary.xerneas.rootheart-open" }]
+    },
+    {
+      "id": "rootheart-planting",
+      "role": "trial",
+      "signatureId": "legendary.xerneas.rootheart-planting",
+      "title": "The Rootheart Planting",
+      "goal": "Plant the three Grove-Tokens in the Rootheart's three root-gardens in the giving order: orchard, mist, root.",
+      "objectives": [
+        {
+          "id": "plant-three-gardens",
+          "text": "Plant the orchard, mist, and root Grove-Tokens in the giving order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.xerneas.plant-orchard-held",
+                "legendary.xerneas.plant-mist-held",
+                "legendary.xerneas.plant-root-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.xerneas.plant-orchard-held",
+              "legendary.xerneas.plant-mist-held",
+              "legendary.xerneas.plant-root-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.xerneas.rootheart-planted" },
+        { "setFlag": "legendary.xerneas.orchard-bloomed" },
+        { "setFlag": "legendary.xerneas.mist-bloomed" },
+        { "setFlag": "legendary.xerneas.root-bloomed" },
+        { "setFlag": "legendary.xerneas.turning-dial-open" }
+      ]
+    },
+    {
+      "id": "turning-read",
+      "role": "trial",
+      "title": "The Turning Read",
+      "goal": "Balance the Turning-dial's three hands and wake the tree-form.",
+      "objectives": [
+        {
+          "id": "set-three-hands",
+          "text": "Set the dial's three hands in the order the grove marks showed: life, loss, order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.xerneas.dial-life-held",
+                "legendary.xerneas.dial-loss-held",
+                "legendary.xerneas.dial-order-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.xerneas.dial-life-held",
+              "legendary.xerneas.dial-loss-held",
+              "legendary.xerneas.dial-order-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "legendary.xerneas.turning-dial-balanced" },
+        { "setFlag": "legendary.xerneas.tree-awake" }
+      ]
+    },
+    {
+      "id": "rootheart",
+      "role": "confrontation",
+      "title": "The Rootheart",
+      "goal": "Meet and capture Xerneas in the Rootheart.",
+      "objectives": [
+        {
+          "id": "capture-xerneas",
+          "text": "Capture Xerneas",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "xerneas", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "xerneas" } },
+        { "setFlag": "legendary.xerneas.turning-steadied" }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "xerneas",
+    "site": { "lairId": "canopy-cave-lair" },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

@@ -13744,6 +13744,158 @@
               "value": "canopy-grove-keeper-talk"
             }
           ]
+        },
+        {
+          "id": 234,
+          "name": "terraced-camp-withered-saplings",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 624,
+          "y": 240,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Withered saplings"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "tree-small"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "xerneas-saplings"
+            }
+          ]
+        },
+        {
+          "id": 235,
+          "name": "terraced-camp-orchard-root-bowl",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 640,
+          "y": 240,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Orchard root-bowl"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "planter"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "xerneas-orchard-token"
+            }
+          ]
+        },
+        {
+          "id": 236,
+          "name": "terraced-camp-orchard-bloomed",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 656,
+          "y": 240,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The orchard blooms"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.xerneas.orchard-bloomed"
+            }
+          ]
+        },
+        {
+          "id": 237,
+          "name": "terraced-camp-turning-stone",
+          "type": "prop",
+          "visible": true,
+          "rotation": 0,
+          "width": 16,
+          "height": 16,
+          "x": 432,
+          "y": 384,
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Turning-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "xerneas-turning-stone"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -13754,7 +13906,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 234,
+  "nextobjectid": 238,
   "orientation": "orthogonal",
   "properties": [
     {

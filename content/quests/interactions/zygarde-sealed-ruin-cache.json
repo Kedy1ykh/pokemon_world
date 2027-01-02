@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-sealed-ruin-cache",
+  "target": {
+    "kind": "object",
+    "objectId": "sealed-ruin-cell-cache",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "sealed-ruin"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "three-cell-caches"
+  },
+  "handlerId": "legendary.zygarde.three-cell-caches",
+  "scriptId": "zygarde-sealed-ruin-cache-script"
+}

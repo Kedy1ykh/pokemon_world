@@ -1,0 +1,58 @@
+{
+  "id": "old-cemetery-sexton-talk-script",
+  "variants": [
+    {
+      "id": "sexton-lead",
+      "condition": {
+        "questStatus": "legendary.yveltal",
+        "status": "active",
+        "beatId": "unearthed-cocoon"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The yews began to wither the night a fresh grave was opened without a name. A black cocoon lies in the turned earth.",
+          "speakerId": "old-cemetery-sexton"
+        },
+        {
+          "kind": "line",
+          "text": "Three grief-lamps burn at its head, and no one lit them. The sea-wall tide-marks show the order of the old wake.",
+          "speakerId": "old-cemetery-sexton"
+        }
+      ]
+    },
+    {
+      "id": "sexton-complete",
+      "condition": {
+        "questStatus": "legendary.yveltal",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.yveltal"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The yews have greened and the lamps are dark. The old wake custom is restored.",
+          "speakerId": "old-cemetery-sexton"
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Old Cemetery keeps its dead quietly. Mind the fresh earth after rain.",
+          "speakerId": "old-cemetery-sexton"
+        }
+      ]
+    }
+  ]
+}

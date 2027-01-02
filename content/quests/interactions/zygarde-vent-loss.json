@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-vent-loss",
+  "target": {
+    "kind": "object",
+    "objectId": "underground-lake-vent-loss",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underground-lake"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "flooded-verdict"
+  },
+  "handlerId": "legendary.zygarde.flooded-verdict",
+  "scriptId": "zygarde-vent-loss-script"
+}

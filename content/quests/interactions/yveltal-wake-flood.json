@@ -1,0 +1,19 @@
+{
+  "id": "yveltal-wake-flood",
+  "target": {
+    "kind": "object",
+    "objectId": "old-cemetery-grief-lamp-flood",
+    "site": {
+      "zoneId": "harborline",
+      "subAreaId": "academy-library"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.yveltal",
+    "status": "active",
+    "beatId": "last-lantern-wake"
+  },
+  "handlerId": "legendary.yveltal.last-lantern-wake",
+  "scriptId": "yveltal-wake-flood-script"
+}

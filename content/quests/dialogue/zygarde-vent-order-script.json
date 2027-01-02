@@ -1,0 +1,30 @@
+{
+  "id": "zygarde-vent-order-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.zygarde.vent-order-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.zygarde"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The order vent closes. The lake settles and the plinth stands clear above the water."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vent reopens out of the script order and resets."
+        }
+      ]
+    }
+  ]
+}

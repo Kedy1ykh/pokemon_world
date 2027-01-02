@@ -5308,6 +5308,443 @@
       "id": "legendary.latias.roost-open",
       "owner": "legendary.latias",
       "initial": false
+    },
+    {
+      "id": "world.xerneas.grove-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.xerneas.saplings-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.xerneas.turning-stone-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.token-orchard-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-token-orchard"
+    },
+    {
+      "id": "legendary.xerneas.token-orchard-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-token-orchard"
+    },
+    {
+      "id": "legendary.xerneas.token-mist-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-token-mist"
+    },
+    {
+      "id": "legendary.xerneas.token-mist-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-token-mist"
+    },
+    {
+      "id": "legendary.xerneas.token-root-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-token-root"
+    },
+    {
+      "id": "legendary.xerneas.token-root-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-token-root"
+    },
+    {
+      "id": "legendary.xerneas.rootheart-open",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.plant-orchard-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-plant-orchard"
+    },
+    {
+      "id": "legendary.xerneas.plant-orchard-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-plant-orchard"
+    },
+    {
+      "id": "legendary.xerneas.plant-mist-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-plant-mist"
+    },
+    {
+      "id": "legendary.xerneas.plant-mist-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-plant-mist"
+    },
+    {
+      "id": "legendary.xerneas.plant-root-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-plant-root"
+    },
+    {
+      "id": "legendary.xerneas.plant-root-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-plant-root"
+    },
+    {
+      "id": "legendary.xerneas.rootheart-planted",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.orchard-bloomed",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.mist-bloomed",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.root-bloomed",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.turning-dial-open",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.dial-life-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-dial-life"
+    },
+    {
+      "id": "legendary.xerneas.dial-life-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-dial-life"
+    },
+    {
+      "id": "legendary.xerneas.dial-loss-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-dial-loss"
+    },
+    {
+      "id": "legendary.xerneas.dial-loss-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-dial-loss"
+    },
+    {
+      "id": "legendary.xerneas.dial-order-held",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-dial-order"
+    },
+    {
+      "id": "legendary.xerneas.dial-order-unheld",
+      "owner": "legendary.xerneas",
+      "initial": false,
+      "group": "xerneas-dial-order"
+    },
+    {
+      "id": "legendary.xerneas.turning-dial-balanced",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.tree-awake",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "legendary.xerneas.turning-steadied",
+      "owner": "legendary.xerneas",
+      "initial": false
+    },
+    {
+      "id": "world.yveltal.sexton-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.yveltal.cocoon-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.yveltal.grief-lamps-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.yveltal.tide-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.year-reed-fisher",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.year-reed-scholar",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.year-reed-child",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.wake-ebb-held",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-wake-ebb"
+    },
+    {
+      "id": "legendary.yveltal.wake-ebb-unheld",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-wake-ebb"
+    },
+    {
+      "id": "legendary.yveltal.wake-slack-held",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-wake-slack"
+    },
+    {
+      "id": "legendary.yveltal.wake-slack-unheld",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-wake-slack"
+    },
+    {
+      "id": "legendary.yveltal.wake-flood-held",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-wake-flood"
+    },
+    {
+      "id": "legendary.yveltal.wake-flood-unheld",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-wake-flood"
+    },
+    {
+      "id": "legendary.yveltal.cocoon-open",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.decay-stopped",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.drain-ebb-held",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-drain-ebb"
+    },
+    {
+      "id": "legendary.yveltal.drain-ebb-unheld",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-drain-ebb"
+    },
+    {
+      "id": "legendary.yveltal.drain-slack-held",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-drain-slack"
+    },
+    {
+      "id": "legendary.yveltal.drain-slack-unheld",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-drain-slack"
+    },
+    {
+      "id": "legendary.yveltal.drain-flood-held",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-drain-flood"
+    },
+    {
+      "id": "legendary.yveltal.drain-flood-unheld",
+      "owner": "legendary.yveltal",
+      "initial": false,
+      "group": "yveltal-drain-flood"
+    },
+    {
+      "id": "legendary.yveltal.drains-sealed",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.harbor-safe",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.yews-recovered",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "legendary.yveltal.wake-restored",
+      "owner": "legendary.yveltal",
+      "initial": false
+    },
+    {
+      "id": "world.zygarde.cell-watcher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zygarde.dim-caches-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zygarde.balance-script-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.cell-underthroat",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.cell-crystal",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.cell-sealed-ruin",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.ordering-lamp-full",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.stone-life-held",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-stone-life"
+    },
+    {
+      "id": "legendary.zygarde.stone-life-unheld",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-stone-life"
+    },
+    {
+      "id": "legendary.zygarde.stone-loss-held",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-stone-loss"
+    },
+    {
+      "id": "legendary.zygarde.stone-loss-unheld",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-stone-loss"
+    },
+    {
+      "id": "legendary.zygarde.stone-order-held",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-stone-order"
+    },
+    {
+      "id": "legendary.zygarde.stone-order-unheld",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-stone-order"
+    },
+    {
+      "id": "legendary.zygarde.lake-drained",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.plinth-raised",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.vent-life-held",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-vent-life"
+    },
+    {
+      "id": "legendary.zygarde.vent-life-unheld",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-vent-life"
+    },
+    {
+      "id": "legendary.zygarde.vent-loss-held",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-vent-loss"
+    },
+    {
+      "id": "legendary.zygarde.vent-loss-unheld",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-vent-loss"
+    },
+    {
+      "id": "legendary.zygarde.vent-order-held",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-vent-order"
+    },
+    {
+      "id": "legendary.zygarde.vent-order-unheld",
+      "owner": "legendary.zygarde",
+      "initial": false,
+      "group": "zygarde-vent-order"
+    },
+    {
+      "id": "legendary.zygarde.lake-settled",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.plinth-clear",
+      "owner": "legendary.zygarde",
+      "initial": false
+    },
+    {
+      "id": "legendary.zygarde.deep-life-returned",
+      "owner": "legendary.zygarde",
+      "initial": false
     }
   ]
 }

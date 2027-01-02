@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 61,
-        cast: 94,
-        flags: 983,
-        dialogue: 559,
+        quests: 64,
+        cast: 95,
+        flags: 1062,
+        dialogue: 593,
         discoveries: 27,
-        interactions: 707,
+        interactions: 741,
       },
     });
   });
@@ -1094,6 +1094,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.registeel.testament-read',
       'legendary.latias.collectors-net',
       'legendary.latias.freely-given-down',
+      'legendary.xerneas.rootheart-planting',
+      'legendary.xerneas.turning-read',
+      'legendary.yveltal.three-borrowed-years',
+      'legendary.yveltal.last-lantern-wake',
+      'legendary.yveltal.sea-wall-drains',
+      'legendary.zygarde.three-cell-caches',
+      'legendary.zygarde.ordering-count',
+      'legendary.zygarde.flooded-verdict',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1192,6 +1200,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.registeel.testament-read', 'legendary.registeel', 'M3'],
       ['legendary.latias.collectors-net', 'legendary.latias', 'M3'],
       ['legendary.latias.freely-given-down', 'legendary.latias', 'M3'],
+      ['legendary.xerneas.rootheart-planting', 'legendary.xerneas', 'M3'],
+      ['legendary.xerneas.turning-read', 'legendary.xerneas', 'M3'],
+      ['legendary.yveltal.three-borrowed-years', 'legendary.yveltal', 'M3'],
+      ['legendary.yveltal.last-lantern-wake', 'legendary.yveltal', 'M3'],
+      ['legendary.yveltal.sea-wall-drains', 'legendary.yveltal', 'M3'],
+      ['legendary.zygarde.three-cell-caches', 'legendary.zygarde', 'M3'],
+      ['legendary.zygarde.ordering-count', 'legendary.zygarde', 'M3'],
+      ['legendary.zygarde.flooded-verdict', 'legendary.zygarde', 'M3'],
     ]);
 
     const dir = copyQuestCorpus();

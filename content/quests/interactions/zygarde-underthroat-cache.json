@@ -1,0 +1,19 @@
+{
+  "id": "zygarde-underthroat-cache",
+  "target": {
+    "kind": "object",
+    "objectId": "underthroat-cell-cache",
+    "site": {
+      "zoneId": "deepreach",
+      "subAreaId": "underthroat"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zygarde",
+    "status": "active",
+    "beatId": "three-cell-caches"
+  },
+  "handlerId": "legendary.zygarde.three-cell-caches",
+  "scriptId": "zygarde-underthroat-cache-script"
+}

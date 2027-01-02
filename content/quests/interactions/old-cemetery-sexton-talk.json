@@ -1,0 +1,17 @@
+{
+  "id": "old-cemetery-sexton-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "old-cemetery-sexton"
+  },
+  "event": "interact",
+  "scriptId": "old-cemetery-sexton-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.yveltal"
+    },
+    {
+      "setFlag": "world.yveltal.sexton-heard"
+    }
+  ]
+}

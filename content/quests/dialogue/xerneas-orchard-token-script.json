@@ -1,0 +1,52 @@
+{
+  "id": "xerneas-orchard-token-script",
+  "variants": [
+    {
+      "budgetFor": [
+        {
+          "questId": "legendary.xerneas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Three root-bowls ring the terraced orchard. Sap beads on one rim; the others are dry."
+        },
+        {
+          "kind": "line",
+          "text": "The Turning-mark on the beading bowl gives one step of the giving order."
+        },
+        {
+          "kind": "prompt",
+          "prompt": "Which root-bowl do you take from?",
+          "options": [
+            {
+              "label": "The sap-beaded bowl",
+              "effects": [
+                {
+                  "choose": "legendary.xerneas.token-orchard-held"
+                }
+              ]
+            },
+            {
+              "label": "The dry bowl on the left",
+              "effects": [
+                {
+                  "choose": "legendary.xerneas.token-orchard-unheld"
+                }
+              ]
+            },
+            {
+              "label": "The dry bowl on the right",
+              "effects": [
+                {
+                  "choose": "legendary.xerneas.token-orchard-unheld"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.cobalion.grove-keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.xerneas"
+    },
+    {
+      "setFlag": "world.xerneas.grove-keeper-heard"
     }
   ]
 }
