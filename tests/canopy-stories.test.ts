@@ -284,6 +284,10 @@ describe('The Mist Trail (Request)', () => {
         status: 'active',
         beatId: 'herd-that-will-not-rest',
       },
+      'legendary.tapu-bulu': {
+        status: 'active',
+        beatId: 'barren-terraces',
+      },
       'legendary.wo-chien': {
         status: 'active',
         beatId: 'withering-rings',
@@ -314,6 +318,18 @@ describe('The Mist Trail (Request)', () => {
         objectives: [
           expect.objectContaining({ id: 'hear-grove-keeper', done: true }),
           expect.objectContaining({ id: 'read-the-outer-court', done: false }),
+        ],
+      }),
+      expect.objectContaining({
+        kind: 'quest',
+        id: 'legendary.tapu-bulu',
+        category: 'legendary-mythical',
+        title: 'The Barren Terraces',
+        status: 'active',
+        beatId: 'barren-terraces',
+        objectives: [
+          expect.objectContaining({ id: 'hear-orchard-keeper', done: true }),
+          expect.objectContaining({ id: 'read-cold-courts', done: false }),
         ],
       }),
       expect.objectContaining({
