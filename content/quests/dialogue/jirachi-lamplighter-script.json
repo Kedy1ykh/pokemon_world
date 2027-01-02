@@ -1,0 +1,36 @@
+{
+  "id": "jirachi-lamplighter-script",
+  "variants": [
+    {
+      "id": "written",
+      "condition": {
+        "flag": "mythical.jirachi.wish-lamps"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.jirachi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "sunscar-lamplighter",
+          "text": "\"That the festival lamps be lit for every child,\" the lamplighter says, and writes it on the tag with a coal-dark finger."
+        },
+        {
+          "kind": "line",
+          "speakerId": "sunscar-lamplighter",
+          "text": "The lamplighter hangs the tag on the rack's cord and looks toward the sinkhole."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lamplighter's tag still hangs blank."
+        }
+      ]
+    }
+  ]
+}

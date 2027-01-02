@@ -1,0 +1,31 @@
+{
+  "id": "heatran-vent-socket-script",
+  "variants": [
+    {
+      "id": "stone-seated",
+      "condition": {
+        "flag": "legendary.heatran.stone-seated"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.heatran"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You seat the Magma Stone. The eruption subsides, and the lower vent opens."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The vent-core socket is empty. The Magma Stone must be carried here."
+        }
+      ]
+    }
+  ]
+}

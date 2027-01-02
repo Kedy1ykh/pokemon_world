@@ -5,6 +5,8 @@ import {
   type AppState,
 } from '@pokeworld/application';
 import {
+  COMPLETION_MARK_IDS,
+  recordLeagueChampionVictory,
   replaceSaveBody,
   setSaveLocation,
   type CompletionMarkId,
@@ -171,6 +173,91 @@ describe('completion acknowledgement flow', () => {
     expect(opened.state.menuStack).toEqual(['credits']);
     const closed = handleAppCommand(opened.state, { type: 'completion.leave' });
     expect(closed.state.screen).toBe('title');
+    expect(closed.state.save).toBeNull();
     expect(closed.effects).toEqual([]);
+  });
+
+  it('re-offers the shared credits when a new mark is acknowledged after credits were seen', () => {
+    const next = handleAppCommand(
+      overworldState({ save: saveWith(['champion'], true) }),
+      {
+        type: 'internal.gameplaySnapshot',
+        snapshot: saveWith(['champion', 'pokedex-complete'], true),
+      },
+    );
+    expect(next.state.screen).toBe('certificate');
+    expect(next.state.menuStack).toEqual(['certificate']);
+    expect(next.state.completionOffer).toBe(true);
+
+    const dismissed = handleAppCommand(next.state, {
+      type: 'completion.leave',
+    });
+    expect(dismissed.state.screen).toBe('overworld');
+    expect(dismissed.state.completionOffer).toBe(false);
+    expect(dismissed.state.save?.completion).toEqual({
+      marks: ['champion', 'pokedex-complete'],
+      creditsSeen: true,
+    });
+    expect(dismissed.effects).toEqual([]);
+  });
+
+  it('does not re-offer credits or re-acknowledge marks merely by loading a save', () => {
+    const loaded = overworldState({
+      save: saveWith(['champion', 'pokedex-complete'], true),
+    });
+    expect(loaded.completionAck).toBeNull();
+    expect(loaded.completionOffer).toBe(false);
+    const checked = handleAppCommand(loaded, {
+      type: 'internal.completionCheck',
+    });
+    expect(checked.state.screen).toBe('overworld');
+    expect(checked.state.completionAck).toBeNull();
+    expect(checked.state.completionOffer).toBe(false);
+    expect(checked.effects).toEqual([]);
+  });
+
+  it('never locks or ends the save after a certificate or credits acknowledgement', () => {
+    const state = overworldState({
+      save: saveWith([...COMPLETION_MARK_IDS], true),
+    });
+    const certificate = handleAppCommand(
+      { ...state, screen: 'certificate', menuStack: ['certificate'] },
+      { type: 'completion.leave' },
+    );
+    expect(certificate.state.phase).toBe('overworld');
+    expect(certificate.state.blockers).toEqual([]);
+    expect(certificate.state.save).not.toBeNull();
+    const resumed = handleAppCommand(certificate.state, {
+      type: 'menu.open',
+    });
+    expect(resumed.state.screen).toBe('pause');
+    expect(resumed.state.save?.completion.marks).toEqual([
+      ...COMPLETION_MARK_IDS,
+    ]);
+  });
+
+  it('acknowledges the Champion mark from the League victory and the Renewed Bargain mark from the main quest', () => {
+    const before = overworldState({ save: saveWith([], false) });
+    const champion = handleAppCommand(before, {
+      type: 'internal.gameplaySnapshot',
+      snapshot: recordLeagueChampionVictory(before.save!),
+    });
+    expect(champion.state.screen).toBe('certificate');
+    expect(champion.state.save?.completion.marks).toEqual(['champion']);
+    expect(champion.state.save?.progress.league.championDefeated).toBe(true);
+    expect(champion.state.completionOffer).toBe(true);
+
+    const renewed = handleAppCommand(overworldState(), {
+      type: 'internal.interactionEffects',
+      effects: [{ setCompletionMark: 'renewed-bargain' }],
+    });
+    const presented = handleAppCommand(renewed.state, {
+      type: 'internal.completionCheck',
+    });
+    expect(presented.state.screen).toBe('certificate');
+    expect(presented.state.save?.completion.marks).toEqual([
+      'renewed-bargain',
+    ]);
+    expect(presented.state.completionOffer).toBe(true);
   });
 });

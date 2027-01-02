@@ -1,0 +1,19 @@
+{
+  "id": "giratina-crack-1",
+  "target": {
+    "kind": "object",
+    "objectId": "giratina-crack-1",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "inverse"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.giratina",
+    "status": "active",
+    "beatId": "mirror-step"
+  },
+  "handlerId": "legendary.giratina.mirror-step",
+  "scriptId": "giratina-mirror-step-script"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "kyogre-raised-tide-mark",
+  "title": "The Unknotted Tide-Mark",
+  "prose": "The sea has not fallen at the Storm-Wreck in three tides, and the storm-island is slipping under. The raised tide-mark on the wreck's shrine reads: when the sea forgets its shore, the tide-knot calls its keeper. Beside it hangs an unknotted blue cord, its three ends waxed and waiting.",
+  "site": {
+    "zoneId": "tideglass",
+    "subAreaId": "storm-wreck"
+  }
+}

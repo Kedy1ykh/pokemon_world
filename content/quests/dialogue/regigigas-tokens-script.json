@@ -1,0 +1,65 @@
+{
+  "id": "regigigas-tokens-script",
+  "variants": [
+    {
+      "id": "token-iron",
+      "condition": {
+        "flag": "legendary.regigigas.token-iron"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The iron maker-token comes free of its niche, still humming with the Maker's rhythm."
+        }
+      ]
+    },
+    {
+      "id": "token-ice",
+      "condition": {
+        "flag": "legendary.regigigas.token-ice"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ice maker-token comes free of its niche, cold enough to ache in the hand."
+        }
+      ]
+    },
+    {
+      "id": "token-stone",
+      "condition": {
+        "flag": "legendary.regigigas.token-stone"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone maker-token comes free of its niche, heavy with the old seal's dust."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The maker-token's niche is empty."
+        }
+      ]
+    }
+  ]
+}

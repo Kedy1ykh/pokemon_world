@@ -1,0 +1,17 @@
+{
+  "id": "latios-search-ropes-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Search-ropes hang from the lower terraces, knotted for a climb that never happened."
+        },
+        {
+          "kind": "line",
+          "text": "One rope has been neatly cut, not snapped. Something swift passed through the nets here."
+        }
+      ]
+    }
+  ]
+}

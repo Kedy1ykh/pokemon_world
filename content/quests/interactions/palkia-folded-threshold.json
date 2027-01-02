@@ -1,0 +1,21 @@
+{
+  "id": "palkia-folded-threshold",
+  "target": {
+    "kind": "object",
+    "objectId": "palkia-folded-threshold",
+    "site": {
+      "zoneId": "seam",
+      "subAreaId": "rift"
+    }
+  },
+  "event": "interact",
+  "scriptId": "palkia-threshold-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.palkia"
+    },
+    {
+      "setFlag": "world.palkia.threshold-read"
+    }
+  ]
+}

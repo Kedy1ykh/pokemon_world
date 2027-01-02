@@ -1,0 +1,210 @@
+{
+  "id": "legendary.rayquaza",
+  "kind": "legendary-mythical",
+  "speciesId": "rayquaza",
+  "title": "The Divided Sky",
+  "journal": {
+    "lead": "The sky-reader says a warm front from Sunscar and a wet front from Tideglass are meeting over Skyreach, and the cloud sea has split along the seam. Three wind-vanes lie fallen at the Sky Ruins; the mirror's mark says the dragon comes only to a third sky."
+  },
+  "leads": [
+    {
+      "id": "divided-sky-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "rayquaza-sky-reader-talk"
+      }
+    },
+    {
+      "id": "divided-sky-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "rayquaza-fallen-vanes-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "divided-sky",
+      "role": "lead",
+      "title": "The Divided Sky",
+      "goal": "Learn why the cloud sea is splitting.",
+      "objectives": [
+        {
+          "id": "hear-sky-reader",
+          "text": "Hear the Cloudspire Observatory's sky-reader",
+          "doneWhen": {
+            "flag": "world.rayquaza.sky-reader-heard"
+          }
+        },
+        {
+          "id": "read-vanes-and-mirror",
+          "text": "Read the fallen wind-vanes and the cracked sky-mirror at the Sky Ruins",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.rayquaza.fallen-vanes-read",
+                "world.rayquaza.sky-mirror-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.rayquaza.fallen-vanes-read",
+              "world.rayquaza.sky-mirror-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-wind-vanes",
+      "role": "trial",
+      "title": "The Three Wind-Vanes",
+      "goal": "Recover and raise the Sky Ruins' three wind-vanes on their terraces.",
+      "objectives": [
+        {
+          "id": "raise-three-vanes",
+          "text": "Set the three toppled wind-vanes in their terrace sockets",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.rayquaza.vane-rain",
+                "legendary.rayquaza.vane-sun",
+                "legendary.rayquaza.vane-clean"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.rayquaza.vane-rain",
+              "legendary.rayquaza.vane-sun",
+              "legendary.rayquaza.vane-clean"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.rayquaza.vanes-raised"
+        }
+      ]
+    },
+    {
+      "id": "sky-watch",
+      "role": "trial",
+      "title": "The Sky Watch",
+      "goal": "Turn the raised wind-vanes to the mirror's weather-pattern and part the fronts into a still eye.",
+      "objectives": [
+        {
+          "id": "part-the-fronts",
+          "text": "Turn the raised vanes to the weather-pattern shown by the mirror's script",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.rayquaza.pattern-first-held",
+                "legendary.rayquaza.pattern-second-held",
+                "legendary.rayquaza.pattern-third-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.rayquaza.pattern-first-held",
+              "legendary.rayquaza.pattern-second-held",
+              "legendary.rayquaza.pattern-third-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.rayquaza.sky-watch",
+      "effects": [
+        {
+          "setFlag": "legendary.rayquaza.sky-watch"
+        },
+        {
+          "setFlag": "legendary.rayquaza.still-eye-open"
+        }
+      ]
+    },
+    {
+      "id": "sky-knot",
+      "role": "trial",
+      "title": "The Sky Knot",
+      "goal": "Retie the white knot's three cords in the weather-pattern at the high altar.",
+      "objectives": [
+        {
+          "id": "retie-sky-knot",
+          "text": "Retie the white knot's three cords in the weather-pattern",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.rayquaza.cord-one-held",
+                "legendary.rayquaza.cord-two-held",
+                "legendary.rayquaza.cord-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.rayquaza.cord-one-held",
+              "legendary.rayquaza.cord-two-held",
+              "legendary.rayquaza.cord-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.rayquaza.sky-knot"
+        },
+        {
+          "setFlag": "legendary.rayquaza.ozone-nave-open"
+        }
+      ]
+    },
+    {
+      "id": "ozone-nave",
+      "role": "confrontation",
+      "title": "The Ozone Nave",
+      "goal": "Meet and capture Rayquaza in the Ozone Nave.",
+      "objectives": [
+        {
+          "id": "capture-rayquaza",
+          "text": "Capture Rayquaza",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "rayquaza",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "rayquaza"
+          }
+        },
+        {
+          "setFlag": "legendary.rayquaza.sky-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "rayquaza",
+    "site": {
+      "lairId": "sky-ruins-lair"
+    },
+    "level": 58,
+    "acquisition": "capture"
+  }
+}

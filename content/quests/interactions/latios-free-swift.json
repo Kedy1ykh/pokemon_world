@@ -1,0 +1,19 @@
+{
+  "id": "latios-free-swift",
+  "target": {
+    "kind": "object",
+    "objectId": "latios-free-swift",
+    "site": {
+      "zoneId": "canopy",
+      "subAreaId": "tanglefall"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.latios",
+    "status": "active",
+    "beatId": "sight-sharing-rite"
+  },
+  "handlerId": "legendary.latios.sight-sharing-rite",
+  "scriptId": "latios-free-swift-script"
+}

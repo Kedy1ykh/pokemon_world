@@ -1,0 +1,17 @@
+{
+  "id": "jirachi-comet-shell-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The comet-marked rim of the Starfall Sinkhole glows where the shell shows through. A thousand years asleep, seven days awake; a true wish is the voice that wakes."
+        },
+        {
+          "kind": "line",
+          "text": "The comet-lines run in one order: the watch-tag first, then the lamp-tag, then the old-life tag."
+        }
+      ]
+    }
+  ]
+}

@@ -46,6 +46,36 @@ const LAYERS = [
 const WARP_HABITAT = 'ultra_space_wormhole_alien_world';
 const RIFT_HABITAT = 'time_space_anomalies';
 const POD_INTERACTION_ID = 'seam-warp-deep-sea-pod-gate';
+/**
+ * Wave-3 Legendary/Mythical quests author their trials on the Seam layers.
+ * These interactions belong to `legendary.palkia`, `legendary.giratina`, and
+ * `mythical.deoxys`; the Seam's own field content still adds no other
+ * interaction.
+ */
+const SEAM_QUEST_INTERACTION_IDS = [
+  'deoxys-face-attack',
+  'deoxys-face-defense',
+  'deoxys-face-speed',
+  'deoxys-face-wit',
+  'deoxys-signal-array-seat',
+  'palkia-folded-threshold',
+  'palkia-fragment-street',
+  'palkia-fragment-stair',
+  'palkia-fragment-rail',
+  'palkia-hinge-street',
+  'palkia-hinge-stair',
+  'palkia-hinge-rail',
+  'palkia-fold-street',
+  'palkia-fold-stair',
+  'palkia-fold-rail',
+  'palkia-seam-1',
+  'palkia-seam-2',
+  'palkia-seam-3',
+  'giratina-crack-1',
+  'giratina-crack-2',
+  'giratina-crack-3',
+  'giratina-anti-altar',
+] as const;
 
 let content: ProductionSaveContent;
 
@@ -124,7 +154,11 @@ describe('Seam layers and the Deepreach entrance', () => {
     const maps = await Promise.all(
       [...content.session.listMapIds()].sort().map((id) => mapRecord(id)),
     );
-    const seamMaps = maps.filter((record) => record.zoneId === 'seam');
+    const seamMaps = maps.filter(
+      (record) =>
+        record.zoneId === 'seam' &&
+        LAYERS.some((layer) => layer.subAreaId === record.subAreaId),
+    );
     expect(seamMaps.map((record) => record.id).sort()).toEqual(
       LAYERS.map((layer) => layer.id).sort(),
     );
@@ -470,7 +504,7 @@ describe('Seam gates and services', () => {
     }
   });
 
-  it('adds no Seam services, trainers, unique rooms, or extra interactions', async () => {
+  it('adds no Seam services, trainers, or layer-level unique rooms, and only the accepted Rift trial interactions', async () => {
     for (const layer of LAYERS) {
       const record = await mapRecord(layer.id);
       expect(record.objects.some((object) => object.kind === 'site'), layer.id).toBe(
@@ -518,8 +552,8 @@ describe('Seam gates and services', () => {
       (record) =>
         record.target.kind !== 'npc' && record.target.site.zoneId === 'seam',
     );
-    expect(seamInteractions.map((record) => record.id)).toEqual([
-      POD_INTERACTION_ID,
-    ]);
+    expect(
+      seamInteractions.map((record) => record.id).sort(),
+    ).toEqual([POD_INTERACTION_ID, ...SEAM_QUEST_INTERACTION_IDS].sort());
   });
 });

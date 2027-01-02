@@ -261,6 +261,13 @@ export interface AppState {
    * and loading a save never re-offers one.
    */
   readonly completionAck: readonly CompletionMarkId[] | null;
+  /**
+   * True while a certificate opened for newly acknowledged completion marks
+   * is still presenting the shared credits offer. Each newly achieved mark
+   * re-offers the one shared roll; this lives only in transient runtime
+   * state, so it adds no save field and a reload never re-offers.
+   */
+  readonly completionOffer: boolean;
 }
 
 export function emptySlotStatuses(): readonly SaveSlotStatus[] {
@@ -306,5 +313,6 @@ export function createInitialAppState(): AppState {
     progressBox: null,
     exitAfterSave: false,
     completionAck: null,
+    completionOffer: false,
   };
 }

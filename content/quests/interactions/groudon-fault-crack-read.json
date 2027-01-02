@@ -1,0 +1,24 @@
+{
+  "id": "groudon-fault-crack-read",
+  "target": {
+    "kind": "object",
+    "objectId": "groudon-fault-crack",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "bone-quarry"
+    }
+  },
+  "event": "interact",
+  "scriptId": "groudon-fault-crack-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.groudon"
+    },
+    {
+      "setFlag": "world.groudon.fault-crack-read"
+    },
+    {
+      "recordDiscovery": "groudon-ash-knot-mark"
+    }
+  ]
+}

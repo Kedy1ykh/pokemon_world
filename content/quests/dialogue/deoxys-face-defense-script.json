@@ -1,0 +1,30 @@
+{
+  "id": "deoxys-face-defense-script",
+  "variants": [
+    {
+      "id": "passed",
+      "condition": {
+        "flag": "mythical.deoxys.face-defense"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.deoxys"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You brace behind the chamber's shelter as the pressure pulse washes over the Rift. Defense's signal tower tunes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The pressure pulse still builds in the signal chamber."
+        }
+      ]
+    }
+  ]
+}

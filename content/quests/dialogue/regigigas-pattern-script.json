@@ -1,0 +1,133 @@
+{
+  "id": "regigigas-pattern-script",
+  "variants": [
+    {
+      "id": "pattern-7",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-7-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The seventh beat lands. The titan's heart wakes, and the Kneeling Hall opens."
+        }
+      ]
+    },
+    {
+      "id": "pattern-6",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-6-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sixth beat holds. The lamps blink the pattern back, one step longer."
+        }
+      ]
+    },
+    {
+      "id": "pattern-5",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-5-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fifth beat holds; the slow lamps answer with another step."
+        }
+      ]
+    },
+    {
+      "id": "pattern-4",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-4-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth beat holds; the pattern lengthens."
+        }
+      ]
+    },
+    {
+      "id": "pattern-3",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third beat holds; the lamps blink the next length."
+        }
+      ]
+    },
+    {
+      "id": "pattern-2",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second beat holds; the pattern grows."
+        }
+      ]
+    },
+    {
+      "id": "pattern-1",
+      "condition": {
+        "flag": "legendary.regigigas.pattern-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regigigas"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first beat holds. The lamps blink the pattern back."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Off the beat, the lamps dim and the pattern begins again."
+        }
+      ]
+    }
+  ]
+}

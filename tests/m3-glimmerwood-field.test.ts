@@ -632,6 +632,8 @@ describe('Glimmerwood no-gating and ticket boundaries', () => {
       'tansy',
       'hollowheart-shopkeeper',
       'hollowheart-healer',
+      // M3-55 Thundurus lead role merged after this batch was authored.
+      'hollowheart-forest-keeper',
     ]);
     for (const id of GLIMMERWOOD_MAPS) {
       const record = await map(id);

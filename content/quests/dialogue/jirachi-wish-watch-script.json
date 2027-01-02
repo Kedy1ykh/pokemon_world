@@ -1,0 +1,36 @@
+{
+  "id": "jirachi-wish-watch-script",
+  "variants": [
+    {
+      "id": "written",
+      "condition": {
+        "flag": "mythical.jirachi.wish-watch"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.jirachi"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "The star-reader turns the comet-watch tag in the light. \"That the watch be kept for the next thousand years,\" she says, and writes it."
+        },
+        {
+          "kind": "line",
+          "speakerId": "vesper",
+          "text": "She presses the star-chime into your hand. \"Sing them in the comet's order, at the rim.\""
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The star-reader's tag still hangs blank."
+        }
+      ]
+    }
+  ]
+}

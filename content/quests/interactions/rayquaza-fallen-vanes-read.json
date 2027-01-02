@@ -1,0 +1,24 @@
+{
+  "id": "rayquaza-fallen-vanes-read",
+  "target": {
+    "kind": "object",
+    "objectId": "rayquaza-fallen-vanes",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "interact",
+  "scriptId": "rayquaza-fallen-vanes-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.rayquaza"
+    },
+    {
+      "setFlag": "world.rayquaza.fallen-vanes-read"
+    },
+    {
+      "recordDiscovery": "rayquaza-third-sky"
+    }
+  ]
+}

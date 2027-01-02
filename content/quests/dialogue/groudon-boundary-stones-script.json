@@ -1,0 +1,17 @@
+{
+  "id": "groudon-boundary-stones-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Wayfarer boundary stones lie toppled from their sockets along the rim."
+        },
+        {
+          "kind": "line",
+          "text": "Three iron land-nails are missing from the stones."
+        }
+      ]
+    }
+  ]
+}

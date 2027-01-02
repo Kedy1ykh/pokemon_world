@@ -1,0 +1,175 @@
+{
+  "id": "mythical.jirachi",
+  "kind": "legendary-mythical",
+  "speciesId": "jirachi",
+  "title": "The Star That Returns",
+  "journal": {
+    "lead": "The star-reader says the thousand-year comet has returned and the sinkhole's shell has begun to glow, but the old wish-song has no wishes to sing. The sinkhole rim is marked with comet-lines; the observatory's tag rack is empty."
+  },
+  "leads": [
+    {
+      "id": "star-reader-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "vesper-talk"
+      }
+    },
+    {
+      "id": "sinkhole-rim-and-shell",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "jirachi-comet-shell-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "star-that-returns",
+      "role": "lead",
+      "title": "The Star That Returns",
+      "goal": "Learn why the comet-watch has lit and the sinkhole's shell is glowing.",
+      "objectives": [
+        {
+          "id": "hear-star-reader",
+          "text": "Hear the Sunscar star-reader at the observatory",
+          "doneWhen": {
+            "flag": "world.jirachi.star-reader-heard"
+          }
+        },
+        {
+          "id": "read-sinkhole-rim",
+          "text": "Examine the comet-marked sinkhole rim, the glowing shell, and the observatory's blank wish-tag rack",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.jirachi.comet-shell-read",
+                "world.jirachi.tag-rack-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.jirachi.comet-shell-read",
+              "world.jirachi.tag-rack-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-true-wishes",
+      "role": "trial",
+      "title": "The Three True Wishes",
+      "goal": "Help three Sunscar folk name a true wish and write it on a tag.",
+      "objectives": [
+        {
+          "id": "write-three-wishes",
+          "text": "Write the star-reader's, the lamplighter's, and the Fossil Lab apprentice's true wishes on the three tags",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.jirachi.wish-watch",
+                "mythical.jirachi.wish-lamps",
+                "mythical.jirachi.wish-lab"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.jirachi.wish-watch",
+              "mythical.jirachi.wish-lamps",
+              "mythical.jirachi.wish-lab"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.jirachi.wishes-written"
+        }
+      ]
+    },
+    {
+      "id": "thousand-year-song",
+      "role": "trial",
+      "signatureId": "mythical.jirachi.thousand-year-song",
+      "title": "The Thousand-Year Song",
+      "goal": "Sing the three wishes under the comet in the order its light touches the tags.",
+      "objectives": [
+        {
+          "id": "sing-three-wishes",
+          "text": "Sing the three wishes in the comet-light order: the watch, the lamps, then the old life",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.jirachi.song-watch-held",
+                "mythical.jirachi.song-lamps-held",
+                "mythical.jirachi.song-lab-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.jirachi.song-watch-held",
+              "mythical.jirachi.song-lamps-held",
+              "mythical.jirachi.song-lab-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.jirachi.song-sung"
+        },
+        {
+          "setFlag": "mythical.jirachi.shell-open"
+        },
+        {
+          "setFlag": "mythical.jirachi.sleeping-star-open"
+        }
+      ]
+    },
+    {
+      "id": "sleeping-star",
+      "role": "confrontation",
+      "title": "The Sleeping Star",
+      "goal": "Meet and capture Jirachi in the Starfall Sinkhole's Sleeping Star.",
+      "objectives": [
+        {
+          "id": "capture-jirachi",
+          "text": "Capture Jirachi",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "jirachi",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "jirachi"
+          }
+        },
+        {
+          "setFlag": "mythical.jirachi.comet-festival-complete"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "jirachi",
+    "site": {
+      "lairId": "starfall-sinkhole-lair"
+    },
+    "level": 26,
+    "acquisition": "capture"
+  }
+}

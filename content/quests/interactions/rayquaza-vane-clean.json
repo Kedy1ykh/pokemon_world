@@ -1,0 +1,19 @@
+{
+  "id": "rayquaza-vane-clean",
+  "target": {
+    "kind": "object",
+    "objectId": "rayquaza-vane-clean",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "sky-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.rayquaza",
+    "status": "active",
+    "beatId": "three-wind-vanes"
+  },
+  "handlerId": "legendary.rayquaza.three-wind-vanes",
+  "scriptId": "rayquaza-vane-clean-script"
+}

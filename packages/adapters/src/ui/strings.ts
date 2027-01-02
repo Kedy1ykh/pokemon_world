@@ -7,6 +7,7 @@ import type {
 import {
   SAVE_PIN_LIMIT,
   type BattleStyle,
+  type CompletionMarkId,
   type MoveCategory,
 } from '@pokeworld/core';
 
@@ -54,7 +55,14 @@ export const UI_STRINGS = {
     tracksHeading: 'Completion tracks',
     achieved: 'Complete',
     locked: 'Not yet complete',
-    achievedNote: 'This completion track is complete.',
+    acknowledgements: {
+      'renewed-bargain':
+        'The Hearthmark holds its new terms. The land settles around the old roads, and the promise first made in Starter Town is renewed. The cracked stone is warm underfoot; the roads stay open for whoever walks them.',
+      champion:
+        'The Crown has a new name to remember. The League recognizes its new Champion, and the long road through the Elite Four ends at your side. Well fought, Champion.',
+      'pokedex-complete':
+        'The Archivist certifies the archive complete. All 1,025 species are recorded, and the certificate is signed. The Pokédex is whole, every page of it.',
+    } satisfies Record<CompletionMarkId, string>,
     lockedNote: 'This completion track is still open.',
   },
   title: {
@@ -790,20 +798,27 @@ export const UI_STRINGS = {
     certificate: {
       heading: 'Completion certificate',
       intro:
-        'Completion tracks are acknowledged here. Finishing one offers the optional shared credits; the save stays open.',
+        'Completion tracks are acknowledged here. Each newly completed track offers the optional shared credits; the save stays open.',
       noMarks: 'No completion tracks are complete yet.',
       playCredits: 'Play credits',
       replayCredits: 'Replay credits',
       skipCredits: 'Skip credits',
       continue: 'Continue',
       creditsOffer:
-        'The optional shared credits are offered once when a track is completed. They can be replayed later from the title or pause menu.',
+        'The optional shared credits are offered each time a completion track is completed. They can be replayed later from the title or pause menu.',
       noSave: 'There is no save to certify.',
     },
     credits: {
       heading: 'Credits',
       intro:
         'The shared optional credits roll. It is skippable, replayable, and never closes the save.',
+      acknowledgementsHeading: 'Acknowledgements',
+      acknowledgements: [
+        'PokéWorld is a journey across the Troth region, written for everyone who ever set out with a starter and a map.',
+        'Thank you for walking the roads, reading the route stones, and filling the archive one species at a time.',
+        'The Renewed Bargain, the Champion’s seat, and the completed Pokédex are each a way to finish the journey. This shared roll belongs to all three.',
+      ],
+      closing: 'The road continues. Thank you for playing.',
       skip: 'Skip credits',
       noSave:
         'Credits are shown with the active save’s journey statistics. Replay them from a save to see its stats.',

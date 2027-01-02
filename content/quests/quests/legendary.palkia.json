@@ -1,0 +1,212 @@
+{
+  "id": "legendary.palkia",
+  "kind": "legendary-mythical",
+  "speciesId": "palkia",
+  "title": "The Folded Districts",
+  "journal": {
+    "lead": "The epigrapher says a Harborline corner, a Written Stair step, and a Cinderworks rail have been meeting in the Rift since the chasm opened. The threshold at the entrance is folded wrong; each piece's shadow points to its missing edge."
+  },
+  "leads": [
+    {
+      "id": "epigrapher-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "quill-talk"
+      }
+    },
+    {
+      "id": "folded-threshold",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "palkia-folded-threshold"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "wrong-street",
+      "role": "lead",
+      "title": "The Wrong-Street",
+      "goal": "Learn why three distant places meet in the Rift.",
+      "objectives": [
+        {
+          "id": "hear-epigrapher",
+          "text": "Hear the Wayfarer Ruins dig-camp epigrapher",
+          "doneWhen": {
+            "flag": "world.palkia.epigrapher-heard"
+          }
+        },
+        {
+          "id": "read-threshold",
+          "text": "Examine the folded threshold and the three mismatched fragments at the Rift's entry",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.palkia.threshold-read",
+                "world.palkia.fragment-street-read",
+                "world.palkia.fragment-stair-read",
+                "world.palkia.fragment-rail-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.palkia.threshold-read",
+              "world.palkia.fragment-street-read",
+              "world.palkia.fragment-stair-read",
+              "world.palkia.fragment-rail-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-fold-points",
+      "role": "trial",
+      "title": "The Three Fold-Points",
+      "goal": "Find the three seams in the Rift's folded quarter and read each hinge.",
+      "objectives": [
+        {
+          "id": "read-hinges",
+          "text": "Read the street-corner, stair-step, and rail-tie hinges in the folded quarter",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.palkia.hinge-street",
+                "legendary.palkia.hinge-stair",
+                "legendary.palkia.hinge-rail"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.palkia.hinge-street",
+              "legendary.palkia.hinge-stair",
+              "legendary.palkia.hinge-rail"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "folded-districts",
+      "role": "trial",
+      "signatureId": "legendary.palkia.folded-districts",
+      "title": "The Folded Districts",
+      "goal": "Turn the three thresholds so the folded pieces meet and the quarter unfolds.",
+      "objectives": [
+        {
+          "id": "align-thresholds",
+          "text": "Turn the street, stair, and rail thresholds so the folded pieces meet",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.palkia.fold-street-held",
+                "legendary.palkia.fold-stair-held",
+                "legendary.palkia.fold-rail-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.palkia.fold-street-held",
+              "legendary.palkia.fold-stair-held",
+              "legendary.palkia.fold-rail-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.palkia.path-unfolded"
+        }
+      ]
+    },
+    {
+      "id": "straight-way",
+      "role": "trial",
+      "title": "The Straight Way",
+      "goal": "Walk the unfolded path without being folded back.",
+      "objectives": [
+        {
+          "id": "cross-seams",
+          "text": "Cross the three seaming thresholds of the unfolded path in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.palkia.seam-1-held",
+                "legendary.palkia.seam-2-held",
+                "legendary.palkia.seam-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.palkia.seam-1-held",
+              "legendary.palkia.seam-2-held",
+              "legendary.palkia.seam-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.palkia.torn-ribbon-open"
+        }
+      ]
+    },
+    {
+      "id": "torn-ribbon",
+      "role": "confrontation",
+      "title": "The Torn Ribbon",
+      "goal": "Enter the Torn Ribbon and capture Palkia.",
+      "objectives": [
+        {
+          "id": "capture-palkia",
+          "text": "Capture Palkia",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "palkia",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "palkia"
+          }
+        },
+        {
+          "grantItem": {
+            "itemId": "lustrous-globe",
+            "quantity": 1
+          }
+        },
+        {
+          "recordDiscovery": "first-egg-space-stanza"
+        },
+        {
+          "setFlag": "legendary.palkia.rift-settled"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "palkia",
+    "site": {
+      "seamLayer": "rift"
+    },
+    "level": 70,
+    "acquisition": "capture"
+  }
+}

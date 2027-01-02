@@ -1,0 +1,21 @@
+{
+  "id": "heatran-sluice-stone-3",
+  "target": {
+    "kind": "object",
+    "objectId": "heatran-sluice-stone-3",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "scriptId": "heatran-sluices-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.heatran"
+    },
+    {
+      "setFlag": "world.heatran.sluice-stone-3-read"
+    }
+  ]
+}
