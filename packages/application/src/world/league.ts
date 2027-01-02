@@ -9,8 +9,8 @@ import type { ServiceTarget } from './services';
 
 /**
  * Authored League content. The family holds the accepted Elite Four and
- * Champion gauntlet plus a reserved `field-lead` category for the main quest's
- * story battle. A record is resolved by the world object its handler
+ * Champion gauntlet plus the main quest's `field-lead` story battle. A record
+ * is resolved by the world object its handler
  * interaction targets; no League id is written into application rules.
  */
 export interface LeagueCatalog {
@@ -52,7 +52,7 @@ export function leagueOpponents(
 
 /**
  * The League opponent at a target. Only elite-four/champion records match, so
- * the `world.league` handler can never start a future field-lead record.
+ * the `world.league` handler can never start the field-lead story battle.
  */
 export function findLeagueAt(
   catalog: LeagueCatalog,
@@ -68,15 +68,35 @@ export function findLeagueAt(
 }
 
 /**
- * Any League-family record at a target (including a future field-lead). The
- * `world.field-lead` handler added in #225 uses this instead of the opponent
- * filter.
+ * Any League-family record at a target (including the field-lead story
+ * battle). The `world.field-lead` handler uses `findFieldLeadAt` for its
+ * narrower category filter.
  */
 export function findLeagueRecordAt(
   catalog: LeagueCatalog,
   target: ServiceTarget,
 ): LeagueRecord | null {
   return recordAt(catalog, target);
+}
+
+/**
+ * The main quest's field-lead story battle at a target. Only field-lead
+ * records match, so the `world.field-lead` handler can never start a League
+ * opponent and the `world.league` handler can never start the story battle.
+ */
+export function findFieldLeadAt(
+  catalog: LeagueCatalog,
+  target: ServiceTarget,
+): LeagueRecord | null {
+  const matches = Object.values(catalog.records).filter(
+    (record) =>
+      record.category === 'field-lead' &&
+      record.zoneId === target.zoneId &&
+      record.subAreaId === target.subAreaId &&
+      record.objectId === target.objectId,
+  );
+  matches.sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0));
+  return matches[0] ?? null;
 }
 
 export async function loadLeagueCatalog(

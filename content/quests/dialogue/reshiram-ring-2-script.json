@@ -1,0 +1,30 @@
+{
+  "id": "reshiram-ring-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.reshiram.ring-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.reshiram"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The judgment-bell rings once for the second proven account. A line of the Split Dragon chronicle surfaces in the Shard's light."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A false ring scatters the bell's resonance; the second ring resets."
+        }
+      ]
+    }
+  ]
+}

@@ -7987,6 +7987,571 @@
           "width": 16,
           "x": 656,
           "y": 272
+        },
+        {
+          "height": 16,
+          "id": 111,
+          "name": "tombs-hall-of-true-testimony-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "wayfarer"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tombs-hall-of-true-testimony"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "hall-of-true-testimony-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Hall of True Testimony"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.reshiram.hall-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 112,
+          "name": "tombs-hall-of-true-testimony-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "tombs-hall-of-true-testimony-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 192
+        },
+        {
+          "height": 16,
+          "id": 113,
+          "name": "reshiram-light-shard-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Light Shard's niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-light-shard-niche"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 114,
+          "name": "reshiram-witness-stones",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Three witness-stones"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-witness-stones"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 115,
+          "name": "reshiram-clue-banner",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Scorched banner"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-clue-banner"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 116,
+          "name": "reshiram-clue-seal",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Broken seal"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-clue-seal"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 224
+        },
+        {
+          "height": 16,
+          "id": 117,
+          "name": "reshiram-clue-tally",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Tally-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-clue-tally"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 240
+        },
+        {
+          "height": 16,
+          "id": 118,
+          "name": "reshiram-witness-stone-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First witness-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-witness-stone-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 119,
+          "name": "reshiram-witness-stone-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second witness-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-witness-stone-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 120,
+          "name": "reshiram-witness-stone-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third witness-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-witness-stone-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 336,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 121,
+          "name": "reshiram-ring-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Judgment-bell: first ring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-ring-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 368,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 122,
+          "name": "reshiram-ring-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Judgment-bell: second ring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-ring-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 272
+        },
+        {
+          "height": 16,
+          "id": 123,
+          "name": "reshiram-ring-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Judgment-bell: third ring"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-ring-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 256
+        },
+        {
+          "height": 16,
+          "id": 124,
+          "name": "reshiram-niche-truth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The undivided niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-niche-truth"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 304
+        },
+        {
+          "height": 16,
+          "id": 125,
+          "name": "reshiram-niche-ideals",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The ideals-side niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "crate"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "reshiram-niche-ideals"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 304
         }
       ],
       "opacity": 1,
@@ -7997,7 +8562,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 111,
+  "nextobjectid": 126,
   "orientation": "orthogonal",
   "properties": [
     {

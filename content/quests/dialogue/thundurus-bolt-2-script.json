@@ -1,0 +1,30 @@
+{
+  "id": "thundurus-bolt-2-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.thundurus.bolt-2-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.thundurus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bolt strikes the marked heartwood. The dead tree crumbles and the soil darkens with fertility."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second heartwood is unmarked; the bolt is drawn into the living grove and the target resets."
+        }
+      ]
+    }
+  ]
+}

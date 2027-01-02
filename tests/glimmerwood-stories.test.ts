@@ -192,6 +192,10 @@ describe('The Moss-Clock (G1 Request)', () => {
     expect(state.save?.quests).toEqual({
       'side.moss-clock': { status: 'active', beatId: 'clear-channel' },
       'side.high-walk': { status: 'active', beatId: 'free-hatch' },
+      'legendary.thundurus': {
+        status: 'active',
+        beatId: 'storm-that-stays',
+      },
       'legendary.virizion': {
         status: 'active',
         beatId: 'sparks-in-the-roots',

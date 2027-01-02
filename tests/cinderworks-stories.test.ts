@@ -466,6 +466,7 @@ describe('The Cold Joint (Request)', () => {
     let state = controller.store.getState();
     expect(state.save?.quests).toEqual({
       [REQUEST]: { status: 'active', beatId: 'recover-clips' },
+      'legendary.zekrom': { status: 'active', beatId: 'dark-district' },
     });
     expect(state.save?.flags).toEqual(
       expect.arrayContaining(['world.cinderworks.cold-joint-heard']),

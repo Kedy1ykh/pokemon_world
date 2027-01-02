@@ -1,0 +1,30 @@
+{
+  "id": "tornadus-gale-thaw-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tornadus.gale-thaw-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tornadus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You turn the thaw vane. The gale's eye shifts toward the almanac order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wrong turn scatters the gale's eye and re-reverses the thaw wheel."
+        }
+      ]
+    }
+  ]
+}

@@ -8376,6 +8376,419 @@
         },
         {
           "height": 16,
+          "id": 98,
+          "name": "aurora-spire-eye-of-the-gale-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "frostveil"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "aurora-spire-eye-of-the-gale"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "eye-of-the-gale-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Eye of the Gale"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.tornadus.eye-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 99,
+          "name": "aurora-spire-eye-of-the-gale-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "aurora-spire-eye-of-the-gale-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 112
+        },
+        {
+          "height": 16,
+          "id": 100,
+          "name": "tornadus-wheel-thaw",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Thaw season-wheel"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-wheel-thaw"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 112,
+          "y": 416
+        },
+        {
+          "height": 16,
+          "id": 101,
+          "name": "tornadus-wheel-sun",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "High-sun season-wheel"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-wheel-sun"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 432
+        },
+        {
+          "height": 16,
+          "id": 102,
+          "name": "tornadus-wheel-frost",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First-frost season-wheel"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-wheel-frost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 432
+        },
+        {
+          "height": 16,
+          "id": 103,
+          "name": "tornadus-gale-thaw",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Thaw vane"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-gale-thaw"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 104,
+          "name": "tornadus-gale-sun",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "High-sun vane"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-gale-sun"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 544,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 105,
+          "name": "tornadus-gale-frost",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First-frost vane"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-gale-frost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 560,
+          "y": 160
+        },
+        {
+          "height": 16,
+          "id": 106,
+          "name": "tornadus-lock-thaw",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Thaw lock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-lock-thaw"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 496,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 107,
+          "name": "tornadus-lock-sun",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "High-sun lock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-lock-sun"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 512,
+          "y": 144
+        },
+        {
+          "height": 16,
+          "id": 108,
+          "name": "tornadus-lock-frost",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:frostveil-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First-frost lock"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "tornadus-lock-frost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 528,
+          "y": 144
+        },
+        {
+          "height": 16,
           "name": "articuno-keystone-ring",
           "properties": [
             {
@@ -8410,7 +8823,7 @@
           "width": 16,
           "x": 160,
           "y": 432,
-          "id": 98
+          "id": 109
         },
         {
           "height": 16,
@@ -8453,7 +8866,7 @@
           "width": 16,
           "x": 176,
           "y": 416,
-          "id": 99
+          "id": 110
         },
         {
           "height": 16,
@@ -8496,7 +8909,7 @@
           "width": 16,
           "x": 512,
           "y": 128,
-          "id": 100
+          "id": 111
         },
         {
           "height": 16,
@@ -8539,7 +8952,7 @@
           "width": 16,
           "x": 512,
           "y": 112,
-          "id": 101
+          "id": 112
         },
         {
           "height": 16,
@@ -8567,7 +8980,7 @@
           "width": 16,
           "x": 528,
           "y": 112,
-          "id": 102
+          "id": 113
         },
         {
           "height": 16,
@@ -8605,7 +9018,7 @@
           "width": 16,
           "x": 528,
           "y": 96,
-          "id": 103
+          "id": 114
         }
       ],
       "opacity": 1,
@@ -8616,7 +9029,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 104,
+  "nextobjectid": 115,
   "orientation": "orthogonal",
   "properties": [
     {

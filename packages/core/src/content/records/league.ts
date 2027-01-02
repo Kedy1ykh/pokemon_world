@@ -88,10 +88,10 @@ export type LeagueOpponentSchedule = (typeof LEAGUE_OPPONENT_SCHEDULE)[number];
 const kebabId = z.string().regex(/^[a-z][a-z0-9-]*$/, 'expected a kebab-case id');
 
 /**
- * One authored League-family battle: an Elite Four Keeper, the Champion, or a
- * future field-lead story battle. Opponents carry a gauntlet order and the
- * accepted level/team anchors; the field-lead category has no order and lets
- * #225 add its own story rules.
+ * One authored League-family battle: an Elite Four Keeper, the Champion, or
+ * the main quest's field-lead story battle. Opponents carry a gauntlet order
+ * and the accepted level/team anchors; the field-lead category has no order
+ * and keeps its own story rules.
  */
 export const leagueRecordSchema = z.strictObject({
   id: kebabId,

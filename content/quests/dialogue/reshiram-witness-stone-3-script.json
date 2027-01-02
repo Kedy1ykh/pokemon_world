@@ -1,0 +1,30 @@
+{
+  "id": "reshiram-witness-stone-3-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.reshiram.testimony-3-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.reshiram"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You weigh the third stone's two accounts against the tally-stone. The clue bears one of them out, and the stone resolves."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third stone will not resolve without its physical clue; the two accounts remain tangled."
+        }
+      ]
+    }
+  ]
+}

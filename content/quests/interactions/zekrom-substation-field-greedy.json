@@ -1,0 +1,19 @@
+{
+  "id": "zekrom-substation-field-greedy",
+  "target": {
+    "kind": "object",
+    "objectId": "zekrom-substation-field-greedy",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "steamheart"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.zekrom",
+    "status": "active",
+    "beatId": "three-substations"
+  },
+  "handlerId": "legendary.zekrom.three-substations",
+  "scriptId": "zekrom-substation-field-greedy-script"
+}

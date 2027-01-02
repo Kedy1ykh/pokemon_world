@@ -1,0 +1,21 @@
+{
+  "id": "thundurus-green-burn",
+  "target": {
+    "kind": "object",
+    "objectId": "thundurus-green-burn",
+    "site": {
+      "zoneId": "glimmerwood",
+      "subAreaId": "haunted-grove"
+    }
+  },
+  "event": "interact",
+  "scriptId": "thundurus-green-burn-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.thundurus"
+    },
+    {
+      "setFlag": "world.thundurus.green-burn-read"
+    }
+  ]
+}

@@ -2591,6 +2591,470 @@
       "initial": false
     },
     {
+      "id": "world.tornadus.warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tornadus.wheels-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.tornadus.shrine-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.thundurus.keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.thundurus.scorch-rings-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.thundurus.green-burn-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.reshiram.epigrapher-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.reshiram.shard-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.reshiram.witness-stones-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.reshiram.clue-banner-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.reshiram.clue-seal-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.reshiram.clue-tally-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zekrom.engineer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zekrom.lamp-1-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zekrom.lamp-2-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zekrom.lamp-3-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.zekrom.shard-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.gale-thaw-held",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-gale-thaw"
+    },
+    {
+      "id": "legendary.tornadus.gale-thaw-unheld",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-gale-thaw"
+    },
+    {
+      "id": "legendary.tornadus.gale-sun-held",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-gale-sun"
+    },
+    {
+      "id": "legendary.tornadus.gale-sun-unheld",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-gale-sun"
+    },
+    {
+      "id": "legendary.tornadus.gale-frost-held",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-gale-frost"
+    },
+    {
+      "id": "legendary.tornadus.gale-frost-unheld",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-gale-frost"
+    },
+    {
+      "id": "legendary.tornadus.lock-thaw-held",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-lock-thaw"
+    },
+    {
+      "id": "legendary.tornadus.lock-thaw-unheld",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-lock-thaw"
+    },
+    {
+      "id": "legendary.tornadus.lock-sun-held",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-lock-sun"
+    },
+    {
+      "id": "legendary.tornadus.lock-sun-unheld",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-lock-sun"
+    },
+    {
+      "id": "legendary.tornadus.lock-frost-held",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-lock-frost"
+    },
+    {
+      "id": "legendary.tornadus.lock-frost-unheld",
+      "owner": "legendary.tornadus",
+      "initial": false,
+      "group": "tornadus-lock-frost"
+    },
+    {
+      "id": "legendary.thundurus.bolt-1-held",
+      "owner": "legendary.thundurus",
+      "initial": false,
+      "group": "thundurus-bolt-1"
+    },
+    {
+      "id": "legendary.thundurus.bolt-1-unheld",
+      "owner": "legendary.thundurus",
+      "initial": false,
+      "group": "thundurus-bolt-1"
+    },
+    {
+      "id": "legendary.thundurus.bolt-2-held",
+      "owner": "legendary.thundurus",
+      "initial": false,
+      "group": "thundurus-bolt-2"
+    },
+    {
+      "id": "legendary.thundurus.bolt-2-unheld",
+      "owner": "legendary.thundurus",
+      "initial": false,
+      "group": "thundurus-bolt-2"
+    },
+    {
+      "id": "legendary.thundurus.bolt-3-held",
+      "owner": "legendary.thundurus",
+      "initial": false,
+      "group": "thundurus-bolt-3"
+    },
+    {
+      "id": "legendary.thundurus.bolt-3-unheld",
+      "owner": "legendary.thundurus",
+      "initial": false,
+      "group": "thundurus-bolt-3"
+    },
+    {
+      "id": "legendary.reshiram.testimony-1-held",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-testimony-1"
+    },
+    {
+      "id": "legendary.reshiram.testimony-1-unheld",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-testimony-1"
+    },
+    {
+      "id": "legendary.reshiram.testimony-2-held",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-testimony-2"
+    },
+    {
+      "id": "legendary.reshiram.testimony-2-unheld",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-testimony-2"
+    },
+    {
+      "id": "legendary.reshiram.testimony-3-held",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-testimony-3"
+    },
+    {
+      "id": "legendary.reshiram.testimony-3-unheld",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-testimony-3"
+    },
+    {
+      "id": "legendary.reshiram.ring-1-held",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-ring-1"
+    },
+    {
+      "id": "legendary.reshiram.ring-1-unheld",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-ring-1"
+    },
+    {
+      "id": "legendary.reshiram.ring-2-held",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-ring-2"
+    },
+    {
+      "id": "legendary.reshiram.ring-2-unheld",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-ring-2"
+    },
+    {
+      "id": "legendary.reshiram.ring-3-held",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-ring-3"
+    },
+    {
+      "id": "legendary.reshiram.ring-3-unheld",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-ring-3"
+    },
+    {
+      "id": "legendary.reshiram.niche-set",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-niche"
+    },
+    {
+      "id": "legendary.reshiram.niche-reset",
+      "owner": "legendary.reshiram",
+      "initial": false,
+      "group": "reshiram-niche"
+    },
+    {
+      "id": "legendary.zekrom.substation-city-balanced",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-substation-city"
+    },
+    {
+      "id": "legendary.zekrom.substation-city-unbalanced",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-substation-city"
+    },
+    {
+      "id": "legendary.zekrom.substation-works-balanced",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-substation-works"
+    },
+    {
+      "id": "legendary.zekrom.substation-works-unbalanced",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-substation-works"
+    },
+    {
+      "id": "legendary.zekrom.substation-field-balanced",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-substation-field"
+    },
+    {
+      "id": "legendary.zekrom.substation-field-unbalanced",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-substation-field"
+    },
+    {
+      "id": "legendary.zekrom.route-1-held",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-route-1"
+    },
+    {
+      "id": "legendary.zekrom.route-1-unheld",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-route-1"
+    },
+    {
+      "id": "legendary.zekrom.route-2-held",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-route-2"
+    },
+    {
+      "id": "legendary.zekrom.route-2-unheld",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-route-2"
+    },
+    {
+      "id": "legendary.zekrom.route-3-held",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-route-3"
+    },
+    {
+      "id": "legendary.zekrom.route-3-unheld",
+      "owner": "legendary.zekrom",
+      "initial": false,
+      "group": "zekrom-route-3"
+    },
+    {
+      "id": "legendary.tornadus.wheel-thaw-turned",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.wheel-sun-turned",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.wheel-frost-turned",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.gale-turned",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.eye-open",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.false-winter-lifted",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.tornadus.wind-vane-restored",
+      "owner": "legendary.tornadus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.dead-target-1",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.dead-target-2",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.dead-target-3",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.outer-seal-released",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.ash-bowl-filled",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.inner-seal-released",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.charred-heart-open",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.thundurus.storm-cleared",
+      "owner": "legendary.thundurus",
+      "initial": false
+    },
+    {
+      "id": "legendary.reshiram.light-shard-relit",
+      "owner": "legendary.reshiram",
+      "initial": false
+    },
+    {
+      "id": "legendary.reshiram.hall-open",
+      "owner": "legendary.reshiram",
+      "initial": false
+    },
+    {
+      "id": "legendary.reshiram.chronicle-whole",
+      "owner": "legendary.reshiram",
+      "initial": false
+    },
+    {
+      "id": "legendary.zekrom.streets-lit",
+      "owner": "legendary.zekrom",
+      "initial": false
+    },
+    {
+      "id": "legendary.zekrom.field-lamp-steady",
+      "owner": "legendary.zekrom",
+      "initial": false
+    },
+    {
+      "id": "legendary.zekrom.niche-set",
+      "owner": "legendary.zekrom",
+      "initial": false
+    },
+    {
+      "id": "legendary.zekrom.dynamo-open",
+      "owner": "legendary.zekrom",
+      "initial": false
+    },
+    {
+      "id": "legendary.zekrom.district-lit",
+      "owner": "legendary.zekrom",
+      "initial": false
+    },
+    {
       "id": "world.league.admitted",
       "owner": "world",
       "initial": false
@@ -4093,6 +4557,367 @@
     {
       "id": "mythical.keldeo.falls-clear",
       "owner": "mythical.keldeo",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.boatwright-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.partner-joined",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.twin-tide-bells",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.tide-gauge.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.tide-gauge.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.bell-frame-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.lugia.old-mark-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.front-island-1-held",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-1"
+    },
+    {
+      "id": "legendary.lugia.front-island-1-unheld",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-1"
+    },
+    {
+      "id": "legendary.lugia.front-island-2-held",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-2"
+    },
+    {
+      "id": "legendary.lugia.front-island-2-unheld",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-island-2"
+    },
+    {
+      "id": "legendary.lugia.front-storm-wreck-held",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-storm-wreck"
+    },
+    {
+      "id": "legendary.lugia.front-storm-wreck-unheld",
+      "owner": "legendary.lugia",
+      "initial": false,
+      "group": "lugia-front-storm-wreck"
+    },
+    {
+      "id": "legendary.lugia.lead-complete",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.still-eye-open",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.deep-gate-open",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "legendary.lugia.sea-settled",
+      "owner": "legendary.lugia",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.forest-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.rainbow-bough-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.inscription-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.ho-oh.prism-quill",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.clear-chime-rung",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.dais-red-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-red"
+    },
+    {
+      "id": "legendary.ho-oh.dais-red-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-red"
+    },
+    {
+      "id": "legendary.ho-oh.dais-orange-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-orange"
+    },
+    {
+      "id": "legendary.ho-oh.dais-orange-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-orange"
+    },
+    {
+      "id": "legendary.ho-oh.dais-yellow-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-yellow"
+    },
+    {
+      "id": "legendary.ho-oh.dais-yellow-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-yellow"
+    },
+    {
+      "id": "legendary.ho-oh.dais-green-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-green"
+    },
+    {
+      "id": "legendary.ho-oh.dais-green-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-green"
+    },
+    {
+      "id": "legendary.ho-oh.dais-blue-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-blue"
+    },
+    {
+      "id": "legendary.ho-oh.dais-blue-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-blue"
+    },
+    {
+      "id": "legendary.ho-oh.dais-indigo-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-indigo"
+    },
+    {
+      "id": "legendary.ho-oh.dais-indigo-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-indigo"
+    },
+    {
+      "id": "legendary.ho-oh.dais-violet-held",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-violet"
+    },
+    {
+      "id": "legendary.ho-oh.dais-violet-unheld",
+      "owner": "legendary.ho-oh",
+      "initial": false,
+      "group": "ho-oh-dais-violet"
+    },
+    {
+      "id": "legendary.ho-oh.lead-complete",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.rite-complete",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.inner-court-open",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.quill-returned",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.purity-confirmed",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.rainbow-nave-open",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "legendary.ho-oh.hollowheart-blooms",
+      "owner": "legendary.ho-oh",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.grove-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.remembering-stone.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.remembering-stone.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.remembering-stone.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.grove-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.celebi.time-worn-seed",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.seed-planted",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-past"
+    },
+    {
+      "id": "mythical.celebi.seed-unplanted",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-past"
+    },
+    {
+      "id": "mythical.celebi.roots-cleared",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-present"
+    },
+    {
+      "id": "mythical.celebi.roots-uncleared",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-present"
+    },
+    {
+      "id": "mythical.celebi.seed-returned",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-future"
+    },
+    {
+      "id": "mythical.celebi.seed-unreturned",
+      "owner": "mythical.celebi",
+      "initial": false,
+      "group": "celebi-future"
+    },
+    {
+      "id": "mythical.celebi.lead-complete",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.grove-restored",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.grove-open",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "mythical.celebi.temple-grove-blooms",
+      "owner": "mythical.celebi",
+      "initial": false
+    },
+    {
+      "id": "world.main.hearthmark-inspected",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.main.charter-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.main.renewal",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.field-lead.concord-field-lead.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.cracked-road-opened",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.reckoning-open",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.restored",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.renewed-bargain",
+      "owner": "main.unfinished-bargain",
       "initial": false
     },
     {

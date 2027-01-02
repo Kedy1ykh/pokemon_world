@@ -1,0 +1,21 @@
+{
+  "id": "lugia-bell-frame",
+  "target": {
+    "kind": "object",
+    "objectId": "lugia-bell-frame",
+    "site": {
+      "zoneId": "tideglass",
+      "subAreaId": "storm-wreck"
+    }
+  },
+  "event": "interact",
+  "scriptId": "lugia-bell-frame-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.lugia"
+    },
+    {
+      "setFlag": "world.lugia.bell-frame-read"
+    }
+  ]
+}

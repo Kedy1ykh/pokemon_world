@@ -1,0 +1,180 @@
+{
+  "id": "legendary.ho-oh",
+  "kind": "legendary-mythical",
+  "speciesId": "ho-oh",
+  "title": "The Rite of Seven Colors",
+  "journal": {
+    "lead": "The forest-keeper says the Hollowheart's rainbow bough has not leafed since the harvest failed, and that the phoenix will answer only the old seven-color rite at the Crown Shrine. The bough holds one last quill; the old mark says: the rainbow comes to the pure of heart, not to the grasping hand."
+  },
+  "leads": [
+    {
+      "id": "bare-bough-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "hollowheart-forest-keeper-talk"
+      }
+    },
+    {
+      "id": "bare-bough-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "ho-oh-rainbow-bough"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "bare-bough",
+      "role": "lead",
+      "title": "The Bare Bough",
+      "goal": "Learn why the Hollowheart's rainbow bough is dying and the harvest is failing.",
+      "objectives": [
+        {
+          "id": "hear-forest-keeper",
+          "text": "Hear the Hollowheart forest-keeper's account",
+          "doneWhen": {
+            "flag": "world.ho-oh.forest-keeper-heard"
+          }
+        },
+        {
+          "id": "read-the-bough",
+          "text": "Examine the bare rainbow bough and the old inscription",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.ho-oh.rainbow-bough-read",
+                "world.ho-oh.inscription-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.ho-oh.rainbow-bough-read",
+              "world.ho-oh.inscription-read"
+            ],
+            "target": 2
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ho-oh.lead-complete"
+        }
+      ]
+    },
+    {
+      "id": "rite-of-seven-colors",
+      "role": "trial",
+      "signatureId": "legendary.ho-oh.rite-of-seven-colors",
+      "title": "The Rite of Seven Colors",
+      "goal": "Ring the Clear Chime and step the seven colored daises in the rainbow's order.",
+      "objectives": [
+        {
+          "id": "ring-clear-chime",
+          "text": "Take up the Clear Chime at the chime-stand and ring it",
+          "doneWhen": {
+            "flag": "legendary.ho-oh.clear-chime-rung"
+          }
+        },
+        {
+          "id": "step-the-daises",
+          "text": "Step the seven colored daises in the rainbow's order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.ho-oh.dais-red-held",
+                "legendary.ho-oh.dais-orange-held",
+                "legendary.ho-oh.dais-yellow-held",
+                "legendary.ho-oh.dais-green-held",
+                "legendary.ho-oh.dais-blue-held",
+                "legendary.ho-oh.dais-indigo-held",
+                "legendary.ho-oh.dais-violet-held"
+              ],
+              "n": 7
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.ho-oh.dais-red-held",
+              "legendary.ho-oh.dais-orange-held",
+              "legendary.ho-oh.dais-yellow-held",
+              "legendary.ho-oh.dais-green-held",
+              "legendary.ho-oh.dais-blue-held",
+              "legendary.ho-oh.dais-indigo-held",
+              "legendary.ho-oh.dais-violet-held"
+            ],
+            "target": 7
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ho-oh.rite-complete"
+        },
+        {
+          "setFlag": "legendary.ho-oh.inner-court-open"
+        }
+      ]
+    },
+    {
+      "id": "quill-returned",
+      "role": "trial",
+      "title": "The Quill Returned",
+      "goal": "Return the Prism Quill at the inner court's rainbow dais.",
+      "objectives": [
+        {
+          "id": "return-quill",
+          "text": "Return the Prism Quill to the rainbow dais",
+          "doneWhen": {
+            "flag": "legendary.ho-oh.quill-returned"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.ho-oh.purity-confirmed"
+        },
+        {
+          "setFlag": "legendary.ho-oh.rainbow-nave-open"
+        }
+      ]
+    },
+    {
+      "id": "rainbow-nave",
+      "role": "confrontation",
+      "title": "The Rainbow Nave",
+      "goal": "Enter the Crown Shrine's inner belfry and capture Ho-Oh.",
+      "objectives": [
+        {
+          "id": "capture-ho-oh",
+          "text": "Capture Ho-Oh",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "ho-oh",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "ho-oh"
+          }
+        },
+        {
+          "setFlag": "legendary.ho-oh.hollowheart-blooms"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "ho-oh",
+    "site": {
+      "lairId": "crown-shrine-lair"
+    },
+    "level": 50,
+    "acquisition": "capture"
+  }
+}

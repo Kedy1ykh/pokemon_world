@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 53,
-        cast: 88,
-        flags: 832,
-        dialogue: 483,
-        discoveries: 24,
-        interactions: 628,
+        quests: 61,
+        cast: 94,
+        flags: 983,
+        dialogue: 559,
+        discoveries: 27,
+        interactions: 707,
       },
     });
   });
@@ -299,7 +299,7 @@ describe('quest content family registration', () => {
     editJson(
       path.join(fourLineBox, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[0].text = 'one\ntwo\nthree\nfour';
+        value.variants[2].statements[0].text = 'one\ntwo\nthree\nfour';
       },
     );
     const fourLineResult = validateQuests(fourLineBox);
@@ -307,14 +307,14 @@ describe('quest content family registration', () => {
     expectIssue(
       fourLineResult.report,
       'QST-DIALOGUE',
-      'dialogue/starter-handoff.json.variants[1].statements[0].text',
+      'dialogue/starter-handoff.json.variants[2].statements[0].text',
     );
 
     const unknownItem = copyProductionQuests();
     editJson(
       path.join(unknownItem, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects[0].grantItem.itemId =
+        value.variants[2].statements[4].options[0].effects[0].grantItem.itemId =
           'not-an-item';
       },
     );
@@ -324,7 +324,7 @@ describe('quest content family registration', () => {
       expect.objectContaining({
         code: 'QST-ID',
         location: expect.stringContaining(
-          'dialogue/starter-handoff.json.variants[1].statements[4].options[0].effects[0].grantItem.itemId',
+          'dialogue/starter-handoff.json.variants[2].statements[4].options[0].effects[0].grantItem.itemId',
         ),
       }),
     );
@@ -333,8 +333,8 @@ describe('quest content family registration', () => {
     editJson(
       path.join(missingProducer, 'dialogue/starter-handoff.json'),
       (value) => {
-        value.variants[1].statements[4].options[0].effects =
-          value.variants[1].statements[4].options[0].effects.slice(0, 2);
+        value.variants[2].statements[4].options[0].effects =
+          value.variants[2].statements[4].options[0].effects.slice(0, 2);
       },
     );
     const missingProducerResult = validateQuests(missingProducer);
@@ -1040,6 +1040,7 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'world.mini-boss',
       'world.trainer',
       'world.league',
+      'world.field-lead',
       'mythical.diancie.carbink-dance',
       'mythical.diancie.diamond-storm',
       'legendary.articuno.whiteout-passage',
@@ -1060,6 +1061,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.virizion.quick-paths',
       'legendary.virizion.gale-run',
       'legendary.virizion.vigil-of-green',
+      'legendary.tornadus.turning-gale',
+      'legendary.tornadus.reveal-glass',
+      'legendary.thundurus.enriching-bolt',
+      'legendary.thundurus.reveal-glass',
+      'legendary.reshiram.three-testimonies',
+      'legendary.reshiram.ringing-testimony',
+      'legendary.zekrom.three-substations',
+      'legendary.zekrom.unlit-district',
       'legendary.raikou.earthing-circuit',
       'legendary.raikou.crown-unmade',
       'legendary.entei.mountains-throat',
@@ -1069,6 +1078,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'mythical.meloetta.three-part-round',
       'mythical.genesect.survey-notes',
       'mythical.genesect.four-hunter-molts',
+      'legendary.lugia.partners-bell',
+      'legendary.ho-oh.rite-of-seven-colors',
+      'legendary.ho-oh.quill-returned',
+      'mythical.celebi.threefold-grove',
       'legendary.regirock.three-borrowed-stones',
       'legendary.regirock.stonewrought-body',
       'legendary.regirock.testament-read',
@@ -1110,12 +1123,19 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       scope: 'world',
       milestone: 'M3',
     });
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(9, 11)) {
+    expect(
+      PRODUCTION_QUEST_HANDLER_REGISTRY[9],
+    ).toMatchObject({
+      id: 'world.field-lead',
+      scope: 'world',
+      milestone: 'M3',
+    });
+    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(10, 12)) {
       expect(declaration.milestone).toBe('M1');
       expect(declaration.scope).toBe('mythical.diancie');
     }
     expect(
-      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(11).map((declaration) => [
+      PRODUCTION_QUEST_HANDLER_REGISTRY.slice(12).map((declaration) => [
         declaration.id,
         declaration.scope,
         declaration.milestone,
@@ -1139,6 +1159,14 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.virizion.quick-paths', 'legendary.virizion', 'M3'],
       ['legendary.virizion.gale-run', 'legendary.virizion', 'M3'],
       ['legendary.virizion.vigil-of-green', 'legendary.virizion', 'M3'],
+      ['legendary.tornadus.turning-gale', 'legendary.tornadus', 'M3'],
+      ['legendary.tornadus.reveal-glass', 'legendary.tornadus', 'M3'],
+      ['legendary.thundurus.enriching-bolt', 'legendary.thundurus', 'M3'],
+      ['legendary.thundurus.reveal-glass', 'legendary.thundurus', 'M3'],
+      ['legendary.reshiram.three-testimonies', 'legendary.reshiram', 'M3'],
+      ['legendary.reshiram.ringing-testimony', 'legendary.reshiram', 'M3'],
+      ['legendary.zekrom.three-substations', 'legendary.zekrom', 'M3'],
+      ['legendary.zekrom.unlit-district', 'legendary.zekrom', 'M3'],
       ['legendary.raikou.earthing-circuit', 'legendary.raikou', 'M3'],
       ['legendary.raikou.crown-unmade', 'legendary.raikou', 'M3'],
       ['legendary.entei.mountains-throat', 'legendary.entei', 'M3'],
@@ -1148,6 +1176,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['mythical.meloetta.three-part-round', 'mythical.meloetta', 'M3'],
       ['mythical.genesect.survey-notes', 'mythical.genesect', 'M3'],
       ['mythical.genesect.four-hunter-molts', 'mythical.genesect', 'M3'],
+      ['legendary.lugia.partners-bell', 'legendary.lugia', 'M3'],
+      ['legendary.ho-oh.rite-of-seven-colors', 'legendary.ho-oh', 'M3'],
+      ['legendary.ho-oh.quill-returned', 'legendary.ho-oh', 'M3'],
+      ['mythical.celebi.threefold-grove', 'mythical.celebi', 'M3'],
       ['legendary.regirock.three-borrowed-stones', 'legendary.regirock', 'M3'],
       ['legendary.regirock.stonewrought-body', 'legendary.regirock', 'M3'],
       ['legendary.regirock.testament-read', 'legendary.regirock', 'M3'],
@@ -1161,46 +1193,6 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.latias.collectors-net', 'legendary.latias', 'M3'],
       ['legendary.latias.freely-given-down', 'legendary.latias', 'M3'],
     ]);
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(17, 21)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.landorus',
-        'legendary.kyurem',
-        'mythical.keldeo',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(21, 29)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'mythical.victini',
-        'legendary.cobalion',
-        'legendary.terrakion',
-        'legendary.virizion',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(29, 34)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.raikou',
-        'legendary.entei',
-        'legendary.suicune',
-      ]).toContain(declaration.scope);
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(34, 38)) {
-      expect(declaration.milestone).toBe('M3');
-      expect(['mythical.meloetta', 'mythical.genesect']).toContain(
-        declaration.scope,
-      );
-    }
-    for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(38)) {
-      expect(declaration.milestone).toBe('M3');
-      expect([
-        'legendary.regirock',
-        'legendary.regice',
-        'legendary.registeel',
-        'legendary.latias',
-      ]).toContain(declaration.scope);
-    }
 
     const dir = copyQuestCorpus();
     editJson(path.join(dir, 'quests/side.fixture-lost-lamp.json'), (value) => {
