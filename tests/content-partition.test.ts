@@ -180,6 +180,8 @@ describe('accepted boot and lazy partition', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
       'side.bathhouse-spring',

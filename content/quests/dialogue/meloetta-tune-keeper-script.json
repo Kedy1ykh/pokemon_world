@@ -1,0 +1,34 @@
+{
+  "id": "meloetta-tune-keeper-script",
+  "variants": [
+    {
+      "id": "meloetta-verse",
+      "condition": {
+        "questStatus": "mythical.meloetta",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meloetta-tune-keeper",
+          "text": "The third verse is the one Harborline forgot. My dockside bells still hold its counting."
+        },
+        {
+          "kind": "line",
+          "speakerId": "meloetta-tune-keeper",
+          "text": "It goes: three bells, one round, and the harbor sings again. Set it in the tide-chime after the second."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meloetta-tune-keeper",
+          "text": "I keep the dockside bells. The harbor's third verse runs in their counting: three bells, one round, and the harbor sings again."
+        }
+      ]
+    }
+  ]
+}

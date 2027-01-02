@@ -1,0 +1,13 @@
+{
+  "id": "meloetta-oldest-song-stele-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The oldest song-stele is worn blank on three lines. The fourth line still cuts deep: three bells, one round."
+        }
+      ]
+    }
+  ]
+}

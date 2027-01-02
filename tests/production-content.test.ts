@@ -874,6 +874,8 @@ describe('production bundle and loader', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
       'side.bathhouse-spring',

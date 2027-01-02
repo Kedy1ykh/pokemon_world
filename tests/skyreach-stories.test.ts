@@ -1318,6 +1318,8 @@ describe('Skyreach story boundaries', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
     ]);

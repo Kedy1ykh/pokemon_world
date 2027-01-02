@@ -479,6 +479,8 @@ describe('Mirewood Basin stories content', () => {
       'legendary.virizion',
       'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
     ]);

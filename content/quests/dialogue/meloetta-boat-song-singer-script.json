@@ -1,0 +1,34 @@
+{
+  "id": "meloetta-boat-song-singer-script",
+  "variants": [
+    {
+      "id": "meloetta-verse",
+      "condition": {
+        "questStatus": "mythical.meloetta",
+        "status": "active"
+      },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meloetta-boat-song-singer",
+          "text": "You are mending the harbor song? I sang the second verse on every tide for forty years."
+        },
+        {
+          "kind": "line",
+          "speakerId": "meloetta-boat-song-singer",
+          "text": "It goes: the tide keeps its own time, and the bells keep the count. Set it in the tide-chime after the first."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "meloetta-boat-song-singer",
+          "text": "I used to sing the harbor's verses from the breakwater. The second one still comes back at high tide: the tide keeps its own time, and the bells keep the count."
+        }
+      ]
+    }
+  ]
+}

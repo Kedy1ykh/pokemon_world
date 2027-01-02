@@ -1,0 +1,162 @@
+{
+  "id": "mythical.meloetta",
+  "kind": "legendary-mythical",
+  "speciesId": "meloetta",
+  "title": "The Sunken Choir",
+  "journal": {
+    "lead": "The festival-master says Harborline has lost the last verse of its harbor song, and the old bell-stand below the Island Shrines has begun ringing a tune no one knows at high tide. Three song-steles stand blank at the harbour; the oldest one's fourth line reads: three bells, one round."
+  },
+  "leads": [
+    {
+      "id": "meloetta-festival-master-social",
+      "kind": "social",
+      "source": { "interactionId": "tilda-talk" }
+    },
+    {
+      "id": "meloetta-song-steles-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "meloetta-song-stele-1" }
+    },
+    {
+      "id": "meloetta-bell-stand-environmental",
+      "kind": "environmental",
+      "source": { "interactionId": "meloetta-bell-stand" }
+    }
+  ],
+  "beats": [
+    {
+      "id": "forgotten-verse",
+      "role": "lead",
+      "title": "The Forgotten Verse",
+      "goal": "Learn why Harborline's harbor song is incomplete and gather the clues to its lost verses.",
+      "objectives": [
+        {
+          "id": "hear-festival-master",
+          "text": "Hear Harborline's festival-master",
+          "doneWhen": { "flag": "world.meloetta.festival-master-heard" }
+        },
+        {
+          "id": "examine-song-steles",
+          "text": "Examine the three blank song-steles at the harbor",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.meloetta.song-stele.1",
+                "world.meloetta.song-stele.2",
+                "world.meloetta.song-stele.3"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.meloetta.song-stele.1",
+              "world.meloetta.song-stele.2",
+              "world.meloetta.song-stele.3"
+            ],
+            "target": 3
+          }
+        },
+        {
+          "id": "examine-bell-stand",
+          "text": "Examine the tide-worn bell-stand at the Island Shrines' tide-line",
+          "doneWhen": { "flag": "world.meloetta.bell-stand-read" }
+        },
+        {
+          "id": "take-tide-chime",
+          "text": "Take the tide-chime from the bell-stand",
+          "doneWhen": { "flag": "world.meloetta.tide-chime-taken" }
+        }
+      ]
+    },
+    {
+      "id": "three-verses",
+      "role": "trial",
+      "title": "The Three Verses",
+      "goal": "Hear the three harbor folk's verses and set each in the tide-chime.",
+      "objectives": [
+        {
+          "id": "set-three-verses",
+          "text": "Set the three verses in the tide-chime",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.meloetta.verse-one-held",
+                "mythical.meloetta.verse-two-held",
+                "mythical.meloetta.verse-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.meloetta.verse-one-held",
+              "mythical.meloetta.verse-two-held",
+              "mythical.meloetta.verse-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-part-round",
+      "role": "trial",
+      "signatureId": "mythical.meloetta.three-part-round",
+      "title": "The Three-Part Round",
+      "goal": "Ring the three shell-bells as a three-part round on the Sunken Choir's tide-marks.",
+      "objectives": [
+        {
+          "id": "ring-three-rounds",
+          "text": "Complete the three rounds of the bell round",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.meloetta.round-one-held",
+                "mythical.meloetta.round-two-held",
+                "mythical.meloetta.round-three-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.meloetta.round-one-held",
+              "mythical.meloetta.round-two-held",
+              "mythical.meloetta.round-three-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        { "setFlag": "mythical.meloetta.sunken-choir-open" }
+      ]
+    },
+    {
+      "id": "sunken-choir",
+      "role": "confrontation",
+      "title": "The Sunken Choir",
+      "goal": "Meet and capture Meloetta in the Sunken Choir.",
+      "objectives": [
+        {
+          "id": "capture-meloetta",
+          "text": "Capture Meloetta",
+          "doneWhen": {
+            "uniqueSlot": { "speciesId": "meloetta", "state": "acquired" }
+          }
+        }
+      ],
+      "effects": [
+        { "acquireUnique": { "speciesId": "meloetta" } },
+        { "setFlag": "mythical.meloetta.harbor-song-returns" }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "meloetta",
+    "site": { "lairId": "island-shrines-lair" },
+    "level": 46,
+    "acquisition": "capture"
+  }
+}

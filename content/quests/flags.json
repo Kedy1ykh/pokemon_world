@@ -3503,6 +3503,273 @@
       "id": "legendary.suicune.basin-cleared",
       "owner": "legendary.suicune",
       "initial": false
+    },
+    {
+      "id": "world.meloetta.festival-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.song-stele.1",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.song-stele.2",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.song-stele.3",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.bell-stand-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.tide-chime-taken",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.boat-song-singer-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.meloetta.tune-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.meloetta.verse-one-held",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-verse-one"
+    },
+    {
+      "id": "mythical.meloetta.verse-one-unheld",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-verse-one"
+    },
+    {
+      "id": "mythical.meloetta.verse-two-held",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-verse-two"
+    },
+    {
+      "id": "mythical.meloetta.verse-two-unheld",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-verse-two"
+    },
+    {
+      "id": "mythical.meloetta.verse-three-held",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-verse-three"
+    },
+    {
+      "id": "mythical.meloetta.verse-three-unheld",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-verse-three"
+    },
+    {
+      "id": "mythical.meloetta.round-one-held",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-round-one"
+    },
+    {
+      "id": "mythical.meloetta.round-one-unheld",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-round-one"
+    },
+    {
+      "id": "mythical.meloetta.round-two-held",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-round-two"
+    },
+    {
+      "id": "mythical.meloetta.round-two-unheld",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-round-two"
+    },
+    {
+      "id": "mythical.meloetta.round-three-held",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-round-three"
+    },
+    {
+      "id": "mythical.meloetta.round-three-unheld",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-round-three"
+    },
+    {
+      "id": "mythical.meloetta.niche-one-lit",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-niche-one"
+    },
+    {
+      "id": "mythical.meloetta.niche-one-dark",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-niche-one"
+    },
+    {
+      "id": "mythical.meloetta.niche-two-lit",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-niche-two"
+    },
+    {
+      "id": "mythical.meloetta.niche-two-dark",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-niche-two"
+    },
+    {
+      "id": "mythical.meloetta.niche-three-lit",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-niche-three"
+    },
+    {
+      "id": "mythical.meloetta.niche-three-dark",
+      "owner": "mythical.meloetta",
+      "initial": false,
+      "group": "meloetta-niche-three"
+    },
+    {
+      "id": "mythical.meloetta.sunken-choir-open",
+      "owner": "mythical.meloetta",
+      "initial": false
+    },
+    {
+      "id": "mythical.meloetta.harbor-song-returns",
+      "owner": "mythical.meloetta",
+      "initial": false
+    },
+    {
+      "id": "world.genesect.fossil-apprentice-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.genesect.amber-seam-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.genesect.sealed-lift-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "mythical.genesect.note-one-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-note-one"
+    },
+    {
+      "id": "mythical.genesect.note-one-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-note-one"
+    },
+    {
+      "id": "mythical.genesect.note-two-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-note-two"
+    },
+    {
+      "id": "mythical.genesect.note-two-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-note-two"
+    },
+    {
+      "id": "mythical.genesect.note-three-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-note-three"
+    },
+    {
+      "id": "mythical.genesect.note-three-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-note-three"
+    },
+    {
+      "id": "mythical.genesect.molt-douse-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-douse"
+    },
+    {
+      "id": "mythical.genesect.molt-douse-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-douse"
+    },
+    {
+      "id": "mythical.genesect.molt-burn-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-burn"
+    },
+    {
+      "id": "mythical.genesect.molt-burn-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-burn"
+    },
+    {
+      "id": "mythical.genesect.molt-shock-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-shock"
+    },
+    {
+      "id": "mythical.genesect.molt-shock-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-shock"
+    },
+    {
+      "id": "mythical.genesect.molt-chill-held",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-chill"
+    },
+    {
+      "id": "mythical.genesect.molt-chill-unheld",
+      "owner": "mythical.genesect",
+      "initial": false,
+      "group": "genesect-molt-chill"
+    },
+    {
+      "id": "mythical.genesect.lift-open",
+      "owner": "mythical.genesect",
+      "initial": false
+    },
+    {
+      "id": "mythical.genesect.seam-sealed",
+      "owner": "mythical.genesect",
+      "initial": false
     }
   ]
 }

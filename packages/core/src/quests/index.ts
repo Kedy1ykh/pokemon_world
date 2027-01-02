@@ -71,6 +71,14 @@ export {
   SUICUNE_CLEANSED_WALK_HANDLER_ID,
 } from './gen2a-handlers';
 export {
+  MELOETTA_THREE_VERSES_HANDLER_ID,
+  MELOETTA_THREE_PART_ROUND_HANDLER_ID,
+} from './meloetta-handlers';
+export {
+  GENESECT_SURVEY_NOTES_HANDLER_ID,
+  GENESECT_FOUR_HUNTER_MOLTS_HANDLER_ID,
+} from './genesect-handlers';
+export {
   JOURNAL_CATEGORIES,
   advanceQuests,
   discoverQuestInSnapshot,
