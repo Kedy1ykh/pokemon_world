@@ -147,6 +147,25 @@ export function pathToAdjacent(
       }
     }
   }
+  // A blocked target can still be faced: pressing toward it turns the player
+  // in place without moving (stepPlayer turns even when the step is refused).
+  // When the two-step approach above is unavailable, reach the adjacent tile
+  // from any side and press toward the blocked target.
+  for (let x = bounds.minX; x <= bounds.maxX; x += 1) {
+    for (let y = bounds.minY; y <= bounds.maxY; y += 1) {
+      if (!isTileBlocked(map, x, y)) continue;
+      for (const direction of ['up', 'down', 'left', 'right'] as const) {
+        const offset = MAP_DIRECTION_OFFSETS[direction];
+        const tileX = x + offset.dx;
+        const tileY = y + offset.dy;
+        if (!isAdjacent(bounds, tileX, tileY)) continue;
+        if (!walkable(tileX, tileY)) continue;
+        const toward = directionToward(bounds, tileX, tileY);
+        const prefix = bfs(tileX, tileY);
+        if (prefix !== null) return [...prefix, toward];
+      }
+    }
+  }
   throw new Error('No walkable path to the target.');
 }
 

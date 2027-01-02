@@ -46,6 +46,7 @@ import {
   type ProductionSaveContent,
 } from './support/save-content';
 import {
+  faceAndInteractDismissingTriggers,
   pathToAdjacent,
   startAtMap,
   tileBounds,
@@ -458,7 +459,13 @@ describe('The Low-Water Ledger (Harborline Mystery)', () => {
     relocate(memory, afterLedger, HARBORLIGHT);
     const harborlight = createController(memory);
     await startAt(harborlight, 'harborlight');
-    await faceAndInteract(harborlight, 'harborlight-tidepage');
+    // The accepted M3-68 echo-hole prop shares the only approach tile, so the
+    // shared walker (which may step over non-blocking interactables and
+    // dismisses enter-event dialogue) models the real approach.
+    await faceAndInteractDismissingTriggers(
+      harborlight,
+      'harborlight-tidepage',
+    );
     expect(harborlight.store.getState().dialogue?.scriptId).toBe(
       'harborlight-tidepage-script',
     );

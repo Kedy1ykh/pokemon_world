@@ -9,6 +9,7 @@ import {
   encounterNodesFromMap,
   fieldLeadBattleState,
   hasBadge,
+  interactionCandidates,
   leagueBattleState,
   miniBossWinFlag,
   ordinaryTrainerFlags,
@@ -49,6 +50,7 @@ import {
   type StarterRandomSource,
   type GameContent,
   type Effect,
+  type Interaction,
   type LocationState,
   type MapTransitionTarget,
   type RuntimeMapRecord,
@@ -1826,27 +1828,54 @@ export function createAppController(
       return;
     }
     try {
-      const interactions = await dialogueCatalog.findInteractions({
-        object: effect.object as RuntimeMapObject,
-        zoneId: effect.zoneId,
-        subAreaId: effect.subAreaId,
-        event: effect.event,
-      });
       let snapshot = store.getState().save;
       if (snapshot === null) return;
       const overrides = conditionOverridesFor(snapshot, effect.zoneId);
-      const matched = interactions.find(
-        (interaction) =>
-          interaction.condition === undefined ||
-          dialogueCatalog.conditionHolds(
-            interaction.condition,
-            snapshot as SaveSnapshot,
-            overrides,
-          ),
-      );
+      const chosen = effect.object as RuntimeMapObject;
+      // Accepted maps can put more than one interactable on the faced tile.
+      // Their authored interaction conditions are what disambiguates them, so
+      // try the prompt-ordered candidates and use the first binding that holds
+      // instead of dropping a gated object only because an earlier one sits on
+      // the same tile.
+      const current = store.getState();
+      const faced =
+        current.world === null
+          ? [chosen]
+          : interactionCandidates(
+              current.world.map,
+              current.world.player,
+              new Set(snapshot.flags),
+            );
+      const candidates = faced.includes(chosen)
+        ? faced
+        : [chosen, ...faced];
+      let candidate = chosen;
+      let matched: Interaction | undefined;
+      for (const option of candidates) {
+        const interactions = await dialogueCatalog.findInteractions({
+          object: option,
+          zoneId: effect.zoneId,
+          subAreaId: effect.subAreaId,
+          event: effect.event,
+        });
+        const binding = interactions.find(
+          (interaction) =>
+            interaction.condition === undefined ||
+            dialogueCatalog.conditionHolds(
+              interaction.condition,
+              snapshot as SaveSnapshot,
+              overrides,
+            ),
+        );
+        if (binding !== undefined) {
+          candidate = option;
+          matched = binding;
+          break;
+        }
+      }
       if (matched === undefined) return;
       const target = serviceTargetFor(
-        effect.object,
+        candidate,
         effect.zoneId,
         effect.subAreaId,
       );
@@ -1882,10 +1911,10 @@ export function createAppController(
               current.world.player.tileX,
               current.world.player.tileY,
             ),
-            label: interactionLabel(effect.object),
-            objectId: effect.object.id,
+            label: interactionLabel(candidate),
+            objectId: candidate.id,
             siteKind:
-              effect.object.kind === 'site' ? effect.object.siteKind : '',
+              candidate.kind === 'site' ? candidate.siteKind : '',
             field: matched.handlerId === 'world.field-heal',
           },
         });
