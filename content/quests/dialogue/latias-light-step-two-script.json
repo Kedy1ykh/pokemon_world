@@ -1,0 +1,30 @@
+{
+  "id": "latias-light-step-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.latias.step-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second safe step shows under the refracted light. The flooded stair opens ahead."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The light bends wrong here; you return to the last light."
+        }
+      ]
+    }
+  ]
+}

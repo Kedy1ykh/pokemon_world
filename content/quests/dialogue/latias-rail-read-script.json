@@ -1,0 +1,17 @@
+{
+  "id": "latias-rail-read-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A torn net hangs on the dock rail."
+        },
+        {
+          "kind": "line",
+          "text": "Caught in its mesh is glass-like down that throws the harbor light into strange, hard colors."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "regice-relic-read",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-fishing-town-frost-cradle",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-fishing-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "regice-relic-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.regice"
+    },
+    {
+      "setFlag": "world.regice.relic-read"
+    }
+  ]
+}

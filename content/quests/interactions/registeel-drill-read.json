@@ -1,0 +1,21 @@
+{
+  "id": "registeel-drill-read",
+  "target": {
+    "kind": "object",
+    "objectId": "spoil-mines-snapped-drill",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "scriptId": "registeel-drill-read-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.registeel"
+    },
+    {
+      "setFlag": "world.registeel.drill-read"
+    }
+  ]
+}

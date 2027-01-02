@@ -8361,6 +8361,419 @@
           "width": 16,
           "x": 608,
           "y": 304
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-fallen-lintel",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Fallen lintel stones"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-fallen-lintel"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 112,
+          "id": 82
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-empty-plinth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The empty giant plinth"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-empty-plinth"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 144,
+          "id": 83
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-borrowed-stone-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Giant-marked stone (first hall)"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-borrowed-stone-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 80,
+          "id": 84
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-borrowed-stone-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Giant-marked stone (second hall)"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-borrowed-stone-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 224,
+          "id": 85
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-borrowed-stone-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Giant-marked stone (third hall)"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-borrowed-stone-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 112,
+          "id": 86
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-socket-base",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The base socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-socket-base"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 160,
+          "id": 87
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-socket-torso",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The torso socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-socket-torso"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 176,
+          "id": 88
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-socket-crown",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The crown socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-socket-crown"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 160,
+          "id": 89
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-stonewrought-chamber-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "sun-tombs-stonewrought-chamber"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "stonewrought-chamber-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Stonewrought Chamber"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.regirock.seal-released"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 208,
+          "id": 90
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-stonewrought-chamber-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "sun-tombs-stonewrought-chamber-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 208,
+          "id": 91
+        },
+        {
+          "height": 16,
+          "name": "sun-tombs-settled-stones",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sun-Tombs settle"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.regirock.tomb-settled"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 192,
+          "id": 92
         }
       ],
       "opacity": 1,
@@ -8371,7 +8784,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 82,
+  "nextobjectid": 93,
   "orientation": "orthogonal",
   "properties": [
     {

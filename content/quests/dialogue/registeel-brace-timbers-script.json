@@ -1,0 +1,30 @@
+{
+  "id": "registeel-brace-timbers-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.registeel.timbers-braced"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The failing timbers are braced. The gallery stops groaning, and the way to the rubble opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The timbers will not hold without a brace."
+        }
+      ]
+    }
+  ]
+}

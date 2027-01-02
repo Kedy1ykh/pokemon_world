@@ -1,0 +1,19 @@
+{
+  "id": "registeel-plate-two",
+  "target": {
+    "kind": "object",
+    "objectId": "spoil-mines-plate-two",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.registeel",
+    "status": "active",
+    "beatId": "ringing-hammers"
+  },
+  "handlerId": "legendary.registeel.ringing-hammers",
+  "scriptId": "registeel-plate-two-script"
+}

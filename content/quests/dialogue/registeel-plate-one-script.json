@@ -1,0 +1,30 @@
+{
+  "id": "registeel-plate-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.registeel.plate-one-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.registeel"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first hammer-plate rings under the forge-maul. One of the iron giant's senses wakes in the walls."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A wrong strike rings through the shaft; the plates reset."
+        }
+      ]
+    }
+  ]
+}

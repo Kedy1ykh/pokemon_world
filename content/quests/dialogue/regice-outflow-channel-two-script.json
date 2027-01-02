@@ -1,0 +1,30 @@
+{
+  "id": "regice-outflow-channel-two-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regice.channel-two-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The everlasting ice freezes the low outflow channel. The melt falls back toward the vent."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The low channel does not take the frost out of order; the melt returns you to the last light."
+        }
+      ]
+    }
+  ]
+}

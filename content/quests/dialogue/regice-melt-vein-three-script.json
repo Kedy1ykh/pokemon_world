@@ -1,0 +1,30 @@
+{
+  "id": "regice-melt-vein-three-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regice.vein-three"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regice"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third slab's line: the deep outflow last; seat the shard, and the heart keeps its winter."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slab lies under meltwater; seat the everlasting ice in the frost-pin to read its line."
+        }
+      ]
+    }
+  ]
+}

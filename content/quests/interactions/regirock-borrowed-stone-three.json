@@ -1,0 +1,19 @@
+{
+  "id": "regirock-borrowed-stone-three",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-borrowed-stone-three",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regirock",
+    "status": "active",
+    "beatId": "three-borrowed-stones"
+  },
+  "handlerId": "legendary.regirock.three-borrowed-stones",
+  "scriptId": "regirock-borrowed-stone-three-script"
+}
