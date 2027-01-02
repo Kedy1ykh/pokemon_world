@@ -372,7 +372,7 @@ describe('main quest content', () => {
     }
     expect(
       (await content.session.listRecordIds(QUEST_FAMILY_IDS.cast)).length,
-    ).toBe(92);
+    ).toBe(98);
   });
 
   it('authors optional epilogue conversations and additive world-state recovery', async () => {
