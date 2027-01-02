@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-bed-first-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.ice-root-bed-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bed is cleared and banked, and spring-water sinks into its roots."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first bed re-frosts at the wrong tending; the winter-order resets."
+        }
+      ]
+    }
+  ]
+}

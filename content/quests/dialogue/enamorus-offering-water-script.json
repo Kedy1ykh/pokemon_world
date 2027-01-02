@@ -1,0 +1,30 @@
+{
+  "id": "enamorus-offering-water-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.enamorus.offering-water-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.enamorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The thaw-water settles into the fourth niche. The almanac's fourth line begins to fill."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The fourth niche rejects the order; the first part of the line clears."
+        }
+      ]
+    }
+  ]
+}

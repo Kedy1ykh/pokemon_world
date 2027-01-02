@@ -1,0 +1,17 @@
+{
+  "id": "frostveil-night-watch-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "frostveil-night-watch"
+  },
+  "event": "interact",
+  "scriptId": "frostveil-night-watch-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.spectrier"
+    },
+    {
+      "setFlag": "world.spectrier.night-watch-heard"
+    }
+  ]
+}

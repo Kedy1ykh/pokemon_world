@@ -1,0 +1,30 @@
+{
+  "id": "calyrex-token-crown-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.calyrex.token-crown-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.calyrex"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crown token comes free of its terrace-shrine; the first strand of the old legend settles into your journal."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The terrace-shrine refuses the wrong order; the crown token resets."
+        }
+      ]
+    }
+  ]
+}

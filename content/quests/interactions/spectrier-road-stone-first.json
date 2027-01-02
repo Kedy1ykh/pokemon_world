@@ -1,0 +1,19 @@
+{
+  "id": "spectrier-road-stone-first",
+  "target": {
+    "kind": "object",
+    "objectId": "spectrier-road-stone-first",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "snowbound-ruins"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.spectrier",
+    "status": "active",
+    "beatId": "midnight-ride"
+  },
+  "handlerId": "legendary.spectrier.midnight-ride",
+  "scriptId": "spectrier-road-stone-first-script"
+}

@@ -9438,6 +9438,44 @@
        "value": "stone-wall"
       }
      ]
+    },
+    {
+     "height": 16,
+     "name": "enamorus-thaw-bloom",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:glimmerwood-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The first bloom"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "tree-small"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "enamorus-thaw-bloom"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 544,
+     "y": 448,
+     "id": 155
     }
    ],
    "opacity": 1,
@@ -9448,7 +9486,7 @@
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 155,
+ "nextobjectid": 156,
  "orientation": "orthogonal",
  "properties": [
   {

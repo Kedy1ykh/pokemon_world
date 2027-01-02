@@ -7024,6 +7024,592 @@
       "initial": false
     },
     {
+      "id": "world.glastrier.ice-festival-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glastrier.locked-lake-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glastrier.frost-scars-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.glastrier.ice-root-beds-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.glastrier.frost-gate-first-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-frost-gate-first"
+    },
+    {
+      "id": "legendary.glastrier.frost-gate-first-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-frost-gate-first"
+    },
+    {
+      "id": "legendary.glastrier.frost-gate-second-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-frost-gate-second"
+    },
+    {
+      "id": "legendary.glastrier.frost-gate-second-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-frost-gate-second"
+    },
+    {
+      "id": "legendary.glastrier.frost-gate-third-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-frost-gate-third"
+    },
+    {
+      "id": "legendary.glastrier.frost-gate-third-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-frost-gate-third"
+    },
+    {
+      "id": "legendary.glastrier.ice-root-bed-first-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-ice-root-bed-first"
+    },
+    {
+      "id": "legendary.glastrier.ice-root-bed-first-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-ice-root-bed-first"
+    },
+    {
+      "id": "legendary.glastrier.ice-root-bed-second-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-ice-root-bed-second"
+    },
+    {
+      "id": "legendary.glastrier.ice-root-bed-second-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-ice-root-bed-second"
+    },
+    {
+      "id": "legendary.glastrier.ice-root-bed-third-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-ice-root-bed-third"
+    },
+    {
+      "id": "legendary.glastrier.ice-root-bed-third-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-ice-root-bed-third"
+    },
+    {
+      "id": "legendary.glastrier.harvest-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-harvest"
+    },
+    {
+      "id": "legendary.glastrier.harvest-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-harvest"
+    },
+    {
+      "id": "legendary.glastrier.plant-held",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-plant"
+    },
+    {
+      "id": "legendary.glastrier.plant-unheld",
+      "owner": "legendary.glastrier",
+      "initial": false,
+      "group": "glastrier-plant"
+    },
+    {
+      "id": "legendary.glastrier.iceroot-harvest",
+      "owner": "legendary.glastrier",
+      "initial": false
+    },
+    {
+      "id": "legendary.glastrier.steed-track-open",
+      "owner": "legendary.glastrier",
+      "initial": false
+    },
+    {
+      "id": "legendary.glastrier.frost-cave-open",
+      "owner": "legendary.glastrier",
+      "initial": false
+    },
+    {
+      "id": "legendary.glastrier.freeze-lifted",
+      "owner": "legendary.glastrier",
+      "initial": false
+    },
+    {
+      "id": "world.spectrier.night-watch-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spectrier.dark-windows-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spectrier.hoof-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.spectrier.shade-root-bed-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.spectrier.night-bell-first-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-night-bell-first"
+    },
+    {
+      "id": "legendary.spectrier.night-bell-first-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-night-bell-first"
+    },
+    {
+      "id": "legendary.spectrier.night-bell-second-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-night-bell-second"
+    },
+    {
+      "id": "legendary.spectrier.night-bell-second-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-night-bell-second"
+    },
+    {
+      "id": "legendary.spectrier.night-bell-third-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-night-bell-third"
+    },
+    {
+      "id": "legendary.spectrier.night-bell-third-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-night-bell-third"
+    },
+    {
+      "id": "legendary.spectrier.shade-bed-first-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-shade-bed-first"
+    },
+    {
+      "id": "legendary.spectrier.shade-bed-first-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-shade-bed-first"
+    },
+    {
+      "id": "legendary.spectrier.shade-bed-second-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-shade-bed-second"
+    },
+    {
+      "id": "legendary.spectrier.shade-bed-second-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-shade-bed-second"
+    },
+    {
+      "id": "legendary.spectrier.shade-bed-third-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-shade-bed-third"
+    },
+    {
+      "id": "legendary.spectrier.shade-bed-third-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-shade-bed-third"
+    },
+    {
+      "id": "legendary.spectrier.road-stone-first-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-road-stone-first"
+    },
+    {
+      "id": "legendary.spectrier.road-stone-first-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-road-stone-first"
+    },
+    {
+      "id": "legendary.spectrier.road-stone-second-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-road-stone-second"
+    },
+    {
+      "id": "legendary.spectrier.road-stone-second-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-road-stone-second"
+    },
+    {
+      "id": "legendary.spectrier.road-stone-third-held",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-road-stone-third"
+    },
+    {
+      "id": "legendary.spectrier.road-stone-third-unheld",
+      "owner": "legendary.spectrier",
+      "initial": false,
+      "group": "spectrier-road-stone-third"
+    },
+    {
+      "id": "legendary.spectrier.midnight-ride",
+      "owner": "legendary.spectrier",
+      "initial": false
+    },
+    {
+      "id": "legendary.spectrier.dreams-safe",
+      "owner": "legendary.spectrier",
+      "initial": false
+    },
+    {
+      "id": "legendary.spectrier.night-ruin-open",
+      "owner": "legendary.spectrier",
+      "initial": false
+    },
+    {
+      "id": "legendary.spectrier.night-quiet",
+      "owner": "legendary.spectrier",
+      "initial": false
+    },
+    {
+      "id": "world.calyrex.harvest-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.calyrex.harvest-seat-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.calyrex.cold-hearth-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.calyrex.harvest-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.token-crown-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-token-crown"
+    },
+    {
+      "id": "legendary.calyrex.token-crown-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-token-crown"
+    },
+    {
+      "id": "legendary.calyrex.token-seed-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-token-seed"
+    },
+    {
+      "id": "legendary.calyrex.token-seed-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-token-seed"
+    },
+    {
+      "id": "legendary.calyrex.token-season-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-token-season"
+    },
+    {
+      "id": "legendary.calyrex.token-season-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-token-season"
+    },
+    {
+      "id": "legendary.calyrex.vessel-consent-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-vessel-consent"
+    },
+    {
+      "id": "legendary.calyrex.vessel-consent-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-vessel-consent"
+    },
+    {
+      "id": "legendary.calyrex.word-crown-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-word-crown"
+    },
+    {
+      "id": "legendary.calyrex.word-crown-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-word-crown"
+    },
+    {
+      "id": "legendary.calyrex.word-seed-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-word-seed"
+    },
+    {
+      "id": "legendary.calyrex.word-seed-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-word-seed"
+    },
+    {
+      "id": "legendary.calyrex.word-season-held",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-word-season"
+    },
+    {
+      "id": "legendary.calyrex.word-season-unheld",
+      "owner": "legendary.calyrex",
+      "initial": false,
+      "group": "calyrex-word-season"
+    },
+    {
+      "id": "legendary.calyrex.winter-telling-read",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.night-telling-read",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.borrowed-vessel",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.king-strength-returned",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.festival-revived",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.steed-tellings-read",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.harvest-seat-open",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "legendary.calyrex.harvest-returned",
+      "owner": "legendary.calyrex",
+      "initial": false
+    },
+    {
+      "id": "world.enamorus.orchard-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.enamorus.almanac-line-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.enamorus.spring-niche-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.enamorus.spring-marks-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.enamorus.thaw-water-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-thaw-water"
+    },
+    {
+      "id": "legendary.enamorus.thaw-water-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-thaw-water"
+    },
+    {
+      "id": "legendary.enamorus.thaw-wind-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-thaw-wind"
+    },
+    {
+      "id": "legendary.enamorus.thaw-wind-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-thaw-wind"
+    },
+    {
+      "id": "legendary.enamorus.thaw-bloom-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-thaw-bloom"
+    },
+    {
+      "id": "legendary.enamorus.thaw-bloom-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-thaw-bloom"
+    },
+    {
+      "id": "legendary.enamorus.offering-water-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-offering-water"
+    },
+    {
+      "id": "legendary.enamorus.offering-water-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-offering-water"
+    },
+    {
+      "id": "legendary.enamorus.offering-wind-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-offering-wind"
+    },
+    {
+      "id": "legendary.enamorus.offering-wind-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-offering-wind"
+    },
+    {
+      "id": "legendary.enamorus.offering-bloom-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-offering-bloom"
+    },
+    {
+      "id": "legendary.enamorus.offering-bloom-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-offering-bloom"
+    },
+    {
+      "id": "legendary.enamorus.rite-pour-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-rite-pour"
+    },
+    {
+      "id": "legendary.enamorus.rite-pour-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-rite-pour"
+    },
+    {
+      "id": "legendary.enamorus.rite-bloom-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-rite-bloom"
+    },
+    {
+      "id": "legendary.enamorus.rite-bloom-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-rite-bloom"
+    },
+    {
+      "id": "legendary.enamorus.rite-hearth-held",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-rite-hearth"
+    },
+    {
+      "id": "legendary.enamorus.rite-hearth-unheld",
+      "owner": "legendary.enamorus",
+      "initial": false,
+      "group": "enamorus-rite-hearth"
+    },
+    {
+      "id": "legendary.enamorus.fourth-line-filled",
+      "owner": "legendary.enamorus",
+      "initial": false
+    },
+    {
+      "id": "legendary.enamorus.field-spring-wakes",
+      "owner": "legendary.enamorus",
+      "initial": false
+    },
+    {
+      "id": "legendary.enamorus.thaw-rite",
+      "owner": "legendary.enamorus",
+      "initial": false
+    },
+    {
+      "id": "legendary.enamorus.spring-returned",
+      "owner": "legendary.enamorus",
+      "initial": false
+    },
+    {
+      "id": "legendary.enamorus.spring-court-open",
+      "owner": "legendary.enamorus",
+      "initial": false
+    },
+    {
+      "id": "legendary.enamorus.hearthplain-spring",
+      "owner": "legendary.enamorus",
+      "initial": false
+    },
+    {
       "id": "world.tapu-bulu.orchard-keeper-heard",
       "owner": "world",
       "initial": false

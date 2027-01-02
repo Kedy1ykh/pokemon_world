@@ -1,0 +1,30 @@
+{
+  "id": "glastrier-bed-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.glastrier.ice-root-bed-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.glastrier"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bed takes its spring-water in the winter-order; a green shoot shows."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second bed re-frosts at the wrong tending; the winter-order resets."
+        }
+      ]
+    }
+  ]
+}
