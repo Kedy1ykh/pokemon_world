@@ -1,0 +1,19 @@
+{
+  "id": "registeel-brace-timbers",
+  "target": {
+    "kind": "object",
+    "objectId": "spoil-mines-brace-timbers",
+    "site": {
+      "zoneId": "cinderworks",
+      "subAreaId": "spoil-mines"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.registeel",
+    "status": "active",
+    "beatId": "ringing-shaft"
+  },
+  "handlerId": "legendary.registeel.ringing-shaft",
+  "scriptId": "registeel-brace-timbers-script"
+}

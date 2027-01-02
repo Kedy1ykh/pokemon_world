@@ -836,6 +836,14 @@ function finishDialogue(
               leagueId: dialogue.battleLeagueId,
             },
           ]),
+      ...(dialogue.battleFieldLeadId === undefined
+        ? []
+        : [
+            {
+              type: 'battle.startFieldLead' as const,
+              fieldLeadId: dialogue.battleFieldLeadId,
+            },
+          ]),
       ...(dialogue.battleClassTrainer === undefined
         ? []
         : [
@@ -1725,6 +1733,9 @@ function handleAppCommandFrom(
         ...(command.battleLeagueId === undefined
           ? {}
           : { battleLeagueId: command.battleLeagueId }),
+        ...(command.battleFieldLeadId === undefined
+          ? {}
+          : { battleFieldLeadId: command.battleFieldLeadId }),
         ...(command.battleClassTrainer === undefined
           ? {}
           : { battleClassTrainer: command.battleClassTrainer }),

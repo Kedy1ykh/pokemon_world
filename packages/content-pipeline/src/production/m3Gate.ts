@@ -179,7 +179,7 @@ function familyRecordCount(
 }
 
 /**
- * League opponents are the Elite Four and Champion only. A future field-lead
+ * League opponents are the Elite Four and Champion only. The field-lead
  * record shares the family but is never counted as a League opponent.
  */
 function leagueOpponentCount(

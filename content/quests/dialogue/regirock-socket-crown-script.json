@@ -1,0 +1,30 @@
+{
+  "id": "regirock-socket-crown-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.regirock.crown-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The crown stone seats in the last socket. The stone figure rises from the plinth and turns toward the sealed door."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The socket refuses the stone out of order. The socket resets."
+        }
+      ]
+    }
+  ]
+}

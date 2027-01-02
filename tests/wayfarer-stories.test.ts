@@ -905,7 +905,7 @@ describe('The Crooked Star (Mystery)', () => {
 });
 
 describe('Wayfarer ticket boundaries', () => {
-  it('adds no Site trial, gym, Legendary/Mythical, main, League, rival, or field-task content', async () => {
+  it('adds no Site trial, gym, Legendary/Mythical, League, rival, or field-task content', async () => {
     const wayfarerQuests = Object.values(quests.quests).filter(
       (quest) => 'zoneId' in quest && quest.zoneId === 'wayfarer',
     );
@@ -932,12 +932,16 @@ describe('Wayfarer ticket boundaries', () => {
       'legendary.ho-oh',
       'legendary.kyurem',
       'legendary.landorus',
+      'legendary.latias',
       'legendary.lugia',
       'legendary.mewtwo',
       'legendary.moltres',
       'legendary.palkia',
       'legendary.raikou',
+      'legendary.regice',
       'legendary.regigigas',
+      'legendary.regirock',
+      'legendary.registeel',
       'legendary.reshiram',
       'legendary.suicune',
       'legendary.terrakion',
@@ -955,8 +959,10 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.victini',
     ]);
     expect(
-      Object.values(quests.quests).filter((quest) => quest.kind === 'main'),
-    ).toEqual([]);
+      Object.values(quests.quests)
+        .filter((quest) => quest.kind === 'main')
+        .map((quest) => quest.id),
+    ).toEqual(['main.unfinished-bargain']);
     expect(
       (await content.session.listGyms()).every((gym) => gym.zoneId !== 'wayfarer'),
     ).toBe(true);

@@ -4881,6 +4881,435 @@
       "initial": false
     },
     {
+      "id": "world.main.hearthmark-inspected",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.main.charter-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.main.renewal",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.field-lead.concord-field-lead.won",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.cracked-road-opened",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.reckoning-open",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.restored",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "main.unfinished-bargain.renewed-bargain",
+      "owner": "main.unfinished-bargain",
+      "initial": false
+    },
+    {
+      "id": "world.regirock.tomb-keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regirock.lintel-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regirock.plinth-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.stone-one",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.stone-two",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.stone-three",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.plinth-ready",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.base-held",
+      "owner": "legendary.regirock",
+      "initial": false,
+      "group": "regirock-base"
+    },
+    {
+      "id": "legendary.regirock.base-unheld",
+      "owner": "legendary.regirock",
+      "initial": false,
+      "group": "regirock-base"
+    },
+    {
+      "id": "legendary.regirock.torso-held",
+      "owner": "legendary.regirock",
+      "initial": false,
+      "group": "regirock-torso"
+    },
+    {
+      "id": "legendary.regirock.torso-unheld",
+      "owner": "legendary.regirock",
+      "initial": false,
+      "group": "regirock-torso"
+    },
+    {
+      "id": "legendary.regirock.crown-held",
+      "owner": "legendary.regirock",
+      "initial": false,
+      "group": "regirock-crown"
+    },
+    {
+      "id": "legendary.regirock.crown-unheld",
+      "owner": "legendary.regirock",
+      "initial": false,
+      "group": "regirock-crown"
+    },
+    {
+      "id": "legendary.regirock.body-assembled",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.shrine-awakened",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.testament-read",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.seal-released",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "legendary.regirock.tomb-settled",
+      "owner": "legendary.regirock",
+      "initial": false
+    },
+    {
+      "id": "world.regice.keeper-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regice.glacier-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.regice.relic-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.vein-one",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.vein-two",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.vein-three",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.veins-read",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.channel-one-held",
+      "owner": "legendary.regice",
+      "initial": false,
+      "group": "regice-channel-one"
+    },
+    {
+      "id": "legendary.regice.channel-one-unheld",
+      "owner": "legendary.regice",
+      "initial": false,
+      "group": "regice-channel-one"
+    },
+    {
+      "id": "legendary.regice.channel-two-held",
+      "owner": "legendary.regice",
+      "initial": false,
+      "group": "regice-channel-two"
+    },
+    {
+      "id": "legendary.regice.channel-two-unheld",
+      "owner": "legendary.regice",
+      "initial": false,
+      "group": "regice-channel-two"
+    },
+    {
+      "id": "legendary.regice.channel-three-held",
+      "owner": "legendary.regice",
+      "initial": false,
+      "group": "regice-channel-three"
+    },
+    {
+      "id": "legendary.regice.channel-three-unheld",
+      "owner": "legendary.regice",
+      "initial": false,
+      "group": "regice-channel-three"
+    },
+    {
+      "id": "legendary.regice.heart-refrozen",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.vent-bound",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.shrine-awakened",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.testament-read",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.seal-released",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "legendary.regice.glacier-refrozen",
+      "owner": "legendary.regice",
+      "initial": false
+    },
+    {
+      "id": "world.registeel.forge-master-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.registeel.drill-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.registeel.plate-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.timbers-braced",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.rubble-cleared",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.miners-freed",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.shaft-cleared",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.plates-found",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.plate-one-held",
+      "owner": "legendary.registeel",
+      "initial": false,
+      "group": "registeel-plate-one"
+    },
+    {
+      "id": "legendary.registeel.plate-one-unheld",
+      "owner": "legendary.registeel",
+      "initial": false,
+      "group": "registeel-plate-one"
+    },
+    {
+      "id": "legendary.registeel.plate-two-held",
+      "owner": "legendary.registeel",
+      "initial": false,
+      "group": "registeel-plate-two"
+    },
+    {
+      "id": "legendary.registeel.plate-two-unheld",
+      "owner": "legendary.registeel",
+      "initial": false,
+      "group": "registeel-plate-two"
+    },
+    {
+      "id": "legendary.registeel.plate-three-held",
+      "owner": "legendary.registeel",
+      "initial": false,
+      "group": "registeel-plate-three"
+    },
+    {
+      "id": "legendary.registeel.plate-three-unheld",
+      "owner": "legendary.registeel",
+      "initial": false,
+      "group": "registeel-plate-three"
+    },
+    {
+      "id": "legendary.registeel.plates-rung",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.shaft-held",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.shrine-awakened",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.testament-read",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.seal-released",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "legendary.registeel.shaft-secured",
+      "owner": "legendary.registeel",
+      "initial": false
+    },
+    {
+      "id": "world.latias.harbor-warden-heard",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.latias.rail-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "world.latias.grate-read",
+      "owner": "world",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.weights-freed",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.pokemon-freed",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.trust-earned",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.down-obtained",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.collector-exposed",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.step-one-held",
+      "owner": "legendary.latias",
+      "initial": false,
+      "group": "latias-step-one"
+    },
+    {
+      "id": "legendary.latias.step-one-unheld",
+      "owner": "legendary.latias",
+      "initial": false,
+      "group": "latias-step-one"
+    },
+    {
+      "id": "legendary.latias.step-two-held",
+      "owner": "legendary.latias",
+      "initial": false,
+      "group": "latias-step-two"
+    },
+    {
+      "id": "legendary.latias.step-two-unheld",
+      "owner": "legendary.latias",
+      "initial": false,
+      "group": "latias-step-two"
+    },
+    {
+      "id": "legendary.latias.step-three-held",
+      "owner": "legendary.latias",
+      "initial": false,
+      "group": "latias-step-three"
+    },
+    {
+      "id": "legendary.latias.step-three-unheld",
+      "owner": "legendary.latias",
+      "initial": false,
+      "group": "latias-step-three"
+    },
+    {
+      "id": "legendary.latias.path-walked",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
+      "id": "legendary.latias.roost-open",
+      "owner": "legendary.latias",
+      "initial": false
+    },
+    {
       "id": "world.palkia.epigrapher-heard",
       "owner": "world",
       "initial": false

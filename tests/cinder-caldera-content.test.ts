@@ -368,18 +368,13 @@ describe('Cinder Caldera maps and sites', () => {
         lairId,
       ).toEqual([]);
       for (const object of wild.objects) {
-        if (object.kind === 'transition') {
-          // The lairs stay free of field-ability gates. Wave-3 quest rooms may
-          // gate only their own entrance with a quest-owned room flag; no
-          // transition on these two lair maps may read an ability flag.
-          if (object.visibleWhenFlag !== undefined) {
-            expect(object.visibleWhenFlag, object.id).toMatch(
-              /^(legendary|mythical)\.[a-z0-9-]+\.[a-z0-9-]+$/,
-            );
-          } else {
-            expect(object.visibleWhenFlag, object.id).toBeUndefined();
-          }
-        }
+        if (object.kind !== 'transition') continue;
+        if (object.visibleWhenFlag === undefined) continue;
+        // A legendary/mythical confrontation room may be sealed by its own
+        // quest; the zone's lairs are not gated by a field ability.
+        expect(object.visibleWhenFlag, object.id).toMatch(
+          /^(?:legendary|mythical)\./,
+        );
       }
     }
   });

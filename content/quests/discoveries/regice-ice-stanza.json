@@ -1,0 +1,9 @@
+{
+  "id": "regice-ice-stanza",
+  "title": "The Ice Stanza of the Ice Caves",
+  "prose": "The Ice Caves' stanza, read at the Testament Chamber: the frost that keeps its heart keeps the glacier; the warm vent borrows the melt. The Wayfarers keyed the ice giant's seal to the three outflow channels — high, low, deep — and the cold-socket last, where the shard seals the heart.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "written-stair"
+  }
+}

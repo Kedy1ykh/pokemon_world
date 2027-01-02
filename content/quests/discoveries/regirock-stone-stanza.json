@@ -1,0 +1,9 @@
+{
+  "id": "regirock-stone-stanza",
+  "title": "The Stone Stanza of the Sun-Tombs",
+  "prose": "The Sun-Tombs' stanza, read at the Testament Chamber: the borrowed stone returns to the borrower; the heartless body keeps the age. The Wayfarers keyed the stone giant's seal to its own body's order — base, torso, crown — so only a body rebuilt from its own stones can wake it.",
+  "site": {
+    "zoneId": "wayfarer",
+    "subAreaId": "written-stair"
+  }
+}

@@ -11649,6 +11649,153 @@
           "y": 32
         },
         {
+          "height": 16,
+          "name": "written-stair-testament-mouth",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 432,
+          "id": 202
+        },
+        {
+          "height": 16,
+          "name": "written-stair-regirock-stanza",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber: stone stanza"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regirock-testament-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 432,
+          "id": 203
+        },
+        {
+          "height": 16,
+          "name": "written-stair-regice-stanza",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber: ice stanza"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "regice-testament-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 432,
+          "id": 204
+        },
+        {
+          "height": 16,
+          "name": "written-stair-registeel-stanza",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:wayfarer-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Testament Chamber: iron stanza"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "registeel-testament-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 432,
+          "id": 205
+        },
+        {
           "name": "regigigas-maker-stanza",
           "type": "prop",
           "x": 336,
@@ -11684,7 +11831,7 @@
               "value": "signpost"
             }
           ],
-          "id": 202
+          "id": 206
         },
         {
           "name": "giratina-brass-shadow",
@@ -11722,7 +11869,7 @@
               "value": "signpost"
             }
           ],
-          "id": 203
+          "id": 207
         },
         {
           "name": "giratina-summit-reflection",
@@ -11760,7 +11907,7 @@
               "value": "signpost"
             }
           ],
-          "id": 204
+          "id": 208
         },
         {
           "name": "written-stair-giratina-mirror",
@@ -11803,7 +11950,7 @@
               "value": "legendary.giratina.inverse-entered"
             }
           ],
-          "id": 205
+          "id": 209
         },
         {
           "name": "giratina-mirror-crack-1",
@@ -11841,7 +11988,7 @@
               "value": "signpost"
             }
           ],
-          "id": 206
+          "id": 210
         },
         {
           "name": "giratina-mirror-crack-2",
@@ -11879,7 +12026,7 @@
               "value": "signpost"
             }
           ],
-          "id": 207
+          "id": 211
         },
         {
           "name": "giratina-mirror-crack-3",
@@ -11917,7 +12064,7 @@
               "value": "signpost"
             }
           ],
-          "id": 208
+          "id": 212
         },
         {
           "name": "giratina-mirror-shard",
@@ -11955,7 +12102,7 @@
               "value": "signpost"
             }
           ],
-          "id": 209
+          "id": 213
         },
         {
           "name": "written-stair-shadows-restored",
@@ -11993,7 +12140,7 @@
               "value": "legendary.giratina.shadows-returned"
             }
           ],
-          "id": 210
+          "id": 214
         }
       ],
       "opacity": 1,
@@ -12004,7 +12151,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 211,
+  "nextobjectid": 215,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,19 @@
+{
+  "id": "regice-melt-vein-two",
+  "target": {
+    "kind": "object",
+    "objectId": "ice-caves-melt-vein-two",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regice",
+    "status": "active",
+    "beatId": "three-melt-veins"
+  },
+  "handlerId": "legendary.regice.three-melt-veins",
+  "scriptId": "regice-melt-vein-two-script"
+}

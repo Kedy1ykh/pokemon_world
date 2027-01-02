@@ -1,0 +1,30 @@
+{
+  "id": "regirock-borrowed-stone-one-script",
+  "variants": [
+    {
+      "id": "set",
+      "condition": {
+        "flag": "legendary.regirock.stone-one"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.regirock"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first giant-marked stone comes free. The hall it was wedged in settles a finger's width and holds."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first giant-marked stone is wedged tight; it will not move yet."
+        }
+      ]
+    }
+  ]
+}

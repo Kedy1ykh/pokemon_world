@@ -1,0 +1,58 @@
+{
+  "id": "harbor-warden-talk-script",
+  "variants": [
+    {
+      "id": "latias-lead",
+      "condition": {
+        "questStatus": "legendary.latias",
+        "status": "active",
+        "beatId": "masked-girl-at-the-docks"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "harbor-warden",
+          "text": "A masked girl keeps appearing at the docks at dusk, and the relic collector's nets keep closing on nothing."
+        },
+        {
+          "kind": "line",
+          "speakerId": "harbor-warden",
+          "text": "There's a torn net on the rail with glass-like down caught in it. Below the works, the old drowned-tier grate is locked."
+        }
+      ]
+    },
+    {
+      "id": "latias-complete",
+      "condition": {
+        "questStatus": "legendary.latias",
+        "status": "complete"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.latias"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "harbor-warden",
+          "text": "The collector's fraud is posted at the market. The docks are quiet again."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "speakerId": "harbor-warden",
+          "text": "The harbor keeps its own hours. Watch the tide and the rail."
+        }
+      ]
+    }
+  ]
+}

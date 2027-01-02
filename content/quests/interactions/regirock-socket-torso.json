@@ -1,0 +1,19 @@
+{
+  "id": "regirock-socket-torso",
+  "target": {
+    "kind": "object",
+    "objectId": "sun-tombs-socket-torso",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "sun-tombs"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.regirock",
+    "status": "active",
+    "beatId": "stonewrought-body"
+  },
+  "handlerId": "legendary.regirock.stonewrought-body",
+  "scriptId": "regirock-socket-torso-script"
+}
