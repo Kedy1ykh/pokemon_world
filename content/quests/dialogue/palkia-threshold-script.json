@@ -1,0 +1,17 @@
+{
+  "id": "palkia-threshold-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The threshold at the Rift's entry is folded the wrong way: a Harborline street corner, a Written Stair step, and a Cinderworks rail tie meet where no road runs."
+        },
+        {
+          "kind": "line",
+          "text": "The seam's shadow points toward the folded quarter. Three hinged seams wait there, each with one edge to meet."
+        }
+      ]
+    }
+  ]
+}

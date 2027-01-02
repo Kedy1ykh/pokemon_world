@@ -1,0 +1,13 @@
+{
+  "id": "heatran-sluices-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The sluice-stone is jammed in its seat. Beneath it, the lava pulse beats a slow rhythm through the shrine."
+        }
+      ]
+    }
+  ]
+}

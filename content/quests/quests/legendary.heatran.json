@@ -1,0 +1,161 @@
+{
+  "id": "legendary.heatran",
+  "kind": "legendary-mythical",
+  "speciesId": "heatran",
+  "title": "The Magma Tide",
+  "journal": {
+    "lead": "The hot-springs keeper says the Ash Shrine's vents are backing up and the springs are cooling at the edges. The Magma Stone is gone from its socket, and the three sluice-stones at the shrine mouth are jammed shut."
+  },
+  "leads": [
+    {
+      "id": "keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "rhea-talk"
+      }
+    },
+    {
+      "id": "shrine-mouth",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "heatran-sluice-stone-1"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "rising-ash",
+      "role": "lead",
+      "title": "The Rising Ash",
+      "goal": "Learn why the Ash Shrine lava is rising.",
+      "objectives": [
+        {
+          "id": "hear-keeper",
+          "text": "Hear the Cinder Caldera hot-springs keeper",
+          "doneWhen": {
+            "flag": "world.heatran.keeper-heard"
+          }
+        },
+        {
+          "id": "read-shrine-mouth",
+          "text": "Examine the three jammed sluice-stones and the empty Magma Stone socket at the shrine mouth",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.heatran.sluice-stone-1-read",
+                "world.heatran.sluice-stone-2-read",
+                "world.heatran.sluice-stone-3-read",
+                "world.heatran.magma-socket-read"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.heatran.sluice-stone-1-read",
+              "world.heatran.sluice-stone-2-read",
+              "world.heatran.sluice-stone-3-read",
+              "world.heatran.magma-socket-read"
+            ],
+            "target": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "magma-tide",
+      "role": "trial",
+      "signatureId": "legendary.heatran.magma-tide",
+      "title": "The Magma Tide",
+      "goal": "Route the lava through the three sluices and reach the Magma Stone.",
+      "objectives": [
+        {
+          "id": "open-sluices",
+          "text": "Open the three sluice-stones in the order the lava pulse shows",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.heatran.sluice-1-held",
+                "legendary.heatran.sluice-2-held",
+                "legendary.heatran.sluice-3-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.heatran.sluice-1-held",
+              "legendary.heatran.sluice-2-held",
+              "legendary.heatran.sluice-3-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.heatran.path-cooled"
+        },
+        {
+          "setFlag": "legendary.heatran.magma-stone-revealed"
+        }
+      ]
+    },
+    {
+      "id": "stone-returned",
+      "role": "trial",
+      "title": "The Stone Returned",
+      "goal": "Return the Magma Stone to the vent-core socket.",
+      "objectives": [
+        {
+          "id": "seat-magma-stone",
+          "text": "Carry the Magma Stone to the vent-core and seat it in the socket",
+          "doneWhen": {
+            "flag": "legendary.heatran.stone-seated"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.heatran.boiling-heart-open"
+        }
+      ]
+    },
+    {
+      "id": "boiling-heart",
+      "role": "confrontation",
+      "title": "The Boiling Heart",
+      "goal": "Enter the Boiling Heart and capture Heatran.",
+      "objectives": [
+        {
+          "id": "capture-heatran",
+          "text": "Capture Heatran",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "heatran",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "heatran"
+          }
+        },
+        {
+          "setFlag": "legendary.heatran.caldera-steadied"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "heatran",
+    "site": {
+      "lairId": "ash-shrine-lair"
+    },
+    "level": 28,
+    "acquisition": "capture"
+  }
+}

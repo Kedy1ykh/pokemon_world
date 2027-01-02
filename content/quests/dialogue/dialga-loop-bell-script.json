@@ -1,0 +1,30 @@
+{
+  "id": "dialga-loop-bell-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.loop-bell-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You move the bell rope on the beat. The second loop carries both changes forward."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You skip a step. The noon resets, the drop, the bell, and the shadow's edge waiting again."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "uxie-memory-hook-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An empty hook on the memory-crystal rack. Something has been taken from it, and the story it carried has gone thin."
+        }
+      ]
+    }
+  ]
+}

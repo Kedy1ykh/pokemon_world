@@ -1,0 +1,18 @@
+{
+  "id": "uxie-blank-memory-tag",
+  "target": {
+    "kind": "object",
+    "objectId": "uxie-blank-memory-tag",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "ice-caves"
+    }
+  },
+  "event": "interact",
+  "scriptId": "uxie-blank-memory-tag-script",
+  "effects": [
+    {
+      "setFlag": "world.uxie.blank-tag-taken"
+    }
+  ]
+}

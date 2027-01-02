@@ -1,0 +1,65 @@
+{
+  "id": "palkia-folds-script",
+  "variants": [
+    {
+      "id": "fold-rail-held",
+      "condition": {
+        "flag": "legendary.palkia.fold-rail-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The rail tie slips into the last gap. The folded quarter unfolds into a single straight path."
+        }
+      ]
+    },
+    {
+      "id": "fold-stair-held",
+      "condition": {
+        "flag": "legendary.palkia.fold-stair-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Written Stair step locks against the street corner, and the pieces shift closer."
+        }
+      ]
+    },
+    {
+      "id": "fold-street-held",
+      "condition": {
+        "flag": "legendary.palkia.fold-street-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.palkia"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The Harborline corner turns on its hinge and holds, its edge squared to the stair step."
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The piece slides back on its hinge. Its edge no longer meets its neighbor."
+        }
+      ]
+    }
+  ]
+}

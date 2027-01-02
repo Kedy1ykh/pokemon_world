@@ -1,0 +1,19 @@
+{
+  "id": "heatran-vent-socket",
+  "target": {
+    "kind": "object",
+    "objectId": "heatran-vent-socket",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "ash-shrine"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.heatran",
+    "status": "active",
+    "beatId": "stone-returned"
+  },
+  "handlerId": "legendary.heatran.magma-tide",
+  "scriptId": "heatran-vent-socket-script"
+}

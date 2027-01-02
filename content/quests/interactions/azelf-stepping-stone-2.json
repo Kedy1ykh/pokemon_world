@@ -1,0 +1,19 @@
+{
+  "id": "azelf-stepping-stone-2",
+  "target": {
+    "kind": "object",
+    "objectId": "azelf-stepping-stone-2",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "boiling-crown"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.azelf",
+    "status": "active",
+    "beatId": "still-lake"
+  },
+  "scriptId": "azelf-stepping-stone-2-script",
+  "handlerId": "legendary.azelf.three-refusals"
+}

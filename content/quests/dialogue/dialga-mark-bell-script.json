@@ -1,0 +1,30 @@
+{
+  "id": "dialga-mark-bell-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.mark-bell-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell tone marks the second change. The drop, then the bell."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The marks scatter. The hour-stone's order resets: the drop, the bell, the shadow's edge."
+        }
+      ]
+    }
+  ]
+}

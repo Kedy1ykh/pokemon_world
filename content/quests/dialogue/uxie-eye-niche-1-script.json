@@ -1,0 +1,30 @@
+{
+  "id": "uxie-eye-niche-1-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.uxie.niche-1-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.uxie"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first memory-tag settles into the first eye-niche. You keep your eyes shut and listen for the second sound."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Your eyes open. The tags slide back to the last niche, and you stand at the pool's edge, unharmed."
+        }
+      ]
+    }
+  ]
+}

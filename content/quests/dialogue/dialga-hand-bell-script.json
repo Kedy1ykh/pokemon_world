@@ -1,0 +1,30 @@
+{
+  "id": "dialga-hand-bell-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.dialga.hand-bell-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.dialga"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The bell's hand settles second, and the sand stirs in the glass."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The hands spring back. The hour-stone reads: set them in reverse — the shadow, the bell, the drop."
+        }
+      ]
+    }
+  ]
+}
