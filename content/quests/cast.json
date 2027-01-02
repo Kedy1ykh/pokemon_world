@@ -597,6 +597,41 @@
       "scriptId": "mirewood-fen-warden-talk-script"
     },
     {
+      "id": "winter-guide",
+      "name": "Winter guide",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "articuno-winter-guide-script"
+    },
+    {
+      "id": "storm-watch-researcher",
+      "name": "Storm-watch researcher",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "zapdos-storm-watch-script"
+    },
+    {
+      "id": "hot-springs-keeper-moltres",
+      "name": "Hot-springs keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "moltres-hot-springs-keeper-script"
+    },
+    {
+      "id": "meloetta-boat-song-singer",
+      "name": "Retired boat-song singer",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-boat-song-singer-script"
+    },
+    {
+      "id": "meloetta-tune-keeper",
+      "name": "Dockside tune-keeper",
+      "kind": "one-off",
+      "overworldSpriteRow": 5,
+      "scriptId": "meloetta-tune-keeper-script"
+    },
+    {
       "id": "canopy-ranger",
       "name": "Canopy ranger",
       "kind": "one-off",

@@ -513,20 +513,28 @@ describe('production abilities bundle and loader', () => {
       'sunscar-star-socket',
       'tideglass-storm-watch-lantern',
       'wayfarer-guest-star',
-    ]);
+]);
     expect(Object.keys(family('quests'))).toEqual([
+      'legendary.articuno',
       'legendary.cobalion',
       'legendary.entei',
       'legendary.groudon',
       'legendary.kyogre',
+      'legendary.kyurem',
+      'legendary.landorus',
       'legendary.latios',
       'legendary.mewtwo',
+      'legendary.moltres',
       'legendary.raikou',
       'legendary.rayquaza',
       'legendary.suicune',
       'legendary.terrakion',
       'legendary.virizion',
+      'legendary.zapdos',
       'mythical.diancie',
+      'mythical.genesect',
+      'mythical.keldeo',
+      'mythical.meloetta',
       'mythical.mew',
       'mythical.victini',
       'side.bathhouse-spring',
@@ -560,7 +568,7 @@ describe('production abilities bundle and loader', () => {
       'side.warden-bell',
       'side.wayfarer-crooked-star',
       'side.wayfarer-fair-copy',
-    ]);
+]);
     for (const chunkId of Object.values(family('quests'))) {
       expect(bootChunks.has(chunkId), chunkId).toBe(false);
     }

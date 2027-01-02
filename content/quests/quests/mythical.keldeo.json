@@ -1,0 +1,179 @@
+{
+  "id": "mythical.keldeo",
+  "kind": "legendary-mythical",
+  "speciesId": "keldeo",
+  "title": "The Pledge Basin",
+  "journal": {
+    "lead": "The falls-warden says the pledge basin below the Tanglefall has run dry since the masters' pools stopped being drawn, and the water-horse that runs the falls has not made its fourth cut. Three hoof-cups sit empty on the basin's rim; the four-cut stone says: three teach, the fourth cuts."
+  },
+  "leads": [
+    {
+      "id": "falls-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "thistle-talk"
+      }
+    },
+    {
+      "id": "dry-basin-and-stone",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "keldeo-pledge-basin"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "dry-pledge",
+      "role": "lead",
+      "title": "The Dry Pledge",
+      "goal": "Find why the falls' pledge basin has gone dry.",
+      "objectives": [
+        {
+          "id": "hear-falls-warden",
+          "text": "Hear the Tanglefall falls-warden's account",
+          "doneWhen": {
+            "flag": "world.keldeo.falls-warden-heard"
+          }
+        },
+        {
+          "id": "read-basin-and-stone",
+          "text": "Examine the dry pledge basin's hoof-cups and read the four-cut stone",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.keldeo.pledge-basin-dry",
+                "world.keldeo.four-cut-mark-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.keldeo.pledge-basin-dry",
+              "world.keldeo.four-cut-mark-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-teacher-pools",
+      "role": "trial",
+      "title": "The Three Teacher-Pools",
+      "goal": "Draw water from the three masters' pools at the falls' ledges.",
+      "objectives": [
+        {
+          "id": "fill-pools",
+          "text": "Fill the three carrying-gourds from Cobalion's still pool, Terrakion's stone pool, and Virizion's swift pool",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.keldeo.pool-cobalion",
+                "mythical.keldeo.pool-terrakion",
+                "mythical.keldeo.pool-virizion"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.keldeo.pool-cobalion",
+              "mythical.keldeo.pool-terrakion",
+              "mythical.keldeo.pool-virizion"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "pledge-basin",
+      "role": "trial",
+      "title": "The Pledge Basin",
+      "goal": "Carry the three waters to the basin's hoof-cups and pour them in the four-cut stone's order.",
+      "objectives": [
+        {
+          "id": "fill-cups",
+          "text": "Pour Cobalion's, Terrakion's, and Virizion's waters into the three hoof-cups in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "mythical.keldeo.cup-cobalion-held",
+                "mythical.keldeo.cup-terrakion-held",
+                "mythical.keldeo.cup-virizion-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "mythical.keldeo.cup-cobalion-held",
+              "mythical.keldeo.cup-terrakion-held",
+              "mythical.keldeo.cup-virizion-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "mythical.keldeo.pledge-basin"
+    },
+    {
+      "id": "fourth-lesson",
+      "role": "trial",
+      "title": "The Fourth Lesson",
+      "goal": "Take the three master-marks to the upper ledge and call the fourth cut as the frost-figure passes.",
+      "objectives": [
+        {
+          "id": "call-fourth-cut",
+          "text": "Call the fourth cut at the upper ledge and pass the masters' final lesson",
+          "doneWhen": {
+            "flag": "mythical.keldeo.fourth-lesson"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "mythical.keldeo.fourth-cut-open"
+        }
+      ]
+    },
+    {
+      "id": "fourth-cut",
+      "role": "confrontation",
+      "title": "The Fourth Cut",
+      "goal": "Enter the Fourth Cut and capture Keldeo.",
+      "objectives": [
+        {
+          "id": "capture-keldeo",
+          "text": "Capture Keldeo",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "keldeo",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "keldeo"
+          }
+        },
+        {
+          "setFlag": "mythical.keldeo.falls-clear"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "keldeo",
+    "site": {
+      "lairId": "tanglefall-lair"
+    },
+    "level": 32,
+    "acquisition": "capture"
+  }
+}

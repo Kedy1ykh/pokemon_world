@@ -1,0 +1,30 @@
+{
+  "id": "landorus-boundary-barrow-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.landorus.boundary-barrow-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.landorus"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the barrow stone back to the almanac's old pitch. The last boundary quarrel falls quiet."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The barrow stone turns to the wrong pitch. It scrapes back to the shifted line; the quarrel goes on."
+        }
+      ]
+    }
+  ]
+}

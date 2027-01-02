@@ -1,0 +1,194 @@
+{
+  "id": "legendary.landorus",
+  "kind": "legendary-mythical",
+  "speciesId": "landorus",
+  "title": "The Hard Fields",
+  "journal": {
+    "lead": "The orchard-warden says the barrow's fields have gone hard and the boundary stones have cracked since the storm kami began quarrelling over the valley; no one has seen the Guardian of the Fields walk the furrows. Three furrows lie unplowed at the field-shrine; the almanac says: wind and bolt, laid together, feed."
+  },
+  "leads": [
+    {
+      "id": "orchard-warden-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "orris-talk"
+      }
+    },
+    {
+      "id": "field-shrine-signs",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "landorus-furrows"
+      }
+    }
+  ],
+  "handlerId": "legendary.landorus.reveal-glass",
+  "beats": [
+    {
+      "id": "hard-fields",
+      "role": "lead",
+      "title": "The Hard Fields",
+      "goal": "Find why the Old Barrow's fields and boundaries have gone hard.",
+      "objectives": [
+        {
+          "id": "hear-warden",
+          "text": "Hear the Old Barrow orchard-warden's account",
+          "doneWhen": {
+            "flag": "world.landorus.warden-heard"
+          }
+        },
+        {
+          "id": "read-fields",
+          "text": "Examine the three unplowed furrows, the cracked boundary stones, and the field-shrine almanac",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.landorus.furrows-read",
+                "world.landorus.boundaries-read",
+                "world.landorus.almanac-read"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.landorus.furrows-read",
+              "world.landorus.boundaries-read",
+              "world.landorus.almanac-read"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "cracked-boundaries",
+      "role": "trial",
+      "title": "The Cracked Boundaries",
+      "goal": "Hear the two field-claimants and reset the three boundary stones to the old alignment.",
+      "objectives": [
+        {
+          "id": "hear-claimants",
+          "text": "Hear the orchard-warden's and the terraced farmer's accounts of the boundary quarrel",
+          "doneWhen": {
+            "flag": "world.landorus.claimants-heard"
+          }
+        },
+        {
+          "id": "set-boundaries",
+          "text": "Set the orchard, terrace, and barrow boundary stones to the old alignment",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.landorus.boundary-orchard-held",
+                "legendary.landorus.boundary-terrace-held",
+                "legendary.landorus.boundary-barrow-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.landorus.boundary-orchard-held",
+              "legendary.landorus.boundary-terrace-held",
+              "legendary.landorus.boundary-barrow-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tails-furrow",
+      "role": "trial",
+      "title": "The Tail's Furrow",
+      "goal": "Plow the shrine's furrows with wind, bolt, and seed in the almanac's order.",
+      "objectives": [
+        {
+          "id": "plow-furrows",
+          "text": "Set the wind, bolt, and seed tokens in the three orchard furrows in order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.landorus.furrow-wind-held",
+                "legendary.landorus.furrow-bolt-held",
+                "legendary.landorus.furrow-seed-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.landorus.furrow-wind-held",
+              "legendary.landorus.furrow-bolt-held",
+              "legendary.landorus.furrow-seed-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "signatureId": "legendary.landorus.tails-furrow",
+      "effects": [
+        {
+          "setFlag": "legendary.landorus.field-shrine-awake"
+        }
+      ]
+    },
+    {
+      "id": "seed-bowl",
+      "role": "trial",
+      "title": "The Seed Bowl",
+      "goal": "Set the harvest's first seed in the field-shrine bowl.",
+      "objectives": [
+        {
+          "id": "set-seed",
+          "text": "Set the first seed in the field-shrine seed bowl",
+          "doneWhen": {
+            "flag": "legendary.landorus.seed-bowl-filled"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.landorus.under-barrow-open"
+        }
+      ]
+    },
+    {
+      "id": "under-barrow",
+      "role": "confrontation",
+      "title": "The Under-Barrow",
+      "goal": "Enter the Under-Barrow and capture Landorus.",
+      "objectives": [
+        {
+          "id": "capture-landorus",
+          "text": "Capture Landorus",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "landorus",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "landorus"
+          }
+        },
+        {
+          "setFlag": "legendary.landorus.fields-flowered"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "landorus",
+    "site": {
+      "lairId": "old-barrow-lair"
+    },
+    "level": 10,
+    "acquisition": "capture"
+  }
+}

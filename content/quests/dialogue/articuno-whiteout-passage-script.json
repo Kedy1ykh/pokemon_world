@@ -1,0 +1,64 @@
+{
+  "id": "articuno-whiteout-passage-script",
+  "variants": [
+    {
+      "id": "third-held",
+      "condition": {
+        "flag": "legendary.articuno.keystone-third-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third frost-keystone settles into the ring. The whiteout thins to a path, and the pass clears."
+        }
+      ]
+    },
+    {
+      "id": "second-held",
+      "condition": {
+        "flag": "legendary.articuno.keystone-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second frost-keystone settles into the ring. A blue light wakes on the wind."
+        }
+      ]
+    },
+    {
+      "id": "first-held",
+      "condition": {
+        "flag": "legendary.articuno.keystone-first-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.articuno"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The first frost-keystone settles into the ring. Fresh frost-feathers mark the next landing."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The traces are absent. The whiteout presses you back to the last landing, unharmed."
+        }
+      ]
+    }
+  ]
+}

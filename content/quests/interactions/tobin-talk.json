@@ -5,5 +5,13 @@
     "castId": "tobin"
   },
   "event": "interact",
-  "scriptId": "tobin-talk-script"
+  "scriptId": "tobin-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.genesect"
+    },
+    {
+      "setFlag": "world.genesect.fossil-apprentice-heard"
+    }
+  ]
 }

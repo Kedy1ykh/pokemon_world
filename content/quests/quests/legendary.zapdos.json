@@ -1,0 +1,163 @@
+{
+  "id": "legendary.zapdos",
+  "kind": "legendary-mythical",
+  "speciesId": "zapdos",
+  "title": "The Vane and the Storm",
+  "journal": {
+    "lead": "The storm-watch says the storm has circled the spires since the lightning-vane split, and the bird that rides it has not come down. The vane at the Cloudspire's foot is split; three coil notches stand empty."
+  },
+  "leads": [
+    {
+      "id": "storm-watch-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "zapdos-storm-watch-talk"
+      }
+    },
+    {
+      "id": "split-vane-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "zapdos-split-vane-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "split-vane",
+      "role": "lead",
+      "title": "The Split Vane",
+      "goal": "Find why the storm has turned.",
+      "objectives": [
+        {
+          "id": "hear-storm-watch",
+          "text": "Hear the storm-watch researcher's account",
+          "doneWhen": {
+            "flag": "world.zapdos.storm-watch-heard"
+          }
+        },
+        {
+          "id": "read-split-vane",
+          "text": "Inspect the split lightning-vane and its three empty coil notches at the Cloudspire's base",
+          "doneWhen": {
+            "flag": "world.zapdos.split-vane-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "struck-spire",
+      "role": "trial",
+      "signatureId": "legendary.zapdos.struck-spire",
+      "title": "The Struck Spire",
+      "goal": "Restore the vane and let the storm strike it.",
+      "objectives": [
+        {
+          "id": "set-coils-and-ring-vane",
+          "text": "Set the three coils at the windward, leeward, and crown notches, then ring the storm-vane",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.zapdos.coil-windward-held",
+                "legendary.zapdos.coil-leeward-held",
+                "legendary.zapdos.coil-crown-held",
+                "legendary.zapdos.vane-rung-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.zapdos.coil-windward-held",
+              "legendary.zapdos.coil-leeward-held",
+              "legendary.zapdos.coil-crown-held",
+              "legendary.zapdos.vane-rung-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zapdos.struck-spire"
+        }
+      ]
+    },
+    {
+      "id": "two-songs",
+      "role": "trial",
+      "title": "The Two Songs",
+      "goal": "Choose which storm-song the vane carries, knowing the choice is permanent for this save.",
+      "objectives": [
+        {
+          "id": "choose-storm-song",
+          "text": "Strike the High Storm fork or the Far Flight fork at the roost threshold",
+          "doneWhen": {
+            "any": [
+              {
+                "flag": "legendary.zapdos.form-base"
+              },
+              {
+                "flag": "legendary.zapdos.form-galar"
+              }
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.zapdos.thunderhead-roost-open"
+        }
+      ]
+    },
+    {
+      "id": "summer-storm",
+      "role": "confrontation",
+      "title": "The Summer Storm",
+      "goal": "Meet and capture Zapdos in the Thunderhead Roost.",
+      "objectives": [
+        {
+          "id": "capture-zapdos",
+          "text": "Capture Zapdos",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "zapdos",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "zapdos"
+          }
+        },
+        {
+          "setFlag": "legendary.zapdos.summer-storm-returns"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "zapdos",
+    "site": {
+      "lairId": "cloudspire-lair"
+    },
+    "level": 58,
+    "formChoice": {
+      "groupId": "zapdos-storm-form",
+      "options": [
+        {
+          "formKey": "zapdos",
+          "flagId": "legendary.zapdos.form-base"
+        },
+        {
+          "formKey": "zapdos-galar",
+          "flagId": "legendary.zapdos.form-galar"
+        }
+      ]
+    },
+    "acquisition": "capture"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "meloetta-round-one-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": { "flag": "mythical.meloetta.round-one-held" },
+      "budgetFor": [{ "questId": "mythical.meloetta" }],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Bell one rings alone. The first tide-mark answers and a choir-niche lights."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The call goes unanswered. The first round resets."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "moltres-cold-hearth-read",
+  "target": {
+    "kind": "object",
+    "objectId": "moltres-cold-hearth",
+    "site": {
+      "zoneId": "cinder-caldera",
+      "subAreaId": "hot-springs-town"
+    }
+  },
+  "event": "interact",
+  "scriptId": "moltres-cold-hearth-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.moltres"
+    },
+    {
+      "setFlag": "world.moltres.cold-hearth-read"
+    }
+  ]
+}

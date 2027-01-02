@@ -7164,7 +7164,7 @@
         },
         {
           "height": 16,
-          "id": 114,
+          "id": 32,
           "name": "bone-quarry-star-glass-2",
           "properties": [
             {
@@ -7207,7 +7207,7 @@
         },
         {
           "height": 16,
-          "id": 32,
+          "id": 33,
           "name": "bone-quarry-wild-004",
           "properties": [
             {
@@ -7240,7 +7240,7 @@
         },
         {
           "height": 16,
-          "id": 33,
+          "id": 34,
           "name": "bone-quarry-wild-005",
           "properties": [
             {
@@ -7273,7 +7273,7 @@
         },
         {
           "height": 16,
-          "id": 34,
+          "id": 35,
           "name": "bone-quarry-wild-006",
           "properties": [
             {
@@ -7306,7 +7306,7 @@
         },
         {
           "height": 16,
-          "id": 35,
+          "id": 36,
           "name": "bone-quarry-wild-007",
           "properties": [
             {
@@ -7339,7 +7339,7 @@
         },
         {
           "height": 16,
-          "id": 36,
+          "id": 37,
           "name": "bone-quarry-wild-008",
           "properties": [
             {
@@ -7372,7 +7372,7 @@
         },
         {
           "height": 16,
-          "id": 37,
+          "id": 38,
           "name": "bone-quarry-wild-009",
           "properties": [
             {
@@ -7405,7 +7405,7 @@
         },
         {
           "height": 16,
-          "id": 38,
+          "id": 39,
           "name": "bone-quarry-wild-010",
           "properties": [
             {
@@ -7438,7 +7438,7 @@
         },
         {
           "height": 16,
-          "id": 39,
+          "id": 40,
           "name": "bone-quarry-wild-011",
           "properties": [
             {
@@ -7471,7 +7471,7 @@
         },
         {
           "height": 16,
-          "id": 40,
+          "id": 41,
           "name": "bone-quarry-wild-012",
           "properties": [
             {
@@ -7504,7 +7504,7 @@
         },
         {
           "height": 16,
-          "id": 41,
+          "id": 42,
           "name": "bone-quarry-wild-013",
           "properties": [
             {
@@ -7537,7 +7537,7 @@
         },
         {
           "height": 16,
-          "id": 42,
+          "id": 43,
           "name": "bone-quarry-wild-014",
           "properties": [
             {
@@ -7570,7 +7570,7 @@
         },
         {
           "height": 16,
-          "id": 43,
+          "id": 44,
           "name": "bone-quarry-wild-015",
           "properties": [
             {
@@ -7603,7 +7603,7 @@
         },
         {
           "height": 16,
-          "id": 44,
+          "id": 45,
           "name": "bone-quarry-wild-016",
           "properties": [
             {
@@ -7636,7 +7636,7 @@
         },
         {
           "height": 16,
-          "id": 45,
+          "id": 46,
           "name": "bone-quarry-wild-017",
           "properties": [
             {
@@ -7669,7 +7669,7 @@
         },
         {
           "height": 16,
-          "id": 46,
+          "id": 47,
           "name": "bone-quarry-wild-018",
           "properties": [
             {
@@ -7702,7 +7702,7 @@
         },
         {
           "height": 16,
-          "id": 47,
+          "id": 48,
           "name": "bone-quarry-wild-019",
           "properties": [
             {
@@ -7735,7 +7735,7 @@
         },
         {
           "height": 16,
-          "id": 48,
+          "id": 49,
           "name": "bone-quarry-wild-020",
           "properties": [
             {
@@ -7768,7 +7768,7 @@
         },
         {
           "height": 16,
-          "id": 49,
+          "id": 50,
           "name": "bone-quarry-wild-021",
           "properties": [
             {
@@ -7801,7 +7801,7 @@
         },
         {
           "height": 16,
-          "id": 50,
+          "id": 51,
           "name": "bone-quarry-wild-022",
           "properties": [
             {
@@ -7834,7 +7834,7 @@
         },
         {
           "height": 16,
-          "id": 51,
+          "id": 52,
           "name": "bone-quarry-wild-023",
           "properties": [
             {
@@ -7867,7 +7867,7 @@
         },
         {
           "height": 16,
-          "id": 52,
+          "id": 53,
           "name": "bone-quarry-wild-024",
           "properties": [
             {
@@ -7900,7 +7900,7 @@
         },
         {
           "height": 16,
-          "id": 53,
+          "id": 54,
           "name": "bone-quarry-wild-025",
           "properties": [
             {
@@ -7933,7 +7933,7 @@
         },
         {
           "height": 16,
-          "id": 54,
+          "id": 55,
           "name": "bone-quarry-wild-026",
           "properties": [
             {
@@ -7966,7 +7966,7 @@
         },
         {
           "height": 16,
-          "id": 55,
+          "id": 56,
           "name": "bone-quarry-wild-027",
           "properties": [
             {
@@ -7999,7 +7999,7 @@
         },
         {
           "height": 16,
-          "id": 56,
+          "id": 57,
           "name": "bone-quarry-wild-028",
           "properties": [
             {
@@ -8032,7 +8032,7 @@
         },
         {
           "height": 16,
-          "id": 57,
+          "id": 58,
           "name": "bone-quarry-wild-029",
           "properties": [
             {
@@ -8065,7 +8065,7 @@
         },
         {
           "height": 16,
-          "id": 58,
+          "id": 59,
           "name": "bone-quarry-wild-030",
           "properties": [
             {
@@ -8098,7 +8098,7 @@
         },
         {
           "height": 16,
-          "id": 59,
+          "id": 60,
           "name": "bone-quarry-wild-031",
           "properties": [
             {
@@ -8131,7 +8131,7 @@
         },
         {
           "height": 16,
-          "id": 60,
+          "id": 61,
           "name": "bone-quarry-wild-032",
           "properties": [
             {
@@ -8164,7 +8164,7 @@
         },
         {
           "height": 16,
-          "id": 61,
+          "id": 62,
           "name": "bone-quarry-wild-033",
           "properties": [
             {
@@ -8197,7 +8197,7 @@
         },
         {
           "height": 16,
-          "id": 62,
+          "id": 63,
           "name": "bone-quarry-wild-034",
           "properties": [
             {
@@ -8230,7 +8230,7 @@
         },
         {
           "height": 16,
-          "id": 63,
+          "id": 64,
           "name": "bone-quarry-wild-035",
           "properties": [
             {
@@ -8263,7 +8263,7 @@
         },
         {
           "height": 16,
-          "id": 64,
+          "id": 65,
           "name": "bone-quarry-wild-036",
           "properties": [
             {
@@ -8296,7 +8296,7 @@
         },
         {
           "height": 16,
-          "id": 65,
+          "id": 66,
           "name": "bone-quarry-wild-037",
           "properties": [
             {
@@ -8329,7 +8329,7 @@
         },
         {
           "height": 16,
-          "id": 66,
+          "id": 67,
           "name": "bone-quarry-wild-038",
           "properties": [
             {
@@ -8362,7 +8362,7 @@
         },
         {
           "height": 16,
-          "id": 67,
+          "id": 68,
           "name": "bone-quarry-wild-039",
           "properties": [
             {
@@ -8395,7 +8395,7 @@
         },
         {
           "height": 16,
-          "id": 68,
+          "id": 69,
           "name": "bone-quarry-wild-040",
           "properties": [
             {
@@ -8428,7 +8428,7 @@
         },
         {
           "height": 16,
-          "id": 69,
+          "id": 70,
           "name": "bone-quarry-wild-041",
           "properties": [
             {
@@ -8461,7 +8461,7 @@
         },
         {
           "height": 16,
-          "id": 70,
+          "id": 71,
           "name": "bone-quarry-wild-042",
           "properties": [
             {
@@ -8494,7 +8494,7 @@
         },
         {
           "height": 16,
-          "id": 71,
+          "id": 72,
           "name": "bone-quarry-wild-043",
           "properties": [
             {
@@ -8527,7 +8527,7 @@
         },
         {
           "height": 16,
-          "id": 72,
+          "id": 73,
           "name": "bone-quarry-wild-044",
           "properties": [
             {
@@ -8560,7 +8560,7 @@
         },
         {
           "height": 16,
-          "id": 73,
+          "id": 74,
           "name": "bone-quarry-wild-045",
           "properties": [
             {
@@ -8593,7 +8593,7 @@
         },
         {
           "height": 16,
-          "id": 74,
+          "id": 75,
           "name": "bone-quarry-wild-046",
           "properties": [
             {
@@ -8626,7 +8626,7 @@
         },
         {
           "height": 16,
-          "id": 75,
+          "id": 76,
           "name": "bone-quarry-wild-047",
           "properties": [
             {
@@ -8659,7 +8659,7 @@
         },
         {
           "height": 16,
-          "id": 76,
+          "id": 77,
           "name": "bone-quarry-wild-048",
           "properties": [
             {
@@ -8692,7 +8692,7 @@
         },
         {
           "height": 16,
-          "id": 77,
+          "id": 78,
           "name": "bone-quarry-wild-049",
           "properties": [
             {
@@ -8725,7 +8725,7 @@
         },
         {
           "height": 16,
-          "id": 78,
+          "id": 79,
           "name": "bone-quarry-wild-050",
           "properties": [
             {
@@ -8758,7 +8758,7 @@
         },
         {
           "height": 16,
-          "id": 79,
+          "id": 80,
           "name": "bone-quarry-wild-051",
           "properties": [
             {
@@ -8791,7 +8791,7 @@
         },
         {
           "height": 16,
-          "id": 80,
+          "id": 81,
           "name": "bone-quarry-wild-052",
           "properties": [
             {
@@ -8824,7 +8824,7 @@
         },
         {
           "height": 16,
-          "id": 81,
+          "id": 82,
           "name": "bone-quarry-wild-053",
           "properties": [
             {
@@ -8857,7 +8857,7 @@
         },
         {
           "height": 16,
-          "id": 82,
+          "id": 83,
           "name": "bone-quarry-wild-054",
           "properties": [
             {
@@ -8890,7 +8890,7 @@
         },
         {
           "height": 16,
-          "id": 83,
+          "id": 84,
           "name": "bone-quarry-wild-055",
           "properties": [
             {
@@ -8923,7 +8923,7 @@
         },
         {
           "height": 16,
-          "id": 84,
+          "id": 85,
           "name": "bone-quarry-wild-056",
           "properties": [
             {
@@ -8956,7 +8956,7 @@
         },
         {
           "height": 16,
-          "id": 85,
+          "id": 86,
           "name": "bone-quarry-wild-057",
           "properties": [
             {
@@ -8989,7 +8989,7 @@
         },
         {
           "height": 16,
-          "id": 86,
+          "id": 87,
           "name": "bone-quarry-wild-058",
           "properties": [
             {
@@ -9022,7 +9022,7 @@
         },
         {
           "height": 16,
-          "id": 87,
+          "id": 88,
           "name": "bone-quarry-wild-059",
           "properties": [
             {
@@ -9055,7 +9055,7 @@
         },
         {
           "height": 16,
-          "id": 88,
+          "id": 89,
           "name": "bone-quarry-wild-060",
           "properties": [
             {
@@ -9088,7 +9088,7 @@
         },
         {
           "height": 16,
-          "id": 89,
+          "id": 90,
           "name": "bone-quarry-wild-061",
           "properties": [
             {
@@ -9121,7 +9121,7 @@
         },
         {
           "height": 16,
-          "id": 90,
+          "id": 91,
           "name": "bone-quarry-wild-062",
           "properties": [
             {
@@ -9154,7 +9154,7 @@
         },
         {
           "height": 16,
-          "id": 91,
+          "id": 92,
           "name": "bone-quarry-wild-063",
           "properties": [
             {
@@ -9187,7 +9187,7 @@
         },
         {
           "height": 16,
-          "id": 92,
+          "id": 93,
           "name": "bone-quarry-wild-064",
           "properties": [
             {
@@ -9220,7 +9220,7 @@
         },
         {
           "height": 16,
-          "id": 93,
+          "id": 94,
           "name": "bone-quarry-wild-065",
           "properties": [
             {
@@ -9253,7 +9253,7 @@
         },
         {
           "height": 16,
-          "id": 94,
+          "id": 95,
           "name": "bone-quarry-wild-066",
           "properties": [
             {
@@ -9286,7 +9286,7 @@
         },
         {
           "height": 16,
-          "id": 95,
+          "id": 96,
           "name": "bone-quarry-wild-067",
           "properties": [
             {
@@ -9319,7 +9319,7 @@
         },
         {
           "height": 16,
-          "id": 96,
+          "id": 97,
           "name": "bone-quarry-wild-068",
           "properties": [
             {
@@ -9352,7 +9352,7 @@
         },
         {
           "height": 16,
-          "id": 97,
+          "id": 98,
           "name": "bone-quarry-wild-069",
           "properties": [
             {
@@ -9385,7 +9385,7 @@
         },
         {
           "height": 16,
-          "id": 98,
+          "id": 99,
           "name": "bone-quarry-wild-070",
           "properties": [
             {
@@ -9418,7 +9418,7 @@
         },
         {
           "height": 16,
-          "id": 99,
+          "id": 100,
           "name": "bone-quarry-wild-071",
           "properties": [
             {
@@ -9451,7 +9451,7 @@
         },
         {
           "height": 16,
-          "id": 100,
+          "id": 101,
           "name": "bone-quarry-wild-072",
           "properties": [
             {
@@ -9484,7 +9484,7 @@
         },
         {
           "height": 16,
-          "id": 101,
+          "id": 102,
           "name": "bone-quarry-wild-073",
           "properties": [
             {
@@ -9517,7 +9517,7 @@
         },
         {
           "height": 16,
-          "id": 102,
+          "id": 103,
           "name": "bone-quarry-wild-074",
           "properties": [
             {
@@ -9550,7 +9550,7 @@
         },
         {
           "height": 16,
-          "id": 103,
+          "id": 104,
           "name": "bone-quarry-wild-075",
           "properties": [
             {
@@ -9583,7 +9583,7 @@
         },
         {
           "height": 16,
-          "id": 104,
+          "id": 105,
           "name": "bone-quarry-wild-076",
           "properties": [
             {
@@ -9616,7 +9616,7 @@
         },
         {
           "height": 16,
-          "id": 105,
+          "id": 106,
           "name": "bone-quarry-wild-077",
           "properties": [
             {
@@ -9649,7 +9649,7 @@
         },
         {
           "height": 16,
-          "id": 106,
+          "id": 107,
           "name": "bone-quarry-wild-078",
           "properties": [
             {
@@ -9682,7 +9682,7 @@
         },
         {
           "height": 16,
-          "id": 107,
+          "id": 108,
           "name": "bone-quarry-wild-079",
           "properties": [
             {
@@ -9715,7 +9715,7 @@
         },
         {
           "height": 16,
-          "id": 108,
+          "id": 109,
           "name": "bone-quarry-wild-080",
           "properties": [
             {
@@ -9748,7 +9748,7 @@
         },
         {
           "height": 16,
-          "id": 109,
+          "id": 110,
           "name": "bone-quarry-wild-081",
           "properties": [
             {
@@ -9781,7 +9781,7 @@
         },
         {
           "height": 16,
-          "id": 110,
+          "id": 111,
           "name": "bone-quarry-wild-082",
           "properties": [
             {
@@ -9814,7 +9814,7 @@
         },
         {
           "height": 16,
-          "id": 111,
+          "id": 112,
           "name": "bone-quarry-wild-083",
           "properties": [
             {
@@ -9847,7 +9847,7 @@
         },
         {
           "height": 16,
-          "id": 112,
+          "id": 113,
           "name": "bone-quarry-wild-084",
           "properties": [
             {
@@ -9880,7 +9880,7 @@
         },
         {
           "height": 16,
-          "id": 113,
+          "id": 114,
           "name": "bone-quarry-wild-085",
           "properties": [
             {
@@ -10531,6 +10531,462 @@
               "value": "right"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "bone-quarry-deep-cradle-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "sunscar"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "bone-quarry-deep-cradle"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "deep-cradle-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Deep Cradle"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.genesect.lift-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 208,
+          "id": 132
+        },
+        {
+          "height": 16,
+          "name": "bone-quarry-deep-cradle-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "bone-quarry-deep-cradle-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 208,
+          "id": 133
+        },
+        {
+          "height": 16,
+          "name": "genesect-amber-seam",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The ancient amber seam"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock-pair"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-amber-seam"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 176,
+          "id": 134
+        },
+        {
+          "height": 16,
+          "name": "genesect-sealed-lift",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The old sealed lift"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-sealed-lift"
+            },
+            {
+              "name": "hiddenWhenFlag",
+              "type": "string",
+              "value": "mythical.genesect.seam-sealed"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 176,
+          "id": 135
+        },
+        {
+          "height": 16,
+          "name": "genesect-sealed-lift-cold",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The sealed lift has gone cold"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.genesect.seam-sealed"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rail"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 176,
+          "id": 136
+        },
+        {
+          "height": 16,
+          "name": "genesect-survey-note-1",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Torn survey note"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-survey-note-1"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 192,
+          "id": 137
+        },
+        {
+          "height": 16,
+          "name": "genesect-survey-note-2",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Torn survey note"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-survey-note-2"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 192,
+          "id": 138
+        },
+        {
+          "height": 16,
+          "name": "genesect-survey-note-3",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Torn survey note"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-survey-note-3"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 192,
+          "id": 139
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-douse",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (douse)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-douse"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 144,
+          "y": 176,
+          "id": 140
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-burn",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (burn)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-burn"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 176,
+          "id": 141
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-shock",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (shock)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-shock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 176,
+          "id": 142
+        },
+        {
+          "height": 16,
+          "name": "genesect-molt-chill",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:sunscar-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Amber-sealed hunter-molt (chill)"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "genesect-molt-chill"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 176,
+          "id": 143
         }
       ],
       "opacity": 1,
@@ -10541,7 +10997,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 132,
+  "nextobjectid": 144,
   "orientation": "orthogonal",
   "properties": [
     {

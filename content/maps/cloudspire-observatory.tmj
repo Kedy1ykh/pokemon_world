@@ -6739,6 +6739,39 @@
               "value": "rayquaza-sky-reader-talk"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "storm-watch-researcher",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "sprite:npc-set"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Storm-watch researcher"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "zapdos-storm-watch-talk"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 208,
+          "id": 73
         }
       ],
       "opacity": 1,
@@ -6749,7 +6782,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 73,
+  "nextobjectid": 74,
   "orientation": "orthogonal",
   "properties": [
     {

@@ -1,0 +1,13 @@
+{
+  "id": "meloetta-song-stele-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "A blank song-stele stands at the harbor. The salt wind has scoured its verses away."
+        }
+      ]
+    }
+  ]
+}

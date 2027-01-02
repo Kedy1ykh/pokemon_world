@@ -1,0 +1,163 @@
+{
+  "id": "legendary.moltres",
+  "kind": "legendary-mythical",
+  "speciesId": "moltres",
+  "title": "The Ember That Wakes Spring",
+  "journal": {
+    "lead": "The hot-springs keeper says spring cannot come while the festival fire is cold, and the fire bird that migrates north with spring has not returned. The old mark on the cold hearth reads: when the crown is cold, carry the last ember to the rim."
+  },
+  "leads": [
+    {
+      "id": "hot-springs-keeper-social",
+      "kind": "social",
+      "source": {
+        "interactionId": "moltres-hot-springs-keeper-talk"
+      }
+    },
+    {
+      "id": "cold-hearth-environmental",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "moltres-cold-hearth-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "late-spring",
+      "role": "lead",
+      "title": "The Late Spring",
+      "goal": "Learn why spring is late.",
+      "objectives": [
+        {
+          "id": "hear-hot-springs-keeper",
+          "text": "Hear the hot-springs keeper's account",
+          "doneWhen": {
+            "flag": "world.moltres.hot-springs-keeper-heard"
+          }
+        },
+        {
+          "id": "read-cold-hearth",
+          "text": "Examine the cold festival hearth and the Wayfarer mark",
+          "doneWhen": {
+            "flag": "world.moltres.cold-hearth-read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrowed-ember",
+      "role": "trial",
+      "signatureId": "legendary.moltres.borrowed-ember",
+      "title": "The Borrowed Ember",
+      "goal": "Relight the Boiling Crown's fire-bowl.",
+      "objectives": [
+        {
+          "id": "carry-last-ember",
+          "text": "Take the last ember from the old vent, shelter it at the rim, and set it in the fire-bowl",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.moltres.ember-taken-held",
+                "legendary.moltres.ember-sheltered-lower-held",
+                "legendary.moltres.ember-sheltered-upper-held",
+                "legendary.moltres.fire-bowl-lit-held"
+              ],
+              "n": 4
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.moltres.ember-taken-held",
+              "legendary.moltres.ember-sheltered-lower-held",
+              "legendary.moltres.ember-sheltered-upper-held",
+              "legendary.moltres.fire-bowl-lit-held"
+            ],
+            "target": 4
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.moltres.borrowed-ember"
+        }
+      ]
+    },
+    {
+      "id": "two-hearths",
+      "role": "trial",
+      "title": "The Two Hearths",
+      "goal": "Choose which hearth flame the bird answers, knowing the choice is permanent for this save.",
+      "objectives": [
+        {
+          "id": "choose-hearth",
+          "text": "Light the Red Hearth or the Dusk Hearth at the roost threshold",
+          "doneWhen": {
+            "any": [
+              {
+                "flag": "legendary.moltres.form-base"
+              },
+              {
+                "flag": "legendary.moltres.form-galar"
+              }
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.moltres.spring-caldera-open"
+        }
+      ]
+    },
+    {
+      "id": "phoenix-boiling-crown",
+      "role": "confrontation",
+      "title": "The Phoenix of the Boiling Crown",
+      "goal": "Meet and capture Moltres in the Spring Caldera.",
+      "objectives": [
+        {
+          "id": "capture-moltres",
+          "text": "Capture Moltres",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "moltres",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "moltres"
+          }
+        },
+        {
+          "setFlag": "legendary.moltres.spring-returns"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "moltres",
+    "site": {
+      "lairId": "boiling-crown-lair"
+    },
+    "level": 28,
+    "formChoice": {
+      "groupId": "moltres-hearth-form",
+      "options": [
+        {
+          "formKey": "moltres",
+          "flagId": "legendary.moltres.form-base"
+        },
+        {
+          "formKey": "moltres-galar",
+          "flagId": "legendary.moltres.form-galar"
+        }
+      ]
+    },
+    "acquisition": "capture"
+  }
+}

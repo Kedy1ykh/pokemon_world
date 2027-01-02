@@ -1,0 +1,21 @@
+{
+  "id": "landorus-furrows",
+  "target": {
+    "kind": "object",
+    "objectId": "landorus-furrows",
+    "site": {
+      "zoneId": "hearthplain",
+      "subAreaId": "old-barrow"
+    }
+  },
+  "event": "interact",
+  "scriptId": "landorus-furrows-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.landorus"
+    },
+    {
+      "setFlag": "world.landorus.furrows-read"
+    }
+  ]
+}

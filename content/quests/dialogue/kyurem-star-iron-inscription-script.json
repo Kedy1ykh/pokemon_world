@@ -1,0 +1,13 @@
+{
+  "id": "kyurem-star-iron-inscription-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "An inscription at the crater's mouth reads: the cold came down as star-iron, and the crater is its landing."
+        }
+      ]
+    }
+  ]
+}

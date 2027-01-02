@@ -17250,6 +17250,457 @@
               "value": "left"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "keldeo-pledge-basin",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Dry pledge basin"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-pledge-basin"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 304,
+          "id": 304
+        },
+        {
+          "height": 16,
+          "name": "keldeo-four-cut-stone",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Four-cut stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-four-cut-stone"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 304,
+          "id": 305
+        },
+        {
+          "height": 16,
+          "name": "keldeo-pool-cobalion",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Cobalion's still pool"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-pool-cobalion"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 224,
+          "id": 306
+        },
+        {
+          "height": 16,
+          "name": "keldeo-pool-terrakion",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Terrakion's stone pool"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-pool-terrakion"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 240,
+          "id": 307
+        },
+        {
+          "height": 16,
+          "name": "keldeo-pool-virizion",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Virizion's swift pool"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-pool-virizion"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 208,
+          "id": 308
+        },
+        {
+          "height": 16,
+          "name": "keldeo-cup-cobalion",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First hoof-cup"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-cup-cobalion"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "barrel"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 304,
+          "id": 309
+        },
+        {
+          "height": 16,
+          "name": "keldeo-cup-terrakion",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second hoof-cup"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-cup-terrakion"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "barrel"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 288,
+          "id": 310
+        },
+        {
+          "height": 16,
+          "name": "keldeo-cup-virizion",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third hoof-cup"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-cup-virizion"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "barrel"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 304,
+          "id": 311
+        },
+        {
+          "height": 16,
+          "name": "keldeo-fourth-cut",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Four-cut stone and frost-figure"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "keldeo-fourth-cut"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "trail-marker"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 272,
+          "y": 80,
+          "id": 312
+        },
+        {
+          "height": 16,
+          "name": "keldeo-falls-clear",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The falls run clear"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.keldeo.falls-clear"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "well"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 288,
+          "id": 313
+        },
+        {
+          "height": 16,
+          "name": "tanglefall-fourth-cut-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "tanglefall-fourth-cut"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "fourth-cut-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Fourth Cut"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "mythical.keldeo.fourth-cut-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 96,
+          "id": 314
+        },
+        {
+          "height": 16,
+          "name": "tanglefall-fourth-cut-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "tanglefall-fourth-cut-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 176,
+          "y": 96,
+          "id": 315
         }
       ],
       "opacity": 1,
@@ -17260,7 +17711,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 304,
+  "nextobjectid": 316,
   "orientation": "orthogonal",
   "properties": [
     {

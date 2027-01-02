@@ -1,0 +1,19 @@
+{
+  "id": "kyurem-wall-false-shard",
+  "target": {
+    "kind": "object",
+    "objectId": "kyurem-wall-false-shard",
+    "site": {
+      "zoneId": "skyreach",
+      "subAreaId": "meteor-field"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.kyurem",
+    "status": "active",
+    "beatId": "two-testaments"
+  },
+  "handlerId": "legendary.kyurem.unfilled-seat",
+  "scriptId": "kyurem-wall-testament-script"
+}

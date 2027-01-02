@@ -69,9 +69,12 @@ describe('authored map sources compile to runtime scene data', () => {
       'academy-library-sealed-annex',
       'ash-shrine',
       'aurora-spire',
+      'aurora-spire-long-winter-nave',
       'bog-sinkhole',
       'boiling-crown',
+      'boiling-crown-spring-caldera',
       'bone-quarry',
+      'bone-quarry-deep-cradle',
       'bone-quarry-red-vault',
       'bram-gym',
       'canopy-cave',
@@ -80,6 +83,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'cloudspire-observatory',
       'cloudspire-observatory-healing',
       'cloudspire-observatory-shop',
+      'cloudspire-thunderhead-roost',
       'crown',
       'crown-champion-room',
       'crown-healing',
@@ -117,6 +121,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'industrial-town-shop',
       'island-shrines',
       'island-shrines-ninth-island',
+      'island-shrines-sunken-choir',
       'kett-gym',
       'lava-tubes',
       'lava-tubes-cradle-vent',
@@ -127,6 +132,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'market-port-shop',
       'marlow-gym',
       'meteor-field',
+      'meteor-field-unfilled-seat',
       'millrace-run',
       'moss-shrines',
       'niv-gym',
@@ -134,6 +140,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'oasis-town-healing',
       'oasis-town-shop',
       'old-barrow',
+      'old-barrow-under-barrow',
       'overgrown-temple',
       'overgrown-temple-standing-hall',
       'pass',
@@ -168,6 +175,7 @@ describe('authored map sources compile to runtime scene data', () => {
       'sun-tombs',
       'sunken-lock',
       'tanglefall',
+      'tanglefall-fourth-cut',
       'tanglefall-mist-bough',
       'tansy-gym',
       'terraced-camp',
@@ -179,8 +187,8 @@ describe('authored map sources compile to runtime scene data', () => {
       'underthroat',
       'upper-range',
       'works-tunnels-storm-vault',
-      'written-stair'
-    ];
+      'written-stair',
+];
     const outDir = makeTempDir('map-build');
     const manifest = buildContent(outDir);
     expect(manifest.bootChunks).toContain('map-index-boot');

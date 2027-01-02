@@ -1,0 +1,17 @@
+{
+  "id": "zapdos-storm-watch-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "storm-watch-researcher"
+  },
+  "event": "interact",
+  "scriptId": "zapdos-storm-watch-script",
+  "effects": [
+    {
+      "discoverQuest": "legendary.zapdos"
+    },
+    {
+      "setFlag": "world.zapdos.storm-watch-heard"
+    }
+  ]
+}

@@ -1,10 +1,23 @@
 {
   "id": "orris-talk",
-  "target": { "kind": "npc", "castId": "orris" },
+  "target": {
+    "kind": "npc",
+    "castId": "orris"
+  },
   "event": "interact",
   "scriptId": "orris-talk-script",
   "effects": [
-    { "discoverQuest": "side.orchard-second-harvest" },
-    { "discoverQuest": "side.siding-signal" }
+    {
+      "discoverQuest": "side.orchard-second-harvest"
+    },
+    {
+      "discoverQuest": "side.siding-signal"
+    },
+    {
+      "discoverQuest": "legendary.landorus"
+    },
+    {
+      "setFlag": "world.landorus.warden-heard"
+    }
   ]
 }

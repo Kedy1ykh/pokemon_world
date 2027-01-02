@@ -1,0 +1,19 @@
+{
+  "id": "articuno-keystone-first",
+  "target": {
+    "kind": "object",
+    "objectId": "articuno-keystone-first",
+    "site": {
+      "zoneId": "frostveil",
+      "subAreaId": "aurora-spire"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "legendary.articuno",
+    "status": "active",
+    "beatId": "whiteout-passage"
+  },
+  "handlerId": "legendary.articuno.whiteout-passage",
+  "scriptId": "articuno-whiteout-passage-script"
+}

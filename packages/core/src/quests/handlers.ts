@@ -7,11 +7,15 @@ import {
 import type { SaveSnapshot } from '../save/snapshot';
 import type { ConditionFacts } from './condition';
 import { DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS } from './diancie-handlers';
+import { BIRD_QUEST_HANDLER_IMPLEMENTATIONS } from './bird-handlers';
 import { GEN5A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5a-handlers';
+import { GEN5C_QUEST_HANDLER_IMPLEMENTATIONS } from './gen5c-handlers';
 import { MEW_QUEST_HANDLER_IMPLEMENTATIONS } from './mew-handlers';
 import { MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS } from './mewtwo-handlers';
 import { GEN2A_QUEST_HANDLER_IMPLEMENTATIONS } from './gen2a-handlers';
 import { GEN3B_QUEST_HANDLER_IMPLEMENTATIONS } from './gen3b-handlers';
+import { MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS } from './meloetta-handlers';
+import { GENESECT_QUEST_HANDLER_IMPLEMENTATIONS } from './genesect-handlers';
 
 /**
  * Code-owned quest handler seam (#42/#48/#82). A handler is ID-addressed,
@@ -42,17 +46,22 @@ export type QuestHandlerImplementationRegistry = Readonly<
 >;
 
 /**
- * M1 quest-scoped handler implementations. The Orris quest is data-only;
- * Diancie's Carbink Dance and Diamond Storm own their trial state (#84).
+ * M1/M3 quest-scoped handler implementations. The Orris quest is data-only;
+ * Diancie's Carbink Dance and Diamond Storm and the wave-3 legendary quest
+ * handlers own their trial state (#84, #198, #199).
  */
 export const PRODUCTION_QUEST_HANDLER_IMPLEMENTATIONS: QuestHandlerImplementationRegistry =
   {
     ...DIANCIE_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...BIRD_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN5A_QUEST_HANDLER_IMPLEMENTATIONS,
     ...MEWTWO_QUEST_HANDLER_IMPLEMENTATIONS,
     ...MEW_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN2A_QUEST_HANDLER_IMPLEMENTATIONS,
     ...GEN3B_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...MELOETTA_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GENESECT_QUEST_HANDLER_IMPLEMENTATIONS,
+    ...GEN5C_QUEST_HANDLER_IMPLEMENTATIONS,
   };
 
 export type QuestHandlerFailureReason =
