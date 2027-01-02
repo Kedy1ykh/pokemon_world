@@ -1,0 +1,30 @@
+{
+  "id": "necrozma-wound-moon-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.necrozma.wound-moon-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.necrozma"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon shard fits the third crack. The wound's pull closes, the hunger calms, and Necrozma wakes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon crack rejects the shard out of turn and the wound holds shut."
+        }
+      ]
+    }
+  ]
+}

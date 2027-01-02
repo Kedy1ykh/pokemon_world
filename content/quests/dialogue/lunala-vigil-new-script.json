@@ -1,0 +1,30 @@
+{
+  "id": "lunala-vigil-new-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.vigil-new-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror takes the new phase; the vigil begins and the moonlight deepens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-mirror will not hold the new phase out of turn and dims."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "magearna-wind-gear",
+  "target": {
+    "kind": "object",
+    "objectId": "magearna-wind-gear",
+    "site": {
+      "zoneId": "mirewood",
+      "subAreaId": "sunken-lock-lock-works"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.magearna",
+    "status": "active",
+    "beatId": "soul-heart-winding"
+  },
+  "handlerId": "mythical.magearna.soul-heart-winding",
+  "scriptId": "magearna-wind-gear-script"
+}

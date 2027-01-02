@@ -1,0 +1,30 @@
+{
+  "id": "magearna-wind-core-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.magearna.wind-core-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.magearna"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The core-heart winds in. The Soul-Heart is restored, the gate opens, and Magearna wakes."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The core-heart will not take out of turn; the chest closes and the winding resets."
+        }
+      ]
+    }
+  ]
+}

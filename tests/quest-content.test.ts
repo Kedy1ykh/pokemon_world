@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 86,
+        quests: 90,
         cast: 102,
-        flags: 1590,
-        dialogue: 813,
+        flags: 1687,
+        dialogue: 856,
         discoveries: 40,
-        interactions: 1001,
+        interactions: 1044,
       },
     });
   });
@@ -1140,6 +1140,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.silvally.memory-cradle',
       'legendary.tapu-koko.storm-duel',
       'legendary.tapu-lele.life-mending',
+      'legendary.solgaleo.sun-reed-dawn',
+      'legendary.lunala.moon-phase-vigil',
+      'legendary.necrozma.prism-wound',
+      'mythical.magearna.soul-heart-winding',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1288,6 +1292,10 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.silvally.memory-cradle', 'legendary.silvally', 'M3'],
       ['legendary.tapu-koko.storm-duel', 'legendary.tapu-koko', 'M3'],
       ['legendary.tapu-lele.life-mending', 'legendary.tapu-lele', 'M3'],
+      ['legendary.solgaleo.sun-reed-dawn', 'legendary.solgaleo', 'M3'],
+      ['legendary.lunala.moon-phase-vigil', 'legendary.lunala', 'M3'],
+      ['legendary.necrozma.prism-wound', 'legendary.necrozma', 'M3'],
+      ['mythical.magearna.soul-heart-winding', 'mythical.magearna', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

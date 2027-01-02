@@ -15,6 +15,12 @@
     },
     {
       "setFlag": "world.darkrai.newmoon-card-given"
+    },
+    {
+      "discoverQuest": "legendary.lunala"
+    },
+    {
+      "setFlag": "world.lunala.observatory-keeper-heard"
     }
   ]
 }

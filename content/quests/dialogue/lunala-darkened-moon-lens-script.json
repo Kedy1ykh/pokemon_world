@@ -1,0 +1,17 @@
+{
+  "id": "lunala-darkened-moon-lens-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The moon-lens on the terrace is darkened, its glass clouded from within."
+        },
+        {
+          "kind": "line",
+          "text": "The Moon-Stair below waits for a full light."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "magearna-empty-mount-core-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The core-heart mount is empty; its socket is shaped for a bright core."
+        }
+      ]
+    }
+  ]
+}

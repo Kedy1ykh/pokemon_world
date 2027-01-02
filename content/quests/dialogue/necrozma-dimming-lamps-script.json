@@ -1,0 +1,13 @@
+{
+  "id": "necrozma-dimming-lamps-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The waystone lamps along the stair have dimmed from west to east, as if their light were being drawn away."
+        }
+      ]
+    }
+  ]
+}

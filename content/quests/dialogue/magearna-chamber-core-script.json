@@ -1,0 +1,30 @@
+{
+  "id": "magearna-chamber-core-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.magearna.heart-core-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.magearna"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The core-heart chamber yields its heart; its mark is the third step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The core-heart chamber dims out of turn and the heart resets."
+        }
+      ]
+    }
+  ]
+}
