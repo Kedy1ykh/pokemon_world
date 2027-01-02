@@ -9511,6 +9511,533 @@
        "value": "well"
       }
      ]
+    },
+    {
+     "height": 16,
+     "name": "island-shrines-hope-spring-entrance",
+     "properties": [
+      {
+       "name": "trigger",
+       "type": "string",
+       "value": "enter"
+      },
+      {
+       "name": "targetZone",
+       "type": "string",
+       "value": "tideglass"
+      },
+      {
+       "name": "targetSubArea",
+       "type": "string",
+       "value": "island-shrines-hope-spring"
+      },
+      {
+       "name": "targetAnchor",
+       "type": "string",
+       "value": "hope-spring-entry"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Hope-Spring"
+      },
+      {
+       "name": "visibleWhenFlag",
+       "type": "string",
+       "value": "legendary.tapu-fini.hope-spring-open"
+      }
+     ],
+     "rotation": 0,
+     "type": "transition",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 160,
+     "id": 132
+    },
+    {
+     "height": 16,
+     "name": "island-shrines-hope-spring-exit",
+     "properties": [
+      {
+       "name": "role",
+       "type": "string",
+       "value": "entry"
+      },
+      {
+       "name": "anchorId",
+       "type": "string",
+       "value": "island-shrines-hope-spring-exit"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 160,
+     "id": 133
+    },
+    {
+     "height": 16,
+     "name": "fini-sealed-mist",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The sealed mist"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-sealed-mist-read"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 192,
+     "id": 134
+    },
+    {
+     "height": 16,
+     "name": "fini-hope-lantern",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The dark hope-lantern"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-hope-lantern-read"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 160,
+     "id": 135
+    },
+    {
+     "height": 16,
+     "name": "fini-soul-lantern",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The soul-lantern"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-soul-lantern-take"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "basket"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 224,
+     "id": 136
+    },
+    {
+     "height": 16,
+     "name": "fini-tide-mark-ebb",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tide-mark: ebb"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-tide-mark-ebb"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 96,
+     "y": 192,
+     "id": 137
+    },
+    {
+     "height": 16,
+     "name": "fini-tide-mark-slack",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tide-mark: slack"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-tide-mark-slack"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 192,
+     "id": 138
+    },
+    {
+     "height": 16,
+     "name": "fini-tide-mark-flood",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tide-mark: flood"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-tide-mark-flood"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "stone-wall"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 192,
+     "id": 139
+    },
+    {
+     "height": 16,
+     "name": "fini-veil-ebb",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Mist-veil: ebb"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-veil-ebb"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 224,
+     "id": 140
+    },
+    {
+     "height": 16,
+     "name": "fini-veil-slack",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Mist-veil: slack"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-veil-slack"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 256,
+     "y": 224,
+     "id": 141
+    },
+    {
+     "height": 16,
+     "name": "fini-veil-flood",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Mist-veil: flood"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-veil-flood"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "lantern"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 320,
+     "y": 224,
+     "id": 142
+    },
+    {
+     "height": 16,
+     "name": "fini-tide-stone-ebb",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tide-stone: ebb"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-tide-stone-ebb"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 128,
+     "y": 240,
+     "id": 143
+    },
+    {
+     "height": 16,
+     "name": "fini-tide-stone-slack",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tide-stone: slack"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-tide-stone-slack"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 160,
+     "y": 240,
+     "id": 144
+    },
+    {
+     "height": 16,
+     "name": "fini-tide-stone-flood",
+     "properties": [
+      {
+       "name": "assetId",
+       "type": "string",
+       "value": "env:tideglass-props"
+      },
+      {
+       "name": "blocks",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "value": "Tide-stone: flood"
+      },
+      {
+       "name": "interactionId",
+       "type": "string",
+       "value": "fini-tide-stone-flood"
+      },
+      {
+       "name": "artFrame",
+       "type": "string",
+       "value": "rock"
+      }
+     ],
+     "rotation": 0,
+     "type": "prop",
+     "visible": true,
+     "width": 16,
+     "x": 192,
+     "y": 240,
+     "id": 145
     }
    ],
    "opacity": 1,

@@ -11311,6 +11311,571 @@
             }
           ],
           "id": 192
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-dawn-stone-one",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "First dark dawn-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-dawn-stone-one"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 64,
+          "id": 193
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-dawn-stone-two",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Second dark dawn-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-dawn-stone-two"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 64,
+          "id": 194
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-dawn-stone-three",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Third dark dawn-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-dawn-stone-three"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 64,
+          "id": 195
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-sun-reed-niche",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The empty Sun-Reed niche"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-sun-reed-niche"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 64,
+          "id": 196
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-sun-mirror-sunset",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunset sun-mirror"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-sun-mirror-sunset"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 112,
+          "id": 197
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-sun-mirror-eclipse",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Eclipse sun-mirror"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-sun-mirror-eclipse"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 112,
+          "id": 198
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-sun-mirror-sunrise",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunrise sun-mirror"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-sun-mirror-sunrise"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "signpost"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 112,
+          "id": 199
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-dawn-stone-sunset",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunset dawn-stone socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-dawn-stone-sunset"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 384,
+          "y": 144,
+          "id": 200
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-dawn-stone-eclipse",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Eclipse dawn-stone socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-dawn-stone-eclipse"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 400,
+          "y": 144,
+          "id": 201
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-dawn-stone-sunrise",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Sunrise dawn-stone socket"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-dawn-stone-sunrise"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 416,
+          "y": 144,
+          "id": 202
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-sun-altar",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sun-Heart sun-altar"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "solgaleo-sun-reed-dawn"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "stone-wall"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 96,
+          "id": 203
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-eclipse-receding",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The eclipse recedes"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.solgaleo.eclipse-receding"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 608,
+          "y": 112,
+          "id": 204
+        },
+        {
+          "height": 16,
+          "name": "solgaleo-springs-warm",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:cinder-caldera-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The springs run warm"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.solgaleo.caldera-warm"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 624,
+          "y": 112,
+          "id": 205
+        },
+        {
+          "height": 16,
+          "name": "boiling-crown-sun-heart-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "cinder-caldera"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "boiling-crown-sun-heart"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "sun-heart-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Sun-Heart"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.solgaleo.sun-heart-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 112,
+          "id": 206
+        },
+        {
+          "height": 16,
+          "name": "boiling-crown-sun-heart-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "boiling-crown-sun-heart-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 576,
+          "y": 128,
+          "id": 207
         }
       ],
       "opacity": 1,
@@ -11321,7 +11886,7 @@
     }
   ],
   "nextlayerid": 5,
-  "nextobjectid": 193,
+  "nextobjectid": 208,
   "orientation": "orthogonal",
   "properties": [
     {

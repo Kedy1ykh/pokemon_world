@@ -1,0 +1,213 @@
+{
+  "id": "legendary.cosmog",
+  "kind": "legendary-mythical",
+  "speciesId": "cosmog",
+  "title": "The Fallen Star's Cry",
+  "journal": {
+    "lead": "The star-reader says a star came down into the Sinkhole last night and the oasis water has been flickering ever since, and a ring of light shivers above the sinkhole. Three old star-signs stand at the rim; the fallen star is crying."
+  },
+  "leads": [
+    {
+      "id": "star-reader-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "vesper-talk"
+      }
+    },
+    {
+      "id": "fallen-star-and-wormhole",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "cosmog-fallen-star-read"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "fallen-stars-cry",
+      "role": "lead",
+      "title": "The Fallen Star's Cry",
+      "goal": "Learn why the Starfall Sinkhole's oasis is flickering and a wormhole shimmers above the water.",
+      "objectives": [
+        {
+          "id": "hear-star-reader",
+          "text": "Hear the star-reader's account",
+          "doneWhen": {
+            "flag": "world.cosmog.star-reader-heard"
+          }
+        },
+        {
+          "id": "read-star-and-wormhole",
+          "text": "Examine the fallen star's glow and the wormhole shimmer at the sinkhole",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.cosmog.fallen-star-read",
+                "world.cosmog.wormhole-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.cosmog.fallen-star-read",
+              "world.cosmog.wormhole-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-star-signs",
+      "role": "trial",
+      "title": "The Three Star-Signs",
+      "goal": "Learn the calming order from the sinkhole rim.",
+      "objectives": [
+        {
+          "id": "read-three-star-signs",
+          "text": "Read the sinkhole rim's three star-signs",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cosmog.star-sign-light",
+                "legendary.cosmog.star-sign-warmth",
+                "legendary.cosmog.star-sign-stillness"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cosmog.star-sign-light",
+              "legendary.cosmog.star-sign-warmth",
+              "legendary.cosmog.star-sign-stillness"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cosmog.calming-order-learned"
+        }
+      ]
+    },
+    {
+      "id": "cradle-calm",
+      "role": "trial",
+      "signatureId": "legendary.cosmog.cradle-calm",
+      "title": "The Cradle Calm",
+      "goal": "Calm the frightened Cosmog and close the wormhole.",
+      "objectives": [
+        {
+          "id": "set-three-calm-offerings",
+          "text": "Set the star-lamp, warm stone, and still-water bowl in the calming order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cosmog.offering-light-held",
+                "legendary.cosmog.offering-warmth-held",
+                "legendary.cosmog.offering-stillness-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cosmog.offering-light-held",
+              "legendary.cosmog.offering-warmth-held",
+              "legendary.cosmog.offering-stillness-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cosmog.cradle-calm"
+        },
+        {
+          "setFlag": "legendary.cosmog.wormhole-closed"
+        },
+        {
+          "setFlag": "legendary.cosmog.nebula-cradle-open"
+        }
+      ]
+    },
+    {
+      "id": "oasis-lamps",
+      "role": "trial",
+      "title": "The Oasis Lamps",
+      "goal": "Relight the sinkhole's three basin lamps to steady the oasis.",
+      "objectives": [
+        {
+          "id": "relight-three-lamps",
+          "text": "Relight the three basin lamps in the calming order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.cosmog.lamp-light-held",
+                "legendary.cosmog.lamp-warmth-held",
+                "legendary.cosmog.lamp-stillness-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.cosmog.lamp-light-held",
+              "legendary.cosmog.lamp-warmth-held",
+              "legendary.cosmog.lamp-stillness-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.cosmog.oasis-lamps-lit"
+        },
+        {
+          "setFlag": "legendary.cosmog.oasis-steady"
+        }
+      ]
+    },
+    {
+      "id": "nebula-cradle",
+      "role": "confrontation",
+      "title": "The Nebula Cradle",
+      "goal": "Meet and capture Cosmog in the Nebula Cradle.",
+      "objectives": [
+        {
+          "id": "capture-cosmog",
+          "text": "Capture Cosmog",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "cosmog",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "cosmog"
+          }
+        },
+        {
+          "setFlag": "legendary.cosmog.oasis-stabilized"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "cosmog",
+    "site": {
+      "lairId": "starfall-sinkhole-lair"
+    },
+    "level": 26,
+    "acquisition": "capture"
+  }
+}

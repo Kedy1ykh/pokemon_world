@@ -1,0 +1,30 @@
+{
+  "id": "lunala-moon-lens-half-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.lens-half-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The half-phase lens aligns and shows the second step of the phase order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The half-phase lens refuses the hand out of turn and resets."
+        }
+      ]
+    }
+  ]
+}

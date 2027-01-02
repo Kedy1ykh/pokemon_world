@@ -13,6 +13,12 @@
     },
     {
       "setFlag": "world.heatran.keeper-heard"
+    },
+    {
+      "discoverQuest": "legendary.solgaleo"
+    },
+    {
+      "setFlag": "world.solgaleo.hot-springs-keeper-heard"
     }
   ]
 }

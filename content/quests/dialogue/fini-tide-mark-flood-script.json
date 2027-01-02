@@ -1,0 +1,30 @@
+{
+  "id": "fini-tide-mark-flood-script",
+  "variants": [
+    {
+      "id": "read",
+      "condition": {
+        "flag": "legendary.tapu-fini.tide-flood"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The third standing stone shows the flood-mark: the water rising. It is the third step."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The stone's tide-mark is worn past reading."
+        }
+      ]
+    }
+  ]
+}

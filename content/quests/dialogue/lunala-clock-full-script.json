@@ -1,0 +1,30 @@
+{
+  "id": "lunala-clock-full-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.clock-full-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clock turns through the full phase; the lunar clock runs and the terrace is bright with moonlight."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The clock slips at the full phase and resets to the dark."
+        }
+      ]
+    }
+  ]
+}

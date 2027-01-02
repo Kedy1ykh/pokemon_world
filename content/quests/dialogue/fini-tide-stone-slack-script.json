@@ -1,0 +1,30 @@
+{
+  "id": "fini-tide-stone-slack-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.tapu-fini.tide-stone-slack-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.tapu-fini"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slack-stone takes the lantern and a second ring of mist clears."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The slack-stone waits for the ebb-stone's ring."
+        }
+      ]
+    }
+  ]
+}

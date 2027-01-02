@@ -1,0 +1,17 @@
+{
+  "id": "lunala-stopped-clock-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The lunar clock has stopped at the dark of the moon. Its hands will not turn."
+        },
+        {
+          "kind": "line",
+          "text": "The moon has not risen for three nights."
+        }
+      ]
+    }
+  ]
+}

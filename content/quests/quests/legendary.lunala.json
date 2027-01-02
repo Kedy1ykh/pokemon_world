@@ -1,0 +1,202 @@
+{
+  "id": "legendary.lunala",
+  "kind": "legendary-mythical",
+  "speciesId": "lunala",
+  "title": "The Moon-Phase Vigil",
+  "journal": {
+    "lead": "The observatory keeper says the moon has not risen for three nights and the lunar clock stopped at the dark of the moon. Three moon-lenses on the terrace are askew, and the Moon-Stair below waits for a full light."
+  },
+  "leads": [
+    {
+      "id": "observatory-keeper-account",
+      "kind": "social",
+      "source": {
+        "interactionId": "osric-talk"
+      }
+    },
+    {
+      "id": "stopped-clock-and-moon-lens",
+      "kind": "environmental",
+      "source": {
+        "interactionId": "lunala-stopped-clock"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "stopped-lunar-clock",
+      "role": "lead",
+      "title": "The Stopped Lunar Clock",
+      "goal": "Learn why the lunar clock has stopped and the moon has not risen.",
+      "objectives": [
+        {
+          "id": "hear-observatory-keeper",
+          "text": "Hear the observatory keeper's account",
+          "doneWhen": {
+            "flag": "world.lunala.observatory-keeper-heard"
+          }
+        },
+        {
+          "id": "read-clock-and-moon-lens",
+          "text": "Examine the stopped lunar clock and the darkened moon-lens",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "world.lunala.lunar-clock-read",
+                "world.lunala.moon-lens-read"
+              ],
+              "n": 2
+            }
+          },
+          "progress": {
+            "flags": [
+              "world.lunala.lunar-clock-read",
+              "world.lunala.moon-lens-read"
+            ],
+            "target": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-moon-lenses",
+      "role": "trial",
+      "title": "The Three Moon-Lenses",
+      "goal": "Realign the three moon-lenses and learn the phase order.",
+      "objectives": [
+        {
+          "id": "align-moon-lenses",
+          "text": "Realign the three moon-lenses in the phase order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.lunala.lens-new-held",
+                "legendary.lunala.lens-half-held",
+                "legendary.lunala.lens-full-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.lunala.lens-new-held",
+              "legendary.lunala.lens-half-held",
+              "legendary.lunala.lens-full-held"
+            ],
+            "target": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunar-clock",
+      "role": "trial",
+      "title": "The Lunar Clock",
+      "goal": "Restore the lunar clock and bring the moonlight back.",
+      "objectives": [
+        {
+          "id": "turn-the-lunar-clock",
+          "text": "Turn the lunar clock through the phase order",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.lunala.clock-new-held",
+                "legendary.lunala.clock-half-held",
+                "legendary.lunala.clock-full-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.lunala.clock-new-held",
+              "legendary.lunala.clock-half-held",
+              "legendary.lunala.clock-full-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.lunala.lunar-clock-running"
+        },
+        {
+          "setFlag": "legendary.lunala.moonlight-restored"
+        }
+      ]
+    },
+    {
+      "id": "moon-phase-vigil",
+      "role": "trial",
+      "title": "The Moon-Phase Vigil",
+      "goal": "Hold the moon-mirror through the three restored phases and open the Moon-Stair.",
+      "signatureId": "legendary.lunala.moon-phase-vigil",
+      "objectives": [
+        {
+          "id": "hold-the-vigil",
+          "text": "Set the moon-mirror to each restored phase in turn",
+          "doneWhen": {
+            "countAtLeast": {
+              "flags": [
+                "legendary.lunala.vigil-new-held",
+                "legendary.lunala.vigil-half-held",
+                "legendary.lunala.vigil-full-held"
+              ],
+              "n": 3
+            }
+          },
+          "progress": {
+            "flags": [
+              "legendary.lunala.vigil-new-held",
+              "legendary.lunala.vigil-half-held",
+              "legendary.lunala.vigil-full-held"
+            ],
+            "target": 3
+          }
+        }
+      ],
+      "effects": [
+        {
+          "setFlag": "legendary.lunala.moon-stair-open"
+        }
+      ]
+    },
+    {
+      "id": "moon-stair",
+      "role": "confrontation",
+      "title": "The Moon-Stair",
+      "goal": "Meet and capture Lunala in the Moon-Stair.",
+      "objectives": [
+        {
+          "id": "capture-lunala",
+          "text": "Capture Lunala",
+          "doneWhen": {
+            "uniqueSlot": {
+              "speciesId": "lunala",
+              "state": "acquired"
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "acquireUnique": {
+            "speciesId": "lunala"
+          }
+        },
+        {
+          "setFlag": "legendary.lunala.moon-rises"
+        }
+      ]
+    }
+  ],
+  "uniqueEncounter": {
+    "speciesId": "lunala",
+    "site": {
+      "lairId": "lunar-solar-observatory-lair"
+    },
+    "level": 44,
+    "acquisition": "capture"
+  }
+}

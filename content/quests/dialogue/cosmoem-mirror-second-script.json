@@ -1,0 +1,30 @@
+{
+  "id": "cosmoem-mirror-second-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmoem.mirror-second-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmoem"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second star-mirror takes its constellation star. The order reads first, second, third."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The second mirror waits for the first mirror's star."
+        }
+      ]
+    }
+  ]
+}

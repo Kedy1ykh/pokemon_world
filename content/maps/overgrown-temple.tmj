@@ -12990,6 +12990,495 @@
               "value": "down"
             }
           ]
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-harvest-court-entrance",
+          "properties": [
+            {
+              "name": "trigger",
+              "type": "string",
+              "value": "enter"
+            },
+            {
+              "name": "targetZone",
+              "type": "string",
+              "value": "canopy"
+            },
+            {
+              "name": "targetSubArea",
+              "type": "string",
+              "value": "overgrown-temple-harvest-court"
+            },
+            {
+              "name": "targetAnchor",
+              "type": "string",
+              "value": "harvest-court-entry"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The Harvest-Court"
+            },
+            {
+              "name": "visibleWhenFlag",
+              "type": "string",
+              "value": "legendary.tapu-bulu.harvest-court-open"
+            }
+          ],
+          "rotation": 0,
+          "type": "transition",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 160,
+          "id": 197
+        },
+        {
+          "height": 16,
+          "name": "overgrown-temple-harvest-court-exit",
+          "properties": [
+            {
+              "name": "role",
+              "type": "string",
+              "value": "entry"
+            },
+            {
+              "name": "anchorId",
+              "type": "string",
+              "value": "overgrown-temple-harvest-court-exit"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 160,
+          "id": 198
+        },
+        {
+          "height": 16,
+          "name": "bulu-cold-fire-bowls",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The cold festival-fire bowls"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-cold-fire-bowls-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 112,
+          "id": 199
+        },
+        {
+          "height": 16,
+          "name": "bulu-idle-blessing-stone",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "The idle blessing-stone"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-idle-blessing-stone-read"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "rock"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 224,
+          "y": 112,
+          "id": 200
+        },
+        {
+          "height": 16,
+          "name": "bulu-garden-first-fruit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival garden: first-fruit"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-garden-first-fruit"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 144,
+          "id": 201
+        },
+        {
+          "height": 16,
+          "name": "bulu-garden-blossom",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival garden: blossom"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-garden-blossom"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 144,
+          "id": 202
+        },
+        {
+          "height": 16,
+          "name": "bulu-garden-grain",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival garden: grain"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-garden-grain"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "flowers"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 192,
+          "y": 144,
+          "id": 203
+        },
+        {
+          "height": 16,
+          "name": "bulu-offering-first-fruit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Blessing-stone niche: first-fruit"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-offering-first-fruit"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 288,
+          "y": 144,
+          "id": 204
+        },
+        {
+          "height": 16,
+          "name": "bulu-offering-blossom",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Blessing-stone niche: blossom"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-offering-blossom"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 320,
+          "y": 144,
+          "id": 205
+        },
+        {
+          "height": 16,
+          "name": "bulu-offering-grain",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Blessing-stone niche: grain"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-offering-grain"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "basket"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 352,
+          "y": 144,
+          "id": 206
+        },
+        {
+          "height": 16,
+          "name": "bulu-fire-first-fruit",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival fire bowl: first-fruit"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-fire-first-fruit"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 176,
+          "id": 207
+        },
+        {
+          "height": 16,
+          "name": "bulu-fire-blossom",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival fire bowl: blossom"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-fire-blossom"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 160,
+          "y": 176,
+          "id": 208
+        },
+        {
+          "height": 16,
+          "name": "bulu-fire-grain",
+          "properties": [
+            {
+              "name": "assetId",
+              "type": "string",
+              "value": "env:canopy-props"
+            },
+            {
+              "name": "blocks",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "Festival fire bowl: grain"
+            },
+            {
+              "name": "interactionId",
+              "type": "string",
+              "value": "bulu-fire-grain"
+            },
+            {
+              "name": "artFrame",
+              "type": "string",
+              "value": "lantern"
+            }
+          ],
+          "rotation": 0,
+          "type": "prop",
+          "visible": true,
+          "width": 16,
+          "x": 208,
+          "y": 176,
+          "id": 209
         }
       ],
       "opacity": 1,

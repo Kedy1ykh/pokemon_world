@@ -5,5 +5,13 @@
     "castId": "fenwick"
   },
   "event": "interact",
-  "scriptId": "fenwick-talk-script"
+  "scriptId": "fenwick-talk-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.magearna"
+    },
+    {
+      "setFlag": "world.magearna.lock-keeper-heard"
+    }
+  ]
 }

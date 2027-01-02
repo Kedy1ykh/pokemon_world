@@ -1,0 +1,30 @@
+{
+  "id": "solgaleo-dawn-stone-eclipse-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.solgaleo.stone-eclipse-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.solgaleo"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eclipse dawn-stone takes the second segment and burns."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The eclipse stone refuses the segment out of turn and resets."
+        }
+      ]
+    }
+  ]
+}

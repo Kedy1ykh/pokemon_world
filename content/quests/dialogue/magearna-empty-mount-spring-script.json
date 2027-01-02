@@ -1,0 +1,13 @@
+{
+  "id": "magearna-empty-mount-spring-script",
+  "variants": [
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The spring-heart mount is empty; its socket is coiled for a wound spring."
+        }
+      ]
+    }
+  ]
+}

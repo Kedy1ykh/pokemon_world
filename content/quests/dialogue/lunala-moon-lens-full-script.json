@@ -1,0 +1,30 @@
+{
+  "id": "lunala-moon-lens-full-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.lunala.lens-full-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.lunala"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The full-phase lens aligns and shows the third step of the phase order."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The full-phase lens turns aside out of turn and resets."
+        }
+      ]
+    }
+  ]
+}

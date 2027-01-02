@@ -1,0 +1,30 @@
+{
+  "id": "cosmog-offering-warmth-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "legendary.cosmog.offering-warmth-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "legendary.cosmog"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "You set the warm stone in the second ring. Another part of the wormhole quiets."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The wormhole flares again. The warm stone waits for the star-lamp."
+        }
+      ]
+    }
+  ]
+}
