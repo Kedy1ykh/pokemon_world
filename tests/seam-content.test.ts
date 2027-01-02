@@ -49,8 +49,9 @@ const POD_INTERACTION_ID = 'seam-warp-deep-sea-pod-gate';
 /**
  * Wave-3 Legendary/Mythical quests author their trials on the Seam layers.
  * These interactions belong to `legendary.palkia`, `legendary.giratina`,
- * `mythical.deoxys`, `legendary.dialga`, and `legendary.necrozma`; the Seam's own field content
- * still adds no other interaction.
+ * `mythical.deoxys`, `mythical.hoopa`, `legendary.dialga`, and
+ * `legendary.necrozma`; the Seam's own field content still adds no other
+ * interaction.
  */
 const SEAM_QUEST_INTERACTION_IDS = [
   'dialga-hand-bell',
@@ -90,6 +91,12 @@ const SEAM_QUEST_INTERACTION_IDS = [
   'necrozma-wound-crystal',
   'necrozma-wound-sun',
   'necrozma-wound-moon',
+  'hoopa-ring-gate-oasis',
+  'hoopa-ring-gate-port',
+  'hoopa-ring-gate-works',
+  'hoopa-ring-return-oasis',
+  'hoopa-ring-return-port',
+  'hoopa-ring-return-works',
 ] as const;
 
 let content: ProductionSaveContent;

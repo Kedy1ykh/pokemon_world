@@ -1,0 +1,30 @@
+{
+  "id": "volcanion-vent-channel-high-marker-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.volcanion.vent-channel-high-marker-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.volcanion"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The high-marker channel seats true. The vent-organ roars deeper, and the rockfall lifts."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "Steam vents into the pass, and the high-marker channel resets itself."
+        }
+      ]
+    }
+  ]
+}

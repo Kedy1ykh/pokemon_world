@@ -1,0 +1,30 @@
+{
+  "id": "hoopa-ring-gate-oasis-script",
+  "variants": [
+    {
+      "id": "held",
+      "condition": {
+        "flag": "mythical.hoopa.gate-oasis-held"
+      },
+      "budgetFor": [
+        {
+          "questId": "mythical.hoopa"
+        }
+      ],
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The oasis-vault gate parts. The first seal-piece drops into your hand, and the way to the next gate opens."
+        }
+      ]
+    },
+    {
+      "statements": [
+        {
+          "kind": "line",
+          "text": "The ring-gate shudders shut. The seal-pieces must be taken in the riddle order."
+        }
+      ]
+    }
+  ]
+}

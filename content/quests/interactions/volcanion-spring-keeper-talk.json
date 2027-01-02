@@ -1,0 +1,17 @@
+{
+  "id": "volcanion-spring-keeper-talk",
+  "target": {
+    "kind": "npc",
+    "castId": "spireward-spring-keeper"
+  },
+  "event": "interact",
+  "scriptId": "volcanion-spring-keeper-script",
+  "effects": [
+    {
+      "discoverQuest": "mythical.volcanion"
+    },
+    {
+      "setFlag": "world.volcanion.spring-keeper-heard"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "hoopa-anchor-sinkhole",
+  "target": {
+    "kind": "object",
+    "objectId": "hoopa-ring-anchor-sinkhole",
+    "site": {
+      "zoneId": "sunscar",
+      "subAreaId": "starfall-sinkhole"
+    }
+  },
+  "event": "interact",
+  "condition": {
+    "questStatus": "mythical.hoopa",
+    "status": "active",
+    "beatId": "three-ring-marks"
+  },
+  "handlerId": "mythical.hoopa.three-ring-marks",
+  "scriptId": "hoopa-anchor-sinkhole-script"
+}

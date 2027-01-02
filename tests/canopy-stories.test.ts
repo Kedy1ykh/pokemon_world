@@ -1005,6 +1005,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
@@ -1012,6 +1013,7 @@ describe('Canopy Reach story boundaries', () => {
       'mythical.mew',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
 ]);
     expect(
       Object.values(quests.quests)

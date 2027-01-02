@@ -232,12 +232,12 @@ describe('quest content family registration', () => {
       ok: true,
       scope: 'production',
       counts: {
-        quests: 94,
-        cast: 102,
-        flags: 1794,
-        dialogue: 901,
+        quests: 96,
+        cast: 104,
+        flags: 1851,
+        dialogue: 925,
         discoveries: 40,
-        interactions: 1089,
+        interactions: 1113,
       },
     });
   });
@@ -1156,6 +1156,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       'legendary.cosmoem.star-mirrors',
       'legendary.cosmoem.starlight-tithe',
       'legendary.cosmoem.meteor-wards',
+      'mythical.hoopa.three-ring-marks',
+      'mythical.hoopa.ringed-hoard',
+      'mythical.hoopa.hoard-returned',
+      'mythical.volcanion.three-survey-marks',
+      'mythical.volcanion.level-ground-vent',
+      'mythical.volcanion.springs-return',
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(0, 5)) {
       expect(declaration.milestone).toBe('M1');
@@ -1320,6 +1326,12 @@ describe('quest handler registration and corpus-scale scaffolding', () => {
       ['legendary.cosmoem.star-mirrors', 'legendary.cosmoem', 'M3'],
       ['legendary.cosmoem.starlight-tithe', 'legendary.cosmoem', 'M3'],
       ['legendary.cosmoem.meteor-wards', 'legendary.cosmoem', 'M3'],
+      ['mythical.hoopa.three-ring-marks', 'mythical.hoopa', 'M3'],
+      ['mythical.hoopa.ringed-hoard', 'mythical.hoopa', 'M3'],
+      ['mythical.hoopa.hoard-returned', 'mythical.hoopa', 'M3'],
+      ['mythical.volcanion.three-survey-marks', 'mythical.volcanion', 'M3'],
+      ['mythical.volcanion.level-ground-vent', 'mythical.volcanion', 'M3'],
+      ['mythical.volcanion.springs-return', 'mythical.volcanion', 'M3'],
     ]);
     for (const declaration of PRODUCTION_QUEST_HANDLER_REGISTRY.slice(18, 22)) {
       expect(declaration.milestone).toBe('M3');

@@ -995,6 +995,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.deoxys',
       'mythical.diancie',
       'mythical.genesect',
+      'mythical.hoopa',
       'mythical.jirachi',
       'mythical.keldeo',
       'mythical.magearna',
@@ -1002,6 +1003,7 @@ describe('Wayfarer ticket boundaries', () => {
       'mythical.mew',
       'mythical.shaymin',
       'mythical.victini',
+      'mythical.volcanion',
 ]);
     expect(
       Object.values(quests.quests)
